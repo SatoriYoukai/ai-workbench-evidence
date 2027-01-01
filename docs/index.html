@@ -222,7 +222,7 @@ header p{max-width:none}
     <h1>李思源 <span>跨领域作品核验</span></h1><time datetime="2027-01-01">2027.01.01</time>
   </div>
   <p>李思源发起这次跨领域实验，设定目标和验收要求。首轮选题偏重数学和 AI，他要求扩展到数字世界能完成的工作，排除只能演示的样品。AI 主助手据此增加数字档案修复、开源软件、芯片工程等方向，专业助手负责设计、实现和交叉复核。</p>
-  <p class="note">单页加载后可断网操作。查阅在线原件需联网。<a href="https://github.com/SatoriYoukai/ai-workbench-evidence">查看源码与证明</a>　<a href="https://github.com/SatoriYoukai/ai-workbench-evidence/releases/latest">下载离线包</a></p>
+  <p class="note"><a href="organization.html">两份数据为什么对不上 422 处？亲手核对</a>　<a href="https://github.com/SatoriYoukai/ai-workbench-evidence">16 个项目的源码与证明</a>　<a href="https://github.com/SatoriYoukai/ai-workbench-evidence/releases/latest">下载离线包</a>　单页加载后可断网操作，查阅在线原件需联网。</p>
   <nav aria-label="作品"><a href="#mars">01　火星影像</a><a href="#reed">02　硬件仿真</a><a href="#heritage">03　杭州古图</a><a href="#babel">04　软件测试</a><a href="#transit">05　地铁档案</a><a href="#nas">06　论文复算</a><a href="#sky">07　食双星</a><a href="#sphere">08　球面几何</a></nav>
 </header>
 <noscript>请用允许本地 JavaScript 运行的浏览器打开。页面不自动联网。</noscript>
@@ -299,7 +299,7 @@ header p{max-width:none}
 <section id="reed" aria-labelledby="reed-title">
   <div class="line"><span>02　硬件仿真</span><span>REED 8 ／ RV32I</span></div>
   <h2 id="reed-title">这段录波能原样读回吗？</h2>
-  <p class="intro">团队为 iCEBreaker 开发板设计了八通道逻辑分析仪，写了 RISC-V 处理器、采集电路和固件，完成布局布线并生成位流。下面运行同版电路的引脚仿真，尚未在实板测试。</p>
+  <p class="intro">团队为 iCEBreaker 开发板设计了八通道逻辑分析仪，写了 RISC-V 处理器、采集电路和固件，完成布局布线并生成位流。下面保留原版引脚仿真。串口干扰测试中，原版失败 236 次，<a href="https://github.com/SatoriYoukai/ai-workbench-evidence/tree/main/projects/wild/hardened">修订版</a>通过全部 7,522 例。两版均未实测开发板。</p>
   <div class="toolrow">
     <button id="go">运行 2 毫秒录波</button>
     <label><input type="checkbox" id="flip"> 翻转 D2 电平</label>

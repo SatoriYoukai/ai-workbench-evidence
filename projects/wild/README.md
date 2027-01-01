@@ -1,5 +1,7 @@
 # Reed 8 ｜八通道逻辑分析仪
 
+**复现串口修复请用[修订电路和压力测试](hardened/)。** 在起始位加入一拍高电平干扰时，原版接收器可能静默改错字节。覆盖五种位周期的 7,522 个仿真用例中，原版失败 236 次，修订版全部通过。[对照表](hardened/REPORT.md)列出干扰位置、错误类别和复测边界。下方离线网页、作品首页的交互仿真及 `reed8/` 仍对应原版。两版均未实测开发板。
+
 **下载 [Reed8.html](Reed8.html) 到本地，双击打开。** 这个文件约 1.1 MB，包含采样电路、处理器和固件的数字仿真，还带有录制样本、波形台和芯片布局。需要支持 JavaScript 和 WebAssembly 的浏览器。没有实物板也能运行。
 
 [工程源码与复现指南](reed8/README.md) · [实际位流](reed8/artifacts/reed8.bin) · [WebAssembly 模型](reed8/artifacts/reed8.wasm) · [返修记录](reed8/docs/返修记录.md)

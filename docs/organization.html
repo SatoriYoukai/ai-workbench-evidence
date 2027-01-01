@@ -1,0 +1,2756 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>两份数据，为什么对不上 422 处？</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+PHJlY3Qgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiByeD0iNiIgZmlsbD0iIzFiNWU2MyIvPjxyZWN0IHg9IjYiIHk9IjYiIHdpZHRoPSI4IiBoZWlnaHQ9IjgiIHJ4PSIxLjUiIGZpbGw9IiNmN2Y1ZjAiLz48cmVjdCB4PSIxOCIgeT0iNiIgd2lkdGg9IjgiIGhlaWdodD0iOCIgcng9IjEuNSIgZmlsbD0iI2JlM2EyNiIvPjxyZWN0IHg9IjYiIHk9IjE4IiB3aWR0aD0iOCIgaGVpZ2h0PSI4IiByeD0iMS41IiBmaWxsPSIjYmUzYTI2Ii8+PHJlY3QgeD0iMTgiIHk9IjE4IiB3aWR0aD0iOCIgaGVpZ2h0PSI4IiByeD0iMS41IiBmaWxsPSIjZjdmNWYwIi8+PC9zdmc+">
+<style>
+
+:root {
+  --bg: #f6f4ef;
+  --surface: #ffffff;
+  --surface-alt: #f9f7f2;
+  --ink: #1a1d21;
+  --ink-muted: #565d66;
+  --border: #ddd7cb;
+  --border-strong: #bfb7a8;
+  --teal: #1b5e63;
+  --teal-dark: #14494d;
+  --teal-soft: #e6f1f1;
+  --red: #be3a26;
+  --red-soft: #fcece9;
+  --amber: #b86b11;
+  --amber-soft: #fdf3e4;
+  --blue: #225195;
+  --blue-soft: #eaf0fa;
+  --ok: #236844;
+  --ok-soft: #e8f4ed;
+  --serif: "Songti SC", "Noto Serif CJK SC", "Source Han Serif SC", "STSong", Georgia, serif;
+  --sans: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", system-ui, -apple-system, sans-serif;
+  --mono: "JetBrains Mono", "SFMono-Regular", ui-monospace, "Cascadia Mono", Consolas, monospace;
+  --radius: 10px;
+  --shadow: 0 1px 2px rgba(26, 29, 33, 0.04), 0 6px 18px rgba(26, 29, 33, 0.035);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 15px;
+  line-height: 1.68;
+  -webkit-font-smoothing: antialiased;
+}
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 8px;
+  background: var(--ink);
+  color: #ffffff;
+  padding: 8px 14px;
+  border-radius: 6px;
+  z-index: 120;
+  text-decoration: none;
+}
+.skip-link:focus { left: 12px; }
+:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}
+.mode-banner {
+  background: var(--amber-soft);
+  border-bottom: 1px solid #e6bf86;
+  color: #774305;
+  padding: 8px 18px;
+  font-size: 13px;
+  text-align: center;
+}
+
+/* Sticky Editorial Header & Mobile Navigation */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 60;
+  background: rgba(246, 244, 239, 0.96);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--border);
+}
+.topbar-inner {
+  max-width: 1220px;
+  margin: 0 auto;
+  padding: 10px 20px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+}
+.site-mark {
+  font-family: var(--serif);
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--ink);
+  text-decoration: none;
+  letter-spacing: 0.02em;
+}
+.nav-toggle {
+  display: none;
+  font-family: var(--sans);
+  font-size: 13.5px;
+  font-weight: 600;
+  padding: 6px 12px;
+  min-height: 36px;
+  border-radius: 7px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--ink);
+  cursor: pointer;
+}
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+}
+.nav a {
+  text-decoration: none;
+  color: var(--ink-muted);
+  font-size: 13px;
+  padding: 5px 10px;
+  border-radius: 6px;
+  border: 1px solid transparent;
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
+}
+.nav a:hover, .nav a.is-current {
+  background: var(--surface);
+  color: var(--ink);
+  border-color: var(--border);
+}
+.nav a.is-current {
+  font-weight: 600;
+  color: var(--teal);
+  border-color: #b7d2d4;
+}
+@media (max-width: 760px) {
+  .topbar-inner { padding: 8px 14px; }
+  .nav-toggle { display: inline-flex; align-items: center; gap: 6px; }
+  .nav {
+    display: none;
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+    padding-top: 8px;
+    border-top: 1px solid var(--border);
+    gap: 2px;
+  }
+  .nav.is-open { display: flex; }
+  .nav a {
+    padding: 10px 12px;
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    font-size: 14px;
+  }
+}
+
+/* Layout & Typography */
+main {
+  max-width: 1220px;
+  margin: 0 auto;
+  padding: 24px 20px 64px;
+}
+@media (max-width: 600px) {
+  main { padding: 16px 14px 48px; }
+}
+.section {
+  margin-bottom: 44px;
+  scroll-margin-top: 66px;
+}
+.page-title {
+  margin: 0 0 8px;
+  font-family: var(--serif);
+  font-size: clamp(26px, 4vw, 36px);
+  line-height: 1.22;
+  letter-spacing: -0.01em;
+}
+.section-title {
+  margin: 0 0 6px;
+  font-family: var(--serif);
+  font-size: clamp(20px, 2.7vw, 26px);
+  line-height: 1.28;
+}
+.deck {
+  margin: 0;
+  color: var(--ink-muted);
+  font-size: 15px;
+  max-width: 72ch;
+}
+.mono {
+  font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
+}
+.muted { color: var(--ink-muted); }
+
+/* Hero Action Strip */
+.hero-action {
+  margin: 16px 0 14px;
+  padding: 12px 14px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+}
+.hero-status {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink);
+}
+.hero-status.is-alert { color: var(--red); }
+.hero-status.is-ok { color: var(--ok); }
+
+/* KPI Strip */
+.kpi-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.kpi {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 11px 13px;
+}
+.kpi-label {
+  font-size: 12px;
+  color: var(--ink-muted);
+}
+.kpi-val {
+  font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.22;
+  margin-top: 3px;
+}
+.kpi-sub {
+  font-size: 12px;
+  color: var(--ink-muted);
+  margin-top: 3px;
+}
+.kpi.is-alert { border-color: #e4a398; background: var(--red-soft); }
+.kpi.is-alert .kpi-val { color: var(--red); }
+.kpi.is-ok { border-color: #a9d1bb; background: var(--ok-soft); }
+.kpi.is-ok .kpi-val { color: var(--ok); }
+
+/* Cards & Controls */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 16px 18px;
+}
+.card + .card { margin-top: 14px; }
+@media (max-width: 600px) {
+  .card { padding: 14px 13px; }
+}
+.card-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px 12px;
+  margin-bottom: 10px;
+}
+.card-title {
+  margin: 0;
+  font-size: 15.5px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+.card-meta {
+  font-size: 12.5px;
+  color: var(--ink-muted);
+}
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.seg-group {
+  display: inline-flex;
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 3px;
+  gap: 3px;
+  flex-wrap: wrap;
+}
+.seg-btn, .btn {
+  font-family: var(--sans);
+  font-size: 13px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--ink);
+  padding: 6px 11px;
+  min-height: 34px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.14s, border-color 0.14s, color 0.14s;
+}
+.seg-btn[aria-pressed="true"], .seg-btn.active {
+  background: var(--ink);
+  color: #ffffff;
+}
+.btn {
+  background: var(--surface-alt);
+  border-color: var(--border-strong);
+}
+.btn:hover:not(:disabled) { background: #ede9df; }
+.btn-primary {
+  background: var(--teal);
+  border-color: var(--teal);
+  color: #ffffff;
+  font-weight: 600;
+}
+.btn-primary:hover:not(:disabled) { background: var(--teal-dark); }
+.btn-alert {
+  background: var(--red-soft);
+  border-color: #df9a8f;
+  color: var(--red);
+  font-weight: 600;
+}
+.btn-alert:hover:not(:disabled) { background: #f8ddd8; }
+.btn:disabled { opacity: 0.45; cursor: not-allowed; }
+select {
+  font-family: var(--mono);
+  font-size: 13px;
+  padding: 6px 8px;
+  min-height: 34px;
+  border: 1px solid var(--border-strong);
+  border-radius: 6px;
+  background: #ffffff;
+  color: var(--ink);
+}
+.ctrl-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+/* Section 1 Sphere Workbench */
+.sphere-grid {
+  display: grid;
+  grid-template-columns: minmax(300px, 590px) minmax(300px, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+@media (max-width: 960px) {
+  .sphere-grid { grid-template-columns: 1fr; }
+}
+.matrix-wrap {
+  width: 100%;
+  max-width: 568px;
+  margin: 0 auto;
+}
+#sphere-canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: #ffffff;
+  cursor: crosshair;
+  touch-action: manipulation;
+}
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  margin-top: 10px;
+  font-size: 12px;
+  color: var(--ink-muted);
+}
+.legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.swatch {
+  width: 11px;
+  height: 11px;
+  border-radius: 2px;
+  border: 1px solid rgba(0, 0, 0, 0.14);
+  display: inline-block;
+}
+.kbd-hint {
+  margin-top: 8px;
+  font-size: 12px;
+  color: var(--ink-muted);
+}
+.readout-box {
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px 12px;
+  font-size: 13px;
+}
+.readout-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px 12px;
+  margin-top: 6px;
+}
+@media (max-width: 500px) {
+  .readout-grid { grid-template-columns: 1fr; }
+}
+.status-text { font-size: 12.5px; font-weight: 700; }
+.status-ok { color: var(--ok); }
+.status-red { color: var(--red); }
+.status-amber { color: var(--amber); }
+.status-muted { color: var(--ink-muted); }
+
+.mismatch-list {
+  max-height: 210px;
+  overflow-y: auto;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  margin-top: 8px;
+  background: #ffffff;
+}
+.mismatch-item {
+  width: 100%;
+  text-align: left;
+  border: 0;
+  border-bottom: 1px solid #efece5;
+  background: transparent;
+  padding: 7px 10px;
+  font-family: var(--mono);
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  cursor: pointer;
+  color: var(--ink);
+}
+.mismatch-item:hover, .mismatch-item.active { background: var(--blue-soft); }
+.mismatch-empty {
+  padding: 14px 12px;
+  text-align: center;
+  font-size: 13px;
+  color: var(--ok);
+}
+.swap-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+  min-height: 24px;
+}
+.swap-pill {
+  font-family: var(--mono);
+  font-size: 12px;
+  padding: 2px 8px;
+  border-radius: 5px;
+  background: var(--blue-soft);
+  color: var(--blue);
+  border: 1px solid #c3d6f2;
+}
+
+/* Symmetry Chips */
+.perm-grid, .coset-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(60px, 1fr));
+  gap: 5px;
+  margin-top: 10px;
+}
+.perm-chip, .coset-chip {
+  font-family: var(--mono);
+  font-size: 11.5px;
+  padding: 5px 4px;
+  min-height: 30px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--surface-alt);
+  cursor: pointer;
+  text-align: center;
+  color: var(--ink);
+}
+.perm-chip.keep { background: var(--ok-soft); border-color: #a9d1bb; color: var(--ok); }
+.perm-chip.broken { background: var(--red-soft); border-color: #e4a398; color: var(--red); }
+.perm-chip.selected, .coset-chip.selected {
+  box-shadow: 0 0 0 2px var(--blue);
+  font-weight: 700;
+  background: var(--blue-soft);
+  color: var(--blue);
+  border-color: var(--blue);
+}
+.cycle-box {
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 8px 10px;
+  font-family: var(--mono);
+  font-size: 12px;
+  line-height: 1.55;
+  overflow-x: auto;
+  word-break: break-all;
+}
+
+/* Section 2 Stress Test & 40 Maps */
+.two-col {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  align-items: start;
+}
+@media (max-width: 900px) {
+  .two-col { grid-template-columns: 1fr; }
+}
+.hist-bar { cursor: pointer; }
+.hist-bar:focus { outline: none; }
+.hist-bar:focus rect.bar-fill, .hist-bar.selected rect.bar-fill {
+  stroke: var(--blue);
+  stroke-width: 2;
+}
+.sample-pair-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+/* Tables */
+.table-scroll {
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: #ffffff;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+th, td {
+  padding: 8px 10px;
+  border-bottom: 1px solid #ece8df;
+  text-align: left;
+  vertical-align: middle;
+}
+th {
+  background: var(--surface-alt);
+  font-weight: 700;
+  font-size: 12px;
+  color: var(--ink-muted);
+  white-space: nowrap;
+}
+.num { text-align: right; font-family: var(--mono); font-variant-numeric: tabular-nums; }
+
+/* NAS Module */
+.nas-layout {
+  display: grid;
+  grid-template-columns: minmax(300px, 1.35fr) minmax(280px, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+@media (max-width: 960px) {
+  .nas-layout { grid-template-columns: 1fr; }
+}
+.nas-cell-btn {
+  width: 100%;
+  text-align: left;
+  border: 1px solid transparent;
+  background: transparent;
+  border-radius: 6px;
+  padding: 4px 6px;
+  cursor: pointer;
+  font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 12px;
+  color: var(--ink);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.nas-cell-btn:hover { border-color: var(--blue); background: var(--blue-soft); }
+.nas-cell-btn.changed { background: #fdf1ec; border-color: #ebc2b4; }
+.nas-cell-btn.dimmed { opacity: 0.34; }
+.nas-cell-btn.selected { box-shadow: 0 0 0 2px var(--blue); }
+.delta-neg { color: var(--red); font-weight: 600; }
+.delta-pos { color: var(--ok); font-weight: 600; }
+.subline { font-size: 11px; color: var(--ink-muted); }
+
+/* Transit Module */
+.transit-controls {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 12px 18px;
+  align-items: center;
+  margin-bottom: 14px;
+}
+@media (max-width: 760px) {
+  .transit-controls { grid-template-columns: 1fr; }
+}
+input[type="range"] {
+  width: 100%;
+  accent-color: var(--teal);
+}
+.preset-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+/* Callouts & Role Definitions */
+.note-box {
+  border-left: 3px solid var(--border-strong);
+  background: var(--surface-alt);
+  padding: 10px 14px;
+  border-radius: 0 8px 8px 0;
+  font-size: 13.5px;
+  margin-top: 12px;
+}
+.note-box.teal { border-left-color: var(--teal); }
+.note-box.red { border-left-color: var(--red); }
+.note-title {
+  display: block;
+  font-weight: 700;
+  margin-bottom: 3px;
+  color: var(--ink);
+}
+.def-list {
+  margin: 0;
+  padding: 0;
+}
+.def-item {
+  padding: 9px 0;
+  border-bottom: 1px solid #efece5;
+}
+.def-item:last-child { border-bottom: 0; }
+.def-item dt {
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--ink);
+  margin-bottom: 2px;
+}
+.def-item dd {
+  margin: 0;
+  font-size: 13.5px;
+  color: var(--ink-muted);
+}
+.timeline-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 8px;
+  margin: 10px 0;
+}
+.time-step {
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  padding: 8px 10px;
+}
+.time-step time {
+  display: block;
+  font-family: var(--mono);
+  font-weight: 700;
+  font-size: 13px;
+  color: var(--teal);
+}
+.time-step span {
+  font-size: 12px;
+  color: var(--ink-muted);
+}
+.link-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 12px;
+}
+.ext-link {
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 13px;
+  border-radius: 7px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--teal);
+  text-decoration: none;
+  font-size: 13.5px;
+  font-weight: 600;
+}
+.ext-link:hover { background: var(--teal-soft); border-color: var(--teal); }
+footer {
+  max-width: 1220px;
+  margin: 0 auto;
+  padding: 18px 20px 38px;
+  border-top: 1px solid var(--border);
+  font-size: 12.5px;
+  color: var(--ink-muted);
+}
+
+
+/* v3: fix 320px grid/select overflow without masking document overflow */
+.sphere-grid > *, .two-col > *, .nas-layout > *, .transit-controls > *,
+.kpi-strip > *, .readout-grid > *, .toolbar > *, .ctrl-row > *,
+.hero-action > *, .card, .readout-box, .table-scroll, .cycle-box, details {
+  min-width: 0; max-width: 100%;
+}
+select, .btn, .seg-btn, .ext-link, svg, canvas { max-width: 100%; }
+select { min-width: 0; text-overflow: ellipsis; }
+.btn, .seg-btn, .ext-link { white-space: normal; text-align: center; }
+.mismatch-item { flex-wrap: wrap; }
+.table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.readout-box, .note-box, .def-item dd, .deck, code { overflow-wrap: anywhere; }
+.kpi-strip { grid-template-columns: repeat(auto-fit, minmax(min(175px, 100%), 1fr)); }
+.timeline-row { grid-template-columns: repeat(auto-fit, minmax(min(120px, 100%), 1fr)); }
+@media (max-width: 960px) { .sphere-grid, .nas-layout { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 900px) { .two-col { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 760px) { .transit-controls { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 500px) {
+  .readout-grid { grid-template-columns: minmax(0, 1fr); }
+  .hero-action .btn, .ctrl-row select { width: 100%; }
+}
+
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main-content">跳至主内容</a>
+
+<header class="topbar" id="top">
+  <div class="topbar-inner">
+    <a class="site-mark" href="#sec-sphere">离线核验档案</a>
+    <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="site-nav">目录导航</button>
+    <nav class="nav" id="site-nav" aria-label="页面章节导航">
+      <a href="#sec-sphere">配准冲突</a>
+      <a href="#sec-stress">压力测试与 40 映射</a>
+      <a href="#sec-nas">NAS 39 格</a>
+      <a href="#sec-transit">MBTA 换乘</a>
+      <a href="#sec-limits">分工与边界</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main-content">
+  <section id="sec-sphere" class="section" aria-labelledby="h-sphere">
+    <h1 id="h-sphere" class="page-title">两份数据，为什么对不上 422 处？</h1>
+    <p class="deck">
+      24 维球面上的 52 个点有两份公开记录，分别是 <code>#216</code> 内积矩阵与 Henry Cohn 坐标。直接按原始行号比对时，1,326 对点里有 422 对的接触分类不一致。点击下方按钮应用 Codex 恢复的行号映射，可以即时观察冲突归零与 40 阶对称群恢复过程。
+    </p>
+
+    <div class="hero-action">
+      <div id="hero-status-text" class="hero-status is-alert" aria-live="polite">当前处于未配准状态，存在 422 处接触冲突</div>
+      <button type="button" class="btn btn-primary" id="btn-hero-align">应用 Codex 配准并查看冲突归零</button>
+    </div>
+
+    <div class="kpi-strip" id="sphere-kpis" aria-live="polite"></div>
+
+    <div class="sphere-grid">
+      <div class="card">
+        <div class="toolbar">
+          <div class="seg-group" role="group" aria-label="行号映射模式切换">
+            <button type="button" class="seg-btn active" id="btn-mode-identity" aria-pressed="true">未配准直连编号</button>
+            <button type="button" class="seg-btn" id="btn-mode-aligned" aria-pressed="false">应用合法配准映射</button>
+          </div>
+          <div class="seg-group" role="group" aria-label="矩阵点击模式">
+            <button type="button" class="seg-btn active" id="btn-click-inspect" aria-pressed="true">点选检视</button>
+            <button type="button" class="seg-btn" id="btn-click-swap" aria-pressed="false">点选对换顶点</button>
+          </div>
+        </div>
+
+        <div class="matrix-wrap">
+          <canvas id="sphere-canvas" width="568" height="568" tabindex="0"
+            aria-label="52乘52球面接触对比矩阵。可使用鼠标点击或方向键移动焦点，按回车键检视或选定对换顶点，按 A 键切换配准。"></canvas>
+        </div>
+
+        <div class="legend" aria-label="矩阵颜色图例">
+          <span class="legend-item"><span class="swatch" style="background:#1b5e63"></span>接触一致</span>
+          <span class="legend-item"><span class="swatch" style="background:#ece9e1"></span>非接触一致</span>
+          <span class="legend-item"><span class="swatch" style="background:#be3a26"></span>漏判接触（Cohn 接触，#216 非接触）</span>
+          <span class="legend-item"><span class="swatch" style="background:#b86b11"></span>误判接触（Cohn 非接触，#216 接触）</span>
+          <span class="legend-item"><span class="swatch" style="background:#225195"></span>对换顶点或对称预览</span>
+        </div>
+
+        <div class="ctrl-row" style="justify-content:space-between">
+          <label style="font-size:12.5px;color:var(--ink-muted);display:inline-flex;align-items:center;gap:6px;cursor:pointer">
+            <input type="checkbox" id="chk-mismatch-only"> 淡化一致格，突出冲突点对
+          </label>
+          <span id="swap-pick-hint" class="mono muted" style="font-size:12px" aria-live="polite"></span>
+        </div>
+        <div class="kbd-hint">键盘方向键移动格点，回车键检视或选定对换，按 A 键切换配准，按 R 键重置对换。</div>
+      </div>
+
+      <div>
+        <div class="card">
+          <div class="card-head">
+            <h2 class="card-title">点对与冲突检视</h2>
+            <span id="cell-status-text" class="status-text status-red">漏判接触</span>
+          </div>
+          <div class="readout-box" id="cell-readout" aria-live="polite"></div>
+
+          <div class="ctrl-row" style="justify-content:space-between">
+            <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center">
+              <select id="sel-mismatch-filter" aria-label="按冲突类型筛选">
+                <option value="all">全部冲突</option>
+                <option value="miss">仅看漏判接触</option>
+                <option value="extra">仅看误判接触</option>
+              </select>
+              <select id="sel-vertex-filter" aria-label="按顶点筛选冲突">
+                <option value="-1">全部 52 顶点</option>
+              </select>
+              <button type="button" class="btn" id="btn-jump-conflict">跳至首个冲突</button>
+              <button type="button" class="btn" id="btn-clear-filter">清除筛选</button>
+            </div>
+            <span id="mismatch-list-count" class="mono muted" style="font-size:12px"></span>
+          </div>
+          <div class="mismatch-list" id="mismatch-list" role="listbox" aria-label="冲突点对列表"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h2 class="card-title">顶点对换试验</h2>
+            <span class="card-meta mono" id="swap-count-text">已对换 0 次</span>
+          </div>
+          <p class="muted" style="margin:0 0 8px;font-size:13px">
+            在当前映射上交换两个 Cohn 顶点对应的 <code>#216</code> 行号，直接观察局部错位如何破坏接触图与 40 阶对称。
+          </p>
+          <div class="ctrl-row">
+            <label for="sel-swap-u" class="muted" style="font-size:12.5px">顶点 u</label>
+            <select id="sel-swap-u" aria-label="选择第一个对换顶点"></select>
+            <label for="sel-swap-v" class="muted" style="font-size:12.5px">顶点 v</label>
+            <select id="sel-swap-v" aria-label="选择第二个对换顶点"></select>
+            <button type="button" class="btn btn-primary" id="btn-do-swap">执行对换</button>
+            <button type="button" class="btn" id="btn-rand-swap">随机对换</button>
+          </div>
+          <div class="ctrl-row">
+            <button type="button" class="btn" id="btn-undo-swap" disabled>撤销上一步</button>
+            <button type="button" class="btn btn-alert" id="btn-clear-swaps" disabled>清除全部对换</button>
+          </div>
+          <div class="swap-tags" id="swap-tags" aria-label="当前对换记录"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:16px">
+      <div class="card-head">
+        <h2 class="card-title">由 2 个生成元现场推导 40 阶对称群</h2>
+        <span class="card-meta mono" id="sym-progress-text">已展开 40 / 40</span>
+      </div>
+      <p class="muted" style="margin:0 0 8px;font-size:13px">
+        依据合并计算导出的两个生成元 <code class="mono">g0</code> 与 <code class="mono">g1</code>，在浏览器内按 <code class="mono">q[k] = p[g[k]]</code> 逐层展开全部 40 个置换，并实时检验每个置换是否保持当前映射下的接触图。
+      </p>
+      <div class="ctrl-row" style="margin-bottom:10px">
+        <button type="button" class="btn btn-primary" id="btn-sym-step">推导下一层</button>
+        <button type="button" class="btn" id="btn-sym-all">展开全部 40 个</button>
+        <button type="button" class="btn" id="btn-sym-reset">重置为恒等元</button>
+        <button type="button" class="btn" id="btn-sym-clear-preview">清除矩阵预览</button>
+      </div>
+      <div class="cycle-box" id="gen-cycles-box"></div>
+      <div class="perm-grid" id="perm-grid" aria-label="对称置换列表"></div>
+      <div class="cycle-box" id="perm-detail-box" style="margin-top:10px" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section id="sec-stress" class="section" aria-labelledby="h-stress">
+    <h2 id="h-stress" class="section-title">只换错两个点会怎样，为什么合法映射不止一种？</h2>
+    <p class="deck">
+      在合法配准映射上穷举全部 1,326 次单对换，没有任何一次能维持零冲突。与此同时，40 阶对称群会产生 40 个彼此不同的零冲突合法映射。下面两项独立核验分别检验配准敏感性与编号非唯一性。
+    </p>
+
+    <div class="two-col" style="margin-top:14px">
+      <div class="card">
+        <div class="card-head">
+          <h3 class="card-title">全部 1,326 次单对换错配分布与对照</h3>
+          <span class="card-meta mono" id="stress-summary-text"></span>
+        </div>
+        <p class="muted" style="margin:0 0 8px;font-size:13px">
+          点击或键盘回车选中任意柱条，可查看该错配档位的具体顶点对并一键加载到 52×52 矩阵验证。
+        </p>
+        <svg id="stress-hist-svg" viewBox="0 0 560 226" style="width:100%;height:auto;display:block;border:1px solid var(--border);border-radius:8px;background:#ffffff"
+          role="img" aria-label="1326次单对换错配数分布直方图"></svg>
+        <div class="readout-box" id="stress-bucket-detail" style="margin-top:10px" aria-live="polite"></div>
+
+        <svg id="stress-scale-svg" viewBox="0 0 560 88" style="width:100%;height:auto;display:block;margin-top:10px;border:1px solid var(--border);border-radius:8px;background:#ffffff"
+          role="img" aria-label="零冲突、单对换区间、未配准直连与随机置换期望刻度对比图"></svg>
+
+        <div class="ctrl-row">
+          <button type="button" class="btn" id="btn-trial-random">现场抽算 1 次随机置换</button>
+          <button type="button" class="btn" id="btn-load-random">将该随机置换载入 52×52 矩阵</button>
+          <span id="random-trial-out" class="mono muted" style="font-size:12.5px" aria-live="polite"></span>
+        </div>
+
+        <div class="table-scroll" tabindex="0" style="margin-top:12px">
+          <table aria-label="球面压力测试与独立对照汇总表">
+            <thead>
+              <tr>
+                <th>检验项目</th>
+                <th class="num">样本量</th>
+                <th>错配结果与对照指标</th>
+              </tr>
+            </thead>
+            <tbody id="stress-controls-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h3 class="card-title">40 个等价合法映射（编号非唯一性）</h3>
+          <span class="card-meta mono" id="coset-status-text">当前映射 #0 / 40</span>
+        </div>
+        <p class="muted" style="margin:0 0 8px;font-size:13px">
+          将基准映射与 40 阶对称群逐一复合，得到 40 个互不相同的 52 点行号映射。每个映射在 1,326 对点上均为 0 冲突，并保持全部 40 阶对称。接触图真孪生类与假孪生类均为 0，非唯一性来自全局 40 阶对称陪集。
+        </p>
+
+        <div class="ctrl-row">
+          <select id="sel-coset-map" aria-label="选择 40 个等价合法映射之一"></select>
+          <button type="button" class="btn" id="btn-coset-prev">上一个</button>
+          <button type="button" class="btn" id="btn-coset-next">下一个</button>
+          <button type="button" class="btn" id="btn-coset-rand">随机切换</button>
+          <button type="button" class="btn" id="btn-coset-reset">回到基准 #0</button>
+        </div>
+
+        <div class="coset-grid" id="coset-grid" aria-label="40个等价映射快捷切换格"></div>
+        <div class="readout-box" id="coset-detail-box" style="margin-top:10px" aria-live="polite"></div>
+
+        <div class="card-head" style="margin-top:14px">
+          <h3 class="card-title">球面分工依赖链与 88 分边界</h3>
+        </div>
+        <svg id="handoff-svg" viewBox="0 0 520 205" style="width:100%;height:auto;display:block"
+          role="img" aria-label="AGY 对称分析、Codex 行号配准与合并精化三步依赖示意图"></svg>
+        <div id="orbit-summary-box" style="margin-top:8px;font-size:13px"></div>
+        <div class="note-box teal">
+          <span class="note-title">区分 88 分与群配准</span>
+          按越低越好的整数评分，本地旧快照为 <span class="mono" id="score-old"></span>，Henry Cohn 公开坐标与整数向量证书均为 <span class="mono" id="score-new"></span>。整数向量证书相对本地旧快照低 <span class="mono" id="score-dlocal"></span>，相对公开坐标低 <span class="mono" id="score-dext"></span>。证书构建与群配准属于两项独立工作。22 参数与 22 条代表方程依赖选定对称形式，不单独证明解存在性或全局最优。
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="sec-nas" class="section" aria-labelledby="h-nas">
+    <h2 id="h-nas" class="section-title">评测字段误指测试分，论文图 2 到底改了多少？</h2>
+    <p class="deck">
+      字段审计查明 NASLib 的 <code>val_accuracy</code> 在 46,875 组架构与任务组合上逐浮点等于测试分，按整数样本网格消除尾差后仍有 45,804 组异于真实验证分。定位同一批 7,420 个唯一架构并换回验证分后，39 格中有 18 格两位小数改变，三列第一名均保持为 <code>nwot</code>。
+    </p>
+
+    <div class="kpi-strip" id="nas-kpis" style="margin-top:14px"></div>
+
+    <div class="card">
+      <div class="toolbar">
+        <div class="seg-group" role="group" aria-label="NAS 数值显示口径">
+          <button type="button" class="seg-btn active" id="btn-nas-both" aria-pressed="true">并排显示</button>
+          <button type="button" class="seg-btn" id="btn-nas-rounded" aria-pressed="false">仅两位小数</button>
+          <button type="button" class="seg-btn" id="btn-nas-raw" aria-pressed="false">仅全精度与 Δ</button>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center">
+          <label style="font-size:13px;color:var(--ink-muted);display:inline-flex;align-items:center;gap:5px;cursor:pointer">
+            <input type="checkbox" id="chk-nas-changed"> <span id="lbl-nas-changed-count">仅突出两位小数变动格</span>
+          </label>
+          <select id="sel-nas-sort" aria-label="代理指标排序方式">
+            <option value="orig">按原表顺序</option>
+            <option value="maxdelta">按最大 |Δ| 降序</option>
+            <option value="imval">按 ImageNet16-120 验证分降序</option>
+            <option value="c10val">按 CIFAR-10 验证分降序</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="nas-layout">
+        <div class="table-scroll" tabindex="0">
+          <table id="nas-table" aria-label="NAS-Bench-201 三列 39 格相关性对比表">
+            <thead>
+              <tr>
+                <th>代理指标</th>
+                <th>CIFAR-10</th>
+                <th>CIFAR-100</th>
+                <th>ImageNet16-120</th>
+              </tr>
+            </thead>
+            <tbody id="nas-tbody"></tbody>
+          </table>
+        </div>
+
+        <div>
+          <div style="font-size:13px;font-weight:700;margin-bottom:6px">39 格差值 Δ（点击图表行或表格单元格可检视明细）</div>
+          <svg id="nas-svg" viewBox="0 0 460 400" style="width:100%;height:auto;display:block;border:1px solid var(--border);border-radius:8px;background:#ffffff"
+            role="img" aria-label="39 格验证分与原图相关性差值条形图"></svg>
+          <div class="readout-box" id="nas-detail" style="margin-top:10px" aria-live="polite"></div>
+          <div class="note-box" id="nas-sensitivity-box"></div>
+        </div>
+      </div>
+
+      <div class="note-box">
+        <span class="note-title">复核范围与边界</span>
+        原图 390 组（3 任务 × 13 指标 × 10 种子）逐组吻合至 10<sup>−12</sup> 以内。事后相关性图误用标签属于展示指标错配，与搜索阶段读取测试分属于两类问题。现有材料无法认定作者搜索时看过测试分，三条复核路径共享同一论文存档也不构成三次独立抽样，同时不能推断其他基准或上游仓库当前状态。
+      </div>
+    </div>
+  </section>
+
+  <section id="sec-transit" class="section" aria-labelledby="h-transit">
+    <h2 id="h-transit" class="section-title">把统一 120 秒换成官方站台时间，哪几条路径会翻判？</h2>
+    <p class="deck">
+      初版规则将四条波士顿地铁换乘路径一律设为 120 秒。修订稿改用 MBTA 2026 换乘表的最短步行时间加建议缓冲，并按站台编号核对覆盖研究期。拖动发车间隔滑块，可以直接查看口径切换带来的赶车判定变化。
+    </p>
+
+    <div class="card" style="margin-top:14px">
+      <div class="transit-controls">
+        <div>
+          <label for="transit-slider" style="font-size:14px;font-weight:700">
+            假设抵达换乘站台后，下一班车在 <span id="transit-t-val" class="mono" style="color:var(--teal);font-size:19px">150</span> 秒后发车
+          </label>
+          <input id="transit-slider" type="range" min="60" max="240" step="1" value="150" style="margin-top:6px">
+          <div class="preset-row" aria-label="快捷发车间隔">
+            <button type="button" class="btn transit-preset" data-sec="115">115 秒</button>
+            <button type="button" class="btn transit-preset" data-sec="130">130 秒</button>
+            <button type="button" class="btn transit-preset" data-sec="142">142 秒</button>
+            <button type="button" class="btn transit-preset" data-sec="150">150 秒</button>
+            <button type="button" class="btn transit-preset" data-sec="185">185 秒</button>
+          </div>
+        </div>
+        <div>
+          <div class="muted" style="font-size:12.5px;margin-bottom:4px">当前对比口径</div>
+          <div class="seg-group" role="group" aria-label="MBTA 换乘对比口径">
+            <button type="button" class="seg-btn active" id="btn-tr-v2" aria-pressed="true">步行加建议缓冲</button>
+            <button type="button" class="seg-btn" id="btn-tr-walk" aria-pressed="false">仅最短步行</button>
+            <button type="button" class="seg-btn" id="btn-tr-wc" aria-pressed="false">轮椅最短时间</button>
+          </div>
+        </div>
+      </div>
+
+      <svg id="transit-svg" viewBox="0 0 860 250" style="width:100%;height:auto;display:block;border:1px solid var(--border);border-radius:8px;background:#ffffff"
+        role="img" aria-label="四条 MBTA 换乘路径时长与发车间隔对比图"></svg>
+
+      <div id="transit-summary-line" class="note-box teal" aria-live="polite"></div>
+
+      <div class="table-scroll" tabindex="0" style="margin-top:12px">
+        <table aria-label="四条 MBTA 换乘路径核验表">
+          <thead>
+            <tr>
+              <th>换乘路径</th>
+              <th>站台编号</th>
+              <th class="num">初版口径</th>
+              <th class="num">步行与缓冲</th>
+              <th class="num" id="transit-active-th">当前口径与增量</th>
+              <th>当前时间判定对比</th>
+            </tr>
+          </thead>
+          <tbody id="transit-tbody"></tbody>
+        </table>
+      </div>
+
+      <div class="note-box" id="transit-wheelchair-note"></div>
+      <div class="note-box">
+        <span class="note-title">推演边界</span>
+        以上时间滑块仅用来解释 120 秒与 MBTA 修订口径的规则差异，属于假设情境演示。本次核验未查看留出集模型结果，也没有实证数据说明乘客实际节省时间。四条换乘时间源自 MBTA 2026 公开表，研究组负责筛选并核对适用单向站台对。
+      </div>
+    </div>
+  </section>
+
+  <section id="sec-limits" class="section" aria-labelledby="h-limits">
+    <h2 id="h-limits" class="section-title">分工依据、反例清单与因果边界</h2>
+    <p class="deck">
+      本案检验的核心组织假设是“个人统筹的多智能体分工能否产出可独立复算的衔接产物”。下文区分程序依赖主证据与文件时间辅助线索，同时完整列出未成项、失败派发与证据缺口。
+    </p>
+
+    <div class="two-col" style="margin-top:14px">
+      <div class="card">
+        <div class="card-head">
+          <h3 class="card-title">谁做了什么，哪些结果被下一步采用</h3>
+        </div>
+        <dl class="def-list">
+          <div class="def-item">
+            <dt>李思源</dt>
+            <dd>发起跨领域实验，要求选题有实际用途、成果可核验，决定公开范围。现有记录未测量个人投入工时，也没有一个人按相同预算独立完成全部项目的对照，无法估计一般性的效率提升。</dd>
+          </div>
+          <div class="def-item">
+            <dt>AI 主助手</dt>
+            <dd>负责把目标拆成具体问题，分配任务、核对交件和组织返修。以下文件名用于解释内部协作过程。公开包提供计算结果和核对程序，未收录全部探索脚本。</dd>
+          </div>
+          <div class="def-item">
+            <dt>AGY 球面求解程序（<code>optimize_H40.py</code>）</dt>
+            <dd>仅读取 <code>#216</code> 内积矩阵，恢复 40 阶置换对称群与点对分组。</dd>
+          </div>
+          <div class="def-item">
+            <dt>Codex 编号配准程序（<code>align.py</code>）</dt>
+            <dd>不读取前一步置换结果，直接比较 <code>#216</code> 与 Cohn 坐标，输出 52 点行号映射 <code>alignment.json</code>。</dd>
+          </div>
+          <div class="def-item">
+            <dt>合并与精化程序（<code>discover.py</code>、<code>refine.py</code>）</dt>
+            <dd>代码显式读取上述两份产物，把对称群转换到 Cohn 编号并导出 2 个群生成元，供精化脚本构成 22 参数与 22 条代表方程。判定采用关系的主要依据是程序读取路径与中间数据逐项一致。</dd>
+          </div>
+          <div class="def-item">
+            <dt>NAS 字段审计、文献核对与交通研究</dt>
+            <dd>分别追查 NASLib <code>val_accuracy</code> 取值路径与 NeurIPS 2022 图 2 原始存档，并将 MBTA 四条换乘路径由 120 秒修订为官方步行加建议缓冲。</dd>
+          </div>
+          <div class="def-item">
+            <dt>独立复核程序（<code>sphere.py</code>、<code>nas.py</code>、<code>transit.py</code>）</dt>
+            <dd>独立重算主要指标，同时清点零提升题、失败派发与证据缺口。</dd>
+          </div>
+        </dl>
+      </div>
+
+      <div>
+        <div class="card">
+          <div class="card-head">
+            <h3 class="card-title">本地文件修改时间线索（辅助顺序，非角色证明）</h3>
+          </div>
+          <p class="muted" style="margin:0;font-size:13px">
+            本地文件修改时间与球面三步依赖顺序吻合。文件修改时间会受复制或同步影响，仅作顺序佐证，不能单独证明执行者身份或分工归属。
+          </p>
+          <div class="timeline-row" aria-label="球面文件修改时间顺序">
+            <div class="time-step"><time>11:59:37</time><span>AGY 对称分析输出</span></div>
+            <div class="time-step"><time>12:02:06</time><span>Codex 行号配准输出</span></div>
+            <div class="time-step"><time>12:09:16</time><span>合并脚本生成元输出</span></div>
+            <div class="time-step"><time>12:10:33</time><span>精化读取生成元文件</span></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h3 class="card-title">失败派发、零提升与证据缺口</h3>
+          </div>
+          <div id="dispatch-lead-text" class="muted" style="font-size:13px;margin-bottom:8px"></div>
+          <svg id="dispatch-svg" viewBox="0 0 520 116" style="width:100%;height:auto;display:block"
+            role="img" aria-label="150 次派发结果分类堆叠条形图"></svg>
+          <dl class="def-list" style="margin-top:8px">
+            <div class="def-item">
+              <dt>几何深洞题零提升</dt>
+              <dd>44 格题（9 对 9）与 100 格题（25 对 25）提升均为 0。二维下界公式 <span class="mono">3h + 2⌈2√h⌉ + 1</span> 给出再多一洞至少需 45 格与 101 格，程序仅做数值代入，不能替代一般证明。</dd>
+            </div>
+            <div class="def-item">
+              <dt>校准题截断缺口与 210 秒换题失败</dt>
+              <dd>8 道故障规则校准题在全输入上为 0 / 106,496 错例，8 份收件正文均被截断，35 条工具记录中有 18 条标记不完整，无法证明解题者未通过其他途径见过题面未列输入。更换优化题型后两次 210 秒限时尝试均未交出首份答案，不能算作交接试验。</dd>
+            </div>
+            <div class="def-item">
+              <dt>统计快照与成本口径</dt>
+              <dd>派发明细仅覆盖本轮已登记运行日志，不可跨快照直接相加，也未覆盖未登记的原生助手、研究者工时与硬件成本。现有证据支持项目内技术分工与交叉核验，不构成因果证明。</dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:16px">
+      <div class="card-head">
+        <h3 class="card-title">公开项目证据目录</h3>
+      </div>
+      <p class="muted" style="margin:0;font-size:13.5px">
+        本页完全离线运行，仅嵌入派生接触邻接、重排映射、生成元与聚合统计，不包含原始研究文件、个人数据、运行日志或对话记录。
+      </p>
+      <div class="link-row">
+        <a class="ext-link" href="https://github.com/SatoriYoukai/ai-workbench-evidence/tree/main/projects/bounds" target="_blank" rel="noopener noreferrer">Bounds（球面与深洞目录）</a>
+        <a class="ext-link" href="https://github.com/SatoriYoukai/ai-workbench-evidence/tree/main/projects/trial" target="_blank" rel="noopener noreferrer">Trial（NAS 审计与校准目录）</a>
+        <a class="ext-link" href="https://github.com/SatoriYoukai/ai-workbench-evidence/tree/main/projects/transit" target="_blank" rel="noopener noreferrer">Transit（MBTA 换乘目录）</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div>本页在浏览器中重算 1,326 次单对换及 40 个等价映射。<a href="index.html">返回跨领域作品页</a></div>
+</footer>
+
+<script id="proofdesk-data" type="application/json">{"meta":{"purpose":"谁做了哪一步，换掉这一步有什么影响？","selfTestMode":false},"sphere":{"n":52,"cohnUpper":"111010111111111111101101101111111001111111111011110111111011011111011111101111111010101111111101111011111111110011011111111011110101101111111011101111101111111101111111111001001111110111110101111111101111111111110111111110111001111111011110111101111111101101110111111111010101111110101111111111111111111111011110110011110111111111011110100111111110110101111011111011111111111100111101110110111111110011111101111111110111101011111010101111111111110110111111111110011111111011111010101111111111111011111100111111011110011101111111111111101110111101011110111111111101011011111101011101111101110101011111111111101111110111011110111101110111110111111111100101111111111001101110111111111011111111110110111011111011101101111110101111111101111101111111001011110111011111110101111111011010111110111101011111101101110111111111101101101111111111111111111011101111010111111001111111110111101111111011011111111000111110111110011111111101111111111111011101111101111110101011111011111001111000111011110111111100111111101111111110111111100111110011111101110111101111011111111110110111110111111011101111111111100111111110111111111001111111110111101101110111101111101110111111011111111101101110111101111110110000001111111111000001111111111000011111111110001111111111001111111111011111111111111111111100101010001010101010101010101010100101010010","priorUpper":"111111111110111010111011011111111101111110011101110001101111100111111010111101011111111011111011111111101011110101111111110110101111111101110101111111111111011101110111111011111100111111111111111010101011111111101111101111101011111010111110111101110111111111011011111010111111111111110111001111101111111111111111111011010111010110111111011110111011111111111110011110101110111111111111011001011111111111111001111111011110010101011111111111001101111111111101110111010111010111111111111111101110111111000111101111100011101111111111010011110111110110111111111101110101011111101111101011011111011101111111111111111111010110111111111111101111111110101111001111111110100111010111101110110011101111011111110001111110011111110111101111111111111101011111110111111111010101101011110110111111111111111011111011110111111100101111111011111011011100101011111111110111111100111101010110110111111110111010111111111101111010111111111111011111110111111110001111111111101111111111111111111000111011111011111011101111111011111011101111111101100111101111101100111100111111111100111010110101110111101111101011101111111101111111111101111101001010111111101111111011110111111101111011111111111110110001111101110011011111001111111111110100101111011001111111101111101101111111111111111000110111101011111101111111111111011111111111111001111111010110001110","order":[3,5,6,7,10,13,14,20,22,24,26,30,36,42,43,0,4,9,15,16,18,21,23,25,28,31,32,35,37,39,40,41,45,46,49,1,2,12,27,29,38,44,8,11,17,19,33,34,47,48,50,51],"generators":[[0,3,8,9,4,7,6,2,5,13,12,14,11,1,10,17,15,29,21,32,23,24,30,34,25,18,20,31,33,16,27,22,28,19,26,35,36,39,40,38,37,41,48,50,49,44,46,45,43,47,42,51],[10,1,14,6,7,4,9,12,11,13,2,8,5,3,0,26,15,32,21,29,23,28,18,25,34,30,27,16,22,31,20,33,24,19,17,41,36,39,40,38,37,35,51,44,46,50,49,42,47,43,45,48]],"summary":{"pairCount":1326,"contacts":1060,"nonContacts":266,"identityMismatches":422,"reorderedMismatches":0,"groupOrder":40,"identitySymmetriesPreserved":1,"contactOrbits":38,"noncontactOrbits":21,"nParameters":22,"nRepresentativeEquations":22,"priorLocalScore":44381134,"externalReferenceScore":44381046,"integerWitnessScore":44381046,"deltaPriorLocal":88,"deltaExternal":0,"vertexOrbitHistogram":[{"size":1,"count":1},{"size":2,"count":1},{"size":4,"count":1},{"size":5,"count":1},{"size":10,"count":2},{"size":20,"count":1}]}},"nas":{"datasets":["cifar10","cifar100","ImageNet16-120"],"proxies":["plain","grasp","fisher","epe_nas","grad_norm","snip","synflow","l2_norm","params","zen","jacov","flops","nwot"],"cells":[{"ds":"cifar10","proxy":"plain","printedOld":"-0.26","printedNew":"-0.27","oldMean":-0.264172201689881,"newMean":-0.26500465942433116,"delta":-0.000832457734450176,"absDelta":0.000832457734450176,"roundedChanged":true,"seedCount":10,"seedsUp":3,"seedsDown":7,"minSeedDelta":-0.0034702783288249606,"maxSeedDelta":0.0035007297472597343,"maxReplayErr":1.1102230246251565e-16,"rankOld":13,"rankNew":13},{"ds":"cifar10","proxy":"grasp","printedOld":"0.51","printedNew":"0.51","oldMean":0.5096621193734721,"newMean":0.5055803439865729,"delta":-0.0040817753868991336,"absDelta":0.0040817753868991336,"roundedChanged":false,"seedCount":10,"seedsUp":2,"seedsDown":8,"minSeedDelta":-0.011067511575488909,"maxSeedDelta":0.0038115518094566925,"maxReplayErr":1.1102230246251565e-16,"rankOld":10,"rankNew":10},{"ds":"cifar10","proxy":"fisher","printedOld":"0.50","printedNew":"0.49","oldMean":0.4982812140248779,"newMean":0.4892154659355966,"delta":-0.00906574808928129,"absDelta":0.00906574808928129,"roundedChanged":true,"seedCount":10,"seedsUp":0,"seedsDown":10,"minSeedDelta":-0.013969349090176886,"maxSeedDelta":-0.0031171195956075093,"maxReplayErr":1.1102230246251565e-16,"rankOld":11,"rankNew":11},{"ds":"cifar10","proxy":"epe_nas","printedOld":"0.70","printedNew":"0.71","oldMean":0.7044638556244986,"newMean":0.7126903985568697,"delta":0.008226542932371017,"absDelta":0.008226542932371017,"roundedChanged":true,"seedCount":10,"seedsUp":10,"seedsDown":0,"minSeedDelta":0.004716763870663998,"maxSeedDelta":0.011727054348004251,"maxReplayErr":1.1102230246251565e-16,"rankOld":5,"rankNew":4},{"ds":"cifar10","proxy":"grad_norm","printedOld":"0.58","printedNew":"0.57","oldMean":0.578481224924861,"newMean":0.5702153326739249,"delta":-0.008265892250936102,"absDelta":0.008265892250936102,"roundedChanged":true,"seedCount":10,"seedsUp":0,"seedsDown":10,"minSeedDelta":-0.012778402235733566,"maxSeedDelta":-0.0022180516183980536,"maxReplayErr":1.1102230246251565e-16,"rankOld":9,"rankNew":9},{"ds":"cifar10","proxy":"snip","printedOld":"0.58","printedNew":"0.58","oldMean":0.5832985064841385,"newMean":0.5753642953613017,"delta":-0.007934211122836765,"absDelta":0.007934211122836765,"roundedChanged":false,"seedCount":10,"seedsUp":0,"seedsDown":10,"minSeedDelta":-0.012246283983846085,"maxSeedDelta":-0.0022544107390172208,"maxReplayErr":2.220446049250313e-16,"rankOld":8,"rankNew":8},{"ds":"cifar10","proxy":"synflow","printedOld":"0.73","printedNew":"0.73","oldMean":0.7311392745882745,"newMean":0.7291729656821715,"delta":-0.0019663089061030536,"absDelta":0.0019663089061030536,"roundedChanged":false,"seedCount":10,"seedsUp":2,"seedsDown":8,"minSeedDelta":-0.007284702334627635,"maxSeedDelta":0.0006791673689805489,"maxReplayErr":2.220446049250313e-16,"rankOld":3,"rankNew":3},{"ds":"cifar10","proxy":"l2_norm","printedOld":"0.68","printedNew":"0.68","oldMean":0.6817995186424606,"newMean":0.6785163260128428,"delta":-0.003283192629617737,"absDelta":0.003283192629617737,"roundedChanged":false,"seedCount":10,"seedsUp":3,"seedsDown":7,"minSeedDelta":-0.007625264893102113,"maxSeedDelta":0.0008550323973204321,"maxReplayErr":1.1102230246251565e-16,"rankOld":7,"rankNew":7},{"ds":"cifar10","proxy":"params","printedOld":"0.72","printedNew":"0.71","oldMean":0.7181812722369354,"newMean":0.7116736254480525,"delta":-0.006507646788882937,"absDelta":0.006507646788882937,"roundedChanged":true,"seedCount":10,"seedsUp":0,"seedsDown":10,"minSeedDelta":-0.009714725501573374,"maxSeedDelta":-0.0036500183403300746,"maxReplayErr":2.220446049250313e-16,"rankOld":4,"rankNew":5},{"ds":"cifar10","proxy":"zen","printedOld":"0.35","printedNew":"0.35","oldMean":0.34750217541363987,"newMean":0.34628319935929497,"delta":-0.0012189760543449002,"absDelta":0.0012189760543449002,"roundedChanged":false,"seedCount":10,"seedsUp":4,"seedsDown":6,"minSeedDelta":-0.00539916409911162,"maxSeedDelta":0.003044730414100527,"maxReplayErr":5.551115123125783e-17,"rankOld":12,"rankNew":12},{"ds":"cifar10","proxy":"jacov","printedOld":"0.75","printedNew":"0.76","oldMean":0.7462431708468007,"newMean":0.7561138414674403,"delta":0.009870670620639621,"absDelta":0.009870670620639621,"roundedChanged":true,"seedCount":10,"seedsUp":10,"seedsDown":0,"minSeedDelta":0.0060144324887579925,"maxSeedDelta":0.01604834430020874,"maxReplayErr":1.1102230246251565e-16,"rankOld":2,"rankNew":2},{"ds":"cifar10","proxy":"flops","printedOld":"0.69","printedNew":"0.68","oldMean":0.6921169980394775,"newMean":0.6846360641948314,"delta":-0.007480933844646098,"absDelta":0.007480933844646098,"roundedChanged":true,"seedCount":10,"seedsUp":0,"seedsDown":10,"minSeedDelta":-0.010441303241073507,"maxSeedDelta":-0.0045528759647111006,"maxReplayErr":2.220446049250313e-16,"rankOld":6,"rankNew":6},{"ds":"cifar10","proxy":"nwot","printedOld":"0.77","printedNew":"0.77","oldMean":0.7719489913499921,"newMean":0.7704890220749538,"delta":-0.0014599692750382198,"absDelta":0.0014599692750382198,"roundedChanged":false,"seedCount":10,"seedsUp":2,"seedsDown":8,"minSeedDelta":-0.004643888271942509,"maxSeedDelta":0.0007563976161828467,"maxReplayErr":1.1102230246251565e-16,"rankOld":1,"rankNew":1},{"ds":"cifar100","proxy":"plain","printedOld":"-0.21","printedNew":"-0.21","oldMean":-0.21046291798293856,"newMean":-0.20870953920320828,"delta":0.0017533787797302802,"absDelta":0.0017533787797302802,"roundedChanged":false,"seedCount":10,"seedsUp":6,"seedsDown":4,"minSeedDelta":-0.008149461256931584,"maxSeedDelta":0.008509429766627746,"maxReplayErr":5.551115123125783e-17,"rankOld":13,"rankNew":13},{"ds":"cifar100","proxy":"grasp","printedOld":"0.54","printedNew":"0.54","oldMean":0.541887396970604,"newMean":0.540519525508348,"delta":-0.0013678714622559207,"absDelta":0.0013678714622559207,"roundedChanged":false,"seedCount":10,"seedsUp":4,"seedsDown":6,"minSeedDelta":-0.007403150614323506,"maxSeedDelta":0.004324470733000574,"maxReplayErr":1.1102230246251565e-16,"rankOld":11,"rankNew":11},{"ds":"cifar100","proxy":"fisher","printedOld":"0.54","printedNew":"0.54","oldMean":0.5432619962810624,"newMean":0.5432377911672173,"delta":-2.420511384515489e-05,"absDelta":2.420511384515489e-05,"roundedChanged":false,"seedCount":10,"seedsUp":8,"seedsDown":2,"minSeedDelta":-0.0060561594479234815,"maxSeedDelta":0.0037118343486370886,"maxReplayErr":1.1102230246251565e-16,"rankOld":10,"rankNew":10},{"ds":"cifar100","proxy":"epe_nas","printedOld":"0.60","printedNew":"0.60","oldMean":0.5979869445770647,"newMean":0.5986821879062286,"delta":0.0006952433291639304,"absDelta":0.0006952433291639304,"roundedChanged":false,"seedCount":10,"seedsUp":6,"seedsDown":4,"minSeedDelta":-0.0031655131434058514,"maxSeedDelta":0.006964556028576374,"maxReplayErr":2.220446049250313e-16,"rankOld":9,"rankNew":9},{"ds":"cifar100","proxy":"grad_norm","printedOld":"0.63","printedNew":"0.63","oldMean":0.6268637503690077,"newMean":0.6268759425791455,"delta":1.2192210137818016e-05,"absDelta":1.2192210137818016e-05,"roundedChanged":false,"seedCount":10,"seedsUp":5,"seedsDown":5,"minSeedDelta":-0.005203605666053712,"maxSeedDelta":0.003499150698553888,"maxReplayErr":2.220446049250313e-16,"rankOld":7,"rankNew":7},{"ds":"cifar100","proxy":"snip","printedOld":"0.63","printedNew":"0.63","oldMean":0.6266783854456655,"newMean":0.6263941612457782,"delta":-0.000284224199887273,"absDelta":0.000284224199887273,"roundedChanged":false,"seedCount":10,"seedsUp":4,"seedsDown":6,"minSeedDelta":-0.004906960861360776,"maxSeedDelta":0.003697093887987557,"maxReplayErr":1.1102230246251565e-16,"rankOld":8,"rankNew":8},{"ds":"cifar100","proxy":"synflow","printedOld":"0.76","printedNew":"0.76","oldMean":0.761945401127561,"newMean":0.7648038501629579,"delta":0.0028584490353968928,"absDelta":0.0028584490353968928,"roundedChanged":false,"seedCount":10,"seedsUp":9,"seedsDown":1,"minSeedDelta":-0.007975433578507274,"maxSeedDelta":0.0075255144038555155,"maxReplayErr":2.220446049250313e-16,"rankOld":2,"rankNew":2},{"ds":"cifar100","proxy":"l2_norm","printedOld":"0.72","printedNew":"0.72","oldMean":0.7156950531499522,"newMean":0.7171893278278513,"delta":0.0014942746778990879,"absDelta":0.0014942746778990879,"roundedChanged":false,"seedCount":10,"seedsUp":6,"seedsDown":4,"minSeedDelta":-0.004142521611166794,"maxSeedDelta":0.006205607829496973,"maxReplayErr":2.220446049250313e-16,"rankOld":4,"rankNew":4},{"ds":"cifar100","proxy":"params","printedOld":"0.73","printedNew":"0.73","oldMean":0.7279988173657411,"newMean":0.7261395387343519,"delta":-0.0018592786313892384,"absDelta":0.0018592786313892384,"roundedChanged":false,"seedCount":10,"seedsUp":4,"seedsDown":6,"minSeedDelta":-0.00842745196152117,"maxSeedDelta":0.0032510870510736867,"maxReplayErr":2.220446049250313e-16,"rankOld":3,"rankNew":3},{"ds":"cifar100","proxy":"zen","printedOld":"0.35","printedNew":"0.36","oldMean":0.3541071943582792,"newMean":0.3562557601434218,"delta":0.0021485657851426088,"absDelta":0.0021485657851426088,"roundedChanged":true,"seedCount":10,"seedsUp":6,"seedsDown":4,"minSeedDelta":-0.006023411366750442,"maxSeedDelta":0.01113696833990041,"maxReplayErr":5.551115123125783e-17,"rankOld":12,"rankNew":12},{"ds":"cifar100","proxy":"jacov","printedOld":"0.71","printedNew":"0.71","oldMean":0.7090011418735196,"newMean":0.7081313184865567,"delta":-0.0008698233869628424,"absDelta":0.0008698233869628424,"roundedChanged":false,"seedCount":10,"seedsUp":4,"seedsDown":6,"minSeedDelta":-0.008301810421443068,"maxSeedDelta":0.004289178258986892,"maxReplayErr":1.1102230246251565e-16,"rankOld":5,"rankNew":5},{"ds":"cifar100","proxy":"flops","printedOld":"0.71","printedNew":"0.71","oldMean":0.7065239374250264,"newMean":0.7051017104191926,"delta":-0.0014222270058338315,"absDelta":0.0014222270058338315,"roundedChanged":false,"seedCount":10,"seedsUp":4,"seedsDown":6,"minSeedDelta":-0.008291721809495778,"maxSeedDelta":0.003951177608991552,"maxReplayErr":2.220446049250313e-16,"rankOld":6,"rankNew":6},{"ds":"cifar100","proxy":"nwot","printedOld":"0.80","printedNew":"0.81","oldMean":0.8031549403118803,"newMean":0.8051111134714548,"delta":0.0019561731595745258,"absDelta":0.0019561731595745258,"roundedChanged":true,"seedCount":10,"seedsUp":7,"seedsDown":3,"minSeedDelta":-0.0038312105935539575,"maxSeedDelta":0.006053978438063989,"maxReplayErr":2.220446049250313e-16,"rankOld":1,"rankNew":1},{"ds":"ImageNet16-120","proxy":"plain","printedOld":"-0.22","printedNew":"-0.23","oldMean":-0.2246840021389005,"newMean":-0.2290169814576411,"delta":-0.004332979318740604,"absDelta":0.004332979318740604,"roundedChanged":true,"seedCount":10,"seedsUp":2,"seedsDown":8,"minSeedDelta":-0.008832829958145716,"maxSeedDelta":0.0007941164194827099,"maxReplayErr":5.551115123125783e-17,"rankOld":13,"rankNew":13},{"ds":"ImageNet16-120","proxy":"grasp","printedOld":"0.55","printedNew":"0.53","oldMean":0.5452624837892147,"newMean":0.528238182939399,"delta":-0.017024300849815766,"absDelta":0.017024300849815766,"roundedChanged":true,"seedCount":10,"seedsUp":0,"seedsDown":10,"minSeedDelta":-0.025420194071315794,"maxSeedDelta":-0.012778909797682536,"maxReplayErr":1.1102230246251565e-16,"rankOld":9,"rankNew":9},{"ds":"ImageNet16-120","proxy":"fisher","printedOld":"0.48","printedNew":"0.46","oldMean":0.479403064041416,"newMean":0.462537384032795,"delta":-0.016865680008621042,"absDelta":0.016865680008621042,"roundedChanged":true,"seedCount":10,"seedsUp":0,"seedsDown":10,"minSeedDelta":-0.023373484478740436,"maxSeedDelta":-0.011989576994337336,"maxReplayErr":1.1102230246251565e-16,"rankOld":10,"rankNew":10},{"ds":"ImageNet16-120","proxy":"epe_nas","printedOld":"0.33","printedNew":"0.33","oldMean":0.33308190498919166,"newMean":0.3308290550328208,"delta":-0.0022528499563708726,"absDelta":0.0022528499563708726,"roundedChanged":false,"seedCount":10,"seedsUp":2,"seedsDown":8,"minSeedDelta":-0.007058642471907961,"maxSeedDelta":0.0022970890971394375,"maxReplayErr":5.551115123125783e-17,"rankOld":12,"rankNew":12},{"ds":"ImageNet16-120","proxy":"grad_norm","printedOld":"0.57","printedNew":"0.55","oldMean":0.5658898349192587,"newMean":0.5494777140435789,"delta":-0.01641212087567978,"absDelta":0.01641212087567978,"roundedChanged":true,"seedCount":10,"seedsUp":0,"seedsDown":10,"minSeedDelta":-0.02099853725226042,"maxSeedDelta":-0.01108729374216455,"maxReplayErr":2.220446049250313e-16,"rankOld":7,"rankNew":7},{"ds":"ImageNet16-120","proxy":"snip","printedOld":"0.57","printedNew":"0.55","oldMean":0.565814827852652,"newMean":0.5490972977797646,"delta":-0.016717530072887454,"absDelta":0.016717530072887454,"roundedChanged":true,"seedCount":10,"seedsUp":0,"seedsDown":10,"minSeedDelta":-0.021672088679561163,"maxSeedDelta":-0.012529343789531078,"maxReplayErr":1.1102230246251565e-16,"rankOld":8,"rankNew":8},{"ds":"ImageNet16-120","proxy":"synflow","printedOld":"0.75","printedNew":"0.73","oldMean":0.7456926086905435,"newMean":0.7318349818499473,"delta":-0.013857626840596216,"absDelta":0.013857626840596216,"roundedChanged":true,"seedCount":10,"seedsUp":0,"seedsDown":10,"minSeedDelta":-0.017150433707946,"maxSeedDelta":-0.008373676008950892,"maxReplayErr":2.220446049250313e-16,"rankOld":2,"rankNew":2},{"ds":"ImageNet16-120","proxy":"l2_norm","printedOld":"0.69","printedNew":"0.68","oldMean":0.6873361860742534,"newMean":0.6775576401701274,"delta":-0.009778545904125968,"absDelta":0.009778545904125968,"roundedChanged":true,"seedCount":10,"seedsUp":0,"seedsDown":10,"minSeedDelta":-0.014116522312729196,"maxSeedDelta":-0.007194132844350887,"maxReplayErr":2.220446049250313e-16,"rankOld":5,"rankNew":4},{"ds":"ImageNet16-120","proxy":"params","printedOld":"0.69","printedNew":"0.68","oldMean":0.6885429492621008,"newMean":0.6760800796602563,"delta":-0.012462869601844506,"absDelta":0.012462869601844506,"roundedChanged":true,"seedCount":10,"seedsUp":0,"seedsDown":10,"minSeedDelta":-0.018658793677583607,"maxSeedDelta":-0.006424918724198148,"maxReplayErr":1.1102230246251565e-16,"rankOld":4,"rankNew":5},{"ds":"ImageNet16-120","proxy":"zen","printedOld":"0.39","printedNew":"0.39","oldMean":0.38860233924252013,"newMean":0.38540015865819754,"delta":-0.0032021805843225892,"absDelta":0.0032021805843225892,"roundedChanged":false,"seedCount":10,"seedsUp":2,"seedsDown":8,"minSeedDelta":-0.0075062325805348995,"maxSeedDelta":0.0003105886506765687,"maxReplayErr":5.551115123125783e-17,"rankOld":11,"rankNew":11},{"ds":"ImageNet16-120","proxy":"jacov","printedOld":"0.71","printedNew":"0.71","oldMean":0.7090287258212348,"newMean":0.7084708853617412,"delta":-0.000557840459493586,"absDelta":0.000557840459493586,"roundedChanged":false,"seedCount":10,"seedsUp":4,"seedsDown":6,"minSeedDelta":-0.005432084083994648,"maxSeedDelta":0.0036064427123740916,"maxReplayErr":2.220446049250313e-16,"rankOld":3,"rankNew":3},{"ds":"ImageNet16-120","proxy":"flops","printedOld":"0.67","printedNew":"0.66","oldMean":0.6688109243375571,"newMean":0.6552335435775916,"delta":-0.013577380759965507,"absDelta":0.013577380759965507,"roundedChanged":true,"seedCount":10,"seedsUp":0,"seedsDown":10,"minSeedDelta":-0.019945744925425002,"maxSeedDelta":-0.007482257265914671,"maxReplayErr":2.220446049250313e-16,"rankOld":6,"rankNew":6},{"ds":"ImageNet16-120","proxy":"nwot","printedOld":"0.77","printedNew":"0.77","oldMean":0.7738252533831489,"newMean":0.7653227830882796,"delta":-0.00850247029486928,"absDelta":0.00850247029486928,"roundedChanged":false,"seedCount":10,"seedsUp":0,"seedsDown":10,"minSeedDelta":-0.012010912430192144,"maxSeedDelta":-0.005430522559747297,"maxReplayErr":3.3306690738754696e-16,"rankOld":1,"rankNew":1}],"summary":{"exactTest":46875,"exactValidation":189,"differentAfterGrid":45804,"uniqueArchitectures":7420,"seedProxyGroups":390,"maxAbsError":3.3306690738754696e-16,"originalCellsReproduced":39,"printedChanges":18,"unchangedPrinted":21,"largestChange":{"absDelta":0.017024300849815766,"ds":"ImageNet16-120","proxy":"grasp","oldMean":0.5452624837892147,"newMean":0.528238182939399},"firstBeforeAfter":{"cifar10":["nwot","nwot"],"cifar100":["nwot","nwot"],"ImageNet16-120":["nwot","nwot"]},"perDataset":{"cifar10":{"exactTest":15625,"exactValidation":3,"differentAfterGrid":15601,"unique":7420},"cifar100":{"exactTest":15625,"exactValidation":89,"differentAfterGrid":15106,"unique":7420},"ImageNet16-120":{"exactTest":15625,"exactValidation":97,"differentAfterGrid":15097,"unique":7420}}}},"transit":{"v1Seconds":120,"routes":[{"id":"blue-orange","label":"蓝转橙","fromStop":"70041","toStop":"70023","walkSec":76,"bufferSec":60,"totalSec":136,"wheelchairSec":98,"deltaSec":16,"activeDate":20260101,"endDate":20271228},{"id":"blue-green","label":"蓝转绿","fromStop":"70039","toStop":"70201","walkSec":48,"bufferSec":90,"totalSec":138,"wheelchairSec":106,"deltaSec":18,"activeDate":20260101,"endDate":20271228},{"id":"red-orange","label":"红转橙","fromStop":"70078","toStop":"70021","walkSec":89,"bufferSec":60,"totalSec":149,"wheelchairSec":165,"deltaSec":29,"activeDate":20260101,"endDate":20271228},{"id":"red-green","label":"红转绿","fromStop":"70076","toStop":"70200","walkSec":88,"bufferSec":90,"totalSec":178,"wheelchairSec":180,"deltaSec":58,"activeDate":20260101,"endDate":20271228}]},"dispatch":{"total":150,"categories":[{"label":"有效可读正文","count":14,"tone":"ok"},{"label":"标成功但报网络错","count":28,"tone":"warn"},{"label":"回合前失败","count":43,"tone":"err"},{"label":"开始后失败","count":7,"tone":"err-dark"},{"label":"已取消","count":17,"tone":"muted"},{"label":"截点未决","count":41,"tone":"pending"}]},"links":{"bounds":"https://github.com/SatoriYoukai/ai-workbench-evidence/tree/main/projects/bounds","trial":"https://github.com/SatoriYoukai/ai-workbench-evidence/tree/main/projects/trial","transit":"https://github.com/SatoriYoukai/ai-workbench-evidence/tree/main/projects/transit"},"postprocess":{"sphere":{"transpositions":{"total":1326,"min":20,"max":42,"mean":32.6244,"median":32.0,"zeroCount":0,"trueTwinClasses":0,"falseTwinClasses":0,"buckets":[{"mismatches":20,"count":36,"samples":[[0,4],[0,6],[1,8],[1,11],[2,12],[2,13]]},{"mismatches":26,"count":90,"samples":[[0,15],[0,16],[0,17],[0,29],[0,46],[0,51]]},{"mismatches":28,"count":70,"samples":[[15,21],[15,42],[15,45],[16,18],[16,47],[16,50]]},{"mismatches":30,"count":140,"samples":[[0,18],[0,20],[0,21],[0,23],[0,24],[0,25]]},{"mismatches":32,"count":405,"samples":[[0,1],[0,2],[0,3],[0,5],[0,7],[0,8]]},{"mismatches":34,"count":340,"samples":[[0,19],[0,22],[0,27],[0,28],[0,30],[0,31]]},{"mismatches":36,"count":95,"samples":[[0,35],[1,36],[2,35],[3,36],[4,41],[5,35]]},{"mismatches":38,"count":20,"samples":[[15,37],[16,40],[17,39],[18,39],[19,39],[20,38]]},{"mismatches":40,"count":60,"samples":[[15,46],[15,49],[16,44],[16,46],[17,46],[17,47]]},{"mismatches":42,"count":70,"samples":[[35,42],[35,43],[35,44],[35,45],[35,46],[35,47]]}]},"coset":{"count":40,"allZeroMismatches":true,"minMovedNonIdentity":42,"maxMovedNonIdentity":51,"continuousTie":{"available":true,"linf":1.02742e-07,"rms":2.7259e-08,"tiedCount":40}},"controls":{"exactRandomFraction":"281960/663","exactRandomFloat":425.28,"monteCarlo":{"trials":1000,"seed":20270101,"min":388,"mean":425.344,"stdev":11.3949,"max":462,"zeroCount":0,"identityZ":-0.293,"orderZ":-37.328},"multiSwap":[{"k":2,"trials":200,"min":44,"mean":62.8,"max":82,"zeroCount":0},{"k":3,"trials":200,"min":42,"mean":90.15,"max":116,"zeroCount":0},{"k":5,"trials":200,"min":88,"mean":141.63,"max":174,"zeroCount":0}],"corruptedGeneratorEdges":32}},"nas":{"smallShiftFlips":[{"ds":"cifar10","proxy":"plain","delta":-0.000832457734450176,"old":"-0.26","printedAfter":"-0.27"},{"ds":"cifar100","proxy":"zen","delta":0.0021485657851426088,"old":"0.35","printedAfter":"0.36"},{"ds":"cifar100","proxy":"nwot","delta":0.0019561731595745258,"old":"0.80","printedAfter":"0.81"},{"ds":"ImageNet16-120","proxy":"plain","delta":-0.004332979318740604,"old":"-0.22","printedAfter":"-0.23"}],"largeShiftNonflips":[{"ds":"cifar10","proxy":"snip","delta":-0.007934211122836765,"old":"0.58","printedAfter":"0.58"},{"ds":"ImageNet16-120","proxy":"nwot","delta":-0.00850247029486928,"old":"0.77","printedAfter":"0.77"}],"changed3dp":37,"changed4dp":38,"leaveOneSeedOutRange":[17,22],"ranking":{"cifar10":{"kendallTau":0.9744,"discordant":1,"swaps":[{"pair":["epe_nas","params"],"oldRanks":[5,4],"newRanks":[4,5]}]},"cifar100":{"kendallTau":1.0,"discordant":0,"swaps":[]},"ImageNet16-120":{"kendallTau":0.9744,"discordant":1,"swaps":[{"pair":["l2_norm","params"],"oldRanks":[5,4],"newRanks":[4,5]}]}}},"transit":{"wheelchairExceedsV2":["红转橙","红转绿"],"wheelchairPlusBufferRange":[158,270]},"checksCrossVerified":true}}</script>
+<script>
+(function () {
+  "use strict";
+  const DATA = JSON.parse(document.getElementById("proofdesk-data").textContent);
+  const PP = DATA.postprocess;
+
+  /* ===================== 0. MOBILE NAV & SCROLL SPY ===================== */
+  (function initNav() {
+    const toggle = document.getElementById("nav-toggle");
+    const nav = document.getElementById("site-nav");
+    const links = Array.from(nav.querySelectorAll("a"));
+
+    function closeNav() {
+      nav.classList.remove("is-open");
+      toggle.setAttribute("aria-expanded", "false");
+    }
+    toggle.addEventListener("click", () => {
+      const open = !nav.classList.contains("is-open");
+      nav.classList.toggle("is-open", open);
+      toggle.setAttribute("aria-expanded", String(open));
+    });
+    links.forEach(a => a.addEventListener("click", closeNav));
+    document.addEventListener("keydown", ev => {
+      if (ev.key === "Escape" && nav.classList.contains("is-open")) {
+        closeNav();
+        toggle.focus();
+      }
+    });
+    document.addEventListener("click", ev => {
+      if (nav.classList.contains("is-open") && !ev.target.closest(".topbar")) {
+        closeNav();
+      }
+    });
+
+    if ("IntersectionObserver" in window) {
+      const sections = links
+        .map(a => document.querySelector(a.getAttribute("href")))
+        .filter(Boolean);
+      const byId = new Map(links.map(a => [a.getAttribute("href").slice(1), a]));
+      const obs = new IntersectionObserver(entries => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            links.forEach(l => {
+              l.classList.remove("is-current");
+              l.removeAttribute("aria-current");
+            });
+            const hit = byId.get(entry.target.id);
+            if (hit) {
+              hit.classList.add("is-current");
+              hit.setAttribute("aria-current", "location");
+            }
+          }
+        }
+      }, { rootMargin: "-22% 0px -65% 0px", threshold: 0 });
+      sections.forEach(sec => obs.observe(sec));
+    }
+  })();
+
+  /* ===================== 1. SPHERE 52x52 ENGINE ===================== */
+  const N = DATA.sphere.n;
+  const COHN_U = DATA.sphere.cohnUpper;
+  const PRIOR_U = DATA.sphere.priorUpper;
+  const TRUE_ORDER = DATA.sphere.order.slice();
+  const IDENTITY = Array.from({ length: N }, (_, i) => i);
+  const GENS = DATA.sphere.generators.map(g => g.slice());
+
+  function pairIndex(a, b) {
+    if (a === b) return -1;
+    const i = a < b ? a : b;
+    const j = a < b ? b : a;
+    return ((i * (103 - i)) >> 1) + (j - i - 1);
+  }
+  function getBit(bits, a, b) {
+    if (a === b) return 0;
+    return bits.charCodeAt(pairIndex(a, b)) === 49 ? 1 : 0;
+  }
+  function composePerm(p, g) {
+    const q = new Array(N);
+    for (let k = 0; k < N; k++) q[k] = p[g[k]];
+    return q;
+  }
+  function permKey(p) {
+    return p.join(",");
+  }
+  function permCycles(p) {
+    const seen = new Uint8Array(N);
+    const cycles = [];
+    for (let i = 0; i < N; i++) {
+      if (seen[i]) continue;
+      const cyc = [];
+      let cur = i;
+      while (!seen[cur]) {
+        seen[cur] = 1;
+        cyc.push(cur);
+        cur = p[cur];
+      }
+      if (cyc.length > 1) cycles.push(cyc);
+    }
+    if (!cycles.length) return "e（恒等置换）";
+    return cycles.map(c => "(" + c.join(" ") + ")").join("");
+  }
+  function permOrder(p) {
+    const seen = new Uint8Array(N);
+    function gcd(a, b) { return b ? gcd(b, a % b) : a; }
+    let ord = 1;
+    for (let i = 0; i < N; i++) {
+      if (seen[i]) continue;
+      let len = 0, cur = i;
+      while (!seen[cur]) { seen[cur] = 1; cur = p[cur]; len++; }
+      ord = (ord * len) / gcd(ord, len);
+    }
+    return ord;
+  }
+
+  const symLayers = [];
+  const allSyms = [];
+  (function buildSymLayers() {
+    const seen = new Map();
+    const root = { id: 0, perm: IDENTITY.slice(), word: "e", layer: 0, order: 1 };
+    seen.set(permKey(IDENTITY), root);
+    allSyms.push(root);
+    symLayers.push([root]);
+    let frontier = [root];
+    let layerIdx = 1;
+    while (frontier.length > 0 && allSyms.length < 40) {
+      const nextLayer = [];
+      for (const node of frontier) {
+        for (let gi = 0; gi < GENS.length; gi++) {
+          const q = composePerm(node.perm, GENS[gi]);
+          const k = permKey(q);
+          if (!seen.has(k)) {
+            const word = node.word === "e" ? ("g" + gi) : (node.word + "·g" + gi);
+            const item = { id: allSyms.length, perm: q, word, layer: layerIdx, order: permOrder(q) };
+            seen.set(k, item);
+            allSyms.push(item);
+            nextLayer.push(item);
+          }
+        }
+      }
+      if (!nextLayer.length) break;
+      symLayers.push(nextLayer);
+      frontier = nextLayer;
+      layerIdx++;
+    }
+  })();
+
+  const vertexOrbitSize = new Array(N).fill(1);
+  for (let v = 0; v < N; v++) {
+    const s = new Set();
+    for (const item of allSyms) s.add(item.perm[v]);
+    vertexOrbitSize[v] = s.size;
+  }
+
+  function getValidMapByIndex(idx) {
+    const g = allSyms[idx].perm;
+    const out = new Array(N);
+    for (let i = 0; i < N; i++) out[i] = TRUE_ORDER[g[i]];
+    return out;
+  }
+
+  // Start in UNALIGNED state with 422 conflicts
+  const sphereState = {
+    baseMode: "identity",
+    cosetIdx: 0,
+    randomPerm: null,
+    clickMode: "inspect",
+    swaps: [],
+    perm: IDENTITY.slice(),
+    selR: 0,
+    selC: 1,
+    hovR: -1,
+    hovC: -1,
+    swapPending: -1,
+    mismatchOnly: false,
+    mismatchFilter: "all",
+    vertexFilter: -1,
+    derivedLayerCount: symLayers.length,
+    previewSymId: -1,
+    selectedBucketIdx: 0,
+    lastRandomMismatches: null,
+    mismatches: [],
+    missCount: 0,
+    extraCount: 0,
+    symKeepFlags: [],
+    listSig: ""
+  };
+
+  function getCurrentBaseMap() {
+    if (sphereState.baseMode === "aligned") return getValidMapByIndex(sphereState.cosetIdx);
+    if (sphereState.baseMode === "random" && sphereState.randomPerm) return sphereState.randomPerm.slice();
+    return IDENTITY.slice();
+  }
+
+  function recomputeSpherePerm() {
+    const p = getCurrentBaseMap();
+    for (const [u, v] of sphereState.swaps) {
+      const tmp = p[u];
+      p[u] = p[v];
+      p[v] = tmp;
+    }
+    sphereState.perm = p;
+
+    const mismatches = [];
+    let miss = 0, extra = 0;
+    for (let i = 0; i < N; i++) {
+      for (let j = i + 1; j < N; j++) {
+        const c = getBit(COHN_U, i, j);
+        const m = getBit(PRIOR_U, p[i], p[j]);
+        if (c !== m) {
+          const kind = c === 1 ? "miss" : "extra";
+          if (kind === "miss") miss++; else extra++;
+          mismatches.push({ i, j, pi: p[i], pj: p[j], kind });
+        }
+      }
+    }
+    sphereState.mismatches = mismatches;
+    sphereState.missCount = miss;
+    sphereState.extraCount = extra;
+
+    const mappedBits = new Uint8Array(1326);
+    let idx = 0;
+    for (let i = 0; i < N; i++) {
+      for (let j = i + 1; j < N; j++) {
+        mappedBits[idx++] = getBit(PRIOR_U, p[i], p[j]);
+      }
+    }
+    const keepFlags = new Array(allSyms.length);
+    for (let si = 0; si < allSyms.length; si++) {
+      const g = allSyms[si].perm;
+      let ok = true;
+      let eIdx = 0;
+      outer: for (let i = 0; i < N; i++) {
+        const gi = g[i];
+        for (let j = i + 1; j < N; j++) {
+          if (mappedBits[eIdx++] !== mappedBits[pairIndex(gi, g[j])]) {
+            ok = false;
+            break outer;
+          }
+        }
+      }
+      keepFlags[si] = ok;
+    }
+    sphereState.symKeepFlags = keepFlags;
+  }
+
+  function getSwappedVertexSet() {
+    const base = getCurrentBaseMap();
+    const changed = new Set();
+    for (let i = 0; i < N; i++) {
+      if (sphereState.perm[i] !== base[i]) changed.add(i);
+    }
+    return changed;
+  }
+
+  const canvas = document.getElementById("sphere-canvas");
+  const ctx = canvas.getContext("2d");
+  const MARGIN = 30;
+  const BOARD = 568 - MARGIN - 8;
+  const CELL = BOARD / N;
+
+  function drawSphereMatrix() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const size = 568;
+    if (canvas.width !== size * dpr || canvas.height !== size * dpr) {
+      canvas.width = size * dpr;
+      canvas.height = size * dpr;
+    }
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, size, size);
+    ctx.fillStyle = "#ffffff";
+    ctx.fillRect(0, 0, size, size);
+
+    const p = sphereState.perm;
+    const dim = sphereState.mismatchOnly;
+    const swappedSet = getSwappedVertexSet();
+
+    for (let r = 0; r < N; r++) {
+      const y = MARGIN + r * CELL;
+      const pr = p[r];
+      for (let c = 0; c < N; c++) {
+        const x = MARGIN + c * CELL;
+        if (r === c) {
+          ctx.fillStyle = "#e4dfd4";
+        } else {
+          const cohn = getBit(COHN_U, r, c);
+          const prior = getBit(PRIOR_U, pr, p[c]);
+          if (cohn === prior) {
+            if (cohn === 1) ctx.fillStyle = dim ? "#d8e3e4" : "#1b5e63";
+            else ctx.fillStyle = dim ? "#f7f5f0" : "#ece9e1";
+          } else if (cohn === 1) {
+            ctx.fillStyle = "#be3a26";
+          } else {
+            ctx.fillStyle = "#b86b11";
+          }
+        }
+        ctx.fillRect(x, y, CELL - 0.35, CELL - 0.35);
+      }
+    }
+
+    const focusR = sphereState.hovR >= 0 ? sphereState.hovR : sphereState.selR;
+    const focusC = sphereState.hovC >= 0 ? sphereState.hovC : sphereState.selC;
+    if (focusR >= 0 && focusC >= 0) {
+      ctx.fillStyle = "rgba(34, 81, 149, 0.10)";
+      ctx.fillRect(MARGIN, MARGIN + focusR * CELL, BOARD, CELL);
+      ctx.fillRect(MARGIN + focusC * CELL, MARGIN, CELL, BOARD);
+    }
+
+    if (sphereState.swapPending >= 0) {
+      const sp = sphereState.swapPending;
+      ctx.fillStyle = "rgba(34, 81, 149, 0.24)";
+      ctx.fillRect(MARGIN, MARGIN + sp * CELL, BOARD, CELL);
+      ctx.fillRect(MARGIN + sp * CELL, MARGIN, CELL, BOARD);
+    }
+
+    if (sphereState.previewSymId >= 0 && sphereState.previewSymId < allSyms.length) {
+      const g = allSyms[sphereState.previewSymId].perm;
+      const r0 = sphereState.selR;
+      const c0 = sphereState.selC;
+      if (r0 !== c0) {
+        let a = r0, b = c0;
+        ctx.strokeStyle = "#225195";
+        ctx.lineWidth = 1.6;
+        for (let step = 0; step < 40; step++) {
+          ctx.strokeRect(MARGIN + b * CELL + 0.5, MARGIN + a * CELL + 0.5, CELL - 1, CELL - 1);
+          ctx.strokeRect(MARGIN + a * CELL + 0.5, MARGIN + b * CELL + 0.5, CELL - 1, CELL - 1);
+          a = g[a];
+          b = g[b];
+          if (a === r0 && b === c0) break;
+        }
+      }
+    }
+
+    ctx.strokeStyle = "#1a1d21";
+    ctx.lineWidth = 1.8;
+    ctx.strokeRect(MARGIN + sphereState.selC * CELL, MARGIN + sphereState.selR * CELL, CELL, CELL);
+    if (sphereState.selR !== sphereState.selC) {
+      ctx.strokeStyle = "rgba(26, 29, 33, 0.45)";
+      ctx.lineWidth = 1;
+      ctx.strokeRect(MARGIN + sphereState.selR * CELL, MARGIN + sphereState.selC * CELL, CELL, CELL);
+    }
+
+    ctx.font = '10px "JetBrains Mono", monospace';
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    for (let i = 0; i < N; i++) {
+      const pos = MARGIN + i * CELL + CELL / 2;
+      const isSwapped = swappedSet.has(i);
+      const isFocus = i === focusR || i === focusC || i === sphereState.swapPending;
+      if (isSwapped) {
+        ctx.fillStyle = "#225195";
+        ctx.beginPath();
+        ctx.arc(pos, MARGIN - 6, 2.8, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.beginPath();
+        ctx.arc(MARGIN - 6, pos, 2.8, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      if (i % 5 === 0 || isFocus) {
+        ctx.fillStyle = isFocus ? "#225195" : "#6a717a";
+        ctx.fillText(String(i), pos, 11);
+        ctx.fillText(String(i), 12, pos);
+      }
+    }
+  }
+
+  function updateSwapHint() {
+    const el = document.getElementById("swap-pick-hint");
+    if (sphereState.clickMode !== "swap") {
+      el.textContent = "";
+      return;
+    }
+    if (sphereState.swapPending >= 0) {
+      el.textContent = "已选顶点 " + sphereState.swapPending + "，请再点选第 2 个顶点行";
+    } else {
+      el.textContent = "对换模式已开启，请先点选第 1 个顶点行";
+    }
+  }
+
+  function syncModeButtons() {
+    const isId = sphereState.baseMode === "identity";
+    const isAl = sphereState.baseMode === "aligned";
+    const bId = document.getElementById("btn-mode-identity");
+    const bAl = document.getElementById("btn-mode-aligned");
+    bId.classList.toggle("active", isId);
+    bId.setAttribute("aria-pressed", String(isId));
+    bAl.classList.toggle("active", isAl);
+    bAl.setAttribute("aria-pressed", String(isAl));
+
+    const heroBtn = document.getElementById("btn-hero-align");
+    const heroStatus = document.getElementById("hero-status-text");
+    const mis = sphereState.mismatches.length;
+    const keepCount = sphereState.symKeepFlags.filter(Boolean).length;
+
+    if (mis === 0 && isAl) {
+      heroStatus.className = "hero-status is-ok";
+      heroStatus.textContent = "已应用合法配准映射 #" + sphereState.cosetIdx + "，在全部 1,326 对中已无冲突，40 阶对称全部保持";
+      heroBtn.className = "btn btn-alert";
+      heroBtn.textContent = "切回未配准状态（重现 " + DATA.sphere.summary.identityMismatches + " 处冲突）";
+    } else {
+      heroStatus.className = "hero-status is-alert";
+      if (isId && !sphereState.swaps.length) {
+        heroStatus.textContent = "当前为未配准直连编号，存在 " + mis + " 处接触冲突，对称保持 " + keepCount + " / 40";
+      } else if (sphereState.baseMode === "random") {
+        heroStatus.textContent = "当前为随机置换对照组，存在 " + mis + " 处接触冲突，对称保持 " + keepCount + " / 40";
+      } else {
+        heroStatus.textContent = "当前映射已叠加 " + sphereState.swaps.length + " 次对换，产生 " + mis + " 处冲突，对称保持 " + keepCount + " / 40";
+      }
+      heroBtn.className = "btn btn-primary";
+      heroBtn.textContent = "应用 Codex 配准并查看冲突归零";
+    }
+  }
+
+  function renderSphereKpis() {
+    const keepCount = sphereState.symKeepFlags.filter(Boolean).length;
+    const totalMis = sphereState.mismatches.length;
+    const sourceText = sphereState.baseMode === "aligned"
+      ? (sphereState.swaps.length ? "合法映射 #" + sphereState.cosetIdx + " 叠加对换" : "合法映射 #" + sphereState.cosetIdx)
+      : (sphereState.baseMode === "random" ? "随机置换对照" : (sphereState.swaps.length ? "直连编号叠加对换" : "未配准直连编号"));
+
+    const eqVal = totalMis === 0
+      ? DATA.sphere.summary.nParameters + " / " + DATA.sphere.summary.nRepresentativeEquations
+      : "未满足前提";
+    const eqSub = totalMis === 0
+      ? "1 接触轨道加 " + DATA.sphere.summary.noncontactOrbits + " 非接触轨道"
+      : "需先消除接触冲突方可沿用约化";
+
+    document.getElementById("sphere-kpis").innerHTML = [
+      {
+        label: "接触分类冲突（共 1,326 对）",
+        val: String(totalMis),
+        sub: "漏判 " + sphereState.missCount + " 对，误判 " + sphereState.extraCount + " 对",
+        cls: totalMis === 0 ? "is-ok" : "is-alert"
+      },
+      {
+        label: "40 阶对称保持数",
+        val: keepCount + " / " + allSyms.length,
+        sub: keepCount === 40 ? "全部置换保持接触图不变" : "对称关系受损，无法直接约化",
+        cls: keepCount === 40 ? "is-ok" : "is-alert"
+      },
+      {
+        label: "当前映射来源",
+        val: totalMis === 0 ? "0 冲突等价解" : "存在错位",
+        sub: sourceText,
+        cls: totalMis === 0 ? "is-ok" : "is-alert"
+      },
+      {
+        label: "约化参数与代表方程",
+        val: eqVal,
+        sub: eqSub,
+        cls: totalMis === 0 ? "is-ok" : ""
+      }
+    ].map(k =>
+      '<div class="kpi ' + k.cls + '">' +
+        '<div class="kpi-label">' + k.label + "</div>" +
+        '<div class="kpi-val">' + k.val + "</div>" +
+        '<div class="kpi-sub">' + k.sub + "</div>" +
+      "</div>"
+    ).join("");
+  }
+
+  function renderCellReadout() {
+    const r = sphereState.hovR >= 0 ? sphereState.hovR : sphereState.selR;
+    const c = sphereState.hovC >= 0 ? sphereState.hovC : sphereState.selC;
+    const p = sphereState.perm;
+    const refMap = getValidMapByIndex(sphereState.cosetIdx);
+    const statusEl = document.getElementById("cell-status-text");
+    const box = document.getElementById("cell-readout");
+
+    if (r === c) {
+      statusEl.className = "status-text status-muted";
+      statusEl.textContent = "对角线同一点";
+      box.innerHTML =
+        '<div class="mono">Cohn 顶点 <strong>' + r + "</strong> 当前对应 #216 行号 <strong>" + p[r] +
+        "</strong>（合法映射 #" + sphereState.cosetIdx + " 对应 " + refMap[r] + "）</div>" +
+        '<div class="muted" style="margin-top:4px;font-size:12.5px">该点在 40 阶对称群下的轨道大小为 <strong class="mono">' +
+        vertexOrbitSize[r] + "</strong>。</div>";
+      return;
+    }
+
+    const i = Math.min(r, c), j = Math.max(r, c);
+    const cohn = getBit(COHN_U, i, j);
+    const prior = getBit(PRIOR_U, p[i], p[j]);
+    let statusText = "", cls = "status-ok";
+    if (cohn === 1 && prior === 1) { statusText = "接触一致"; cls = "status-ok"; }
+    else if (cohn === 0 && prior === 0) { statusText = "非接触一致"; cls = "status-muted"; }
+    else if (cohn === 1 && prior === 0) { statusText = "漏判接触"; cls = "status-red"; }
+    else { statusText = "误判接触"; cls = "status-amber"; }
+    statusEl.className = "status-text " + cls;
+    statusEl.textContent = statusText;
+
+    const previewNote = sphereState.previewSymId >= 0
+      ? '<div style="margin-top:6px;font-size:12px;color:var(--blue)">对称预览 <span class="mono">σ' +
+        sphereState.previewSymId + "</span> 将 (" + i + ", " + j + ") 映至 (" +
+        allSyms[sphereState.previewSymId].perm[i] + ", " + allSyms[sphereState.previewSymId].perm[j] + ")</div>"
+      : "";
+
+    box.innerHTML =
+      '<div class="readout-grid">' +
+        '<div>Cohn 点对 <span class="mono"><strong>(' + i + ", " + j + ")</strong></span></div>" +
+        '<div>当前 #216 映射 <span class="mono"><strong>(' + p[i] + ", " + p[j] + ")</strong></span></div>" +
+        '<div>Cohn 接触判定 <strong>' + (cohn ? "接触" : "非接触") + "</strong></div>" +
+        '<div>#216 接触判定 <strong>' + (prior ? "接触" : "非接触") + "</strong></div>" +
+        '<div>顶点轨道大小 <span class="mono">' + vertexOrbitSize[i] + " / " + vertexOrbitSize[j] + "</span></div>" +
+        '<div>合法映射 #' + sphereState.cosetIdx + ' 对应 <span class="mono">(' + refMap[i] + ", " + refMap[j] + ")</span></div>" +
+      "</div>" + previewNote;
+  }
+
+  function syncMismatchActiveHighlight() {
+    const selI = Math.min(sphereState.selR, sphereState.selC);
+    const selJ = Math.max(sphereState.selR, sphereState.selC);
+    const box = document.getElementById("mismatch-list");
+    box.querySelectorAll(".mismatch-item").forEach(btn => {
+      const bi = Number(btn.getAttribute("data-i"));
+      const bj = Number(btn.getAttribute("data-j"));
+      btn.classList.toggle("active", bi === selI && bj === selJ);
+    });
+  }
+
+  function renderMismatchList(forceRebuild) {
+    const filter = sphereState.mismatchFilter;
+    const vFilter = sphereState.vertexFilter;
+    const sig = sphereState.baseMode + "|" + sphereState.cosetIdx + "|" +
+      sphereState.swaps.map(x => x.join("-")).join(",") + "|" +
+      filter + "|" + vFilter + "|" + sphereState.mismatches.length;
+
+    if (!forceRebuild && sig === sphereState.listSig) {
+      syncMismatchActiveHighlight();
+      return;
+    }
+    sphereState.listSig = sig;
+
+    const list = sphereState.mismatches.filter(m => {
+      if (filter !== "all" && m.kind !== filter) return false;
+      if (vFilter >= 0 && m.i !== vFilter && m.j !== vFilter) return false;
+      return true;
+    });
+    document.getElementById("mismatch-list-count").textContent =
+      "显示 " + list.length + " / " + sphereState.mismatches.length + " 对";
+    document.getElementById("btn-jump-conflict").disabled = list.length === 0;
+    document.getElementById("btn-clear-filter").disabled = filter === "all" && vFilter === -1;
+
+    const box = document.getElementById("mismatch-list");
+    if (!list.length) {
+      box.innerHTML = '<div class="mismatch-empty">' +
+        (sphereState.mismatches.length === 0
+          ? "当前映射冲突为 0 对，1,060 对接触与 266 对非接触全部一致。"
+          : "当前筛选条件下没有冲突点对。") + "</div>";
+      return;
+    }
+    const cap = 160;
+    const frag = document.createDocumentFragment();
+    for (let k = 0; k < Math.min(list.length, cap); k++) {
+      const m = list[k];
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "mismatch-item";
+      btn.setAttribute("data-i", String(m.i));
+      btn.setAttribute("data-j", String(m.j));
+      btn.innerHTML =
+        "<span>Cohn (" + m.i + ", " + m.j + ") → #216 (" + m.pi + ", " + m.pj + ")</span>" +
+        '<span class="status-text ' + (m.kind === "miss" ? "status-red" : "status-amber") + '">' +
+        (m.kind === "miss" ? "漏判接触" : "误判接触") + "</span>";
+      btn.addEventListener("click", () => {
+        sphereState.selR = m.i;
+        sphereState.selC = m.j;
+        sphereState.hovR = -1;
+        sphereState.hovC = -1;
+        drawSphereMatrix();
+        renderCellReadout();
+        syncMismatchActiveHighlight();
+      });
+      frag.appendChild(btn);
+    }
+    box.innerHTML = "";
+    box.appendChild(frag);
+    if (list.length > cap) {
+      const note = document.createElement("div");
+      note.style.cssText = "padding:6px 10px;font-size:12px;color:var(--ink-muted);text-align:center;";
+      note.textContent = "已列出前 " + cap + " 条，可使用顶点筛选查看其余 " + (list.length - cap) + " 对。";
+      box.appendChild(note);
+    }
+    syncMismatchActiveHighlight();
+  }
+
+  function renderSwapTags() {
+    document.getElementById("swap-count-text").textContent = "已对换 " + sphereState.swaps.length + " 次";
+    document.getElementById("btn-undo-swap").disabled = sphereState.swaps.length === 0;
+    document.getElementById("btn-clear-swaps").disabled = sphereState.swaps.length === 0;
+    const box = document.getElementById("swap-tags");
+    if (!sphereState.swaps.length) {
+      box.innerHTML = '<span class="muted" style="font-size:12px">当前未施加手动对换。</span>';
+      return;
+    }
+    box.innerHTML = sphereState.swaps.map(([u, v], idx) =>
+      '<span class="swap-pill">#' + (idx + 1) + " " + u + " ↔ " + v + "</span>"
+    ).join("");
+  }
+
+  function renderSymmetryPanel() {
+    const visible = [];
+    for (let l = 0; l < sphereState.derivedLayerCount; l++) {
+      for (const item of symLayers[l]) visible.push(item);
+    }
+    document.getElementById("sym-progress-text").textContent = "已展开 " + visible.length + " / " + allSyms.length;
+    document.getElementById("btn-sym-step").disabled = sphereState.derivedLayerCount >= symLayers.length;
+    document.getElementById("btn-sym-all").disabled = sphereState.derivedLayerCount >= symLayers.length;
+
+    document.getElementById("gen-cycles-box").innerHTML = GENS.map((g, idx) =>
+      "<div><strong>生成元 g" + idx + "</strong>（阶 " + permOrder(g) + "） " + permCycles(g) + "</div>"
+    ).join("");
+
+    const grid = document.getElementById("perm-grid");
+    const frag = document.createDocumentFragment();
+    for (const item of visible) {
+      const keep = sphereState.symKeepFlags[item.id];
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "perm-chip " + (keep ? "keep" : "broken") + (sphereState.previewSymId === item.id ? " selected" : "");
+      btn.title = "层 " + item.layer + " 生成词 " + item.word + " 阶 " + item.order;
+      btn.textContent = "σ" + item.id + (keep ? " ✓" : " ✕");
+      btn.addEventListener("click", () => {
+        sphereState.previewSymId = sphereState.previewSymId === item.id ? -1 : item.id;
+        renderSymmetryPanel();
+        drawSphereMatrix();
+        renderCellReadout();
+      });
+      frag.appendChild(btn);
+    }
+    grid.innerHTML = "";
+    grid.appendChild(frag);
+
+    const detail = document.getElementById("perm-detail-box");
+    if (sphereState.previewSymId >= 0) {
+      const item = allSyms[sphereState.previewSymId];
+      const keep = sphereState.symKeepFlags[item.id];
+      detail.innerHTML =
+        "<strong>σ" + item.id + "</strong> 展开层 " + item.layer + "，生成词 " + item.word +
+        "，置换阶 " + item.order + "，当前接触图" + (keep ? "保持不变（✓）" : "未保持（✕）") +
+        '<div style="margin-top:4px">轮换分解 ' + permCycles(item.perm) + "</div>";
+    } else {
+      const keepVis = visible.filter(x => sphereState.symKeepFlags[x.id]).length;
+      detail.innerHTML =
+        "已展开 <strong>" + sphereState.derivedLayerCount + " / " + symLayers.length + "</strong> 层（共 " +
+        visible.length + " 个置换），其中 <strong>" + keepVis + "</strong> 个保持当前映射接触图。点选任意 σ 按钮可在 52×52 矩阵叠加轨道预览。";
+    }
+  }
+
+  /* ===================== 2. STRESS TEST & 40 COSET MAPS ===================== */
+  function renderStressSection() {
+    const tp = PP.sphere.transpositions;
+    const ctrl = PP.sphere.controls;
+    document.getElementById("stress-summary-text").textContent =
+      "范围 " + tp.min + "–" + tp.max + "，均值 " + tp.mean.toFixed(2) + "，零错配 " + tp.zeroCount;
+
+    const svg = document.getElementById("stress-hist-svg");
+    const buckets = tp.buckets;
+    const maxCount = Math.max(...buckets.map(b => b.count), 1);
+    const padL = 44, padR = 18, padT = 26, padB = 38;
+    const plotW = 560 - padL - padR;
+    const plotH = 226 - padT - padB;
+    const stepW = plotW / buckets.length;
+    const barW = Math.min(34, stepW * 0.68);
+
+    let parts = [];
+    for (let tick = 0; tick <= 4; tick++) {
+      const val = Math.round((maxCount * tick) / 4);
+      const y = padT + plotH - (val / maxCount) * plotH;
+      parts.push('<line x1="' + padL + '" y1="' + y.toFixed(1) + '" x2="' + (560 - padR) + '" y2="' + y.toFixed(1) + '" stroke="#ece8df"/>');
+      parts.push('<text x="' + (padL - 6) + '" y="' + (y + 3).toFixed(1) + '" text-anchor="end" font-size="10.5" font-family="monospace" fill="#565d66">' + val + "</text>");
+    }
+
+    buckets.forEach((b, idx) => {
+      const cx = padL + idx * stepW + stepW / 2;
+      const h = (b.count / maxCount) * plotH;
+      const y = padT + plotH - h;
+      const isSel = idx === sphereState.selectedBucketIdx;
+      const fill = isSel ? "#225195" : "#1b5e63";
+      parts.push(
+        '<g class="hist-bar' + (isSel ? " selected" : "") + '" data-bidx="' + idx + '" role="button" tabindex="0" aria-label="错配 ' + b.mismatches + ' 对，频次 ' + b.count + '">' +
+        '<rect class="bar-fill" x="' + (cx - barW / 2).toFixed(1) + '" y="' + y.toFixed(1) + '" width="' + barW.toFixed(1) + '" height="' + h.toFixed(1) + '" rx="3" fill="' + fill + '"/>' +
+        '<text x="' + cx.toFixed(1) + '" y="' + (y - 5).toFixed(1) + '" text-anchor="middle" font-size="10.5" font-family="monospace" font-weight="700" fill="#1a1d21">' + b.count + "</text>" +
+        '<text x="' + cx.toFixed(1) + '" y="' + (padT + plotH + 15) + '" text-anchor="middle" font-size="11" font-family="monospace" fill="#1a1d21">' + b.mismatches + "</text>" +
+        "</g>"
+      );
+    });
+
+    parts.push('<text x="' + (padL + plotW / 2) + '" y="218" text-anchor="middle" font-size="11" fill="#565d66">单次顶点对换造成的接触错配对数（共 1,326 次，均值 ' + tp.mean.toFixed(2) + "，中位数 " + tp.median.toFixed(1) + "）</text>");
+    parts.push('<text x="14" y="' + (padT + plotH / 2) + '" text-anchor="middle" font-size="10.5" fill="#565d66" transform="rotate(-90 14 ' + (padT + plotH / 2) + ')">对换频次</text>');
+    svg.innerHTML = parts.join("");
+
+    svg.querySelectorAll(".hist-bar").forEach(node => {
+      const pick = () => {
+        sphereState.selectedBucketIdx = Number(node.getAttribute("data-bidx"));
+        renderStressSection();
+      };
+      node.addEventListener("click", pick);
+      node.addEventListener("keydown", ev => {
+        if (ev.key === "Enter" || ev.key === " ") {
+          ev.preventDefault();
+          pick();
+        }
+      });
+    });
+
+    const curBucket = buckets[sphereState.selectedBucketIdx] || buckets[0];
+    const detail = document.getElementById("stress-bucket-detail");
+    const pairBtns = curBucket.samples.map(([u, v]) =>
+      '<button type="button" class="btn sample-swap-btn" data-u="' + u + '" data-v="' + v + '">在矩阵试做 (' + u + " ↔ " + v + ")</button>"
+    ).join("");
+    detail.innerHTML =
+      '<div><strong>当前选中分桶 错配 ' + curBucket.mismatches + ' 对</strong>（在全部 1,326 对中出现 <strong class="mono">' +
+      curBucket.count + "</strong> 次，占 <span class=\"mono\">" + ((curBucket.count / tp.total) * 100).toFixed(1) + "%</span>）</div>" +
+      '<div class="sample-pair-row">' + pairBtns + "</div>";
+
+    detail.querySelectorAll(".sample-swap-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const u = Number(btn.getAttribute("data-u"));
+        const v = Number(btn.getAttribute("data-v"));
+        sphereState.baseMode = "aligned";
+        sphereState.swaps = [[u, v]];
+        sphereState.selR = u;
+        sphereState.selC = v;
+        document.getElementById("sel-swap-u").value = String(u);
+        document.getElementById("sel-swap-v").value = String(v);
+        updateAllSphere();
+        document.getElementById("sec-sphere").scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+    });
+
+    // Scale contrast SVG
+    const scaleSvg = document.getElementById("stress-scale-svg");
+    const maxAxis = 480;
+    const sL = 24, sR = 24, sW = 560 - sL - sR;
+    const sx = val => sL + (Math.min(val, maxAxis) / maxAxis) * sW;
+    const idMis = DATA.sphere.summary.identityMismatches;
+    const randMean = ctrl.exactRandomFloat;
+    let sp = [];
+    sp.push('<line x1="' + sx(0) + '" y1="46" x2="' + sx(maxAxis) + '" y2="46" stroke="#d5cfc2" stroke-width="4" stroke-linecap="round"/>');
+    sp.push('<rect x="' + sx(tp.min).toFixed(1) + '" y="39" width="' + Math.max(4, sx(tp.max) - sx(tp.min)).toFixed(1) + '" height="14" rx="3" fill="#1b5e63" opacity="0.85"/>');
+    sp.push('<circle cx="' + sx(0).toFixed(1) + '" cy="46" r="5.5" fill="#236844"/>');
+    sp.push('<circle cx="' + sx(idMis).toFixed(1) + '" cy="46" r="5.5" fill="#be3a26"/>');
+    sp.push('<line x1="' + sx(randMean).toFixed(1) + '" y1="28" x2="' + sx(randMean).toFixed(1) + '" y2="62" stroke="#565d66" stroke-width="1.6" stroke-dasharray="3 3"/>');
+    if (sphereState.lastRandomMismatches !== null) {
+      sp.push('<circle cx="' + sx(sphereState.lastRandomMismatches).toFixed(1) + '" cy="46" r="5" fill="#225195"/>');
+    }
+    sp.push('<text x="' + sx(0) + '" y="22" text-anchor="start" font-size="11" font-weight="700" fill="#236844">0（40 个合法映射）</text>');
+    sp.push('<text x="' + sx((tp.min + tp.max) / 2).toFixed(1) + '" y="76" text-anchor="middle" font-size="10.5" fill="#1b5e63">单对换 ' + tp.min + "–" + tp.max + "</text>");
+    sp.push('<text x="' + sx(idMis).toFixed(1) + '" y="22" text-anchor="end" font-size="11" font-weight="700" fill="#be3a26">未配准直连 ' + idMis + "</text>");
+    sp.push('<text x="' + sx(randMean).toFixed(1) + '" y="76" text-anchor="end" font-size="10.5" fill="#565d66">随机期望 ' + randMean.toFixed(2) + "</text>");
+    scaleSvg.innerHTML = sp.join("");
+
+    // Controls table
+    const mc = ctrl.monteCarlo;
+    const multiText = ctrl.multiSwap
+      .map(item => "k=" + item.k + " 均值 " + item.mean + "（范围 " + item.min + "–" + item.max + "）")
+      .join("，");
+    const rows = [
+      ["全部单对换穷举", "1,326 对", "范围 " + tp.min + "–" + tp.max + "，均值 " + tp.mean.toFixed(4) + "，中位数 " + tp.median.toFixed(1) + "，零错配 " + tp.zeroCount + " 次"],
+      ["孪生顶点检查", "52 点", "真孪生类 " + tp.trueTwinClasses + "，假孪生类 " + tp.falseTwinClasses + "（无局部两两对换歧义）"],
+      ["随机置换理论期望", "精确分数", ctrl.exactRandomFraction + "（约 " + ctrl.exactRandomFloat.toFixed(2) + " 对冲突）"],
+      ["随机置换抽样对照", mc.trials + " 次", "均值 " + mc.mean + "，范围 " + mc.min + "–" + mc.max + "，直连 z=" + mc.identityZ + "，配准 z=" + mc.orderZ],
+      ["多步随机对换对照", "每档 " + ctrl.multiSwap[0].trials + " 次", multiText + "，零错配均为 0"],
+      ["受损生成元阴性对照", "对换 (0, 1)", "检出 " + ctrl.corruptedGeneratorEdges + " 条接触边未保持对称"]
+    ];
+    document.getElementById("stress-controls-tbody").innerHTML = rows.map(r =>
+      "<tr><td><strong>" + r[0] + '</strong></td><td class="num">' + r[1] + "</td><td>" + r[2] + "</td></tr>"
+    ).join("");
+  }
+
+  function renderCosetSection() {
+    const idx = sphereState.cosetIdx;
+    const sym = allSyms[idx];
+    const activeMap = getValidMapByIndex(idx);
+    const moved = activeMap.reduce((acc, v, i) => acc + (v !== TRUE_ORDER[i] ? 1 : 0), 0);
+
+    document.getElementById("coset-status-text").textContent = "当前合法映射 #" + idx + " / 40";
+    document.getElementById("sel-coset-map").value = String(idx);
+
+    const grid = document.getElementById("coset-grid");
+    grid.querySelectorAll(".coset-chip").forEach(btn => {
+      const bIdx = Number(btn.getAttribute("data-cidx"));
+      btn.classList.toggle("selected", bIdx === idx);
+      btn.setAttribute("aria-pressed", String(bIdx === idx));
+    });
+
+    const sampleRows = [];
+    for (let i = 0; i < 8; i++) {
+      sampleRows.push("Cohn " + i + " → #" + activeMap[i]);
+    }
+    const ct = PP.sphere.coset.continuousTie;
+    const tieLine = ct.available
+      ? '<div style="margin-top:6px;font-size:12.5px">独立核验显示，全部 <strong>' + ct.tiedCount +
+        "</strong> 个陪集映射相对参考坐标的最大内积绝对差均为 <span class=\"mono\">" + ct.linf.toExponential(6) +
+        "</span>（均方根差 <span class=\"mono\">" + ct.rms.toExponential(6) + "</span>），在 10<sup>−12</sup> 精度内完全并列。</div>"
+      : '<div style="margin-top:6px;font-size:12.5px">全部 40 个陪集映射在接触图上均为 0 冲突，除恒等元外改动顶点数介于 ' +
+        PP.sphere.coset.minMovedNonIdentity + " 至 " + PP.sphere.coset.maxMovedNonIdentity + " 点。</div>";
+
+    document.getElementById("coset-detail-box").innerHTML =
+      '<div><strong>映射 #' + idx + '</strong>（生成词 <span class="mono">' + sym.word + "</span>，阶 <span class=\"mono\">" +
+      sym.order + "</span>，相对基准 #0 移动 <strong class=\"mono\">" + moved + " / 52</strong> 个顶点）</div>" +
+      '<div class="mono" style="margin-top:5px;font-size:12px">' + sampleRows.join(" · ") + "</div>" +
+      tieLine;
+  }
+
+  function renderHandoffSvg() {
+    const svg = document.getElementById("handoff-svg");
+    const mis = sphereState.mismatches.length;
+    const alignedOk = mis === 0 && sphereState.baseMode === "aligned";
+    const step2Color = alignedOk ? "#1b5e63" : "#be3a26";
+    const step2Fill = alignedOk ? "#e6f1f1" : "#fcece9";
+    const step3Color = alignedOk ? "#236844" : "#b86b11";
+    const step3Fill = alignedOk ? "#e8f4ed" : "#fdf3e4";
+
+    let step2Title = "2. Codex 合法配准";
+    let step2Line = "映射 #" + sphereState.cosetIdx + " · 0 处冲突";
+    if (sphereState.baseMode === "identity") {
+      step2Title = "2. 跳过配准（直连）";
+      step2Line = "当前状态 " + mis + " 对冲突";
+    } else if (sphereState.baseMode === "random") {
+      step2Title = "2. 随机置换对照";
+      step2Line = "当前状态 " + mis + " 对冲突";
+    } else if (sphereState.swaps.length > 0) {
+      step2Title = "2. 配准叠加对换";
+      step2Line = "当前状态 " + mis + " 对冲突";
+    }
+
+    svg.innerHTML =
+      '<rect x="8" y="16" width="154" height="72" rx="8" fill="#f9f7f2" stroke="#1b5e63" stroke-width="1.5"/>' +
+      '<text x="85" y="38" text-anchor="middle" font-size="12" font-weight="700" fill="#1a1d21">1. AGY 球面求解</text>' +
+      '<text x="85" y="56" text-anchor="middle" font-size="11" fill="#565d66">从 #216 恢复 40 置换</text>' +
+      '<text x="85" y="73" text-anchor="middle" font-size="10.5" fill="#1b5e63">optimize_H40.py</text>' +
+
+      '<rect x="8" y="114" width="154" height="74" rx="8" fill="' + step2Fill + '" stroke="' + step2Color + '" stroke-width="1.8"/>' +
+      '<text x="85" y="136" text-anchor="middle" font-size="12" font-weight="700" fill="#1a1d21">' + step2Title + "</text>" +
+      '<text x="85" y="154" text-anchor="middle" font-size="11" fill="#565d66">' + step2Line + "</text>" +
+      '<text x="85" y="172" text-anchor="middle" font-size="10.5" fill="' + step2Color + '">align.py 独立比较内积</text>' +
+
+      '<path d="M162 52 L212 96" stroke="#1b5e63" stroke-width="1.6" fill="none"/>' +
+      '<path d="M162 151 L212 112" stroke="' + step2Color + '" stroke-width="1.8" fill="none"/>' +
+
+      '<rect x="212" y="62" width="142" height="82" rx="8" fill="' + step3Fill + '" stroke="' + step3Color + '" stroke-width="1.6"/>' +
+      '<text x="283" y="85" text-anchor="middle" font-size="12" font-weight="700" fill="#1a1d21">3. 合并与精化</text>' +
+      '<text x="283" y="103" text-anchor="middle" font-size="11" fill="#565d66">导出 2 个群生成元</text>' +
+      '<text x="283" y="120" text-anchor="middle" font-size="11" fill="#565d66">转换至 Cohn 编号</text>' +
+      '<text x="283" y="136" text-anchor="middle" font-size="10.5" fill="' + step3Color + '">discover.py → refine.py</text>' +
+
+      '<path d="M354 103 L384 103" stroke="' + step3Color + '" stroke-width="1.8" fill="none"/>' +
+      '<polygon points="384,99 392,103 384,107" fill="' + step3Color + '"/>' +
+
+      '<rect x="392" y="62" width="120" height="82" rx="8" fill="#ffffff" stroke="' + step3Color + '" stroke-width="1.6"/>' +
+      '<text x="452" y="87" text-anchor="middle" font-size="12" font-weight="700" fill="#1a1d21">22 元方程组</text>' +
+      '<text x="452" y="106" text-anchor="middle" font-size="11" fill="#565d66">22 参数 · 22 方程</text>' +
+      '<text x="452" y="126" text-anchor="middle" font-size="10.5" fill="' + step3Color + '">' + (alignedOk ? "前提一致，可继续求解" : "前提映射失效") + "</text>";
+
+    const hist = DATA.sphere.summary.vertexOrbitHistogram
+      .map(h => "大小 " + h.size + " × " + h.count + " 组")
+      .join("，");
+    document.getElementById("orbit-summary-box").innerHTML =
+      "<div><strong>52 点轨道分布</strong> " + hist + "（共 52 点）</div>" +
+      "<div><strong>点对轨道分解</strong> 接触对 " + DATA.sphere.summary.contacts + "（" + DATA.sphere.summary.contactOrbits +
+      " 组轨道共用 1 个参数）加非接触对 " + DATA.sphere.summary.nonContacts + "（<strong>" +
+      DATA.sphere.summary.noncontactOrbits + " 组轨道</strong>），合计 <strong>" + DATA.sphere.summary.nParameters + " 个参数</strong>。</div>";
+
+    document.getElementById("score-old").textContent = DATA.sphere.summary.priorLocalScore.toLocaleString("en-US");
+    document.getElementById("score-new").textContent = DATA.sphere.summary.integerWitnessScore.toLocaleString("en-US");
+    document.getElementById("score-dlocal").textContent = String(DATA.sphere.summary.deltaPriorLocal);
+    document.getElementById("score-dext").textContent = String(DATA.sphere.summary.deltaExternal);
+  }
+
+  function updateAllSphere() {
+    recomputeSpherePerm();
+    syncModeButtons();
+    renderSphereKpis();
+    drawSphereMatrix();
+    renderCellReadout();
+    renderMismatchList(false);
+    renderSwapTags();
+    renderSymmetryPanel();
+    renderCosetSection();
+    renderHandoffSvg();
+  }
+
+  (function initSphereAndStressControls() {
+    const su = document.getElementById("sel-swap-u");
+    const sv = document.getElementById("sel-swap-v");
+    const sf = document.getElementById("sel-vertex-filter");
+    for (let i = 0; i < N; i++) {
+      su.add(new Option("顶点 " + i, String(i)));
+      sv.add(new Option("顶点 " + i, String(i)));
+      sf.add(new Option("含顶点 " + i, String(i)));
+    }
+    su.value = "0";
+    sv.value = "1";
+
+    const selCoset = document.getElementById("sel-coset-map");
+    const cosetGrid = document.getElementById("coset-grid");
+    const frag = document.createDocumentFragment();
+    for (let k = 0; k < allSyms.length; k++) {
+      selCoset.add(new Option("合法映射 #" + k + "（" + allSyms[k].word + "）", String(k)));
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "coset-chip";
+      btn.setAttribute("data-cidx", String(k));
+      btn.textContent = "#" + k;
+      btn.addEventListener("click", () => selectCoset(k));
+      frag.appendChild(btn);
+    }
+    cosetGrid.appendChild(frag);
+
+    function setBaseMode(mode) {
+      sphereState.baseMode = mode;
+      sphereState.swaps = [];
+      sphereState.swapPending = -1;
+      updateSwapHint();
+      updateAllSphere();
+    }
+
+    function selectCoset(idx) {
+      sphereState.cosetIdx = ((idx % allSyms.length) + allSyms.length) % allSyms.length;
+      sphereState.baseMode = "aligned";
+      sphereState.swaps = [];
+      sphereState.swapPending = -1;
+      updateSwapHint();
+      updateAllSphere();
+    }
+
+    document.getElementById("btn-hero-align").addEventListener("click", () => {
+      if (sphereState.mismatches.length === 0 && sphereState.baseMode === "aligned") {
+        setBaseMode("identity");
+      } else {
+        setBaseMode("aligned");
+      }
+    });
+    document.getElementById("btn-mode-identity").addEventListener("click", () => setBaseMode("identity"));
+    document.getElementById("btn-mode-aligned").addEventListener("click", () => setBaseMode("aligned"));
+
+    function setClickMode(mode) {
+      sphereState.clickMode = mode;
+      sphereState.swapPending = -1;
+      document.getElementById("btn-click-inspect").classList.toggle("active", mode === "inspect");
+      document.getElementById("btn-click-inspect").setAttribute("aria-pressed", String(mode === "inspect"));
+      document.getElementById("btn-click-swap").classList.toggle("active", mode === "swap");
+      document.getElementById("btn-click-swap").setAttribute("aria-pressed", String(mode === "swap"));
+      updateSwapHint();
+      drawSphereMatrix();
+    }
+    document.getElementById("btn-click-inspect").addEventListener("click", () => setClickMode("inspect"));
+    document.getElementById("btn-click-swap").addEventListener("click", () => setClickMode("swap"));
+
+    function applySwap(u, v) {
+      if (u === v) return;
+      sphereState.swaps.push([u, v]);
+      sphereState.selR = u;
+      sphereState.selC = v;
+      updateSwapHint();
+      updateAllSphere();
+    }
+    document.getElementById("btn-do-swap").addEventListener("click", () => {
+      applySwap(Number(su.value), Number(sv.value));
+    });
+    document.getElementById("btn-rand-swap").addEventListener("click", () => {
+      const u = Math.floor(Math.random() * N);
+      let v = Math.floor(Math.random() * (N - 1));
+      if (v >= u) v++;
+      su.value = String(u);
+      sv.value = String(v);
+      applySwap(u, v);
+    });
+    document.getElementById("btn-undo-swap").addEventListener("click", () => {
+      if (sphereState.swaps.length) {
+        sphereState.swaps.pop();
+        updateAllSphere();
+      }
+    });
+    document.getElementById("btn-clear-swaps").addEventListener("click", () => {
+      sphereState.swaps = [];
+      sphereState.swapPending = -1;
+      updateSwapHint();
+      updateAllSphere();
+    });
+
+    document.getElementById("chk-mismatch-only").addEventListener("change", e => {
+      sphereState.mismatchOnly = e.target.checked;
+      drawSphereMatrix();
+    });
+    document.getElementById("sel-mismatch-filter").addEventListener("change", e => {
+      sphereState.mismatchFilter = e.target.value;
+      renderMismatchList(true);
+    });
+    document.getElementById("sel-vertex-filter").addEventListener("change", e => {
+      sphereState.vertexFilter = Number(e.target.value);
+      renderMismatchList(true);
+    });
+    document.getElementById("btn-jump-conflict").addEventListener("click", () => {
+      const first = document.querySelector("#mismatch-list .mismatch-item");
+      if (first) first.click();
+    });
+    document.getElementById("btn-clear-filter").addEventListener("click", () => {
+      sphereState.mismatchFilter = "all";
+      sphereState.vertexFilter = -1;
+      document.getElementById("sel-mismatch-filter").value = "all";
+      document.getElementById("sel-vertex-filter").value = "-1";
+      renderMismatchList(true);
+    });
+
+    document.getElementById("btn-sym-step").addEventListener("click", () => {
+      if (sphereState.derivedLayerCount < symLayers.length) {
+        sphereState.derivedLayerCount++;
+        renderSymmetryPanel();
+      }
+    });
+    document.getElementById("btn-sym-all").addEventListener("click", () => {
+      sphereState.derivedLayerCount = symLayers.length;
+      renderSymmetryPanel();
+    });
+    document.getElementById("btn-sym-reset").addEventListener("click", () => {
+      sphereState.derivedLayerCount = 1;
+      sphereState.previewSymId = -1;
+      renderSymmetryPanel();
+      drawSphereMatrix();
+      renderCellReadout();
+    });
+    document.getElementById("btn-sym-clear-preview").addEventListener("click", () => {
+      sphereState.previewSymId = -1;
+      renderSymmetryPanel();
+      drawSphereMatrix();
+      renderCellReadout();
+    });
+
+    // Random permutation live trial
+    function sampleRandomPerm() {
+      const p = IDENTITY.slice();
+      for (let i = N - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const tmp = p[i]; p[i] = p[j]; p[j] = tmp;
+      }
+      let mis = 0;
+      for (let i = 0; i < N; i++) {
+        for (let j = i + 1; j < N; j++) {
+          if (getBit(COHN_U, i, j) !== getBit(PRIOR_U, p[i], p[j])) mis++;
+        }
+      }
+      sphereState.randomPerm = p;
+      sphereState.lastRandomMismatches = mis;
+      document.getElementById("random-trial-out").textContent = "本次随机置换产生 " + mis + " 对冲突";
+      renderStressSection();
+    }
+    document.getElementById("btn-trial-random").addEventListener("click", sampleRandomPerm);
+    document.getElementById("btn-load-random").addEventListener("click", () => {
+      if (!sphereState.randomPerm) sampleRandomPerm();
+      sphereState.baseMode = "random";
+      sphereState.swaps = [];
+      sphereState.swapPending = -1;
+      updateSwapHint();
+      updateAllSphere();
+      document.getElementById("sec-sphere").scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+
+    // Coset controls
+    selCoset.addEventListener("change", e => selectCoset(Number(e.target.value)));
+    document.getElementById("btn-coset-prev").addEventListener("click", () => selectCoset(sphereState.cosetIdx - 1));
+    document.getElementById("btn-coset-next").addEventListener("click", () => selectCoset(sphereState.cosetIdx + 1));
+    document.getElementById("btn-coset-rand").addEventListener("click", () => {
+      let next = Math.floor(Math.random() * (allSyms.length - 1));
+      if (next >= sphereState.cosetIdx) next++;
+      selectCoset(next);
+    });
+    document.getElementById("btn-coset-reset").addEventListener("click", () => selectCoset(0));
+
+    // Canvas pointer & keyboard interactions
+    function canvasToCell(ev) {
+      const rect = canvas.getBoundingClientRect();
+      const x = ((ev.clientX - rect.left) / rect.width) * 568;
+      const y = ((ev.clientY - rect.top) / rect.height) * 568;
+      const c = Math.floor((x - MARGIN) / CELL);
+      const r = Math.floor((y - MARGIN) / CELL);
+      if (r < 0 || r >= N || c < 0 || c >= N) return null;
+      return { r, c };
+    }
+    function handleSwapPick(vertexRow) {
+      if (sphereState.swapPending < 0) {
+        sphereState.swapPending = vertexRow;
+        updateSwapHint();
+        drawSphereMatrix();
+      } else if (sphereState.swapPending === vertexRow) {
+        sphereState.swapPending = -1;
+        updateSwapHint();
+        drawSphereMatrix();
+      } else {
+        const u = sphereState.swapPending;
+        const v = vertexRow;
+        sphereState.swapPending = -1;
+        su.value = String(u);
+        sv.value = String(v);
+        applySwap(u, v);
+      }
+    }
+    canvas.addEventListener("pointermove", ev => {
+      if (ev.pointerType !== "mouse") return;
+      const hit = canvasToCell(ev);
+      if (!hit) {
+        if (sphereState.hovR !== -1) {
+          sphereState.hovR = -1;
+          sphereState.hovC = -1;
+          drawSphereMatrix();
+          renderCellReadout();
+        }
+        return;
+      }
+      if (hit.r !== sphereState.hovR || hit.c !== sphereState.hovC) {
+        sphereState.hovR = hit.r;
+        sphereState.hovC = hit.c;
+        drawSphereMatrix();
+        renderCellReadout();
+      }
+    });
+    canvas.addEventListener("pointerleave", () => {
+      if (sphereState.hovR !== -1) {
+        sphereState.hovR = -1;
+        sphereState.hovC = -1;
+        drawSphereMatrix();
+        renderCellReadout();
+      }
+    });
+    canvas.addEventListener("click", ev => {
+      const hit = canvasToCell(ev);
+      if (!hit) return;
+      sphereState.hovR = -1;
+      sphereState.hovC = -1;
+      if (sphereState.clickMode === "swap") {
+        handleSwapPick(hit.r);
+      } else {
+        sphereState.selR = hit.r;
+        sphereState.selC = hit.c;
+        drawSphereMatrix();
+        renderCellReadout();
+        syncMismatchActiveHighlight();
+      }
+    });
+    canvas.addEventListener("keydown", ev => {
+      if (ev.key === "ArrowRight") { sphereState.selC = (sphereState.selC + 1) % N; ev.preventDefault(); }
+      else if (ev.key === "ArrowLeft") { sphereState.selC = (sphereState.selC + N - 1) % N; ev.preventDefault(); }
+      else if (ev.key === "ArrowDown") { sphereState.selR = (sphereState.selR + 1) % N; ev.preventDefault(); }
+      else if (ev.key === "ArrowUp") { sphereState.selR = (sphereState.selR + N - 1) % N; ev.preventDefault(); }
+      else if (ev.key === "Enter" || ev.key === " ") {
+        ev.preventDefault();
+        if (sphereState.clickMode === "swap") {
+          handleSwapPick(sphereState.selR);
+          return;
+        }
+      } else if (ev.key === "a" || ev.key === "A") {
+        ev.preventDefault();
+        setBaseMode(sphereState.baseMode === "aligned" && !sphereState.swaps.length ? "identity" : "aligned");
+        return;
+      } else if (ev.key === "r" || ev.key === "R") {
+        ev.preventDefault();
+        sphereState.swaps = [];
+        sphereState.swapPending = -1;
+        updateSwapHint();
+        updateAllSphere();
+        return;
+      } else {
+        return;
+      }
+      sphereState.hovR = -1;
+      sphereState.hovC = -1;
+      drawSphereMatrix();
+      renderCellReadout();
+      syncMismatchActiveHighlight();
+    });
+  })();
+
+  /* ===================== 3. NAS 39-CELL MODULE ===================== */
+  const nasState = {
+    view: "both",
+    onlyChanged: false,
+    sortBy: "orig",
+    selectedKey: "ImageNet16-120|grasp"
+  };
+  const nasCellMap = new Map();
+  for (const c of DATA.nas.cells) nasCellMap.set(c.ds + "|" + c.proxy, c);
+
+  function fmtSigned(v, digits) {
+    return (v >= 0 ? "+" : "") + v.toFixed(digits);
+  }
+
+  function renderNasKpis() {
+    const s = DATA.nas.summary;
+    const ne = PP.nas;
+    const top1Vals = Object.values(s.firstBeforeAfter).map(pair => pair[1]);
+    const top1Same = top1Vals.every(v => v === top1Vals[0]);
+    const top1Text = top1Same ? ("均为 " + top1Vals[0]) : top1Vals.join(" / ");
+    const taus = DATA.nas.datasets.map(ds => ne.ranking[ds].kendallTau.toFixed(3)).join(" / ");
+
+    document.getElementById("lbl-nas-changed-count").textContent =
+      "仅突出两位小数变动的 " + s.printedChanges + " 格";
+
+    document.getElementById("nas-kpis").innerHTML = [
+      {
+        label: "逐浮点等于测试分",
+        val: s.exactTest.toLocaleString("en-US"),
+        sub: "消除尾差后 " + s.differentAfterGrid.toLocaleString("en-US") + " 组异于验证分",
+        cls: "is-alert"
+      },
+      {
+        label: "原图 390 组复现最大误差",
+        val: s.maxAbsError.toExponential(2),
+        sub: "原图 " + s.originalCellsReproduced + " 格两位小数全部吻合",
+        cls: "is-ok"
+      },
+      {
+        label: "两位小数变动格数",
+        val: s.printedChanges + " / " + s.originalCellsReproduced,
+        sub: "3 位小数变 " + ne.changed3dp + " 格，4 位小数变 " + ne.changed4dp + " 格",
+        cls: ""
+      },
+      {
+        label: "三列首位与排序稳定度",
+        val: top1Text,
+        sub: "Kendall tau 为 " + taus,
+        cls: "is-ok"
+      }
+    ].map(k =>
+      '<div class="kpi ' + k.cls + '"><div class="kpi-label">' + k.label +
+      '</div><div class="kpi-val">' + k.val + '</div><div class="kpi-sub">' + k.sub + "</div></div>"
+    ).join("");
+
+    const swapNotes = [];
+    for (const ds of DATA.nas.datasets) {
+      for (const sw of ne.ranking[ds].swaps) {
+        swapNotes.push(ds + " 的 " + sw.pair[0] + " 与 " + sw.pair[1] + " 互换第 " + sw.oldRanks[0] + "/" + sw.oldRanks[1] + " 名");
+      }
+    }
+    const losoText = ne.leaveOneSeedOutRange
+      ? "留一种子测试下两位小数变动格数在 " + ne.leaveOneSeedOutRange[0] + " 至 " + ne.leaveOneSeedOutRange[1] + " 之间波动。"
+      : "";
+    document.getElementById("nas-sensitivity-box").innerHTML =
+      '<span class="note-title">舍入边界与名次复核</span>' +
+      "在 " + s.printedChanges + " 个翻格项中，有 <strong>" + ne.smallShiftFlips.length +
+      "</strong> 项实际变动小于 0.005（因跨越 .xx5 边界改变显示）。在未翻格项中，有 <strong>" +
+      ne.largeShiftNonflips.length + "</strong> 项实际变动达到或超过 0.005。" + losoText +
+      (swapNotes.length ? "三列全部 13 个代理指标中仅出现 " + swapNotes.length + " 次相邻名次互换（" + swapNotes.join("，") + "）。" : "");
+  }
+
+  function getSortedProxies() {
+    const list = DATA.nas.proxies.slice();
+    if (nasState.sortBy === "maxdelta") {
+      list.sort((a, b) => {
+        const ma = Math.max(...DATA.nas.datasets.map(d => nasCellMap.get(d + "|" + a).absDelta));
+        const mb = Math.max(...DATA.nas.datasets.map(d => nasCellMap.get(d + "|" + b).absDelta));
+        return mb - ma;
+      });
+    } else if (nasState.sortBy === "imval") {
+      list.sort((a, b) => nasCellMap.get("ImageNet16-120|" + b).newMean - nasCellMap.get("ImageNet16-120|" + a).newMean);
+    } else if (nasState.sortBy === "c10val") {
+      list.sort((a, b) => nasCellMap.get("cifar10|" + b).newMean - nasCellMap.get("cifar10|" + a).newMean);
+    }
+    return list;
+  }
+
+  function renderNasTableAndChart() {
+    const proxies = getSortedProxies();
+    const tbody = document.getElementById("nas-tbody");
+    tbody.innerHTML = "";
+    for (const proxy of proxies) {
+      const tr = document.createElement("tr");
+      const th = document.createElement("th");
+      th.scope = "row";
+      th.className = "mono";
+      th.textContent = proxy;
+      tr.appendChild(th);
+
+      for (const ds of DATA.nas.datasets) {
+        const c = nasCellMap.get(ds + "|" + proxy);
+        const key = ds + "|" + proxy;
+        const td = document.createElement("td");
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "nas-cell-btn" +
+          (c.roundedChanged ? " changed" : "") +
+          (nasState.onlyChanged && !c.roundedChanged ? " dimmed" : "") +
+          (nasState.selectedKey === key ? " selected" : "");
+        const dCls = c.delta < 0 ? "delta-neg" : "delta-pos";
+        if (nasState.view === "rounded") {
+          btn.innerHTML =
+            "<span>" + c.printedOld + " → <strong>" + c.printedNew + "</strong></span>" +
+            '<span class="subline">' + (c.roundedChanged ? "两位小数改变" : "两位小数不变") + "</span>";
+        } else if (nasState.view === "raw") {
+          btn.innerHTML =
+            "<span>" + c.oldMean.toFixed(5) + " → " + c.newMean.toFixed(5) + "</span>" +
+            '<span class="' + dCls + '">Δ ' + fmtSigned(c.delta, 5) + "</span>";
+        } else {
+          btn.innerHTML =
+            "<span>" + c.printedOld + " → <strong>" + c.printedNew + "</strong> " +
+            '<span class="' + dCls + '">(' + fmtSigned(c.delta, 4) + ")</span></span>" +
+            '<span class="subline">' + c.oldMean.toFixed(5) + " → " + c.newMean.toFixed(5) + "</span>";
+        }
+        btn.addEventListener("click", () => {
+          nasState.selectedKey = key;
+          renderNasTableAndChart();
+          renderNasDetail();
+        });
+        td.appendChild(btn);
+        tr.appendChild(td);
+      }
+      tbody.appendChild(tr);
+    }
+
+    const svg = document.getElementById("nas-svg");
+    const maxAbs = Math.max(...DATA.nas.cells.map(c => c.absDelta), 0.018);
+    const colW = 114, leftPad = 86, topPad = 34, rowH = 27;
+    const dsTitles = { cifar10: "CIFAR-10", cifar100: "CIFAR-100", "ImageNet16-120": "ImageNet16" };
+    let parts = [];
+
+    DATA.nas.datasets.forEach((ds, di) => {
+      const cx = leftPad + di * colW + colW / 2;
+      parts.push('<text x="' + cx + '" y="20" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1a1d21">' + dsTitles[ds] + "</text>");
+      parts.push('<line x1="' + cx + '" y1="' + (topPad - 4) + '" x2="' + cx + '" y2="' + (topPad + proxies.length * rowH - 6) + '" stroke="#cfc9bc" stroke-dasharray="3 3"/>');
+    });
+
+    proxies.forEach((proxy, pi) => {
+      const y = topPad + pi * rowH + 11;
+      parts.push('<text x="' + (leftPad - 6) + '" y="' + (y + 3) + '" text-anchor="end" font-size="10.5" font-family="monospace" fill="#565d66">' + proxy + "</text>");
+      DATA.nas.datasets.forEach((ds, di) => {
+        const c = nasCellMap.get(ds + "|" + proxy);
+        const key = ds + "|" + proxy;
+        const cx = leftPad + di * colW + colW / 2;
+        const dx = (c.delta / maxAbs) * (colW * 0.41);
+        const x1 = Math.min(cx, cx + dx);
+        const w = Math.max(Math.abs(dx), 1.5);
+        const color = c.delta < 0 ? "#be3a26" : "#236844";
+        const op = (nasState.onlyChanged && !c.roundedChanged) ? "0.22" : "0.92";
+        const sel = nasState.selectedKey === key;
+        parts.push('<g class="nas-svg-hit" data-key="' + key + '" style="cursor:pointer">');
+        parts.push('<rect x="' + (leftPad + di * colW + 4) + '" y="' + (y - 9) + '" width="' + (colW - 8) + '" height="18" rx="4" fill="' + (sel ? "#eaf0fa" : "transparent") + '" stroke="' + (sel ? "#225195" : "none") + '" stroke-width="1"/>');
+        parts.push('<rect x="' + x1.toFixed(1) + '" y="' + (y - 4) + '" width="' + w.toFixed(1) + '" height="8" rx="2" fill="' + color + '" opacity="' + op + '"/>');
+        parts.push('<circle cx="' + (cx + dx).toFixed(1) + '" cy="' + y + '" r="3.4" fill="' + (c.roundedChanged ? color : "#ffffff") + '" stroke="' + color + '" stroke-width="1.4" opacity="' + op + '"/>');
+        parts.push("</g>");
+      });
+    });
+    parts.push('<text x="230" y="392" text-anchor="middle" font-size="10.5" fill="#565d66">左红为换回验证分后下降，右绿为上升，实心圆代表两位小数变动</text>');
+    svg.innerHTML = parts.join("");
+
+    svg.querySelectorAll(".nas-svg-hit").forEach(g => {
+      g.addEventListener("click", () => {
+        nasState.selectedKey = g.getAttribute("data-key");
+        renderNasTableAndChart();
+        renderNasDetail();
+      });
+    });
+  }
+
+  function renderNasDetail() {
+    const c = nasCellMap.get(nasState.selectedKey) || DATA.nas.cells[0];
+    const rankChange = c.rankOld === c.rankNew
+      ? "第 " + c.rankOld + " 名（保持不变）"
+      : "第 " + c.rankOld + " 名 → 第 " + c.rankNew + " 名";
+    let boundNote = "";
+    if (c.roundedChanged && c.absDelta < 0.005) {
+      boundNote = '<div style="margin-top:6px;font-size:12px;color:var(--amber)">该格实际变化小于 0.005，因跨越 .xx5 边界导致两位小数翻格。</div>';
+    } else if (!c.roundedChanged && c.absDelta >= 0.005) {
+      boundNote = '<div style="margin-top:6px;font-size:12px;color:var(--blue)">该格实际变化达到或超过 0.005，停留在同一舍入区间内。</div>';
+    }
+    document.getElementById("nas-detail").innerHTML =
+      '<div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap">' +
+        '<strong>' + c.ds + ' · <span class="mono">' + c.proxy + "</span></strong>" +
+        '<span class="status-text ' + (c.roundedChanged ? "status-red" : "status-muted") + '">' +
+        (c.roundedChanged ? "两位小数变动 " + c.printedOld + " → " + c.printedNew : "两位小数保持 " + c.printedOld) + "</span>" +
+      "</div>" +
+      '<div class="readout-grid">' +
+        '<div>原图 10 种子均值 <span class="mono">' + c.oldMean.toFixed(6) + "</span></div>" +
+        '<div>验证分 10 种子均值 <span class="mono">' + c.newMean.toFixed(6) + "</span></div>" +
+        '<div>均值净变化 Δ <span class="mono ' + (c.delta < 0 ? "delta-neg" : "delta-pos") + '">' + fmtSigned(c.delta, 6) + "</span></div>" +
+        '<div>列内名次 <strong>' + rankChange + "</strong></div>" +
+        '<div>10 粒种子方向 <span class="mono">' + c.seedsUp + " 升 / " + c.seedsDown + " 降</span></div>" +
+        '<div>单种子 Δ 区间 <span class="mono">' + fmtSigned(c.minSeedDelta, 4) + " 至 " + fmtSigned(c.maxSeedDelta, 4) + "</span></div>" +
+      "</div>" + boundNote;
+  }
+
+  (function initNasControls() {
+    const viewBtnIds = { both: "btn-nas-both", rounded: "btn-nas-rounded", raw: "btn-nas-raw" };
+    function setNasView(v) {
+      nasState.view = v;
+      for (const [k, id] of Object.entries(viewBtnIds)) {
+        const b = document.getElementById(id);
+        b.classList.toggle("active", k === v);
+        b.setAttribute("aria-pressed", String(k === v));
+      }
+      renderNasTableAndChart();
+    }
+    document.getElementById("btn-nas-both").addEventListener("click", () => setNasView("both"));
+    document.getElementById("btn-nas-rounded").addEventListener("click", () => setNasView("rounded"));
+    document.getElementById("btn-nas-raw").addEventListener("click", () => setNasView("raw"));
+    document.getElementById("chk-nas-changed").addEventListener("change", e => {
+      nasState.onlyChanged = e.target.checked;
+      renderNasTableAndChart();
+    });
+    document.getElementById("sel-nas-sort").addEventListener("change", e => {
+      nasState.sortBy = e.target.value;
+      renderNasTableAndChart();
+    });
+  })();
+
+  /* ===================== 4. MBTA WHAT-IF MODULE ===================== */
+  const transitState = { t: 150, mode: "v2" };
+
+  function getTransitThreshold(route) {
+    if (transitState.mode === "walk") return route.walkSec;
+    if (transitState.mode === "wheelchair") return route.wheelchairSec;
+    return route.totalSec;
+  }
+
+  function renderTransit() {
+    const t = transitState.t;
+    const v1 = DATA.transit.v1Seconds;
+    document.getElementById("transit-t-val").textContent = String(t);
+    document.getElementById("transit-slider").value = String(t);
+
+    const modeMeta = {
+      v2: { name: "修订稿步行加缓冲", th: "修订值与增量" },
+      walk: { name: "仅最短步行", th: "步行值与差值" },
+      wheelchair: { name: "轮椅最短时间", th: "轮椅值与差值" }
+    }[transitState.mode];
+    document.getElementById("transit-active-th").textContent = modeMeta.th;
+
+    const svg = document.getElementById("transit-svg");
+    const padL = 148, padR = 36, padT = 30, trackH = 48;
+    const chartW = 860 - padL - padR;
+    const maxSec = 240;
+    const sx = sec => padL + (sec / maxSec) * chartW;
+
+    let parts = [];
+    for (let s = 0; s <= maxSec; s += 30) {
+      const x = sx(s);
+      parts.push('<line x1="' + x + '" y1="22" x2="' + x + '" y2="224" stroke="#ece8df"/>');
+      parts.push('<text x="' + x + '" y="240" text-anchor="middle" font-size="11" font-family="monospace" fill="#565d66">' + s + "s</text>");
+    }
+
+    const diverged = [];
+    const tbody = document.getElementById("transit-tbody");
+    tbody.innerHTML = "";
+
+    DATA.transit.routes.forEach((r, idx) => {
+      const y = padT + idx * trackH;
+      const th = getTransitThreshold(r);
+      const diff = th - v1;
+      const diffStr = (diff >= 0 ? "+" : "") + diff + " 秒";
+      const v1Catch = t >= v1;
+      const curCatch = t >= th;
+      if (v1Catch !== curCatch) diverged.push(r.label + "（" + th + " 秒）");
+
+      const z1 = Math.min(v1, th), z2 = Math.max(v1, th);
+      parts.push('<rect x="' + sx(z1) + '" y="' + (y + 2) + '" width="' + (sx(z2) - sx(z1)) + '" height="30" fill="#fdf3e4" opacity="0.88"/>');
+      parts.push('<text x="' + (padL - 12) + '" y="' + (y + 15) + '" text-anchor="end" font-size="13" font-weight="700" fill="#1a1d21">' + r.label + "</text>");
+      parts.push('<text x="' + (padL - 12) + '" y="' + (y + 30) + '" text-anchor="end" font-size="10.5" font-family="monospace" fill="#565d66">' + r.fromStop + " → " + r.toStop + "</text>");
+
+      if (transitState.mode === "v2") {
+        parts.push('<rect x="' + sx(0) + '" y="' + (y + 7) + '" width="' + (sx(r.walkSec) - sx(0)) + '" height="18" rx="3" fill="#1b5e63"/>');
+        parts.push('<rect x="' + sx(r.walkSec) + '" y="' + (y + 7) + '" width="' + (sx(r.totalSec) - sx(r.walkSec)) + '" height="18" rx="3" fill="#5f9ea0"/>');
+        parts.push('<text x="' + (sx(r.totalSec) + 6) + '" y="' + (y + 20) + '" font-size="11.5" font-family="monospace" fill="#1a1d21">' + r.totalSec + "s (+" + r.deltaSec + "s)</text>");
+      } else if (transitState.mode === "walk") {
+        parts.push('<rect x="' + sx(0) + '" y="' + (y + 7) + '" width="' + (sx(r.walkSec) - sx(0)) + '" height="18" rx="3" fill="#1b5e63"/>');
+        parts.push('<text x="' + (sx(r.walkSec) + 6) + '" y="' + (y + 20) + '" font-size="11.5" font-family="monospace" fill="#1a1d21">' + r.walkSec + "s（仅步行）</text>");
+      } else {
+        parts.push('<rect x="' + sx(0) + '" y="' + (y + 7) + '" width="' + (sx(r.wheelchairSec) - sx(0)) + '" height="18" rx="3" fill="#225195"/>');
+        parts.push('<text x="' + (sx(r.wheelchairSec) + 6) + '" y="' + (y + 20) + '" font-size="11.5" font-family="monospace" fill="#1a1d21">' + r.wheelchairSec + "s（轮椅最短）</text>");
+      }
+
+      const tr = document.createElement("tr");
+      let verdictHtml = "";
+      if (v1Catch && curCatch) verdictHtml = '<span class="status-text status-ok">两版均判可赶上</span>';
+      else if (!v1Catch && !curCatch) verdictHtml = '<span class="status-text status-muted">两版均判赶不上</span>';
+      else if (v1Catch && !curCatch) verdictHtml = '<span class="status-text status-red">初版算赶上，当前口径排除</span>';
+      else verdictHtml = '<span class="status-text status-amber">初版排除，当前口径算赶上</span>';
+
+      tr.innerHTML =
+        "<td><strong>" + r.label + "</strong></td>" +
+        '<td class="mono">' + r.fromStop + " → " + r.toStop + "</td>" +
+        '<td class="num">' + v1 + " 秒</td>" +
+        '<td class="num">' + r.walkSec + " + " + r.bufferSec + "</td>" +
+        '<td class="num"><strong>' + th + " 秒</strong>（" + diffStr + "）</td>" +
+        "<td>" + verdictHtml + "</td>";
+      tbody.appendChild(tr);
+    });
+
+    parts.push('<line x1="' + sx(v1) + '" y1="16" x2="' + sx(v1) + '" y2="226" stroke="#565d66" stroke-width="1.6" stroke-dasharray="5 4"/>');
+    parts.push('<text x="' + sx(v1) + '" y="14" text-anchor="middle" font-size="11" font-weight="700" fill="#565d66">初版 120s</text>');
+    parts.push('<line x1="' + sx(t) + '" y1="16" x2="' + sx(t) + '" y2="226" stroke="#be3a26" stroke-width="2.2"/>');
+    parts.push('<circle cx="' + sx(t) + '" cy="22" r="4" fill="#be3a26"/>');
+    parts.push('<text x="' + Math.min(820, Math.max(175, sx(t))) + '" y="14" text-anchor="middle" font-size="11.5" font-weight="700" fill="#be3a26">发车间隔 t = ' + t + "s</text>");
+    svg.innerHTML = parts.join("");
+
+    const sumEl = document.getElementById("transit-summary-line");
+    if (diverged.length) {
+      sumEl.className = "note-box red";
+      sumEl.innerHTML =
+        '<span class="note-title">当前发车间隔下存在口径分歧（t = ' + t + " 秒，" + modeMeta.name + "）</span>" +
+        "共有 <strong>" + diverged.length + " 条路径</strong>在初版 120 秒与当前口径下给出不同判定，分别是 " + diverged.join("、") + "。";
+    } else {
+      sumEl.className = "note-box teal";
+      sumEl.innerHTML =
+        '<span class="note-title">当前发车间隔下两版判定一致（t = ' + t + " 秒，" + modeMeta.name + "）</span>" +
+        "四条路径在初版 120 秒与当前口径下" + (t >= v1 ? "均判可赶上。" : "均判赶不上。");
+    }
+
+    const te = PP.transit;
+    document.getElementById("transit-wheelchair-note").innerHTML =
+      '<span class="note-title">无障碍轮椅时间对照</span>' +
+      te.wheelchairExceedsV2.join("与") + "的轮椅最短时间本身已高于修订版总换乘时间。若在轮椅最短时间上叠加官方建议缓冲，四条路径区间为 <strong class=\"mono\">" +
+      te.wheelchairPlusBufferRange[0] + "–" + te.wheelchairPlusBufferRange[1] + " 秒</strong>。";
+  }
+
+  (function initTransitControls() {
+    document.getElementById("transit-slider").addEventListener("input", e => {
+      transitState.t = Number(e.target.value);
+      renderTransit();
+    });
+    document.querySelectorAll(".transit-preset").forEach(btn => {
+      btn.addEventListener("click", () => {
+        transitState.t = Number(btn.getAttribute("data-sec"));
+        renderTransit();
+      });
+    });
+    const map = { v2: "btn-tr-v2", walk: "btn-tr-walk", wheelchair: "btn-tr-wc" };
+    function setMode(m) {
+      transitState.mode = m;
+      for (const [k, id] of Object.entries(map)) {
+        const b = document.getElementById(id);
+        b.classList.toggle("active", k === m);
+        b.setAttribute("aria-pressed", String(k === m));
+      }
+      renderTransit();
+    }
+    document.getElementById("btn-tr-v2").addEventListener("click", () => setMode("v2"));
+    document.getElementById("btn-tr-walk").addEventListener("click", () => setMode("walk"));
+    document.getElementById("btn-tr-wc").addEventListener("click", () => setMode("wheelchair"));
+  })();
+
+  /* ===================== 5. DISPATCH BAR SVG ===================== */
+  function renderDispatchSvg() {
+    const total = DATA.dispatch.total;
+    document.getElementById("dispatch-lead-text").textContent =
+      "截至 2027-01-01 12:10:38 的 " + total + " 次已登记派发中，42 张系统标记成功的票里有 28 张正文含网络报错，仅 14 张非空且未命中报错。";
+    const svg = document.getElementById("dispatch-svg");
+    const palette = {
+      ok: "#236844",
+      warn: "#b86b11",
+      err: "#be3a26",
+      "err-dark": "#872318",
+      muted: "#9aa1aa",
+      pending: "#6780a2"
+    };
+    const barW = 496;
+    let x = 12;
+    let parts = [];
+    DATA.dispatch.categories.forEach(cat => {
+      const w = (cat.count / total) * barW;
+      parts.push('<rect x="' + x.toFixed(1) + '" y="14" width="' + w.toFixed(1) + '" height="26" fill="' + palette[cat.tone] + '"><title>' + cat.label + " " + cat.count + "</title></rect>");
+      if (w >= 24) {
+        parts.push('<text x="' + (x + w / 2).toFixed(1) + '" y="31" text-anchor="middle" font-size="11" font-family="monospace" font-weight="700" fill="#ffffff">' + cat.count + "</text>");
+      }
+      x += w;
+    });
+    DATA.dispatch.categories.forEach((cat, idx) => {
+      const col = idx % 3;
+      const row = Math.floor(idx / 3);
+      const lx = 12 + col * 170;
+      const ly = 64 + row * 22;
+      parts.push('<rect x="' + lx + '" y="' + (ly - 9) + '" width="10" height="10" rx="2" fill="' + palette[cat.tone] + '"/>');
+      parts.push('<text x="' + (lx + 15) + '" y="' + ly + '" font-size="11.5" fill="#1a1d21">' + cat.label + " " + cat.count + "</text>");
+    });
+    svg.innerHTML = parts.join("");
+  }
+
+  /* ===================== BOOTSTRAP ===================== */
+  updateAllSphere();
+  renderStressSection();
+  renderNasKpis();
+  renderNasTableAndChart();
+  renderNasDetail();
+  renderTransit();
+  renderDispatchSvg();
+})();
+</script>
+</body>
+</html>

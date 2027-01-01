@@ -1,0 +1,53 @@
+==============================================================================
+INDEPENDENT UART GLITCH STRESS BENCH | LABEL=candidate | FULL_SWEEP=0 | STRICT=1 | ONLY_CPB=0 | MAX_REP=6
+==============================================================================
+--- CPB=8 (CENTER=4, EVEN, st_phases=8, dt_phases=8) ---
+SUMMARY[CPB=8] group=A_POS_CTRL     total=24 pass=24 fail=0 sc=0 sd=0 fe=0 inv=0
+SUMMARY[CPB=8] group=B_NEG_CTRL     total=13 pass=13 fail=0 sc=0 sd=0 fe=0 inv=0
+SUMMARY[CPB=8] group=C_START_1CLK   total=128 pass=128 fail=0 sc=0 sd=0 fe=0 inv=0
+SUMMARY[CPB=8] group=D_DATA_1CLK    total=512 pass=512 fail=0 sc=0 sd=0 fe=0 inv=0
+SUMMARY[CPB=8] group=E_STOP_1CLK    total=96 pass=96 fail=0 sc=0 sd=0 fe=0 inv=0
+SUMMARY[CPB=8] group=F_B2B_1CLK     total=288 pass=288 fail=0 sc=0 sd=0 fe=0 inv=0
+SUMMARY[CPB=8] group=G_EDGE_STRESS  total=69 pass=69 fail=0 sc=0 sd=0 fe=0 inv=0
+CPB_TOTAL[CPB=8] total=1130 pass=1130 fail=0 sc=0 sd=0 fe=0 inv=0 ctrl_fail=0 inv_detail=(x=0,hold=0,sticky=0,tx=0) cycles=167494
+--- CPB=9 (CENTER=4, ODD, st_phases=9, dt_phases=9) ---
+SUMMARY[CPB=9] group=A_POS_CTRL     total=24 pass=24 fail=0 sc=0 sd=0 fe=0 inv=0
+SUMMARY[CPB=9] group=B_NEG_CTRL     total=13 pass=13 fail=0 sc=0 sd=0 fe=0 inv=0
+SUMMARY[CPB=9] group=C_START_1CLK   total=144 pass=144 fail=0 sc=0 sd=0 fe=0 inv=0
+SUMMARY[CPB=9] group=D_DATA_1CLK    total=576 pass=576 fail=0 sc=0 sd=0 fe=0 inv=0
+SUMMARY[CPB=9] group=E_STOP_1CLK    total=108 pass=108 fail=0 sc=0 sd=0 fe=0 inv=0
+SUMMARY[CPB=9] group=F_B2B_1CLK     total=308 pass=308 fail=0 sc=0 sd=0 fe=0 inv=0
+SUMMARY[CPB=9] group=G_EDGE_STRESS  total=69 pass=69 fail=0 sc=0 sd=0 fe=0 inv=0
+CPB_TOTAL[CPB=9] total=1242 pass=1242 fail=0 sc=0 sd=0 fe=0 inv=0 ctrl_fail=0 inv_detail=(x=0,hold=0,sticky=0,tx=0) cycles=203373
+--- CPB=15 (CENTER=7, ODD, st_phases=15, dt_phases=10) ---
+SUMMARY[CPB=15] group=A_POS_CTRL     total=24 pass=24 fail=0 sc=0 sd=0 fe=0 inv=0
+SUMMARY[CPB=15] group=B_NEG_CTRL     total=13 pass=13 fail=0 sc=0 sd=0 fe=0 inv=0
+SUMMARY[CPB=15] group=C_START_1CLK   total=240 pass=240 fail=0 sc=0 sd=0 fe=0 inv=0
+SUMMARY[CPB=15] group=D_DATA_1CLK    total=640 pass=640 fail=0 sc=0 sd=0 fe=0 inv=0
+SUMMARY[CPB=15] group=E_STOP_1CLK    total=180 pass=180 fail=0 sc=0 sd=0 fe=0 inv=0
+SUMMARY[CPB=15] group=F_B2B_1CLK     total=332 pass=332 fail=0 sc=0 sd=0 fe=0 inv=0
+SUMMARY[CPB=15] group=G_EDGE_STRESS  total=77 pass=77 fail=0 sc=0 sd=0 fe=0 inv=0
+CPB_TOTAL[CPB=15] total=1506 pass=1506 fail=0 sc=0 sd=0 fe=0 inv=0 ctrl_fail=0 inv_detail=(x=0,hold=0,sticky=0,tx=0) cycles=388638
+--- CPB=104 (CENTER=52, EVEN, st_phases=26, dt_phases=10) ---
+SUMMARY[CPB=104] group=A_POS_CTRL     total=24 pass=24 fail=0 sc=0 sd=0 fe=0 inv=0
+SUMMARY[CPB=104] group=B_NEG_CTRL     total=13 pass=13 fail=0 sc=0 sd=0 fe=0 inv=0
+SUMMARY[CPB=104] group=C_START_1CLK   total=416 pass=416 fail=0 sc=0 sd=0 fe=0 inv=0
+SUMMARY[CPB=104] group=D_DATA_1CLK    total=640 pass=640 fail=0 sc=0 sd=0 fe=0 inv=0
+SUMMARY[CPB=104] group=E_STOP_1CLK    total=312 pass=312 fail=0 sc=0 sd=0 fe=0 inv=0
+SUMMARY[CPB=104] group=F_B2B_1CLK     total=332 pass=332 fail=0 sc=0 sd=0 fe=0 inv=0
+SUMMARY[CPB=104] group=G_EDGE_STRESS  total=85 pass=85 fail=0 sc=0 sd=0 fe=0 inv=0
+CPB_TOTAL[CPB=104] total=1822 pass=1822 fail=0 sc=0 sd=0 fe=0 inv=0 ctrl_fail=0 inv_detail=(x=0,hold=0,sticky=0,tx=0) cycles=3040698
+--- CPB=105 (CENTER=52, ODD, st_phases=26, dt_phases=10) ---
+SUMMARY[CPB=105] group=A_POS_CTRL     total=24 pass=24 fail=0 sc=0 sd=0 fe=0 inv=0
+SUMMARY[CPB=105] group=B_NEG_CTRL     total=13 pass=13 fail=0 sc=0 sd=0 fe=0 inv=0
+SUMMARY[CPB=105] group=C_START_1CLK   total=416 pass=416 fail=0 sc=0 sd=0 fe=0 inv=0
+SUMMARY[CPB=105] group=D_DATA_1CLK    total=640 pass=640 fail=0 sc=0 sd=0 fe=0 inv=0
+SUMMARY[CPB=105] group=E_STOP_1CLK    total=312 pass=312 fail=0 sc=0 sd=0 fe=0 inv=0
+SUMMARY[CPB=105] group=F_B2B_1CLK     total=332 pass=332 fail=0 sc=0 sd=0 fe=0 inv=0
+SUMMARY[CPB=105] group=G_EDGE_STRESS  total=85 pass=85 fail=0 sc=0 sd=0 fe=0 inv=0
+CPB_TOTAL[CPB=105] total=1822 pass=1822 fail=0 sc=0 sd=0 fe=0 inv=0 ctrl_fail=0 inv_detail=(x=0,hold=0,sticky=0,tx=0) cycles=3069757
+==============================================================================
+GRAND_TOTAL[LABEL=candidate] cpbs=5 total=7522 pass=7522 fail=0 sc=0 sd=0 fe=0 inv=0 ctrl_fail=0 cycles=6869960
+VERDICT[LABEL=candidate] PASS (0/7522 failures, ctrl_fail=0)
+==============================================================================
+derived/stress/bench.v:1659: $finish called at 68699601000 (1ps)

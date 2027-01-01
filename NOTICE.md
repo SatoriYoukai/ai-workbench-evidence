@@ -2,6 +2,12 @@
 
 This repository records independent work organized by Siyuan Li. AI agents performed the design, implementation and internal checks. No upstream acceptance, institutional endorsement or human peer review is implied. No project-wide open-source licence is granted here. Individual upstream terms, notices and public-domain designations remain in effect. Consult each project directory for its specific sources and dependencies.
 
+## Additional checks in v1.2
+
+The [numbering experiment](docs/organization.html) uses project calculations from the spherical code, NAS and transit studies cited below. The [Reed 8 revision](projects/wild/hardened/) and [bridge-name comparison](projects/heritage/recheck/supplement.md) use the same source material as their parent projects. The [tide patch](projects/climate/supplement/) contains project code and synthetic tests.
+
+The [handoff trial](projects/handoff/) uses the NAS-Bench-201 benchmark. Its report identifies the data and software needed to repeat the scoring. The [review-context study](projects/reviewer-context/) and [translation preference study](projects/language/study/) publish derived observations and validation code. The latter contains no source strings or proposed translations. Project names identify the software studied. No participation by maintainers is implied.
+
 ## Interactive pages
 
 - **Mariner 9**. Courtesy NASA/JPL-Caltech. Data from the USGS PDS Imaging Node. [Dataset DOI](https://doi.org/10.17189/1520252) · [NASA catalogue](https://data.nasa.gov/dataset/mariner-9-mars-imaging-sci-subsystem-exp-data-records-v1-0) · [JPL image policy](https://www.jpl.nasa.gov/jpl-image-use-policy/). No sponsorship, review or endorsement by NASA, JPL, Caltech or USGS is claimed. The pages display archival bytes and project computations. The [case notes](projects/rescue/) link to the individual objects.

@@ -1,0 +1,93 @@
+--- a/rtl/reed_uart.v
++++ b/rtl/reed_uart.v
+@@ -82,8 +82,9 @@
+                 rx_timer <= CENTER;
+                 rx_bit <= 0;
+             end
+-        end else if (rx_bit == 0 && rx_timer != 0 && rx_line) begin
+-            // A short low pulse before the real start must not set the phase.
++        end else if (rx_bit == 0 && rx_timer != 0 && rx_timer != CENTER && voted) begin
++            // A short low pulse before the real start must not set the phase;
++            // voting after the first start clock rejects 1-clock high glitches.
+             receiving <= 0;
+         end else if (rx_timer != 0) begin
+             rx_timer <= rx_timer - 1'b1;
+--- a/host/reed8_protocol.py
++++ b/host/reed8_protocol.py
+@@ -204,7 +204,10 @@
+ 
+     def status(self) -> Status:
+         with self._lock:
+-            return Status(self._exchange(encode_request('S'))[0])
++            flags = Status(self._exchange(encode_request('S'))[0])
++            if flags == Status.IDLE:
++                self._count = None
++            return flags
+ 
+     def arm(self, count, div=1, pre=0, mask=0, value=0, edge=False):
+         if type(edge) is not bool:
+@@ -246,6 +249,7 @@
+                 if flags & Status.DONE:
+                     return self.read(count)
+                 if not flags & Status.BUSY:
++                    self._lost = True
+                     raise ProtocolError('acquisition returned to idle before completion')
+                 self._sleep(min(interval, max(0, deadline - self._clock())))
+             raise CaptureTimeout('capture wait expired. Check status or explicitly abort')
+--- a/host/test_protocol.py
++++ b/host/test_protocol.py
+@@ -270,6 +270,36 @@
+             self.assertEqual(d.capture(n, div, pre, mask, value, edge), data)
+             self.assertTrue(fake.finished())
+ 
++    def test_idle_during_capture_poisons_client_and_clears_count(self):
++        d, fake, _ = client([(request('A', 100), response('A')),
++                             (request('S'), response('S', b'\x00'))])
++        with self.assertRaises(p.ProtocolError):
++            d.capture(100)
++        with self.assertRaises(p.ProtocolError):
++            d.status()
++        with self.assertRaises(p.ProtocolError):
++            d.read(50)
++        self.assertEqual(len(fake.sent), 2)
++        self.assertTrue(fake.finished())
++
++    def test_standalone_idle_status_clears_cached_count(self):
++        d, fake, _ = client([(request('A', 100), response('A')),
++                             (request('S'), response('S', b'\x00')),
++                             (request('R'), response('R', status=5))])
++        d.arm(100)
++        self.assertEqual(d.status(), p.Status.IDLE)
++        with self.assertRaises(p.DeviceError) as caught:
++            d.read(50)
++        self.assertEqual((caught.exception.op, caught.exception.status), ('R', 5))
++        self.assertTrue(fake.finished())
++        d2, fake2, _ = client([(request('A', 100), response('A')),
++                               (request('S'), response('S', b'\x01'))])
++        d2.arm(100)
++        self.assertEqual(d2.status(), p.Status.BUSY)
++        with self.assertRaises(ValueError):
++            d2.read(50)
++        self.assertTrue(fake2.finished())
++
+ 
+ if __name__ == '__main__':
+     unittest.main()
+--- a/verification/capture/reference.py
++++ b/verification/capture/reference.py
+@@ -39,8 +39,13 @@
+ 
+     def tick(self, probe, setup, rst, abort, index):
+         self.time += 1
+-        self.sync.append(probe)
+-        byte = self.sync.popleft()
++        if rst:
++            self.sync.clear()
++            self.sync.extend((0, 0))
++            byte = 0
++        else:
++            self.sync.append(probe)
++            byte = self.sync.popleft()
+         previously_done = self.done
+         sampled = None
+         if rst or abort:

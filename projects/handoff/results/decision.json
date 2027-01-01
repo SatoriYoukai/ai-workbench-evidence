@@ -1,0 +1,113 @@
+{
+  "groups": {
+    "G01": 0,
+    "G02": 0,
+    "G03": 0,
+    "G04": 0,
+    "G05": -133,
+    "G06": 0,
+    "G07": -951,
+    "G08": 0,
+    "G09": 0,
+    "G10": 0,
+    "G11": 0,
+    "G12": 0,
+    "G13": 0,
+    "G14": 0,
+    "G15": 0,
+    "G16": 0,
+    "G17": -135,
+    "G18": -51
+  },
+  "full": {
+    "n": 18,
+    "mean": -0.07839506172839507,
+    "positive": 0,
+    "negative": 4,
+    "ties": 14,
+    "nonzero": 4,
+    "median": 0.0,
+    "exact_sign": "1/8",
+    "p_sign": 0.125,
+    "pass_minimum": false,
+    "pass_sign": false,
+    "lo_boot": -0.2041358024691358,
+    "hi_boot": -0.003148148148148148,
+    "positive_interval": false
+  },
+  "halves": [
+    {
+      "n": 9,
+      "mean": -0.13382716049382717,
+      "positive": 0,
+      "negative": 2,
+      "ties": 7,
+      "nonzero": 2,
+      "median": 0.0,
+      "exact_sign": "1/2",
+      "p_sign": 0.5,
+      "pass_minimum": false,
+      "pass_sign": false,
+      "lo_boot": -0.36864197530864196,
+      "hi_boot": 0.0,
+      "positive_interval": false
+    },
+    {
+      "n": 9,
+      "mean": -0.022962962962962963,
+      "positive": 0,
+      "negative": 2,
+      "ties": 7,
+      "nonzero": 2,
+      "median": 0.0,
+      "exact_sign": "1/2",
+      "p_sign": 0.5,
+      "pass_minimum": false,
+      "pass_sign": false,
+      "lo_boot": -0.056296296296296296,
+      "hi_boot": 0.0,
+      "positive_interval": false
+    }
+  ],
+  "valid_counts": [
+    5,
+    8
+  ],
+  "strict": {
+    "n": 13,
+    "mean": -0.015897435897435898,
+    "positive": 0,
+    "negative": 2,
+    "ties": 11,
+    "nonzero": 2,
+    "median": 0.0,
+    "exact_sign": "1/2",
+    "p_sign": 0.5,
+    "pass_minimum": false,
+    "pass_sign": false,
+    "lo_boot": -0.04051282051282051,
+    "hi_boot": 0.0,
+    "positive_interval": false
+  },
+  "cost": {
+    "strict_pairs": 13,
+    "all_strict_costs_complete": true,
+    "S_total": 1011925,
+    "T_total": 950035,
+    "ratio": 0.9388393408602416,
+    "threshold_ok": true,
+    "physical_attempts": 60,
+    "sent_attempts": 51,
+    "sent_missing_turn_reports": 4,
+    "known_physical_total_tokens": 2630456,
+    "elapsed_attempt_sec_sum": 19470.930821418762
+  },
+  "criteria": {
+    "enough_pairs": false,
+    "both_effects": false,
+    "interval": false,
+    "sign": false,
+    "cost": true
+  },
+  "recommend": false
+}

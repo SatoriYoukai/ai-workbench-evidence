@@ -1,0 +1,112 @@
+--- a/code/certify.py
++++ b/code/certify.py
+@@ -77,11 +77,12 @@
+                     out[stamp][tag]=(round(v),60*hh+mm,
+                                      float(get('pcComplete'))==100 and float(get('flag'))==0)
+                 except (ValueError,TypeError,KeyError,OverflowError,AttributeError):out[stamp][tag]=(0,0,False)
++    step=60 if kind=='h' else 6
+     days={d:Daily(x['Min'][0],x['Max'][0],x['Min'][1],x['Max'][1],x['Min'][2] and x['Max'][2])
+             for d,x in out.items() if set(x)=={'Min','Max'}}
+     peaks={d:(x['Max'][0],x['Max'][1],100,0) for d,x in out.items()
+-           if 'Max' in x and x['Max'][2] and not (d in days and days[d].complete
+-               and not days[d].valid(60 if kind=='h' else 6))}
++           if 'Max' in x and x['Max'][2] and x['Max'][1]%step==0
++           and not (d in days and days[d].complete and not days[d].valid(step))}
+     return days,peaks
+ def day_from_payload(payload,kind):
+     return extract_gmt(payload,kind)[0]
+--- a/tests/test_certify.py
++++ b/tests/test_certify.py
+@@ -2,7 +2,7 @@
+ import sys,unittest,random,itertools,datetime as dt
+ from pathlib import Path
+ sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'code'))
+-from certify import Daily,Bounds,bound,needed,day_from_payload
++from certify import Daily,Bounds,bound,needed,day_from_payload,extract_gmt
+ DAY=dt.date(2020,2,29)
+ def rec(vals,step,rng):
+     lo=min(vals);hi=max(vals)
+@@ -59,4 +59,83 @@
+         self.assertTrue(b.reaches(1027))
+         self.assertIsNone(b.reaches(1050))
+         self.assertFalse(b.reaches(1051))
++class TestExtractGmtGrid(unittest.TestCase):
++    @staticmethod
++    def _payload(kind,max_rows=(),min_rows=()):
++        s={'h':'Hourly','6':'6Min'}[kind]
++        def row(d,t,v,pc=100,fl=0):
++            return {'date'+s:d,'time'+s:t,'value'+s:v,'pcComplete'+s:pc,'flag'+s:fl}
++        item={}
++        if max_rows:item['dailyMax'+s]=[row(*r) for r in max_rows]
++        if min_rows:item['dailyMin'+s]=[row(*r) for r in min_rows]
++        return {'data':[item]}
++    def test_rejects_offgrid_peak_without_min(self):
++        for kind,bad_times in (('6',('00:01','12:05','23:59')),('h',('00:06','12:07','23:59'))):
++            rows=[(f'2025-01-0{i+1}',t,'2.500') for i,t in enumerate(bad_times)]
++            days,peaks=extract_gmt(self._payload(kind,max_rows=rows),kind)
++            self.assertEqual(days,{})
++            self.assertEqual(peaks,{})
++    def test_rejects_offgrid_peak_with_incomplete_or_flagged_min(self):
++        cases=[('2025-01-01','06:00','1.000',95,0),
++               ('2025-01-02','06:00','1.000',100,1),
++               ('2025-01-03','06:00','',100,0)]
++        for kind,bad_t in (('6','12:05'),('h','12:07')):
++            max_rows=[(d,bad_t,'2.500') for d,_,_,_,_ in cases]
++            days,peaks=extract_gmt(self._payload(kind,max_rows=max_rows,min_rows=cases),kind)
++            self.assertEqual(len(days),3)
++            self.assertTrue(all(not v.complete for v in days.values()))
++            self.assertEqual(peaks,{})
++    def test_accepts_ongrid_peak_and_fail_closes_bad_complete_pair(self):
++        for kind,ok_t,bad_min_t in (('6','12:06','06:05'),('h','12:00','06:07')):
++            max_rows=[('2025-01-01',ok_t,'2.500'),
++                      ('2025-01-02',ok_t,'2.500'),
++                      ('2025-01-03',ok_t,'-1.250'),
++                      ('2025-01-04',ok_t,'2.500'),
++                      ('2025-01-05',ok_t,'2.500')]
++            min_rows=[('2025-01-02','06:00','1.000',95,0),
++                      ('2025-01-03','06:00','',100,0),
++                      ('2025-01-04',bad_min_t,'1.000',100,0),
++                      ('2025-01-05','06:00','3.000',100,0)]
++            days,peaks=extract_gmt(self._payload(kind,max_rows=max_rows,min_rows=min_rows),kind)
++            expected_min=12*60+(6 if kind=='6' else 0)
++            self.assertEqual(peaks[dt.date(2025,1,1)],(2500,expected_min,100,0))
++            self.assertEqual(peaks[dt.date(2025,1,2)],(2500,expected_min,100,0))
++            self.assertEqual(peaks[dt.date(2025,1,3)],(-1250,expected_min,100,0))
++            self.assertNotIn(dt.date(2025,1,4),peaks)
++            self.assertNotIn(dt.date(2025,1,5),peaks)
++            self.assertFalse(days[dt.date(2025,1,4)].valid(60 if kind=='h' else 6))
++            self.assertFalse(days[dt.date(2025,1,5)].valid(60 if kind=='h' else 6))
++    def test_extract_gmt_format_failures(self):
++        bad=[('2025-01-01','12:00:00','2.000'),
++             ('2025-01-02','12:00:30','2.000'),
++             ('2025-01-03','24:00','2.000'),
++             ('2025-01-04','12:60','2.000'),
++             ('2025-01-05','12:00','2.1234'),
++             ('2025-01-06','12:00','nan'),
++             ('2025-01-07','12:00','inf')]
++        days,peaks=extract_gmt(self._payload('6',max_rows=bad),'6')
++        self.assertEqual(days,{})
++        self.assertEqual(peaks,{})
++        dup=[('2025-01-01','12:00','2.000'),('2025-01-01','18:00','2.100')]
++        with self.assertRaises(ValueError):
++            extract_gmt(self._payload('6',max_rows=dup),'6')
++    def test_extreme_offsets_and_zero_offset(self):
++        rng=random.Random(20260101)
++        for step,offset in itertools.product((6,60),(-23,-1,0,1,23)):
++            n=1440//step
++            utcstart=dt.datetime.combine(DAY,dt.time())-dt.timedelta(hours=offset)
++            times=[utcstart+dt.timedelta(minutes=k*step) for k in range(n)]
++            for mode in range(4):
++                grids={d:[rng.randrange(-4,9) for _ in range(n)] for d in sorted({t.date() for t in times})}
++                if mode==1:
++                    for k in grids:grids[k]=[5]*n
++                elif mode==2:
++                    for k in grids:grids[k]=list(range(n))
++                elif mode==3:
++                    for k in grids:grids[k]=list(range(n,0,-1))
++                utc={k:rec(v,step,rng) for k,v in grids.items()}
++                b=bound(DAY,offset,step,utc)
++                lo=[fill(utc[t.date()],t,DAY,0,step) for t in times]
++                hi=[fill(utc[t.date()],t,DAY,1,step) for t in times]
++                self.assertEqual(b,Bounds(min(lo),min(hi),max(lo),max(hi)))
+ if __name__=='__main__':unittest.main()

@@ -1,0 +1,143 @@
+{
+  "diff_stats": {
+    "host/reed8_protocol.py": {
+      "byte_delta": 136,
+      "lines_added": 5,
+      "lines_removed": 1,
+      "orig_bytes": 9649,
+      "patched_bytes": 9785
+    },
+    "host/test_protocol.py": {
+      "byte_delta": 1379,
+      "lines_added": 30,
+      "lines_removed": 0,
+      "orig_bytes": 11962,
+      "patched_bytes": 13341
+    },
+    "rtl/reed_uart.v": {
+      "byte_delta": 101,
+      "lines_added": 3,
+      "lines_removed": 2,
+      "orig_bytes": 4461,
+      "patched_bytes": 4562
+    },
+    "verification/capture/reference.py": {
+      "byte_delta": 126,
+      "lines_added": 7,
+      "lines_removed": 2,
+      "orig_bytes": 11868,
+      "patched_bytes": 11994
+    }
+  },
+  "files": {
+    "README.md": {
+      "bytes": 6433,
+      "sha256": "79480ea3ab0e59ec51a78dbd81376be0d765aa3d8f066fd3b5c74e13c4c56592"
+    },
+    "REPORT.md": {
+      "bytes": 3111,
+      "sha256": "071414da27d9ef1bbff1c9fd71e7b159eb925a084293415e8e1eb4292b7f39b3"
+    },
+    "build/build.json": {
+      "bytes": 2329,
+      "sha256": "4eec11e963e0c87a904f45f700671d8a09f92cc3d55b13acb36c69da03c3a8c8"
+    },
+    "build/reed8.bin": {
+      "bytes": 104090,
+      "sha256": "4b06bd23693d68d29f502012b7a714c9e89128e54870ad76669cd1b2254cdce7"
+    },
+    "build/reed8.wasm": {
+      "bytes": 64335,
+      "sha256": "a0d089c7eb3b24ce2d002ce86db0babadfc8fde20ea4a3479baa0407e6d0c799"
+    },
+    "build/rtl.js": {
+      "bytes": 91285,
+      "sha256": "47bc96b2269818f3a4c9daaa03d53526d7a9b3fb17b08d8326591a960a2c12fb"
+    },
+    "patch.diff": {
+      "bytes": 3793,
+      "sha256": "a7eecfdef05662bea3c48fad3267b29e58d7236e3241d9384f4c8b1c661baa86"
+    },
+    "patched/host/reed8_protocol.py": {
+      "bytes": 9785,
+      "sha256": "e5b59eab0aa03ebd7da03cc3bccf4538858f5002d48cbecda1c63cf283d282ec"
+    },
+    "patched/host/test_protocol.py": {
+      "bytes": 13341,
+      "sha256": "f6ee7a76f28a7bab582bb35a51daf312dd0eacf3419b5208d395c53100009605"
+    },
+    "patched/rtl/reed_uart.v": {
+      "bytes": 4562,
+      "sha256": "01e7e0f2c336f4f3a5a39a6738f8446775db19a7159f8d1b920c5fbad8144538"
+    },
+    "patched/verification/capture/reference.py": {
+      "bytes": 11994,
+      "sha256": "06c00e1fe6e987713577c605207d9c7a2722b9dd50715e1d2d6c754dc938ce23"
+    },
+    "tests/stress/bench.v": {
+      "bytes": 63393,
+      "sha256": "d7fa96d48911f86fe71b68a360ad1aee5577fe99fe327293719e907db82317b1"
+    },
+    "tests/stress/candidate.log": {
+      "bytes": 4520,
+      "sha256": "fea963d801852e42715f63ba4ff2e1ba8fa0131455d62370ecb4a8239dafd9c8"
+    },
+    "tests/stress/original.log": {
+      "bytes": 15004,
+      "sha256": "0af484cc35edda23b010fb2f3d5b214e67b051ab3cf7bed65d3952291e24d58c"
+    },
+    "tests/tb_capture_reset_audit.v": {
+      "bytes": 6402,
+      "sha256": "fe0aef011a0fec7c9cfbdddc262e9172fcc1ddb37a4bf676f17c8718379d86f2"
+    },
+    "tests/tb_uart_glitch_fix.v": {
+      "bytes": 13623,
+      "sha256": "355ba63399b85382b2dafcbf994bfdb58c493a51903873b999620de8ce3cfd2c"
+    },
+    "verify.py": {
+      "bytes": 14118,
+      "sha256": "2a607e3f56673591becc571d9d6d1bd07565b6ea76a6ca702aac901d80acc92c"
+    }
+  },
+  "original_sha256": {
+    "host/reed8_protocol.py": "b9a597a5b534a565a8131f833b35acc65f05bc62657e8e1b41dedf19d1458895",
+    "host/test_protocol.py": "e1258bbe7520fca05d87eb5422c0b0a07ca73112b9d43ba3e1e0a7da609f1f08",
+    "rtl/reed_uart.v": "103ac82af0246a7a6c181b03adc068ae0c5a913c2734725d210a3e7ce864845b",
+    "verification/capture/reference.py": "e6ffdec8e4d1cecaf65ae499b52bf8bd2986c8a51defb6261c80fb8ef9b4188f"
+  },
+  "patched_sha256": {
+    "host/reed8_protocol.py": "e5b59eab0aa03ebd7da03cc3bccf4538858f5002d48cbecda1c63cf283d282ec",
+    "host/test_protocol.py": "f6ee7a76f28a7bab582bb35a51daf312dd0eacf3419b5208d395c53100009605",
+    "rtl/reed_uart.v": "01e7e0f2c336f4f3a5a39a6738f8446775db19a7159f8d1b920c5fbad8144538",
+    "verification/capture/reference.py": "06c00e1fe6e987713577c605207d9c7a2722b9dd50715e1d2d6c754dc938ce23"
+  },
+  "schema": "reed8-hardened-supplement-v1",
+  "stress_summary": {
+    "candidate": {
+      "cpbs": 5,
+      "ctrl_fail": 0,
+      "cycles": 6869960,
+      "fail": 0,
+      "fe": 0,
+      "inv": 0,
+      "label": "candidate",
+      "pass": 7522,
+      "sc": 0,
+      "sd": 0,
+      "total": 7522
+    },
+    "original": {
+      "cpbs": 5,
+      "ctrl_fail": 0,
+      "cycles": 6869843,
+      "fail": 236,
+      "fe": 68,
+      "inv": 0,
+      "label": "original",
+      "pass": 7286,
+      "sc": 154,
+      "sd": 14,
+      "total": 7522
+    }
+  }
+}

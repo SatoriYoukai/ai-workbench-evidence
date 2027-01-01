@@ -1,0 +1,41 @@
+{
+  "all": {
+    "n": 18,
+    "validation": 67.19271604938271,
+    "test": 66.9183950617284,
+    "base_minus_ridge": -0.48827160493827093,
+    "I_minus_ridge": 0.4194444444444443,
+    "S_minus_ridge": 0.4757407407407407,
+    "T_minus_ridge": 0.39734567901234563,
+    "O_minus_ridge": 0.7095061728395058,
+    "random_minus_ridge": 0.023806496973159754
+  },
+  "strict": {
+    "n": 13,
+    "validation": 67.2582905982906,
+    "test": 67.06068376068376,
+    "base_minus_ridge": -0.39017094017094023,
+    "I_minus_ridge": 0.7740170940170926,
+    "S_minus_ridge": 0.8519658119658107,
+    "T_minus_ridge": 0.836068376068375,
+    "O_minus_ridge": 0.6280341880341856,
+    "random_minus_ridge": 0.04641053141052855
+  },
+  "strict_with_O": {
+    "n": 12,
+    "validation": 67.36422222222222,
+    "test": 67.13703703703705,
+    "base_minus_ridge": -0.404351851851852,
+    "I_minus_ridge": 0.6337037037037021,
+    "S_minus_ridge": 0.7242592592592582,
+    "T_minus_ridge": 0.7070370370370362,
+    "O_minus_ridge": 0.698703703703701,
+    "random_minus_ridge": -0.021283628866965405
+  },
+  "timing_54_tasks": {
+    "cpu_ns": 62500000,
+    "elapsed_ns": 64800400
+  },
+  "cutoff_ties": 11,
+  "winner_kept": 27
+}

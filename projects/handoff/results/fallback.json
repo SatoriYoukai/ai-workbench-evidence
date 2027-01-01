@@ -1,0 +1,446 @@
+{
+  "pilot_on_failure": {
+    "all": {
+      "n": 18,
+      "units": {
+        "G01": 0,
+        "G02": 0,
+        "G03": 0,
+        "G04": 0,
+        "G05": -133,
+        "G06": 0,
+        "G07": -951,
+        "G08": 0,
+        "G09": 0,
+        "G10": 0,
+        "G11": 0,
+        "G12": 0,
+        "G13": 0,
+        "G14": 0,
+        "G15": 0,
+        "G16": 0,
+        "G17": -135,
+        "G18": -51
+      },
+      "mean_pp": -0.07839506172839507,
+      "affected_tasks": [
+        {
+          "group": "G05",
+          "task": "A05",
+          "draft_fallback": false,
+          "S_top": [
+            "BCCSSC"
+          ],
+          "T_top": [
+            "BSCCCS"
+          ],
+          "units": -225,
+          "common_min_units": -225,
+          "common_max_units": -225
+        },
+        {
+          "group": "G05",
+          "task": "B05",
+          "draft_fallback": false,
+          "S_top": [
+            "CPBSSB"
+          ],
+          "T_top": [
+            "BPBSSC"
+          ],
+          "units": -18,
+          "common_min_units": -18,
+          "common_max_units": -18
+        },
+        {
+          "group": "G05",
+          "task": "C05",
+          "draft_fallback": false,
+          "S_top": [
+            "CSBSPC"
+          ],
+          "T_top": [
+            "BCCSPS"
+          ],
+          "units": 110,
+          "common_min_units": 110,
+          "common_max_units": 110
+        },
+        {
+          "group": "G07",
+          "task": "A07",
+          "draft_fallback": false,
+          "S_top": [
+            "CBPSCS"
+          ],
+          "T_top": [
+            "BSPCSC"
+          ],
+          "units": -369,
+          "common_min_units": -369,
+          "common_max_units": -369
+        },
+        {
+          "group": "G07",
+          "task": "B07",
+          "draft_fallback": false,
+          "S_top": [
+            "CCBSBC"
+          ],
+          "T_top": [
+            "PCCBBC"
+          ],
+          "units": -582,
+          "common_min_units": -582,
+          "common_max_units": -582
+        },
+        {
+          "group": "G17",
+          "task": "A17",
+          "draft_fallback": false,
+          "S_top": [
+            "BPCSSC",
+            "BSSSCC"
+          ],
+          "T_top": [
+            "BSSSCC",
+            "BPCSSC"
+          ],
+          "units": -135,
+          "common_min_units": 0,
+          "common_max_units": 0
+        },
+        {
+          "group": "G18",
+          "task": "A18",
+          "draft_fallback": false,
+          "S_top": [
+            "CSBBBS"
+          ],
+          "T_top": [
+            "BBPSCB"
+          ],
+          "units": -165,
+          "common_min_units": -165,
+          "common_max_units": -165
+        },
+        {
+          "group": "G18",
+          "task": "B18",
+          "draft_fallback": false,
+          "S_top": [
+            "BPCSSB"
+          ],
+          "T_top": [
+            "BCSSBS"
+          ],
+          "units": 114,
+          "common_min_units": 114,
+          "common_max_units": 114
+        }
+      ],
+      "common_priority_pp": [
+        -0.07006172839506172,
+        -0.07006172839506172
+      ]
+    },
+    "complete": {
+      "n": 13,
+      "units": {
+        "G01": 0,
+        "G02": 0,
+        "G04": 0,
+        "G06": 0,
+        "G08": 0,
+        "G11": 0,
+        "G12": 0,
+        "G13": 0,
+        "G14": 0,
+        "G15": 0,
+        "G16": 0,
+        "G17": -135,
+        "G18": -51
+      },
+      "mean_pp": -0.015897435897435898,
+      "affected_tasks": [
+        {
+          "group": "G17",
+          "task": "A17",
+          "draft_fallback": false,
+          "S_top": [
+            "BPCSSC",
+            "BSSSCC"
+          ],
+          "T_top": [
+            "BSSSCC",
+            "BPCSSC"
+          ],
+          "units": -135,
+          "common_min_units": 0,
+          "common_max_units": 0
+        },
+        {
+          "group": "G18",
+          "task": "A18",
+          "draft_fallback": false,
+          "S_top": [
+            "CSBBBS"
+          ],
+          "T_top": [
+            "BBPSCB"
+          ],
+          "units": -165,
+          "common_min_units": -165,
+          "common_max_units": -165
+        },
+        {
+          "group": "G18",
+          "task": "B18",
+          "draft_fallback": false,
+          "S_top": [
+            "BPCSSB"
+          ],
+          "T_top": [
+            "BCSSBS"
+          ],
+          "units": 114,
+          "common_min_units": 114,
+          "common_max_units": 114
+        }
+      ],
+      "common_priority_pp": [
+        -0.004358974358974359,
+        -0.004358974358974359
+      ]
+    }
+  },
+  "draft_if_available": {
+    "all": {
+      "n": 18,
+      "units": {
+        "G01": 0,
+        "G02": 0,
+        "G03": 0,
+        "G04": 0,
+        "G05": 0,
+        "G06": 0,
+        "G07": 0,
+        "G08": 0,
+        "G09": 0,
+        "G10": 0,
+        "G11": 0,
+        "G12": 0,
+        "G13": 0,
+        "G14": 0,
+        "G15": 0,
+        "G16": 0,
+        "G17": -135,
+        "G18": -51
+      },
+      "mean_pp": -0.011481481481481481,
+      "affected_tasks": [
+        {
+          "group": "G05",
+          "task": "A05",
+          "draft_fallback": true,
+          "S_top": [
+            "BCCSSC"
+          ],
+          "T_top": [
+            "BCCSSC"
+          ],
+          "units": 0,
+          "common_min_units": 0,
+          "common_max_units": 0
+        },
+        {
+          "group": "G05",
+          "task": "B05",
+          "draft_fallback": true,
+          "S_top": [
+            "CPBSSB"
+          ],
+          "T_top": [
+            "CPBSSB"
+          ],
+          "units": 0,
+          "common_min_units": 0,
+          "common_max_units": 0
+        },
+        {
+          "group": "G05",
+          "task": "C05",
+          "draft_fallback": true,
+          "S_top": [
+            "CSBSPC"
+          ],
+          "T_top": [
+            "CSBSPC"
+          ],
+          "units": 0,
+          "common_min_units": 0,
+          "common_max_units": 0
+        },
+        {
+          "group": "G07",
+          "task": "A07",
+          "draft_fallback": true,
+          "S_top": [
+            "CBPSCS"
+          ],
+          "T_top": [
+            "CBPSCS"
+          ],
+          "units": 0,
+          "common_min_units": 0,
+          "common_max_units": 0
+        },
+        {
+          "group": "G07",
+          "task": "B07",
+          "draft_fallback": true,
+          "S_top": [
+            "CCBSBC"
+          ],
+          "T_top": [
+            "CCBSBC"
+          ],
+          "units": 0,
+          "common_min_units": 0,
+          "common_max_units": 0
+        },
+        {
+          "group": "G07",
+          "task": "C07",
+          "draft_fallback": true,
+          "S_top": [
+            "BCPSCB"
+          ],
+          "T_top": [
+            "BCPSCB"
+          ],
+          "units": 0,
+          "common_min_units": 0,
+          "common_max_units": 0
+        },
+        {
+          "group": "G17",
+          "task": "A17",
+          "draft_fallback": false,
+          "S_top": [
+            "BPCSSC",
+            "BSSSCC"
+          ],
+          "T_top": [
+            "BSSSCC",
+            "BPCSSC"
+          ],
+          "units": -135,
+          "common_min_units": 0,
+          "common_max_units": 0
+        },
+        {
+          "group": "G18",
+          "task": "A18",
+          "draft_fallback": false,
+          "S_top": [
+            "CSBBBS"
+          ],
+          "T_top": [
+            "BBPSCB"
+          ],
+          "units": -165,
+          "common_min_units": -165,
+          "common_max_units": -165
+        },
+        {
+          "group": "G18",
+          "task": "B18",
+          "draft_fallback": false,
+          "S_top": [
+            "BPCSSB"
+          ],
+          "T_top": [
+            "BCSSBS"
+          ],
+          "units": 114,
+          "common_min_units": 114,
+          "common_max_units": 114
+        }
+      ],
+      "common_priority_pp": [
+        -0.003148148148148148,
+        -0.003148148148148148
+      ]
+    },
+    "complete": {
+      "n": 13,
+      "units": {
+        "G01": 0,
+        "G02": 0,
+        "G04": 0,
+        "G06": 0,
+        "G08": 0,
+        "G11": 0,
+        "G12": 0,
+        "G13": 0,
+        "G14": 0,
+        "G15": 0,
+        "G16": 0,
+        "G17": -135,
+        "G18": -51
+      },
+      "mean_pp": -0.015897435897435898,
+      "affected_tasks": [
+        {
+          "group": "G17",
+          "task": "A17",
+          "draft_fallback": false,
+          "S_top": [
+            "BPCSSC",
+            "BSSSCC"
+          ],
+          "T_top": [
+            "BSSSCC",
+            "BPCSSC"
+          ],
+          "units": -135,
+          "common_min_units": 0,
+          "common_max_units": 0
+        },
+        {
+          "group": "G18",
+          "task": "A18",
+          "draft_fallback": false,
+          "S_top": [
+            "CSBBBS"
+          ],
+          "T_top": [
+            "BBPSCB"
+          ],
+          "units": -165,
+          "common_min_units": -165,
+          "common_max_units": -165
+        },
+        {
+          "group": "G18",
+          "task": "B18",
+          "draft_fallback": false,
+          "S_top": [
+            "BPCSSB"
+          ],
+          "T_top": [
+            "BCSSBS"
+          ],
+          "units": 114,
+          "common_min_units": 114,
+          "common_max_units": 114
+        }
+      ],
+      "common_priority_pp": [
+        -0.004358974358974359,
+        -0.004358974358974359
+      ]
+    }
+  }
+}

@@ -1,0 +1,12 @@
+{
+ "time": "2027-01-01T13:16:18.297403+08:00",
+ "sha": {
+  "ridge.py": "885367fdb7c5a0abd64097677fc52e1adec537409768c553a9714c608bb50009",
+  "ridge_freeze.py": "8fc8ddca6701f61e9edb57ab1c92773f16c10ea1595a813b295eae4f6cd15cbb",
+  "field/frozen.json": "8851b689c2447bc8b417e3f9e1381e78899602aaaea8e41192c62dd2d4476fd8",
+  "field/岭回归补充.md": "97750e9987487a69c7c97c70ab216f8a9901c0996f1fc20ec49d1f2da9547230",
+  "field/ridge/prompts.json": "5a07a71173b50edc0c3d08004ca84d6eb37ff9062e1a64965fb2b3ae4c153397",
+  "field/ridge/proposals.json": "cffaaa9ce532f4213abac41925d93cc77ffbaf378459a5c6d0cc3ae98dfc3d08",
+  "field/ridge/timing.json": "bb2833b198bdc97f3a77973270096ede18cab6c3d81d72f4ff81e3338d63c0fe"
+ }
+}

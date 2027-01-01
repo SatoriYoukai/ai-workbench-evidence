@@ -1,5 +1,7 @@
 # 清代杭州桥名三图对读
 
+[抽查前后，桥名一致率为什么变了？](recheck/supplement.md) 在三图位置吻合的 95 组桥中，严格按原字比较，三图同名由 3 组降至 1 组。只统一末字「橋」「桥」，两版均为 11 组。按表内规则进一步规范，两版均为 54 组。[逐项变化](recheck/changed-ids.csv)可对照原图复核。解压 `Hangzhou-bridges-v1.zip` 后，用 `python recheck/bridge_compare.py --root 解压目录 --dry-run` 复算。
+
 **一幅标作康熙、雍正之际的杭州图，为什么画了一座道光年间才落成的义仓？**
 
 [八页图文读本](Hangzhou-bridges.pdf) · [三图对照表](data/concordance.tsv) · [两志对照表](data/book-crosswalk.tsv) · [离线阅读器和全部底本](https://github.com/SatoriYoukai/ai-workbench-evidence/releases/latest)
