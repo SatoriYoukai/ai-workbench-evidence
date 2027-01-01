@@ -1,0 +1,155 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=23mm,top=22mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,xcolor,fancyhdr}
+\definecolor{ink}{RGB}{21,56,77}
+\definecolor{muted}{RGB}{67,81,90}
+\usepackage[colorlinks=true,urlcolor=ink,linkcolor=ink,pdftitle={Extending a fixed 175-mark rectangle-free board},pdfauthor={Siyuan Li project, AI research note}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{muted}COMBINATORICS\quad / \quad FIXED-CORE EXTENSIONS}
+\fancyhead[R]{\small\color{muted}1 January 2027}
+\fancyfoot[L]{\small\color{muted}Rectangle-free binary matrices}
+\fancyfoot[R]{\small\thepage}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\linespread{1.04}
+\setlength{\emergencystretch}{2em}
+\newcommand{\sect}[1]{\par\smallskip{\large\bfseries\color{ink}#1}\par}
+\newcommand{\V}{\mathcal V}
+\newcommand{\Om}{\Omega}
+\newcommand{\dis}{\perp}
+\newcommand{\rc}{\mathcal R}
+\newcommand{\tc}{\mathcal T}
+\newcommand{\blue}[1]{{\color{ink}\bfseries #1}}
+\begin{document}
+{\raggedright\fontsize{16.6}{20}\selectfont\bfseries\color{ink}Extending a fixed 175-mark rectangle-free board\par}
+{\small\color{muted}Project organized by Siyuan Li \quad / \quad AI research note \quad / \quad Internal review only}
+
+A board is a binary matrix. A mark is a 1. We forbid a rectangle with all four corners marked, so two rows may share at most one marked column. Fix the $25\times40$ board $K$ below. Let $f_K(r)$ be the largest total number of marks after appending $r$ rows without changing $K$.
+
+\blue{Theorem.} For nonnegative integers $r\le31$,
+\[
+ f_K(r)=
+ \begin{cases}
+ 175+5r & 0\le r\le15,\\
+ 190+4r & 16\le r\le25,\\
+ 215+3r & 26\le r\le30,\\
+ 307 & r=31.
+ \end{cases}
+\]
+Moreover $f_K(r)\le214+3r$ for every $r\ge31$. In particular the gain from row 55 to row 56 is exactly two marks. This upper bound requires a fixed submatrix. The unrestricted extremum is a separate question.
+
+\sect{1\quad The board and its disjoint columns}
+Write $\Om=\{1,2,3,4,5\}$ and $\V=\binom{\Om}{2}$. We abbreviate $\{a,b\}$ to $ab$. The graph $H$ on $\V$ joins disjoint pairs. It has ten vertices, fifteen edges and degree three. There are no triangles, since there are only five symbols. Two distinct vertices have at most one common neighbor, so there are no 4-cycles either.
+
+An edge $e=ab\mid cd$ omits one symbol $i$. Set $F(e)=ac\mid bd$ when $(a,b,c,d,i)$ is an even permutation. Swapping both pairs internally or interchanging the two pairs preserves this rule. The four even descriptions exhaust the even choices, so $F$ is well defined. It cycles the three pairings that omit $i$, with $F^2(e)=ad\mid bc$. An odd permutation reverses the cycle.
+
+The rows of $K$ are $A_i$ for $i\in\Om$ and $P_u,B_u$ for $u\in\V$. The following are the sets of rows marked by each column. We call $L$ long and the other types short.
+\begin{align*}
+ S_i&=\{P_u:i\in u\},&
+ T_u&=\{P_u,B_u\}\cup\{A_i:i\in u\},\\
+ R_u&=\{P_u\}\cup\{B_v:v\cap u=\varnothing\},&
+ L_e&=\{A_i\}\cup\{P_u:u\in F(e)\}\cup\{B_v:v\in F^2(e)\}.
+\end{align*}
+The 25 short columns have weight four and the 15 long columns have weight five, totaling 175. Two distinct columns have at most one common row, as we now check.
+
+For short columns, $S_i$ meets $S_j$ in $P_{ij}$ for $i\ne j$. It misses $T_u$ and $R_u$ exactly when $i\notin u$. Write $X\dis Y$ for disjoint columns. For distinct $u,v$ we have
+\[
+ T_u\dis T_v\ \Longleftrightarrow\ R_u\dis R_v\ \Longleftrightarrow\ u\cap v=\varnothing,\qquad
+ T_u\dis R_v\ \Longleftrightarrow\ |u\cap v|=1 .
+\]
+Also $T_u$ meets $R_u$ in $P_u$. For example, if $u,v$ share one symbol, the two $R$ columns share just the $B$ row indexed by the pair outside $u\cup v$.
+
+\newpage
+\sect{2\quad Counting column pairs}
+For $e=u\mid v$ omitting $i$, the short columns disjoint from $L_e$ are exactly
+\[
+ S_i,\ T_u,\ T_v,\ R_u,\ R_v.
+\]
+Indeed the two $P$ indices on $L_e$ partition $\Om\setminus\{i\}$. A $T_w$ with $i\in w$ meets $L_e$ only in $A_i$, and an $R_w$ with $i\in w$ meets it in a single $B$ row. For $i\notin w$, the six possible $w$ occur once each in $e,F(e),F^2(e)$. The three cases give, respectively, no common row, one $P$ row or one $B$ row for either type.
+
+Two different long columns are disjoint exactly when their edges in $H$ share a vertex. Edges omitting the same $i$ give columns meeting only at $A_i$. For different omitted symbols $i,j$, put $\tau=(i\,j)$. Relative to $e$, the three choices of the other edge are $\tau e,\tau F(e),\tau F^2(e)$. Only $\tau e$ shares a vertex with $e$. As $F\tau=\tau F^{-1}$, the corresponding columns meet $L_e$ in, respectively, no row, one $B$ row or one $P$ row. Here two pairings on different four-sets share a pair exactly when the transposition of the omitted symbols carries one pairing to the other. This completes the intersection check.
+
+\blue{Available pairs.} Each new row selects pairwise disjoint columns of $K$. Each pair of columns can occur in at most one new row. We will need four counts.
+\[
+\begin{array}{c|cccc}
+\text{pair type}&LL&TT&RR&ST\text{ or }SR\\ \hline
+\text{available}&30&15&15&60
+\end{array}
+\]
+For example the first count is $10\binom32$, one contribution from each vertex of $H$. The last is $5\cdot 2\binom42$.
+
+\blue{Rows of weight at least four.} With two or more long columns, their edges are pairwise incident. As $H$ has no triangles, all pass through the same $u$. The only short columns disjoint from both of two such columns are $T_u,R_u$, which meet. Thus a row of weight at least four in this case is exactly a \emph{star}, the three long columns through $u$ and one of $T_u,R_u$. There are at most ten stars, at most one per vertex.
+
+With just one long $L_{u\mid v}$, no $T$ in its list above is disjoint from an $R$ in that list. Weight four requires $S_i$ and either both $T$ columns or both $R$ columns. Without longs a row contains at most one $S$ and at most two each of $T$ and $R$, since $H$ has no triangles. Every weight-five row therefore uses one $TT$ and one $RR$ pair. Every nonstar weight-four row uses at least one of these two types.
+
+Let $a$ count weight-five rows, $b$ nonstar weight-four rows, and $s$ stars. We obtain
+\[
+ 2a+b\le30,\qquad s\le10,\qquad
+ f_K(r)\le175+\min\{5r,\ 4r+15,\ 3r+40\}.
+\]
+Indeed $a\le15$, and the excess over three per new row is at most $2a+b+s$. This proves the three linear upper bounds without classifying families of weight-five rows.
+
+\blue{Finite cross-check.} Enumerating disjoint column sets of this explicit $K$ yields 200 possible single rows of weight four. Of these, 20 are stars, 30 have one long column, and 150 have none. All 30 choices of weight five have two $T$ and two $R$ columns. These counts check the classification but are not needed for the inequality.
+
+\newpage
+\sect{3\quad Why the last linear bound stops at 30}
+Suppose $f_K(r)=215+3r$. There are exactly ten stars, $2a+b=30$, every row has weight at least three, and every nonstar weight-four row uses exactly one $TT$ or $RR$ pair. Thus no weight-four row without longs can omit $S$. Such a row would need two $T$ and two $R$ columns.
+
+Let $b_0$ count the weight-four rows without longs. All of these contain one $S$ and three other short columns. Counting pairs between $S$ and a $T$ or $R$ gives
+\[
+ 4a+2(b-b_0)+3b_0\le60.
+\]
+Consequently $b_0=0$, and all 60 such pairs are used. The stars use all 30 $LL$ pairs. All $TT$ and $RR$ pairs have also been used. A weight-three row would now be impossible. With $S$ it could add only one long. Without $S$ it would require a long together with a $T$ and an $R$, which the list on page 2 forbids.
+
+We have $r=10+a+b$. Among the $b$ rows, exactly $15-a=r-25$ use a $TT$ pair and the same number use an $RR$ pair. Color each vertex by the type $T$ or $R$ used by its star. A row with $L_{u\mid v},S_i,T_u,T_v$ forces both endpoint stars to choose $R$, since each shares the long column. The reverse holds for an $RR$ pair. Thus each color class induces at least $r-25$ edges in $H$. The smaller class has at most five vertices. As the girth is at least five, an induced subgraph of this size is a forest or a 5-cycle, with at most five edges. Hence $r\le30$. Integrality yields the asserted upper bound for $r\ge31$.
+
+\sect{4\quad Explicit constructions}
+For each edge $e$ omitting $i$, use the row
+\[
+ W_e=\{S_i\}\cup\{T_u:u\in e\}\cup\{R_v:v\in F(e)\}.
+\]
+These 15 rows are admissible. Within one row, every $T$ index and $R$ index share exactly one symbol. For the same omitted symbol, two distinct rows share only $S_i$. For different omitted symbols they could have two common columns only if both pairings matched under the transposition of the omitted symbols. This is impossible since that transposition reverses $F$.
+
+Take any $r\le15$ of these rows. For $15<r\le25$ take all 15 and add $r-15$ stars at distinct vertices, with either choice of the short column. Two stars share at most the long column joining their vertices. A star has just one short column and thus meets a $W_e$ at most once.
+
+For further extensions partition the vertices into two cycles in the displayed cyclic orders
+\[
+ \rc=(12,34,15,23,45),\qquad \tc=(13,24,35,14,25).
+\]
+Choose $R_u$ for the star at $u\in\rc$ and $T_u$ for $u\in\tc$. Let $\sigma=(1\,3\,5\,2\,4)$. It preserves each vertex set. The five edges $e_j=\sigma^j(12\mid34)$ run through the cycle on $\rc$, and $F(e_j)=\sigma^j(13\mid24)$ run through the cycle on $\tc$.
+
+\newpage
+\sect{5\quad Splitting a row and checking the boundary}
+For $r=25+k$, $0\le k\le5$, start with the 15 rows $W_e$ and the ten stars of page 3. For each $j=0,\dots,k-1$, replace $W_{e_j}$ by two rows. In the following formula $e=e_j$ and $i$ is its omitted symbol.
+\[
+ \{L_e,S_i\}\cup\{T_u:u\in e\},\qquad
+ \{L_{F(e)},S_i\}\cup\{R_v:v\in F(e)\}.
+\]
+Both rows are admissible by the long-column list. The short parts lie inside the replaced row, and the two parts share only $S_i$. Across all replacements the ten possible long columns are distinct. If a star shares a long column with one of the new rows, its short column has the opposite type. Therefore every row pair still intersects in at most one column. Each replacement adds one row and three marks, giving $290+3k$ marks.
+
+At $k=5$ append the row $\{T_{12},R_{13}\}$. Its two columns are disjoint in $K$. Their pair belonged to the removed $W_{12\mid34}$, so it occurs in no surviving $W_e$. Neither a star nor a split row contains both types. This produces $305+2=307$ marks, completing the proof. \hfill$\square$
+
+\sect{6\quad Reproduction}
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+Total rows & Added rows & Marks & New rows of weights $5,4,2$ & Row pairs\\
+\midrule
+50 &25&290& $15,\ 10,\ 0$ & 1,225\\
+51 &26&293& $14,\ 12,\ 0$ & 1,275\\
+52 &27&296& $13,\ 14,\ 0$ & 1,326\\
+53 &28&299& $12,\ 16,\ 0$ & 1,378\\
+54 &29&302& $11,\ 18,\ 0$ & 1,431\\
+55 &30&305& $10,\ 20,\ 0$ & 1,485\\
+56 &31&307& $10,\ 20,\ 1$ & 1,540\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The directory contains seven plain binary matrices and \texttt{verify.py}. With Python 3.11 or later, run \texttt{python -IBS verify.py} there with assertions enabled. The program checks the dimensions, mark counts, shared initial block, its row and column weights, and all row intersections. It then inserts an illegal rectangle into a copy in memory and requires detection. These are lower-bound witnesses. The upper bounds use the counting argument on pages 2 and 3.
+
+Indices within $A,P,B$ and $S,T,R,L$ follow the order of the types on page 1 and lexicographic order within each type. For a direct check of the last step, the first 55 rows of the last file are the preceding board. The final row has marks in columns 6 and 17, indexed from one.
+
+The initial block agrees with the five-symbol model in \href{https://github.com/SatoriYoukai/ai-workbench-evidence/tree/v1.2.0/projects/bounds/submissions/Incidence}{the earlier project note and its verification files}. Its appendix treated the first 15 added rows and gave the $190+4r$ bound. Our argument uses only the explicitly defined board. No priority or human peer-review claim is made.
+\end{document}

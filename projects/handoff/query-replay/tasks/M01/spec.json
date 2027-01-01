@@ -1,0 +1,80 @@
+{
+  "key": "M01",
+  "title": "从水手九号 MME 原始字节给出逐行可用性证据",
+  "domain": "航天档案",
+  "kind": "main",
+  "description": "\n档案维护者要从旧带的实际行记录生成逐行证据，不能用现代目录的行号代替遥测。输入是 Mariner 9 VSFEDR 本批普通布局的数据行，每条 968 字节，完整转为大写十六进制文本 raw_hex，每字节两个字符。frame 是带上原件名，offset_b 是该记录在原件的零起始字节偏移。原件前两条 968 字节记录是标签，其后依次是 700 行图像，尾部填充不入表。明样只给一整物理块的 33 条行记录，起点未必是图像第一行。暗样可同时含数帧。base_das 是该帧在标签中给出的起始 DAS 计数，作为整数。此批只核对普通布局，不处理缺段的行重排。\n每条记录的前 832 字节是像素，后 136 字节为工程区。工程区每字节存一个 6 位符号，逻辑位从 1 开始按符号的高位在前排列，即每个符号只用低 6 位，高位不参加拼接。只需解三个无符号字段，闭区间依次为位 151..175 的 das，176..180 的 sub，379..396 的 line_word。此批涉及三个字段的原始符号均小于 64。不要把整个工程区按八位打包的比特流解。\n每个输入 offset_b 给出一行。row_no 是应处的图像行号（1..700），其后给出实际解出的三个数字。header_ok 为工程区头两个原始字节依次为十进制 19、33。clock_ok 要求 sub<20 且 20*das+sub 等于 20*base_das+row_no-1。line_ok 为 line_word=131072+row_no。pixels 分类为 'zero'（832 字节全零）、'sentinel'（前六字节 FFFF0000FFFF 后 826 字节全零）或 'signal'（其他情形）。accepted 要求三个检查都真且为 signal。布尔值输出整数 1/0。即使不通过也保留原始解码，不能补行、移动或丢弃。图像档案由 NASA/JPL-Caltech 提供，JPL 85-50 附录 A 为格式背景。\n",
+  "schema": {
+    "tape": "frame TEXT,base_das INTEGER,offset_b INTEGER,raw_hex TEXT"
+  },
+  "output": [
+    "frame",
+    "offset_b",
+    "row_no",
+    "das",
+    "sub",
+    "line_word",
+    "header_ok",
+    "clock_ok",
+    "line_ok",
+    "pixels",
+    "accepted"
+  ],
+  "key_width": 2,
+  "provenance": "取 NASA/JPL-Caltech VSFEDR 普通布局，DOI 10.17189/1520252。明样是一块完整的 33 条记录。暗样含七帧全部 4900 行共 4743200 原始字节。按六位流逐位独立解码，与原工作组 4933 行计数、时钟、分类、有效性全部一致。标签起始计数已经提供，不考查带封装、时钟冲突或短记录复位。",
+  "counts": {
+    "frame_checks": {
+      "001.081": {
+        "signal": 31,
+        "accepted": 31,
+        "sentinel": 2
+      },
+      "034.074": {
+        "signal": 698,
+        "accepted": 696,
+        "sentinel": 2
+      },
+      "007.016": {
+        "zero": 424,
+        "accepted": 276,
+        "signal": 276
+      },
+      "007.017": {
+        "signal": 279,
+        "accepted": 279,
+        "zero": 421
+      },
+      "024.104": {
+        "signal": 700,
+        "accepted": 700
+      },
+      "024.105": {
+        "signal": 279,
+        "accepted": 279,
+        "zero": 421
+      },
+      "019.076": {
+        "signal": 700,
+        "accepted": 700
+      },
+      "019.108": {
+        "signal": 659,
+        "accepted": 659,
+        "sentinel": 1,
+        "zero": 40
+      }
+    },
+    "public": {
+      "tables": {
+        "tape": 33
+      },
+      "rows": 33
+    },
+    "hidden": {
+      "tables": {
+        "tape": 4900
+      },
+      "rows": 4900
+    }
+  }
+}

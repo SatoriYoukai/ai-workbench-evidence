@@ -1,0 +1,44 @@
+{
+  "key": "T01",
+  "title": "在波士顿地铁逐站日志上查找连续的字段缺口",
+  "domain": "公共交通",
+  "kind": "main",
+  "description": "\n这是 MBTA LAMP 每日地铁实绩 Parquet 的逐站记录，保留与审计相关的全部字段，尚未配对或剔除异常。输出给数据维护方，不能据字段空白声称实际停运。day 是服务日编码 YYYYMMDD，不要从 UTC 时间戳重分日。direction 是 0/1，trip、stop 均为需原样保留的文本，含字母及非载客标记。arr 是本站到站秒数，movement 是本行记录的前站移动秒数，均为 Unix 秒或 NULL。明样为某服务日单线单方向若干完整车次，暗样含多个服务日、线路、方向及早晚班。\n在每个 day, route, direction, trip 组合内按 seq 升序，再按 stop 文本升序看相邻记录。两个排序键相同的记录不出现。只有本行 seq 恰好比前一行大 10、两次 arr 都有且相差 1 至 600 秒（本行更晚）才形成有效区间。先取相邻关系后过滤，不能因空行跳站。保留所有车次前缀。缺失定义为本行 movement 是 NULL，有值就不算缺失，无论数值是否合理。\n每个至少一条有效记录的 day, route, direction, prev_stop, stop 有向区间出一行。按本次 arr 再按本次 trip 文本升序排，n 是有效数，missing 是其中缺失数，longest 是连续缺失的最大长度（无缺失填 0）。day95 是 n 至少 20 且缺失比例至少 95% 时的 1/0。若出现长达 20 条的连续缺失，first_trip 返回最先达到门槛的这一段的第一条车次，hit_trip 和 hit_time 返回同段第 20 条车次及其 arr 整数秒。未达门槛后三列均为 SQL NULL。不得跨组接续，不能默认最长的一段最早出现。\n",
+  "schema": {
+    "stops": "day INTEGER,route TEXT,direction INTEGER,trip TEXT,stop TEXT,seq INTEGER,arr INTEGER,movement INTEGER"
+  },
+  "output": [
+    "day",
+    "route",
+    "direction",
+    "prev_stop",
+    "stop",
+    "n",
+    "missing",
+    "longest",
+    "day95",
+    "first_trip",
+    "hit_trip",
+    "hit_time"
+  ],
+  "key_width": 5,
+  "provenance": "MassDOT/MBTA LAMP。按每日独立校验的 Parquet 原件重建。明样为 8 月 12 日蓝线方向 0 车次号字典序前 50 个的全部停站。暗样覆盖六个服务日的红、蓝双线，逐组与原审计独立逐日计数及报警时刻相符。特意覆盖原项目报告的异常时段，不能估计全网异常率。",
+  "counts": {
+    "public_alert_groups": 0,
+    "public_pair_count": 500,
+    "hidden_alert_groups": 7,
+    "hidden_pair_count": 55181,
+    "public": {
+      "tables": {
+        "stops": 600
+      },
+      "rows": 10
+    },
+    "hidden": {
+      "tables": {
+        "stops": 67755
+      },
+      "rows": 349
+    }
+  }
+}

@@ -8,7 +8,7 @@ NAS-Bench-Suite-Zero 发布表中，CIFAR-10、CIFAR-100 和 ImageNet16-120 各�
 
 ## 对已发表结果有什么影响
 
-**预先划分的主样本与复验各 64 个种子，九种设置在两段的原版平均报告值都更高。** 但“架构编码加代理指标”与“仅用编码”的相对优势变化没有在复验中稳定重现。
+**把验证集和测试集重新分开，BANANAS 搜索的平均报告值下降了。** 在全部 400 个历史种子上，按三项任务和三种预测器输入分成九组，平均降幅为 0.153 至 0.896 个准确率百分点。预先划分的主样本与复验各有 64 个种子，两段中九种设置的平均变化方向也都一致。方法间的相对优势是否改变，证据弱得多。
 
 1. [NeurIPS 2022 论文图 2](https://papers.nips.cc/paper_files/paper/2022/file/b3835dd49b7d5bb062aecccc14d8a675-Paper-Datasets_and_Benchmarks.pdf#page=5)中 NAS-Bench-201 的 39 格，均能以原样本、原标签复现到印刷精度。换成验证分后，有 18 格的两位小数改变。最大绝对改变为 0.0170，三个任务中排第一的仍是 NWOT。[逐格对照](reference/figure2-recheck.csv)
 2. [画图存档](https://github.com/automl/NASLib/tree/a8b3aa2decdf6bcb7e796889b6df4ca9a37089e0/plotting)中三种预测器输入、三项任务、400 个种子共 3,600 条 BANANAS 曲线。每条的前十步都可用同种子随机抽取架构、取测试分累计最大来复现。第 11 至 200 步，有 2,960 条曲线刷新过一次在整库验证分中都找不到的成绩。[核查结果](reference/search-summary.json)
@@ -36,9 +36,27 @@ NAS-Bench-Suite-Zero 发布表中，CIFAR-10、CIFAR-100 和 ImageNet16-120 各�
 
 合并两类输入相对仅用架构编码的优势，改变量在主样本分别为 +0.016、−0.088、−0.033 个百分点。复验为 −0.023、+0.045、+0.024，三项都与主样本反号，区间都包含零，Holm 调整的符号检验 p 值分别为 0.646、0.859、0.859。**未通过预定的方向复验。** 不能说用错集合已经改变了方法间的胜负，也不能说它们表现相同。[复验统计](Replay/reference/results/holdout/relative.csv)
 
-合计 128 个种子，原版历史最佳分的 [230,400 个核验点](Replay/reference/results/both/verify.json)全部吻合。下图为两段合并的描述性结果。另有[主样本图](Replay/reference/results/gate/comparison.png)和[复验图](Replay/reference/results/holdout/comparison.png)。
+两段共 128 个种子，原版历史最佳分的 [230,400 个核验点](Replay/reference/results/both/verify.json)全部吻合。可分别查看[主样本图](Replay/reference/results/gate/comparison.png)、[复验图](Replay/reference/results/holdout/comparison.png)和[两段合并图](Replay/reference/results/both/comparison.png)。
 
-![三个任务和三种输入的九组结果及相对优势变化](Replay/reference/results/both/comparison.png)
+## 扩至全部 400 个历史种子
+
+在两段预划样本之外，补齐了[另 271 个种子](Replay/reference/results/extension/absolute.csv)和[已用于调试的种子 9000](Replay/reference/results/calibration/per_seed.csv)。前者是方案中保留的可选扩展，后者单列。400 个种子的汇总描述原论文存档覆盖的范围，不能用作新的独立复验。
+
+**重放**沿用原标签，核对每一步历史最高分。3,600 条曲线的前 200 步共 [720,000 个值](Replay/reference/results/all/verify.json)均与出图存档逐项相符，精度为 float32。有原始训练日志的 32 个种子还可以在原始双精度核对，[57,600 个值](Replay/reference/results/all/logs32.json)也全部相符。历史最高分无法唯一识别每个没有刷新纪录的候选。
+
+**重搜**从第一批起用验证分拟合和选优，结束时才取赢家的测试分。合并输入的[全样本成绩](Replay/reference/results/all/absolute.csv)如下。表中的降幅按取整前的数值算得。
+
+| 任务 | 原标签重放 | 按验证重搜后 | 降幅，百分点 | 配对 95% 区间 |
+|---|---:|---:|---:|---:|
+| CIFAR-10 | 91.248% | 91.077% | 0.171 | [0.147, 0.196] |
+| CIFAR-100 | 72.901% | 72.418% | 0.484 | [0.431, 0.536] |
+| ImageNet16-120 | 46.847% | 45.951% | 0.896 | [0.835, 0.959] |
+
+**只重选旧名单会漏掉部分影响。** 在 3,600 条配对记录中，固定原标签重放提出的名单、只改用验证分挑赢家，与按验证分完整重搜相比，[744 次选中了不同编码，188 次测试成绩相差至少 1 个百分点](Replay/reference/results/all/rerank.csv)。即使两种修正的平均结果接近，具体选出的模型也可能不同。
+
+**扩展中有一项需要单列。** 在 ImageNet16-120 上，纠正标签后，合并输入相对仅编码的优势缩小得更频繁。扩展 271 个种子中，58 次扩大、97 次缩小、116 次不变，去平局双侧符号检验经三项任务 Holm 调整后 p = 0.0065。[扩展分项](Replay/reference/results/extension/relative.csv)和[全体结果](Replay/reference/results/all/relative.csv)给出全部设置。400 个种子中分别为 87、136、177 次，调整后 p = 0.0038。平均优势从 +0.093 降到 +0.046 个百分点，改变量 −0.047 的配对 95% 区间为 [−0.110, +0.016]。次数与平均幅度回答的问题不同。预定留出没有通过方向复验，不能把扩展样本的频数差异解释成方法排名已逆转。
+
+![全部 400 个种子上三项任务和三种输入的结果及相对优势变化](Replay/reference/results/all/comparison.png)
 
 ![图 2 中全部 39 个秩相关的变化](figures/figure2.png)
 
@@ -51,3 +69,7 @@ Recomputing the proxy correlations in Figure 2 on the validation split changes 1
 These results concern identified artifacts and fixed benchmark tables. Agreement in running maxima cannot determine every non-record proposal. The work does not establish author intent or estimate generalization to an untouched dataset. The original tables stay unchanged. [Run the label detector, generate a separate corrected cache, or replay the search](REPRODUCE.md).
 
 Another 64 seeds were held out from the new intervention analysis. Replacing feedback and selection lowered scores by 0.185, 0.460 and 0.871 points for the combined predictor. The change in its advantage over encoding alone reversed sign in all three tasks relative to the main cohort. No task met the prespecified directional criterion. Together, 128 seeds reproduced all 230,400 historical running-best values at float32 precision.
+
+The optional 271-seed extension plus pilot seed 9000 completes coverage of all 400 historical seeds. The published-label replay matches 720,000 running maxima at float32 precision and all 57,600 overlapping double-precision log entries. With the combined predictor, rerunning the search on validation feedback lowers mean scores by 0.171, 0.484 and 0.896 percentage points. Across all nine settings, reselecting on the original replayed proposals and rerunning the search yield different architectures in 744 of 3,600 cases. In 188 cases, their test scores differ by at least one point.
+
+On ImageNet16-120 the advantage of combined features over encoding alone shrinks more often than it grows in the extension (97 versus 58, with 116 ties, Holm-adjusted sign-test p = 0.0065). Across all 400 seeds its mean change is −0.047 points with a paired 95% interval of [−0.110, +0.016]. The full cohort includes the original replication and the pilot. These descriptive results do not supersede the prespecified replication decision.

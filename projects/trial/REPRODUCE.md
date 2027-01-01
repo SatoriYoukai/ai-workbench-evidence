@@ -2,6 +2,8 @@
 
 Run from a fresh copy of projects/trial. Use Python 3.10 or newer, with assertions enabled. No model service is required. This directory contains original audit code, derived tables and references. Data, paper PDFs and third-party software stay with their respective hosts.
 
+The folders under Replay/reference/results have different roles. The two 64-seed cohorts, gate and holdout, are the planned main and replication comparisons. Both pools these 128 seeds. The expanded coverage adds 271 seeds under extension and one pilot seed, 9000, under calibration. All combines the four disjoint sets for a descriptive analysis of the historical 400 seeds. Reusing these observations cannot supply a second holdout.
+
 ## Label detector
 
 ```text
@@ -50,8 +52,8 @@ After running the label detector with --repair and fetching the paper group, the
 
 ~~~text
 python -B -X utf8 Replay/prepare.py
-python -IBS -X utf8 Replay/verify.py --archive gate holdout both
-python -IBS -X utf8 Replay/logs32.py --archive gate holdout both
+python -IBS -X utf8 Replay/verify.py --archive gate holdout extension calibration both all
+python -IBS -X utf8 Replay/logs32.py --archive gate holdout extension calibration both all
 ~~~
 
 Each ID in Replay/reference/runs is a zero-based position in the historical JSON key order. These records are our reconstructions. The source drawing arrays give historical running maxima. The verifier checks the candidate streams, the logged numerical inputs, the final winners, every stored running maximum through step 200, the decomposition, paired means, medians and raw sign tests. It does not retrain a predictor or regenerate bootstrap intervals. The 32-seed check additionally uses the original run logs, all available for seeds 9000 to 9031. Verification covers only the logged values. A nonrecord proposal is not identified by the historical maximum.
@@ -86,7 +88,7 @@ Fresh outputs are written under Replay/runs and Replay/results. They are separat
 
 ~~~text
 python -B -X utf8 SplitAudit/figure2.py
-python -B -X utf8 Replay/figure.py gate
+python -B -X utf8 Replay/figure.py gate holdout both extension all
 ~~~
 
 The manifest at the project root covers the distributed artifacts except itself. Keep exact line endings for sources, input manifests and registration files. The files are checked by digest before any replay. The original work can be traced through [the upstream manifest](SplitAudit/sources.tsv) and [source-level references](METHODS.md).

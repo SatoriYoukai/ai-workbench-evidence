@@ -2,6 +2,12 @@
 
 This repository records independent work organized by Siyuan Li. AI agents performed the design, implementation and internal checks. No upstream acceptance, institutional endorsement or human peer review is implied. No project-wide open-source licence is granted here. Individual upstream terms, notices and public-domain designations remain in effect. Consult each project directory for its specific sources and dependencies.
 
+## Follow-up studies
+
+The [fixed-board note](projects/bounds/submissions/Incidence/fixed-core/) contains project proofs, binary matrices and a local checker. The [matched review](projects/language/matched-study/) distributes classifications and project-level metadata without translations. The [query replay](projects/handoff/query-replay/) includes selected observations, transformed data, project reference answers and original SQL. See the [study-specific credits](projects/handoff/query-replay/README.md#sources-and-use).
+
+For the query tasks, H01 uses NOAA CO-OPS observations. M01 uses Mariner 9 records, courtesy NASA/JPL-Caltech. For T01 and T02, data provided by the Massachusetts Department of Transportation (MassDOT), via MBTA. Rights to those records remain with their holders. No agency endorsement, affiliation, warranty or guarantee is claimed.
+
 ## Additional checks in v1.2
 
 The [numbering experiment](docs/organization.html) uses project calculations from the spherical code, NAS and transit studies cited below. The [Reed 8 revision](projects/wild/hardened/) and [bridge-name comparison](projects/heritage/recheck/supplement.md) use the same source material as their parent projects. The [tide patch](projects/climate/supplement/) contains project code and synthetic tests.

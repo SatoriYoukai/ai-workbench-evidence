@@ -1,0 +1,67 @@
+{
+  "key": "H01",
+  "title": "给 NOAA 六分钟水位观测标出能核对的全天极值与首次过线",
+  "domain": "海洋观测",
+  "kind": "main",
+  "description": "\n资料馆需为每个站日标明，当天是否有资料足以判定达到一个固定阈值，以及哪些峰谷可以作为完整日值。数据来自 NOAA CO-OPS 当地标准时 water_level 原始观测和站点元数据快照，单位为相对各站 STND 的米。结果用于复查历史样本，不代表洪水发生或预警。每个 requested 键唯一，包含 sid 和当地 day 字符串，minor_m 是本站固定 NOS minor 参考值。obs 是实际响应，stamp 为当地 YYYY-MM-DD HH:MM。每天预期 00:00..23:54 整六分钟 240 个点。实际可能缺行、少量点或整份为空，已有时刻唯一且在网格上。reading 和四个标志、quality 保留为去首尾空格后的原始文本，sigma 不用于判定。\n每个 requested 键恰一行。n_absent 是未返回的时格数。n_blank 只数返回行中 reading 为 '' 或 '-' 者。n_unverified 只数有数值但 quality 不是小写 'v' 者。n_verified 只含有数值且 quality 为 'v' 者。上述四列应合计 240。n_flagged 只数核验值中四个标志 flag_i、flag_f、flag_r、flag_l 至少一个不是文本 '0' 的点数，仍计入核验值。所有水位和阈值分别先四舍五入为整数毫米，再做任何比较。\n仅当 240 个核验点齐备时，peak_mm 和 trough_mm 为全日峰谷，peak_times 为所有取得峰值的时刻，按时间升序拼成 HH:MM|HH:MM 形式，单个时刻不加竖线。网格不完整时此三列均为 SQL NULL。reach 只能取 'yes'、'no' 或 'unknown'。任何核验值达到或超过本站阈值就记 yes，即使缺点也成立。只有全天核验齐全且无一达标才能记 no。first_seen 为首次实际观测到达标核验值的 HH:MM，没有则为 SQL NULL。\n缺口定义为连续没有核验值的时格区间，午夜两端也计入，不跨日拼接。longest_gap 为最长缺口的时格数，gap_start 为最长缺口中最早的一段的起始 HH:MM。若全天齐全，分别填 0 及 SQL NULL。\n",
+  "schema": {
+    "requested": "sid TEXT,day TEXT,minor_m REAL",
+    "obs": "sid TEXT,day TEXT,stamp TEXT,reading TEXT,sigma TEXT,flag_i TEXT,flag_f TEXT,flag_r TEXT,flag_l TEXT,quality TEXT"
+  },
+  "output": [
+    "sid",
+    "day",
+    "n_absent",
+    "n_blank",
+    "n_unverified",
+    "n_verified",
+    "n_flagged",
+    "peak_mm",
+    "trough_mm",
+    "peak_times",
+    "reach",
+    "first_seen",
+    "longest_gap",
+    "gap_start"
+  ],
+  "key_width": 2,
+  "provenance": "NOAA CO-OPS 站点快照和原始响应均按归档摘要复核。在原有候选的单日响应中分层选取，明样三天，暗样保留其余所有核验不满日、所有达标结论改变日，以及 SHA256(sid+day) 排序值以 00 至 0b 开头的站日。网格、空值、未核验计数和完整日极值均核对原组结果。新加的最长缺口和首次达标用原始点重算。题集有意偏重疑难记录，不能估计总体缺失率。",
+  "counts": {
+    "public_mix": {
+      "no": 1,
+      "yes": 1,
+      "unknown": 1,
+      "incomplete": 2,
+      "blank": 1,
+      "unverified": 1,
+      "absent": 0,
+      "flagged": 1,
+      "tied_peaks": 0
+    },
+    "hidden_mix": {
+      "unknown": 177,
+      "no": 96,
+      "yes": 41,
+      "incomplete": 179,
+      "blank": 93,
+      "unverified": 23,
+      "absent": 74,
+      "flagged": 116,
+      "tied_peaks": 19
+    },
+    "public": {
+      "tables": {
+        "requested": 3,
+        "obs": 720
+      },
+      "rows": 3
+    },
+    "hidden": {
+      "tables": {
+        "requested": 314,
+        "obs": 71073
+      },
+      "rows": 314
+    }
+  }
+}

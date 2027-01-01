@@ -1,0 +1,12 @@
+{
+  "cohort": "calibration",
+  "trajectories": 9,
+  "mismatched_trajectories": 0,
+  "mismatched_points": 0,
+  "mismatched_final": 0,
+  "max_abs_pp": 0,
+  "pub_sequences_sha256": "0d3a9321462f76a6513233a16787fbd8ba83b6094e214ef82773cacc9990b4e5",
+  "clean_sequences_sha256": "2fe2254a761391232d780afc752d529cf51dfab70c82b7bb318b51e80dffd690",
+  "points": 1800,
+  "n_seeds": 1
+}

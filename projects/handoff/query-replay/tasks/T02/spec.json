@@ -1,0 +1,82 @@
+{
+  "key": "T02",
+  "title": "发车秒数缺失时，算清每次换乘可能搭上的首班车",
+  "domain": "公共交通",
+  "kind": "main",
+  "description": "\n波士顿 Park Street 站，旅客在绿线到站秒数 t 后 133 秒准备好坐红线南向，目的站为 South Station。根据已有的真实 LAMP 记录，为每次绿线到站给出在档案模型内所有可能的首班车及行程范围，不能事后挑抵达得最快的车。不要给实际乘车建议。\nriders 为绿线全天所有可定位的到站，day 是服务日 YYYYMMDD。red 为同日红线 70075、70077、70079 三个站台的原始记录投影。时间为 Unix 整数秒。day、trip、stop 的键唯一，各服务日相互独立，所有车次前缀一律保留。作为候选的每辆红线车必须在这三个站平台按上述顺序各有到站秒数 arr，seq 逐站加 10 且 arr 严格递增。末站 arr 为该车抵达目的地的秒数。第二站行中的 movement 是从第一站发车的代理。若它在第一和第二站 arr 的闭区间内，发车秒数固定为此值，否则（含 NULL）允许取该闭区间内任意整数。没有 600 秒间距限制，也不看其他站的 movement。\n独立分析每次到站，允许每辆红线车在其范围内独立选发车秒数。选择当天发车时间大于或等于 t+133 的最早一班，若并列可任选其中之一。问在所有允许的情形中，有哪些车可能成为这一班？不要假定列车之间绝不超越。若一种情形下没有后续车，此情形计 1800 秒。其余情形记 min(1800,目的站到站秒数-t)，无论封顶与否均把该车计入候选。不得因时间封顶删掉晚班。\n每条 riders 记录一行，day、line、feeder、t 原样。n_first 是不同可选首班车数量，ids 为其 trip 按 SQLite BINARY 文本升序用 | 拼接的字符串，无候选填空字符串。may_miss 是存在一种允许情形使该日没有可搭车的 1/0。lo_s、hi_s 为所有情形的最小、最大计时秒数。请从上述约束求精确集合，不要仅取启发式点估计。\n",
+  "schema": {
+    "riders": "day INTEGER,line TEXT,feeder TEXT,t INTEGER",
+    "red": "day INTEGER,trip TEXT,stop TEXT,seq INTEGER,arr INTEGER,movement INTEGER"
+  },
+  "output": [
+    "day",
+    "line",
+    "feeder",
+    "t",
+    "n_first",
+    "ids",
+    "may_miss",
+    "lo_s",
+    "hi_s"
+  ],
+  "key_width": 4,
+  "provenance": "MassDOT/MBTA LAMP。原始红线三站投影和全天绿线可定位到站事件。按约束逐车测试能否最先发车，06:00 至 22:00 前的原研究记录另与 Transit 组独立区间索引逐项对照，扩展的早、末班仅由本题重算。模型只论留档车次，不是实际班次保证。",
+  "counts": {
+    "2026-07-01": {
+      "all": 476,
+      "multiple": 0,
+      "possibly_no_train": 3,
+      "uncertain_time": 0,
+      "capped_possible": 3
+    },
+    "2026-07-02": {
+      "all": 479,
+      "multiple": 0,
+      "possibly_no_train": 6,
+      "uncertain_time": 0,
+      "capped_possible": 10
+    },
+    "2026-07-30": {
+      "all": 488,
+      "multiple": 0,
+      "possibly_no_train": 70,
+      "uncertain_time": 0,
+      "capped_possible": 418
+    },
+    "2026-09-18": {
+      "all": 508,
+      "multiple": 170,
+      "possibly_no_train": 3,
+      "uncertain_time": 172,
+      "capped_possible": 4
+    },
+    "2026-10-16": {
+      "all": 487,
+      "multiple": 146,
+      "possibly_no_train": 5,
+      "uncertain_time": 146,
+      "capped_possible": 20
+    },
+    "2026-12-30": {
+      "all": 484,
+      "multiple": 152,
+      "possibly_no_train": 6,
+      "uncertain_time": 152,
+      "capped_possible": 6
+    },
+    "public": {
+      "tables": {
+        "riders": 476,
+        "red": 661
+      },
+      "rows": 476
+    },
+    "hidden": {
+      "tables": {
+        "riders": 2446,
+        "red": 2841
+      },
+      "rows": 2446
+    }
+  }
+}

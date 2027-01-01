@@ -1,0 +1,12 @@
+{
+  "scope": "all",
+  "source_logs": 288,
+  "source_test_missing": 288,
+  "plotted_matches": 57600,
+  "published_exact": 144000,
+  "valid_exact": 6050,
+  "outside_valid_runs": 288,
+  "replay_n": 57600,
+  "replay_matches": 57600,
+  "replay_run_mismatches": 0
+}

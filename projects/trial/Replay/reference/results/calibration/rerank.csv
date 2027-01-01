@@ -1,0 +1,10 @@
+stage,dataset,mode,n,clean_ties,old_ties,winner_changes,positive,negative,equal,mean_pp,mean_absolute_pp,min_pp,max_pp,abs_ge_half,abs_ge_one
+calibration,cifar10,only_adj,1,0,0,0,0,0,1,0.0,0.0,0.0,0.0,0,0
+calibration,cifar10,only_zc,1,0,0,0,0,0,1,0.0,0.0,0.0,0.0,0,0
+calibration,cifar10,zc_and_adj,1,0,0,0,0,0,1,0.0,0.0,0.0,0.0,0,0
+calibration,cifar100,only_adj,1,0,0,0,0,0,1,0.0,0.0,0.0,0.0,0,0
+calibration,cifar100,only_zc,1,0,0,0,0,0,1,0.0,0.0,0.0,0.0,0,0
+calibration,cifar100,zc_and_adj,1,0,0,0,0,0,1,0.0,0.0,0.0,0.0,0,0
+calibration,ImageNet16-120,only_adj,1,0,0,0,0,0,1,0.0,0.0,0.0,0.0,0,0
+calibration,ImageNet16-120,only_zc,1,0,0,0,0,0,1,0.0,0.0,0.0,0.0,0,0
+calibration,ImageNet16-120,zc_and_adj,1,0,0,0,0,0,1,0.0,0.0,0.0,0.0,0,0

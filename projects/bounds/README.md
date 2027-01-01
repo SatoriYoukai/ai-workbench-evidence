@@ -1,11 +1,12 @@
 # A spherical code, rectangle-free boards and deep holes
 
-Three research notes with proofs, executable checks and examples. The first two started from the same 52-point configuration. Looking at its most negative inner products reveals a finite incidence geometry. [A short account in Chinese](submissions/Incidence/bridge.md) follows that connection.
+Three lines of research with proofs, executable checks and examples. The first two started from the same 52-point configuration. Looking at its most negative inner products reveals a finite incidence geometry. [A short account in Chinese](submissions/Incidence/bridge.md) follows that connection.
 
 | Question | Result | Read first |
 | --- | --- | --- |
 | How far can 52 points in dimension 24 move without improving the maximum inner product? | The exact code is the unique minimizer, up to isometries and labeling, within a maximum pointwise distance of **1/900** from the normalized reference data. | [Main paper](submissions/Rigidity/rigidity.pdf) · [Stronger estimate](submissions/Stronger/stronger.pdf) · [Radius 1/900](submissions/Capped/capped.pdf) |
 | How many marks fit on a 26 by 40 board without forming a rectangle? | **180**. This implies at most **264** on a 40 by 40 board. | [Proof](submissions/Incidence/incidence.pdf) · [Extensions](submissions/Incidence/extensions.pdf) |
+| If the specified 25 by 40 board with 175 marks must stay in place, how many marks fit after appending up to 31 rows? | The exact values include **305** at 55 rows and **307** at 56 rows. These bounds require the fixed block. | [Four-page proof](submissions/Incidence/fixed-core/fixed-core.pdf) · [Seven explicit boards](submissions/Incidence/fixed-core/) |
 | How much solid material is needed to enclose deep cavities? | An exact minimum and a criterion for uniqueness in every dimension at least two, for arbitrary positive integral wall thickness and prescribed inner cube size. | [Proof](submissions/DeepHoles/deep_holes.pdf) · [Construction](submissions/DeepHoles/code/README.md) |
 
 Open [the contact matrix and deep-hole explorer](submissions/Explore.html) or [the rectangle-free board explorer](submissions/Incidence/explore.html) locally in a browser. Both work offline and have Chinese labels. The papers are in English. Each PDF has a LaTeX source next to it.
