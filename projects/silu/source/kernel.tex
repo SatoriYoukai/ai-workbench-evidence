@@ -1,0 +1,49 @@
+\subsection{Preserving the training kernel}\label{sec:kernel}
+Liu and Zenke \cite[Eq.~(14)]{liu} fit a sparse model to output and kernel statistics. Gu et al.\ \cite[Theorem 2]{gu} analyze asymptotic spectral equivalents, and Yang and Wang \cite[Theorems 3.1 and 3.5]{yang} study random pruning in the infinite-width limit and at finite width. Here both networks are deterministic and the required equalities are exact on a finite training set.
+
+The nonstationary compression preserves a statistic that, away from training kinks, determines the first-order motion of every training output under a gradient step on a differentiable loss of these outputs. For ReLU gates with arbitrary real slopes at zero, let
+\[
+ (\mathcal K_l)_{ij}=
+ \inn{\nabla_{V_l} f_v^0(x_i)}{\nabla_{V_l} f_v^0(x_j)},\qquad
+ \mathcal K=\sum_{l=1}^D\mathcal K_l .
+\]
+The gradients are those of the unsigned outputs in the ambient parameters. At a kink they denote formal derivatives using the specified gates. The resulting formal kernel need not predict the actual directional change of the outputs there. When all training preactivations are nonzero these are the usual layerwise and total neural tangent kernels on the sample.
+
+\begin{corollary}[A single smaller network for every output weighting]\label{cor:kernel}
+At width $4n^2+2n+1$ in every hidden layer one can simultaneously preserve the training outputs, all layer norms, all $\mathcal K_l$, and the input derivative of the output on each training example. The same compressed network preserves the norm of the projected formal score gradient for \emph{every} choice of sample weights. If all original training preactivations are nonzero, they can all be kept nonzero in the compressed network.
+\end{corollary}
+\begin{proof}
+Use Lemma~\ref{lem:pass} once, with $q_i=1/n$ and the prescribed gates. For this application take $M\ge1$ large enough to bound their absolute values, possible since the given pass is finite. The width bound is independent of $M$. In this paragraph the arrays have the unscaled meaning of~\eqref{eq:back}. Set $Y=\diag(y_1,\ldots,y_n)$. Each column of the backward pass refers to just one sample, so
+\[
+ \mathcal K_l=n^2Y\big[(E_l^\top E_l)\odot(H_{l-1}^\top H_{l-1})\big]Y,
+ \qquad \nabla_{x_i} f_v^0(x_i)=n y_i (U_0)_{:,i}.
+\]
+All the indicated Gram matrices are preserved, and $A_0=I$ in the construction preserves $U_0$ itself. Multiplying the backward column for sample $i$ by $nq_i$ now implements any new $q$. All gradient inner products are preserved, as are the radial products by homogeneity at each gate. Thus the projected norms agree. If every preactivation is nonzero, each layer has some nonzero retained generator because its $Z_l$ Gram matrix is nonzero. To reach the prescribed width, split a strictly positive coefficient into as many positive pieces as necessary and use copies of its generator in place of zero padding. All prescribed preactivations remain nonzero.
+\end{proof}
+
+\begin{proposition}[The quadratic order is necessary]\label{prop:kernel}
+For every $n\ge4$ and $D\ge2$, there is a unit-norm network with strictly positive classification margin on $n$ orthogonal unit inputs of both labels, and no training kinks, such that preserving the readout kernel requires final hidden width at least $\lfloor n^2/4\rfloor$. For $D=2$, preserving just the \emph{total} kernel already requires this width, even allowing formal slopes in the replacing network.
+\end{proposition}
+\begin{proof}
+Use the triangle-free incidence construction of \cite[Proposition 13]{jacot}. Take the inputs to be the coordinate vectors in $\R^n$. Before the final hidden layer, use preactivation matrices with diagonal $1$ and off-diagonal $-1$, giving identity activations. Index the last hidden rows by edges of a complete bipartite graph with part sizes $\lfloor n/2\rfloor,\lceil n/2\rceil$. Use preactivation $1$ at an edge's two endpoints and $-1$ elsewhere. The last activation matrix is its edge-vertex incidence matrix. Give edges incident to one chosen vertex in the first part readout weight $-1/2$, and all other edges weight $1$. Only that vertex has negative output, so taking the signs as labels gives positive margin. A common positive weight scaling enforces unit parameter norm.
+
+The readout kernel is the Gram matrix of nonnegative last hidden columns. Its off-diagonal entries vanish within each part and are positive across the parts. In any nonnegative Gram factor, each row thus touches at most one vertex in each part, so a separate row is required for every edge. For $D=2$ the first-layer kernel is diagonal since distinct inputs are orthogonal. The total kernel therefore already specifies the same off-diagonal constraints.
+\end{proof}
+
+\begin{theorem}[Sharp leading order for the shallow total kernel]\label{thm:kernel}
+For $D=2$ let $w_n$ be the smallest universal hidden width sufficient to preserve the total training kernel, training outputs and two layer norms of every finite-width network with $n$ training examples. Formal gates are allowed at kinks. Then
+\[
+ p_n-n\le w_n\le n(n+1)/2+n+2,\qquad
+ w_n=(1/2+o(1))n^2 ,
+\]
+where $p_n$ is the maximal completely positive rank in dimension $n$. The lower bound holds even for source networks with all preactivations strictly positive and strictly positive classification margin for any prescribed labels on the coordinate inputs.
+\end{theorem}
+\begin{proof}
+For one hidden unit write $w$ for its input weight, $a$ for its scalar readout weight, $h=[X^\top w]_+$ and $P$ for the diagonal matrix of its prescribed slopes, with $X=H_0$. Its contribution to the requested statistics is
+\[
+ (hh^\top+a^2 P X^\top X P,\quad ah,\quad \norm{w}^2,\quad a^2).
+\]
+Scaling $w,a$ simultaneously by a positive square root scales this whole tuple by its square. Conic elimination in the indicated dimension gives the upper bound and retains the nonzero preactivation signs of retained neurons.
+
+The completely positive rank of $C$ is the smallest number of rows of a nonnegative matrix $H$ with $C=H^\top H$. For fixed row bound $k$ the set of such matrices is closed: zero-pad the factors, bound their squared norms by the traces, and extract a convergent subsequence. Start with a Gram matrix of maximum completely positive rank $p_n$. Append a small multiple of the identity to its factor and perturb all entries slightly to obtain a strictly positive matrix $H$ of full column rank. By closedness its Gram matrix still has rank $p_n$ in this sense. With $X=I$, take $H$ as the first-layer weights and solve $H^\top a=\delta y$ for $a$ proportional to $\delta>0$. The total kernel is $H^\top H+\norm{a}^2 I$. For small enough $\delta$ it too has completely positive rank $p_n$. Common positive normalization preserves this rank. Any width-$m$ replacement has total kernel equal to a nonnegative Gram matrix with at most $m$ rows plus a nonnegative diagonal matrix, and hence has completely positive rank at most $m+n$. This proves the lower bound. The asymptotic assertion follows from $p_n=(1/2+o(1))n^2$ \cite{cprank}.
+\end{proof}

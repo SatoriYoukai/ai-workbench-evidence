@@ -1,0 +1,5 @@
+UTC 2027-01-01T05:19:58+00:00
+Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+lean -j1 -o PeakUpper.olean PeakUpper.lean
+Source SHA256 182e4330870d6c51143cd3989edfad3593009b27d1ce8fd6aabd1000418093d2
+Exit 0  elapsed 11.90 s

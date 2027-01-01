@@ -1,0 +1,24 @@
+UTC 2027-01-01T05:20:29+00:00
+Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+lean -j1 -o Growth.olean Growth.lean
+Source SHA256 322003d0edb68516094f0bd15b5a0212c2c88b1742d8eeeed6ee065073ce0c4c
+Kernel7.six_count_peak {T : Finset Kernel7.C} (s : ℕ) (hT : T.card = 6) :
+  (Kernel7.event (s + 1) T).card ≤ Kernel7.upper6 s
+Kernel7.graph_growth (s : ℕ) {A B T : Finset Kernel7.C} (ha : A.card = 1) (hb : B.card = 1) (ht : T.card = 5)
+  (hat : Disjoint A T) (hbt : Disjoint B T) :
+  19 * 2000000 ^ s / 20 <
+    Kernel7.conditional (Kernel7.good (Kernel7.graph (s + 1)) A ∩ Kernel7.good (Kernel7.graph (s + 1)) B)
+        (Kernel7.good (Kernel7.graph (s + 1)) T) /
+      (Kernel7.conditional (Kernel7.good (Kernel7.graph (s + 1)) A) (Kernel7.good (Kernel7.graph (s + 1)) T) *
+        Kernel7.conditional (Kernel7.good (Kernel7.graph (s + 1)) B) (Kernel7.good (Kernel7.graph (s + 1)) T))
+def Kernel7.ratio : ℕ → ℝ :=
+fun t =>
+  Kernel7.conditional (Kernel7.good (Kernel7.graph t) Kernel7.I ∩ Kernel7.good (Kernel7.graph t) Kernel7.J)
+      (Kernel7.good (Kernel7.graph t) Kernel7.K) /
+    (Kernel7.conditional (Kernel7.good (Kernel7.graph t) Kernel7.I) (Kernel7.good (Kernel7.graph t) Kernel7.K) *
+      Kernel7.conditional (Kernel7.good (Kernel7.graph t) Kernel7.J) (Kernel7.good (Kernel7.graph t) Kernel7.K))
+Kernel7.ratio_lower (t : ℕ) (ht : 0 < t) : max (1141 / 1000) (19 * 2000000 ^ (t - 1) / 20) < Kernel7.ratio t
+'Kernel7.six_count_peak' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kernel7.graph_growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kernel7.ratio_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+Exit 0  elapsed 10.49 s

@@ -1,0 +1,944 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=27mm,headheight=14pt,headsep=7mm,footskip=12mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,xcolor,booktabs,enumitem,fancyhdr}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\hypersetup{pdftitle={Finite lattice games for randomized stationarity search},pdfauthor={AI-generated working draft}}
+\definecolor{ink}{HTML}{1B3044}
+\definecolor{marine}{HTML}{006D70}
+\definecolor{papergray}{HTML}{546475}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{papergray}Randomized stationarity search}
+\fancyhead[R]{\footnotesize\sffamily\color{papergray}Finite lattice games}
+\fancyfoot[L]{\footnotesize\sffamily\color{papergray}AI-generated working draft \enspace / \enspace 1 January 2027}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.25pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Lip}{\operatorname{Lip}}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\co}{\overline c}
+\newcommand{\cu}{\underline c}
+\newcommand{\Aa}{\mathcal A}
+\newcommand{\Gg}{\mathcal G}
+\newcommand{\Xx}{\mathcal X}
+\newcommand{\Yy}{\mathcal Y}
+\setlist{leftmargin=*,itemsep=2pt,topsep=4pt}
+\setlength{\emergencystretch}{1em}
+\widowpenalty=9000
+\clubpenalty=9000
+\raggedbottom
+\linespread{1.045}
+
+\begin{document}
+\thispagestyle{plain}
+\noindent{\small\sffamily\color{marine}AI-GENERATED RESEARCH NOTE\hfill 1 January 2027}
+\par\vspace{3pt}\hrule\vspace{14pt}
+\noindent{\LARGE\bfseries\color{ink}Finite lattice games for randomized\\[2pt]
+stationarity search\par}
+\vspace{6pt}
+\noindent{\small\sffamily\color{papergray}Internal draft \enspace / \enspace Human review pending}
+\vspace{8pt}
+
+\begin{abstract}
+\noindent
+Consider randomized algorithms that query exact values and gradients anywhere in
+$\R^d$ to find an $\varepsilon$-stationary point. We give two criteria for an
+$\Omega(\varepsilon^{-2})$ lower bound at fixed dimension. The first uses finite
+games on integer boxes of radius linear in the allowed drop. A query reads one
+integer. The second asks for a single random height field on $\Z^d$ with a
+downhill neighbor everywhere, for which the expected drop found by any finite
+adaptive search is at most a constant times its expected cost. We also show that
+a lower bound along any sequence $\varepsilon\downarrow0$ suffices for the
+uniform lower bound. These reductions allow unqueried outputs and require
+measurability only of the cost and success indicator on each input.
+In dimension six the criteria leave the constant-factor question open.
+\end{abstract}
+
+\section{The question}
+
+Let $R_d(\varepsilon)$ be the randomized query complexity for differentiable
+functions $f\colon\R^d\to\R$ satisfying
+\[
+ \Lip(\nabla f)\le1,\qquad \inf f>-\infty,\qquad f(0)-\inf f\le1 .
+\]
+A query at $x$ returns $(f(x),\nabla f(x))$ exactly. The strategy may depend
+arbitrarily on the finite transcript and on an independent seed. Success means
+terminating with a point $x$, possibly unqueried, with
+$\|\nabla f(x)\|_2\le\varepsilon$. On every input the probability must be at
+least $2/3$. We take the infimum of the worst-input expected number of queries,
+with nontermination charged infinity. For each fixed input only the query
+count and success indicator need be measurable in the seed. Arithmetic and
+computation are free.
+
+\paragraph{A finite test in dimension six.}
+Fix an integer $H\ge1$ and set $N=\lceil H/6\rceil+1$.
+An input consists of integers $h(z)$ on $[-N,N]^6\cap\Z^6$.
+We require $h(0)=0$, $h\ge-H$ and
+$|\Delta_i\Delta_j h|\le2$ wherever defined, including $i=j$.
+Here $\Delta_i h(z)=h(z+e_i)-h(z)$.
+A query reads one height. Find an interior vertex at which no coordinate
+neighbor is lower by at least $9$. Denote by $V_H$ the least worst-input
+expected cost of a finite mixture of deterministic trees, each correct on
+every input.
+
+\begin{theorem}\label{thm:six}
+The following three statements are equivalent.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $R_6(\varepsilon)=\Omega(\varepsilon^{-2})$ as $\varepsilon\downarrow0$.
+\item $\limsup_{H\to\infty}V_H/H>0$.
+\item There is a probability law on integer fields $h$ on $\Z^6$ with
+$h(0)=0$, $|\Delta_i\Delta_j h|\le2$ and a common bound on $|h(e_i)|$.
+Almost surely every vertex has a neighbor lower by at least $9$.
+For some finite $L$ and every deterministic finite-depth adaptive tree $Q$
+that reads heights at arbitrary sites,
+\begin{equation}\label{eq:law}
+ \E \max\bigl(\{0\}\cup\{-h(z):z\text{ queried by }Q\}\bigr)
+ \le L\,\E C_Q ,
+\end{equation}
+where $C_Q$ is its number of queries.
+\end{enumerate}
+One may replace the limsup in \textup{(ii)} by a liminf, or take $N=H$
+for all sufficiently large $H$.
+\end{theorem}
+
+The field in (iii) is unbounded below on every sample with the stated
+neighbor property. This distinction from the original function class is
+useful. It removes the endpoint and the need to choose a new prior at each
+accuracy. The same prior must withstand all finite search trees, including
+those designed with full knowledge of the law.
+
+\paragraph{Dependence on accuracy.}
+Write $\mathcal R(D)=R_d(D^{-1/2})$. Equivalently, the initial gap is at most
+$D$ and the target gradient norm is $1$. The change of variables
+$g(X)=D f(X/\sqrt D)$ preserves the gradient Lipschitz bound and converts
+either oracle to the other at unit cost. We suppress the fixed dimension in
+$\mathcal R$. Put
+\[
+ \cu=\liminf_{D\to\infty}\frac{\mathcal R(D)}D,\qquad
+ \co=\limsup_{D\to\infty}\frac{\mathcal R(D)}D .
+\]
+A unit gradient step decreases the function by at least half the squared
+gradient norm. Thus $\mathcal R(D)\le 2D+1$.
+
+\begin{theorem}\label{thm:slope}
+For every fixed positive integer $d$,
+\begin{equation}\label{eq:slope}
+                  \co\le d\,3^d\,\cu .
+\end{equation}
+In particular, either the uniform constant-factor lower bound holds or
+$R_d(\varepsilon)=o(\varepsilon^{-2})$ as $\varepsilon\downarrow0$.
+In the latter case finite mixtures of always-correct trees suffice for
+the speedup.
+\end{theorem}
+
+This does not assert convergence of $\mathcal R(D)/D$.
+A related limit for finite mixtures will supply a convenient common scale.
+We prove the results by converting a bounded-gap strategy to a local
+procedure that earns a prescribed drop, charging the procedure for the
+distance it moves. The distance charge keeps all subsequent requests
+inside the box. We first use a finite mixture of tests on an infinite grid,
+then transfer it to a finite box by compactness. The order matters because
+a continuous strategy can query arbitrarily far away.
+
+\paragraph{Related work.}
+Ou, Paudice and Wang ask whether the logarithmic loss in dimension six can be
+removed \cite[\S4, p.~65]{opw}. Zhou, Liu and Suzuki prove the constant-factor
+lower bound for $d\ge7$ in their fixed-budget model with $\beta=1$
+\cite[\S3, Theorem~7]{zls}. A separate AI-generated note
+\cite{six} gives a lower bound of order
+$\varepsilon^{-2}/(\log\log(1/\varepsilon))^{5/6}$ in dimension six. We use
+none of the lower-bound constructions in those works.
+
+Vavasis \cite{vavasis} studies local minimization by a grid search.
+Hollender and Zampetakis \cite[\S3.1, Lemma~1]{hz} reduce their
+bounded-function stationary-point problem to a finite local-search problem.
+Their reachability condition charges for distance from the start.
+Distance penalties also occur in \cite[Eq.~(4)]{zss}.
+In the other direction, Bubeck and Mikulincer
+\cite[\S6.1, Lemmas~12--13]{bm} and Zhou et al.\
+\cite[Lemmas~19 and 21]{zhts} smooth discrete path constructions on bounded domains.
+Here the input to the lattice game is an arbitrary integer array subject
+to local second-difference bounds and a lower bound. The issue is to compare
+both randomized query costs on the whole space, even when intermediate
+decisions need not be measurable.
+
+\section{Raising the lower bound of a function}\label{sec:floor}
+
+We use a consequence of smooth extension theory. In this section $g$ has
+$1$-Lipschitz gradient on $\R^d$ and need not be bounded below.
+For $t>0$ define
+\[
+ S_t(g)=\{y:g(y)-\tfrac12\|\nabla g(y)\|_2^2\ge-t\}.
+\]
+At a point outside this set, a single gradient step certifies a value
+below $-t$.
+
+\begin{lemma}\label{lem:raise}
+If $S_t(g)$ is nonempty, there is a function $W$ with $1$-Lipschitz gradient
+such that $W\ge\max(g,-t)$ and $W=g$, $\nabla W=\nabla g$ on $S_t(g)$.
+\end{lemma}
+
+One can apply Azagra, Le Gruyer and Mudarra
+\cite[Proposition~3.2(ii) and Theorem~3.4]{alm} to the jets on $S_t(g)$.
+With $q(x)=\|x\|_2^2/2$, the maximal extension in their formula is
+\[
+ \conv\!\left(q(x)+\inf_{y\in S_t(g)}
+ \bigl[g(y)+\langle\nabla g(y),x-y\rangle+q(x-y)\bigr]\right)-q(x).
+\]
+The expression inside the infimum is at least $-t$ by completing the
+square, so the convex envelope dominates $q-t$. Maximality gives the
+other bound. For finite interpolation data see also
+\cite[Supplement, Theorem~7]{ds}. We include a direct proof with a different
+envelope, of the form of the upper compensated convex transform in
+\cite[Definition~1.1]{zhang}. The proof checks finiteness at the limiting
+quadratic coefficient.
+
+\begin{proof}
+Let $P=q-g$, $B=q+t$ and $b=\min(P,B)$. Both $P$ and $2q-P$ are convex
+by the two smoothness inequalities. The same holds for $B$ and $2q-B$.
+If $\ell_y$ is the tangent plane to $P$ at $y$, then
+\[
+ B(z)-\ell_y(z)=\tfrac12\|z-y+\nabla g(y)\|_2^2+
+ t+g(y)-\tfrac12\|\nabla g(y)\|_2^2 .
+\]
+Thus $\ell_y\le b$ for $y\in S_t(g)$. The lower convex envelope $E=\conv b$
+is finite everywhere, is bounded above by $b$, and equals $P$ on $S_t(g)$.
+Use the formula for $E(x)$ as the infimum of
+$\sum_i a_i b(z_i)$ over finite convex combinations with barycenter $x$.
+
+Taking the active branch at $z$ gives
+$b(z+u)+b(z-u)-2b(z)\le 2\|u\|_2^2$.
+Translate a nearly minimizing convex combination by $\pm u$ and let its
+error tend to zero. This proves the same inequality for $E$.
+Consequently $2q-E$ is midpoint convex and continuous, hence convex.
+A subgradient of $E$ at $x$ and one of $2q-E$ at $x$ must add up to $2x$.
+The supporting inequalities give
+\[
+ 0\le E(z)-E(x)-\langle p_x,z-x\rangle\le\|z-x\|_2^2 ,
+\]
+where $p_x$ is the first subgradient. Thus $E$ is differentiable with
+$\nabla E(x)=p_x$. Compare the tangent lower bound at $y$ with this upper
+bound at $x$, choosing $z=x-(p_x-p_y)/2$. We obtain
+\[
+ E(x)-E(y)-\langle p_y,x-y\rangle\ge\tfrac14\|p_x-p_y\|_2^2 .
+\]
+Interchanging $x,y$ and adding shows that $x\mapsto x-p_x$ is nonexpansive.
+Take $W=q-E$. Then $W\ge\max(g,-t)$ and $W=g$ on $S_t(g)$.
+The gradients agree there since $W-g$ is minimized there.
+\end{proof}
+
+Let $\Aa(D)$ denote the infimum of worst-input expected costs when the
+randomization is a finite mixture of deterministic strategies, each correct
+and terminating on every input with gap at most $D$. In any such mixture of finite worst-input cost, every positive-weight
+strategy has a uniform cost bound.
+
+\begin{lemma}\label{lem:limit}
+The limit below exists and satisfies
+\[
+ a=\lim_{D\to\infty}\frac{\Aa(D)}D
+   =\inf_{t>0}\frac{\Aa(t)+2}{t},\qquad \co\le\tfrac23a .
+\]
+\end{lemma}
+\begin{proof}
+From a current point $x$, work with $g(y)=f(x+y)-f(x)$.
+Test the origin first. Test every subsequent query and the output of a
+chosen gap-$t$ strategy, using the actual oracle, for
+\begin{equation}\label{eq:trigger}
+                 g(y)-\tfrac12\|\nabla g(y)\|_2^2\le-t .
+\end{equation}
+On the first trigger move to $x+y-\nabla g(y)$ and end this stage.
+This drops $f$ by at least $t$. If the origin fails to trigger, the function
+$W$ from Lemma~\ref{lem:raise} has initial gap at most $t$ and supplies
+exactly the responses observed before the first trigger. If the stage ends
+without a trigger, its verified output is therefore a valid answer.
+Generating the triggering query itself, when there is one, uses only prior
+responses. The cost is at most the cost on $W$ plus two, for the origin
+and the output check. No computation of the envelope is needed.
+
+With independent finite choices the argument yields
+$\Aa(s+t)\le\Aa(s)+\Aa(t)+2$ for $s,t>0$.
+Using a fixed stage size $t$ gives
+$\Aa(D)\le(\lfloor D/t\rfloor+1)(\Aa(t)+2)$.
+These bounds imply the stated limit, since the infimum directly bounds
+the lower limit from below. Running the mixture with probability $2/3$
+and otherwise outputting the origin gives $\mathcal R(D)\le(2/3)\Aa(D)$.
+\end{proof}
+
+For the original strategy model one cannot simply repeat this argument.
+The first trigger and the next starting point may fail to be measurable.
+Section~\ref{sec:finite} will eliminate these intermediate random variables
+from the comparison.
+
+\section{A family of finite games}\label{sec:games}
+
+Fix positive integers $d,p,m$ with $p\ge2$, and choose $q\in\{2,\infty\}$.
+Use $1/\infty=0$. For an interior vertex $z$ define
+\[
+ D_i h(z)=\max\{0,h(z)-h(z+e_i),h(z)-h(z-e_i)\},
+ \qquad D h(z)=(D_i h(z))_{i=1}^d .
+\]
+A terminal vertex is an interior vertex with $\|D h(z)\|_q<m$.
+At any nonterminal interior vertex some neighbor gives a drop at least
+$\delta=m/d^{1/q}$. Write $B_N=[-N,N]^d\cap\Z^d$. An admissible input
+on $B_N$ satisfies
+\begin{equation}\label{eq:grid}
+ h\colon B_N\to\Z,\qquad h(0)=0,\qquad h\ge-H,\qquad
+ |\Delta_i\Delta_j h(z)|\le p
+\end{equation}
+for all defined differences, including repeated directions.
+Here $H,N$ are positive integers and $N>H/\delta$.
+Each query reads one integer. The output must be a terminal vertex.
+Let $V_{H,N}$ denote the optimal cost in the finite-mixture model of
+Theorem~\ref{thm:six}.
+
+There are finitely many inputs. Indeed, $h(\pm e_i)\ge-H$ and
+$h(e_i)+h(-e_i)\le p$, so the root edge differences have absolute value
+at most $H+p$. Transporting each difference along coordinate paths costs
+at most $p$ per step. This bounds every height in the box. Descent from
+the origin finds a terminal vertex in at most $\lfloor H/\delta\rfloor$
+moves. A tree need never query a vertex twice. After removing impossible
+branches only finitely many trees remain, so $V_{H,N}$ is the value
+of a finite rational linear program. This says nothing about the practical
+size of that program.
+
+Define constants
+\begin{equation}\label{eq:params}
+ S=d^{1/2-1/q}m+\sqrt d\,(p+1)/2,\qquad
+ \gamma=m-d^{1/q}p(d+1)/2 .
+\end{equation}
+We take $m$ large enough that $\gamma>0$.
+
+\begin{theorem}\label{thm:compare}
+Fix $0<\alpha<\min(\delta,\gamma)$.
+For any integer radii $N=N(H)$ with $N-H/\alpha\to+\infty$,
+\begin{equation}\label{eq:compare}
+ \frac{3(p-1)}{2S^2}\co
+ \le \frac{p-1}{S^2}a
+ \le \liminf_H \frac{V_{H,N}}H
+ \le \limsup_H \frac{V_{H,N}}H
+ \le \frac{3^{d+1}dp}{2(\gamma-\alpha)^2}\cu .
+\end{equation}
+\end{theorem}
+
+For $d=6,p=2,m=9,q=\infty$ we have $\delta=9,\gamma=2$.
+Thus $N=H$ is allowed. In Section~\ref{sec:small} we strengthen the
+gradient estimate to treat the smaller radii in Theorem~\ref{thm:six}.
+
+\begin{proof}[Derivation of Theorem~\ref{thm:slope} from Theorem~\ref{thm:compare}]
+Choose $q=2$ and $\alpha=1$ for all sufficiently large $m$.
+Use, for example, $N=2H$ in \eqref{eq:compare}.
+Combining its endpoints yields
+\[
+ \co\le 3^d d\,\frac p{p-1}
+            \frac{S^2}{(\gamma-1)^2}\,\cu .
+\]
+For fixed $p,d$, the last fraction tends to $1$ as $m\to\infty$.
+Now let $p\to\infty$. If $\cu=0$, the same comparison gives $a=0$,
+so Lemma~\ref{lem:limit} gives the finite-mixture assertion.
+\end{proof}
+
+\subsection{The easy direction}
+
+For a smooth input $g$ with gap at most $D=(p-1)H/S^2$, query the origin
+and read grid heights as
+\[
+ h(z)=\left\lfloor
+ \frac{S^2}{p-1}\bigl(g((p-1)z/S)-g(0)\bigr)+\frac12
+ \right\rfloor .
+\]
+The function before rounding has gradient Lipschitz constant at most $p-1$.
+An edge integral and its unit translate differ by at most $p-1$.
+The rounding errors in a second difference contribute strictly less
+than $2$ in absolute value, so the integer second difference has absolute
+value at most $p$. The root and lower bounds hold as well.
+At a terminal vertex $z$ the smoothness upper estimate toward the lower
+of the two predicted first-order values gives, for $x=(p-1)z/S$,
+\[
+ S|\partial_i g(x)|\le D_i h(z)+(p-1)/2+1 .
+\]
+Since $\|D h(z)\|_2\le d^{1/2-1/q}\|D h(z)\|_q$, we have
+$\|\nabla g(x)\|_2\le1$. This proves
+$\Aa((p-1)H/S^2)\le1+V_{H,N}$ and the first two inequalities
+of \eqref{eq:compare}.
+
+\subsection{A local smooth oracle}
+
+On the full grid let $h(0)=0$ and assume only the second-difference bounds.
+Extend $h$ by multilinear interpolation $M_h$ on the unit cubes and set
+\[
+ F(x)=\int_{[-1/2,1/2]^d} M_h(x+u)\,du .
+\]
+The following estimates are local, so hold on a box whenever the required
+stencils are inside it:
+\begin{equation}\label{eq:smooth}
+ |F(0)|\le dp/8,\qquad \Lip(\nabla F)\le dp,\qquad
+ \| \nabla F(x)\|_2\ge\gamma
+ \ \text{if a nearest vertex to }x\text{ is nonterminal}.
+\end{equation}
+For the first estimate each coordinate averages at the origin with weights
+$(1/8,3/4,1/8)$. One averaging changes a grid value by at most $p/8$.
+Telescope over the coordinates. For $e=\pm e_i$ let
+$\Delta_e h(z)=h(z+e)-h(z)$. The endpoint rule gives the continuous derivative
+\[
+ \partial_e F(x)=
+ \int_{[-1/2,1/2]^{d-1}}
+ M_{\Delta_e h}(x-e/2+u_{-i})\,du_{-i},\qquad (u_{-i})_i=0.
+\]
+The integrand as a function of its argument is $p$-Lipschitz in the
+$\ell_1$ norm. Indeed, its slope along a coordinate line is piecewise a
+convex combination of edge differences, each of absolute value at most $p$.
+This proves the gradient Lipschitz estimate.
+
+For a nearest vertex $z$, the displacement in coordinate $i$ in this integral
+is at most $1$, and each other coordinate has mean absolute displacement
+at most $1/2$. Thus
+$|\partial_e F(x)-\Delta_e h(z)|\le p(d+1)/2$.
+It follows that
+$\|D h(z)\|_q\le\|\nabla F(x)\|_2+d^{1/q}p(d+1)/2$,
+giving the last assertion. Values and gradients together require at most
+$k=3^d$ heights. Each integration interval meets at most two unit intervals
+in positive length. Shared endpoints require no exterior vertices.
+The integral is a convex combination of queried heights at vertices within
+$\ell_\infty$ distance $3/2$ of $x$.
+
+\section{From real queries to finite tests}\label{sec:finite}
+
+A local grid of radius $r$ has the second-difference and root conditions
+of \eqref{eq:grid}, except that the lower bound is dropped. Require in
+addition that $\max_i|h(e_i)|\le B$ and that there be no interior terminal
+vertex. Denote this class by $\Xx_{B,r}$ and its full-grid counterpart
+by $\Xx_{B,\infty}$. Take $B\ge m$. The field $h(z)=-mz_1$ is an example.
+The same edge transport as before bounds the values on every fixed
+subbox by a constant independent of $r$.
+
+For a grid tree $Q$ define the return, with distance charge $\alpha\ge0$,
+by
+\[
+ J_\alpha(Q,h)=\max\bigl(\{0\}\cup
+ \{-h(z)-\alpha\|z\|_\infty:z\text{ queried by }Q\}\bigr).
+\]
+Set $c_0=2d+1$.
+
+\begin{lemma}\label{lem:transfer}
+Suppose $\mathcal R(t)$ admits a strategy of worst-input expected cost
+at most $u$. Choose $\rho>0$, $0\le\alpha<\gamma$,
+$0<\beta<\gamma-\alpha$ and an integer $n>3u/2$. Define
+\[
+ M=dp+\alpha/\rho,\qquad
+ \tau=\beta^2t/M-dp/8-\alpha(\rho+3/2).
+\]
+If $\tau>0$ and
+\begin{equation}\label{eq:lambda}
+ 0<\lambda<
+ \frac{\tau(2/3-u/n)}{c_0+3^d(u+3)},
+\end{equation}
+then for any $B\ge m$ there is a finite mixture of finite grid trees with
+\begin{equation}\label{eq:test}
+          \E J_\alpha(Q,h)>\lambda(c_0+\E C_Q)
+\end{equation}
+for each $h\in\Xx_{B,\infty}$. The same mixture, completed on unused
+branches, works for every $h\in\Xx_{B,r}$ for some fixed finite $r$.
+The expectations here are over the choice of tree.
+\end{lemma}
+
+\begin{proof}
+Fix $h\in\Xx_{B,\infty}$. Use its smoothed function $F$ and write
+\[
+ P(x)=F(x)+\alpha\sqrt{\rho^2+\|x\|_2^2},\qquad
+ g(X)=\frac M{\beta^2}\bigl(P(\beta X/M)-P(0)\bigr).
+\]
+The gradient of the square root has norm at most one and its Hessian
+has operator norm at most $1/\rho$. Thus $g(0)=0$,
+$\Lip(\nabla g)\le1$, and $\|\nabla g(X)\|_2>1$ everywhere by
+\eqref{eq:smooth}. It is the last fact that requires a field without
+terminal vertices.
+
+Test \eqref{eq:trigger} at the origin, at each query of the strategy up to
+$n$ queries, and at any output returned within that budget. Before a trigger,
+answer from $g$. On the first trigger at $X$, let
+$Y=X-\nabla g(X)$, read the stencil for $F$ at $x=\beta Y/M$, and stop.
+Then
+\[
+ P(x)\le P(0)-\beta^2t/M\le dp/8+\alpha\rho-\beta^2t/M .
+\]
+At least one vertex $z$ of this stencil has $h(z)\le F(x)$, and
+$\|z\|_\infty\le\|x\|_2+3/2$. Thus a trigger ensures
+$J_\alpha(Q,h)\ge\tau$.
+
+If the origin does not trigger, apply Lemma~\ref{lem:raise} to obtain
+a legal input $W_h$ for the strategy. For a fixed seed $s$ let $T_h(s)$
+and $Y_h(s)$ denote its cost and success indicator on $W_h$. Before a
+trigger the simulation follows exactly that run. If $T_h(s)\le n$ and
+$Y_h(s)=1$, it must trigger, since otherwise the checked output would
+have gradient norm at most $1$ for $g$. When the origin already triggers,
+set $T_h=0,Y_h=1$. In all cases the simulated tree has trigger flag $I_s$
+and grid cost $C_s$ satisfying
+\[
+ I_s(h)\ge\one_{\{T_h(s)\le n,\;Y_h(s)=1\}},\qquad
+ C_s(h)\le k\bigl(\min(T_h(s),n)+3\bigr),\qquad k=3^d .
+\]
+The three extras are the origin, output verification and the last gradient
+step. A request for an $(n+1)$st real query ends the simulation. At a history
+with no further query and no output the deterministic tree can simply stop
+without a trigger.
+
+For each seed form the bounded score function
+$\psi_s(h)=\tau I_s(h)-\lambda(c_0+C_s(h))$.
+For each fixed $h$ this has a measurable pointwise lower bound in $s$,
+\[
+ \phi_h(s)=\tau\one_{\{T_h(s)\le n,\;Y_h(s)=1\}}
+    -\lambda\bigl(c_0+k(\min(T_h(s),n)+3)\bigr).
+\]
+Markov's inequality and \eqref{eq:lambda} give
+$\E_s\phi_h(s)\ge\tau(2/3-u/n)-\lambda(c_0+k(u+3))=:\eta>0$.
+
+There are at most countably many distinct functions $\psi_s$.
+Indeed, each deterministic grid simulation has uniformly bounded depth,
+and any specified site has only finitely many possible answers in
+$\Xx_{B,\infty}$. After pruning unreachable branches the tree is finite.
+It suffices to record its grid sites, integer answers and terminal flags.
+Enumerate the nonempty seed classes $A_j$ with identical scores $\psi_j$.
+They need not be measurable. Choose a measurable superset $D_j\supseteq A_j$
+with measure equal to the outer probability of $A_j$, by intersecting
+a sequence of measurable supersets approaching the infimum.
+For each fixed $h$, almost everywhere on $D_j$ we have
+$\phi_h\le\psi_j(h)$, since a positive-measure exceptional set could be
+removed while still covering $A_j$. Set
+\[
+                 p_j=\Pr\left(D_j\setminus\bigcup_{i<j} D_i\right).
+\]
+The weights sum to one and are independent of $h$. For each $h$,
+$\sum_j p_j\psi_j(h)\ge\E_s\phi_h(s)\ge\eta$.
+No common exceptional null set over all inputs is needed.
+Pick one representative tree per class, discard a tail of sufficiently
+small mass and normalize. Since every score has absolute value at most
+$\tau+\lambda(c_0+k(n+3))$, the expected score is still strictly positive
+uniformly. A trigger earns at least $\tau$, proving \eqref{eq:test}.
+
+Let $S_0$ be the finite union of all sites reached by this mixture on
+$\Xx_{B,\infty}$. For sufficiently large $r$, $S_0\subset B_r$ and every
+field in $\Xx_{B,r}$ agrees on $S_0$ with some field in $\Xx_{B,\infty}$.
+Otherwise a single assignment on $S_0$ that has no such extension would
+occur in boxes of arbitrarily large radii, since there are only finitely
+many assignments. Take a subsequence on which the values on every fixed
+subbox eventually agree, by diagonal extraction. The limiting field
+satisfies each local constraint and realizes that assignment, a contradiction.
+One common extension works for all branches of the mixture. End the tree
+immediately on responses outside its pruned branches. This proves the
+finite assertion as well.
+\end{proof}
+
+\section{Using a local test repeatedly}\label{sec:use}
+
+\begin{lemma}\label{lem:use}
+Suppose $0\le\alpha<\delta$, $\lambda>0$ and
+$B\ge\max(m,2d\lambda+p)$. Assume that a finite mixture on $\Xx_{B,r}$
+satisfies \eqref{eq:test} and has maximum depth $D_0$. Then
+\[
+                 V_{H,N}\le H/\lambda+v(v+2d+D_0),
+                 \qquad v=(2r+1)^d,
+\]
+provided $N\ge H/\alpha+r$ for $\alpha>0$, or
+$N\ge r(\lfloor H/\delta\rfloor+1)$ for $\alpha=0$.
+\end{lemma}
+\begin{proof}
+Start at $x=0$ with known height. At the start of each round the
+relative heights are $b(z)=h(x+z)-h(x)$. Query all $2d$ neighbors.
+If $x$ is terminal, return it. If a neighbor gives a drop at least
+$2d\lambda$, move to a neighbor of largest drop and begin the next round.
+Otherwise $|b(e_i)|\le B$ by $b(e_i)+b(-e_i)\le p$.
+
+Now, independently with probability $1/v$, read the entire local box
+$x+B_r$ and return a terminal vertex if there is one in its interior.
+If still running, execute the mixture with fresh randomness, even if
+the box was just read. On unforeseen answers simply stop the test,
+keeping all values seen. From all points queried in this round choose
+a maximizer of
+\[
+                       -b(z)-\alpha\|z\|_\infty ,
+\]
+move to $x+z$ and begin the next round. Break ties deterministically.
+
+A neighbor guarantees charged return at least $\delta-\alpha>0$.
+Thus each move is nonzero and its actual drop is at least $\delta$.
+For $\alpha>0$ the sum of the move lengths in $\ell_\infty$ is at most
+$H/\alpha$. For $\alpha=0$ use the bound $r$ per move. Hence all queries
+stay in $B_N$ and reported terminals are interior. The number of rounds
+is at most $\lfloor H/\delta\rfloor+1$, so the whole procedure is a finite
+mixture of trees, each always correct.
+
+Fix the input and condition on the history at the start of each round.
+An immediate move has cost at most the drop divided by $\lambda$.
+If the neighbor check leads to a test and the local box has no interior
+terminal, the conditional expected cost is at most
+$2d+1+\E C_Q$, including one for the expected cost of the full inspection.
+The conditional expected drop is at least $\E J_\alpha(Q,b)$ and therefore
+pays for that cost times $\lambda$. These rounds together cost at most
+$H/\lambda$ in expectation.
+
+Every remaining round either stops at once or has a local interior
+terminal and proceeds to the random inspection decision. Each has
+conditional probability at least $1/v$ of ending the entire search.
+Their expected total number is at most $v$, since the events of ending in
+different rounds are disjoint. Their cost per round is at most $v+2d+D_0$.
+\end{proof}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:compare}]
+Fix $t,\rho,\beta,n,u,\lambda$ as in Lemma~\ref{lem:transfer} and choose $B$
+large enough for Lemma~\ref{lem:use}. The resulting $r$ and maximum tree
+depth are fixed as $H\to\infty$. We get
+$\limsup_H V_{H,N}/H\le1/\lambda$. Take $\lambda$ up to the bound
+in \eqref{eq:lambda}, then $n\to\infty$ and $u\downarrow\mathcal R(t)$.
+This yields
+\[
+ \limsup_H V_{H,N}/H\le
+ \frac{3\,[c_0+3^d(\mathcal R(t)+3)]}{2\tau}.
+\]
+Let $t\to\infty$ along a sequence attaining $\cu$, with $\rho,\beta$
+fixed. Finally take $\rho\to\infty$ and $\beta\uparrow\gamma-\alpha$.
+This proves \eqref{eq:compare}.
+\end{proof}
+
+\section{A single prior on the infinite grid}\label{sec:prior}
+
+\begin{theorem}\label{thm:prior}
+With the parameters of Section~\ref{sec:games} and any fixed
+$0\le\alpha<\min(\delta,\gamma)$, $\cu>0$ if and only if there exist
+$B\ge m$, $L<\infty$ and a law $\mu$ on $\Xx_{B,\infty}$ such that
+\begin{equation}\label{eq:hard}
+                  \E_\mu J_\alpha(Q,h)\le L\,\E_\mu C_Q
+\end{equation}
+for every deterministic finite-depth grid tree.
+\end{theorem}
+
+\begin{proof}
+If $\cu=0$, the right-hand side of \eqref{eq:lambda} can be made
+arbitrarily large. Indeed, fix $\rho,\beta$ as there, take $t\to\infty$
+along a subsequence with $\mathcal R(t)=o(t)$, choose $u\le\mathcal R(t)+1$
+achievable and let $n>6u$. For any proposed $B,L$ apply
+Lemma~\ref{lem:transfer} with $\lambda>L$. Integrating \eqref{eq:test}
+against $\mu$ contradicts \eqref{eq:hard}, since the mixture is finite and
+each tree reads only finitely many sites on this class.
+
+Conversely suppose there are no such $B,L,\mu$. Fix $\lambda>0$ and
+$B\ge\max(m,2d\lambda+p)$. Set $L=(c_0+1)\lambda$.
+There must be a finite radius $r$ such that no prior on $\Xx_{B,r}$ satisfies
+\eqref{eq:hard} for all local trees. Otherwise take a prior for each radius
+and extract a single subsequence whose marginals on each fixed box converge.
+This is possible because each box has a common finite set of assignments.
+The limiting marginals are consistent and define a law on the full grid,
+for example by successive conditional sampling on nested boxes.
+Every local condition holds almost surely, hence so do all of them.
+
+For any fixed finite-depth tree, list its possible queries recursively
+using the common answer bounds at each site. This gives a finite set of
+sites, reachable responses and costs valid for all sufficiently large boxes.
+On this fixed marginal the inequality passes to the limit. Thus the limiting
+law would satisfy \eqref{eq:hard} for all such trees, a contradiction.
+
+At the radius $r$ just obtained consider the finite matrix with entries
+$J_\alpha(Q,h)-L C_Q(h)$, taking nonempty trees without repeated queries.
+Removing repeats cannot hurt a test, and the empty tree cannot witness
+strict positivity. Every input distribution gives strictly positive expected
+score to some tree. By compactness of the finite probability simplex and
+finite minimax, a mixture has strictly positive expected score on every
+input. Since $C_Q\ge1$, this implies \eqref{eq:test}.
+Lemma~\ref{lem:use} and the easy direction, choosing sufficiently large
+radii for each $H$, yield $(p-1)a/S^2\le1/\lambda$.
+As $\lambda$ was arbitrary we have $a=0$ and hence $\cu=0$.
+\end{proof}
+
+\section{The smaller six-dimensional box}\label{sec:small}
+
+We now return to $d=6,p=2,m=9,q=\infty$. The lower gradient estimate
+in \eqref{eq:smooth} uses a single direction at a nearest vertex.
+Using two vertices and subtracting a variance bound allows a higher
+distance charge.
+
+\begin{lemma}\label{lem:sharp}
+Let $h$ be a full-grid field with $h(0)=0$, all second differences
+bounded by $2$ in absolute value, and no terminal vertex.
+Let $b=1/14$ and let $U$ have independent uniform coordinates on
+$[-b,b]$. For $F(x)=\E M_h(x+U)$,
+\[
+ |F(0)|\le3b,\qquad
+ \Lip(\nabla F)\le24,\qquad
+ \|\nabla F(x)\|_2^2\ge44\quad\text{for all }x .
+\]
+Each oracle answer still uses at most $3^6$ vertices.
+\end{lemma}
+
+\begin{proof}
+Fix $x$. Independently round each $x_j+U_j$ to an endpoint of the
+containing unit interval, preserving its conditional mean. Denote the
+resulting independent integers by $V_j$. Then $F(x)=\E h(V)$.
+For fixed remaining coordinates $v_{-i}$ let
+\[
+ A_i(v_{-i})=
+  \E_{u\sim{\rm Unif}[-b,b]}
+       \Delta_i h(\lfloor x_i+u\rfloor,v_{-i}).
+\]
+Here the integer shown first occupies coordinate $i$.
+By the endpoint rule $\partial_iF(x)=\E A_i(V_{-i})$.
+In coordinate $i$ the derivative interpolates between two adjacent
+edge differences over intervals of length $2b$. Their difference has
+magnitude at most $2$, giving Lipschitz constant $1/b$.
+In each other coordinate the constant is at most $2$.
+The symmetric matrix of these bounds has operator norm $1/b+10=24$.
+At the origin each coordinate averages with weights
+$(b/4,1-b/2,b/4)$, giving the bound on $F(0)$.
+Only three vertices per axis can be needed.
+
+Call coordinate $j$ near if its distance $u_j$ to the nearest integer $k_j$
+is less than $b$. Let $l$ be the number of near coordinates. A non-near
+coordinate rounds within one cell and has variance at most $1/4$.
+For a near coordinate $V_j-k_j$ is $0$ or $\pm1$ and
+\[
+ \Pr(V_j\ne k_j)=\E |x_j+U_j-k_j|=b/2+u_j^2/(2b)\le b .
+\]
+Its variance is at most $b$. Since $A_i$ is $2$-Lipschitz in every other
+integer coordinate,
+\begin{equation}\label{eq:variance}
+ \sum_i\operatorname{Var} A_i(V_{-i})
+ \le4\sum_i\sum_{j\ne i}\operatorname{Var}V_j
+ \le30-5l+20lb .
+\end{equation}
+For completeness, reveal the coordinates one at a time. The increments
+of the conditional means of $A_i$ are orthogonal in $L^2$.
+For coordinate $j$ the conditional variance of its increment is half the
+mean squared difference of the conditional means using two independent
+copies of $V_j$. Coupling the remaining coordinates identically and using
+Jensen's inequality bounds that variance by $4\operatorname{Var}V_j$.
+This proves \eqref{eq:variance}.
+
+With probability at least $1-lb$, all near coordinates take their nearest
+integer. Fix such a realization $v$. Every edge used in $A_i(v_{-i})$
+is then incident to $v$. Choose $e=\pm e_i$ with $\Delta_e h(v)\le-9$.
+We have $|A_i(v_{-i})|\ge7$. Consider a downhill direction at $v-e$.
+If it too is $e$, then $|A_i(v_{-i})|\ge9$ because both incident edges
+drop by at least $9$ along $e$. The direction $-e$ is impossible because two
+parallel differences two steps apart would differ by at least $18>4$.
+
+In the remaining case $v-e$ has a drop of at least $9$ along an axis
+$j\ne i$. Its two incident $j$-edges drop by at least $7$ in that direction.
+After translating by $e$ the drops are at least $5$, so $|A_j(v_{-j})|\ge5$.
+We conclude that $\sum_i A_i(v_{-i})^2\ge\min(9^2,7^2+5^2)=74$.
+
+Even on the exceptional realizations this sum is at least $25$.
+In a downhill direction at $v$ the edge giving the drop of $9$ and the
+edges entering $A_i$ differ by at most two axial steps, since $v_i$ differs
+from a nearest integer by at most one. Subtracting \eqref{eq:variance} yields
+\[
+ \|\nabla F(x)\|_2^2
+ \ge74-49lb-(30-5l+20lb)=44+l(5-69b)\ge44 .
+\]
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:six}]
+In Lemma~\ref{lem:transfer} use Lemma~\ref{lem:sharp} in place of
+\eqref{eq:smooth}. Replace $\gamma$ by $\sqrt{44}$ and $dp$ in $M$ by $24$.
+The bound $dp/8$ for $|F(0)|$ and the stencil radius $3/2$ remain valid.
+The proof of \eqref{eq:compare} now applies to every
+$0<\alpha<\sqrt{44}$, with $dp$ in its last numerator replaced by $24$.
+For $N=\lceil H/6\rceil+1$ choose $6<\alpha<\sqrt{44}$.
+Thus a positive limsup in (ii) implies $\cu>0$, and $\cu>0$ implies
+a positive liminf by the easy direction. The same reasoning covers $N=H$.
+Finally apply Theorem~\ref{thm:prior} with $\alpha=0$.
+\end{proof}
+
+\section{A finite prior against unrestricted real queries}\label{sec:real}
+
+The finite game in Theorem~\ref{thm:six} compares asymptotic costs.
+It need not yield a direct simulation of every query on the same box.
+We record a different construction when a finite prior on smooth functions
+is needed. The price is a very large auxiliary box.
+
+\begin{theorem}\label{thm:finiteprior}
+The three conditions in Theorem~\ref{thm:six} are equivalent to the following
+statement. There is a constant $c>0$ such that for every sufficiently large
+$D$ a finitely supported law $\nu_D$ on legal six-dimensional inputs of gap
+at most $D$ satisfies, for every randomized strategy,
+\[
+                1+\E_{\nu_D,s}T\ \ge\ cD\,\Pr_{\nu_D,s}(\text{success}).
+\]
+The strategy may know the law. It need not meet a pointwise success guarantee.
+\end{theorem}
+
+\begin{proof}
+The displayed inequality immediately implies the lower bound for strategies
+succeeding with probability at least $2/3$ on every input.
+For the converse assume $\cu>0$ in dimension six. Set $p=2,m=9,q=\infty$.
+Use an integer $H$, and write
+\[
+ J=2^{2H},\quad R_j=16(H+2)4^j\ (0\le j<J),\quad N=2R_{J-1}+2 .
+\]
+The easy direction gives $V_{H,N}\ge c_1H$ for all sufficiently large $H$
+with some $c_1>0$. Choose a finite minimax prior $\pi$ on grid inputs
+forcing average cost at least $V_{H,N}$ on every always-correct tree.
+For every such input $h$ and index $j$ form the following real function.
+
+Write $R=R_j$. Use the unit-cube average from \eqref{eq:smooth} on the
+ball of radius $2R$ and its neighborhood. The box has room for every stencil.
+Let $G(x)=\|x\|_2^2$. Define $\chi$ to be 1 on the ball of radius $R$,
+0 outside the ball of radius $2R$ and $1-3u^2+2u^3$ in between, where
+$u=\|x\|_2/R-1$. Put
+\[
+ U=\chi F+(1-\chi)G,\qquad f_{h,j}(X)=300\,U(X/300),
+\]
+using only $G$ outside the larger ball. We have $U\ge-H$ and
+$|U(0)|\le3/2$. At the origin $\|\nabla F(0)\|_2\le\sqrt6(H+9)\le R$
+by the edge bound and the derivative estimate. In the annulus,
+\[
+ \|\nabla F\|_2\le25R,\quad |F|\le28R^2,\quad
+ \|\nabla\chi\|_2\le1.5/R,\quad \|\nabla^2\chi\|_{\rm op}\le6/R^2
+\]
+with the last estimate on its open interior. The cutoff estimates use the
+radial and tangential derivatives. Thus $\|\nabla F-\nabla G\|_2\le29R$
+and $|F-G|\le32R^2$. Comparing the terms of
+$\chi\nabla F+(1-\chi)\nabla G+(F-G)\nabla\chi$ along any segment in
+the annulus gives a Lipschitz bound $12+2(1.5)(29)+6(32)=291$.
+Split a general segment at both spheres, using continuity of the gradient.
+The functions $f_{h,j}$ are legal at gap $300H+450$.
+
+First consider a strategy succeeding almost surely on each member of the
+finite family with $h$ in the support of $\pi$. For almost every fixed seed
+it is correct on all of them simultaneously. Treat the output as one more
+real query and stop the run after $H$ such queries, including this check.
+For fixed $h$ and seed, at most $2^H-1$ indices $j$ can have a query with
+$\|X/300\|_2\in[R_j,2R_j]$ in this run. In fact, at a node among indices
+with identical records and no hit so far, the next point is common.
+The closed annuli are disjoint, so at most one index is hit for the first
+time. The others give one of two answers, from the common $F$ or from $G$.
+There are at most $2^H-1$ query nodes in the resulting binary tree.
+
+For fixed $j$ and seed simulate using at most 729 grid reads per real query.
+On an annulus hit, an exhausted budget without a checked success, or an
+invalid history, use ordinary descent from the origin at cost at most
+$B_0=(2d+1)(\lfloor H/9\rfloor+1)$ with $d=6$.
+A checked success off the annulus must be in the inner ball, since
+$\|\nabla G\|_2>1$ outside the larger ball. Rounding produces a terminal
+vertex by \eqref{eq:smooth}. Hence the simulation is correct on all
+admissible arrays, even outside the support (verify any reported answer).
+Its average grid cost on $\pi$ is at least $V_{H,N}$. Average over $j$
+uniformly and eliminate the annulus indicators by the counting bound
+before taking a seed expectation. By Markov's inequality,
+\[
+ V_{H,N}\le(729+B_0/H)\bigl(1+\sup_{h,j}\E T_{h,j}\bigr)+B_0\,2^{-H},
+\]
+where the supremum ranges over this finite family.
+
+Consequently any such always-successful strategy costs at least
+$L=c_2 H$ in worst-case expectation for some $c_2>0$ and all large $H$.
+
+To pass to arbitrary success probabilities we use the finite, verifiable
+case of the cost-to-score minimax principle of Ben-David and Blais
+\cite[Theorem~1.4]{bb}. Here is the short argument. For each deterministic
+strategy terminating on the family form the vector
+$T_f+1-L\one_{\{\text{success on }f\}}$ indexed by family members.
+No finite mixture makes its expectation strictly negative on every member.
+Otherwise independent repetitions with a query to check each output
+would succeed almost surely at cost
+$(\E T_f+1)/\Pr(\text{success on }f)<L$ on every member, a contradiction
+since the family is finite. For any finite collection of vectors, matrix
+minimax now gives a probability vector with nonnegative inner product
+against them all. Compactness of the probability simplex gives one valid
+for every such vector. For a randomized strategy the claim is immediate
+if any input in the support of this law has infinite expected cost.
+Otherwise almost every seed terminates on the entire support.
+Fix such a seed. Its runs on the support specify a finite tree.
+Return the origin on any unexpected response. This completed tree terminates
+on the family and has the original costs and success indicators on the
+support, the only coordinates with positive weight. Thus the inequality
+holds for this seed. Integrate using only those original measurable quantities.
+This yields the claimed inequality with $L$ in place of $cD$.
+Finally take $H=\lfloor(D-450)/300\rfloor$.
+\end{proof}
+
+\paragraph{What remains.}
+For the six-dimensional test in Theorem~\ref{thm:six}, a downhill walk
+always finds a terminal vertex in $O(H)$ queries. It remains open whether
+a mixture can reduce this to $o(H)$ on all arrays, or whether there is a
+single law satisfying \eqref{eq:law}. The finite-prior construction does
+not produce such a law without a lower bound as input.
+
+\begin{thebibliography}{99}
+\small
+\bibitem{alm}
+D.~Azagra, E.~Le Gruyer and C.~Mudarra.
+Explicit formulas for $C^{1,1}$ and $C^{1,\omega}_{\mathrm{conv}}$ extensions
+of $1$-jets in Hilbert and superreflexive spaces.
+\emph{J. Funct. Anal.} 274 (2018), 3003--3032.
+\href{https://arxiv.org/abs/1706.02235v4}{Author version}.
+
+\bibitem{bb}
+S.~Ben-David and E.~Blais.
+\emph{A new minimax theorem for randomized algorithms}.
+\href{https://cs.uwaterloo.ca/~eblais/assets/pdf/minimax.pdf}{Author manuscript},
+Theorem~1.4.
+
+\bibitem{bm}
+S.~Bubeck and D.~Mikulincer.
+How to trap a gradient flow.
+\emph{SIAM J. Comput.} 53 (2024), 803--824.
+\href{https://arxiv.org/abs/2001.02968v3}{Author version}.
+
+\bibitem{ds}
+Y.~Drori and O.~Shamir.
+The complexity of finding stationary points with stochastic gradient descent.
+\emph{Proc. ICML}, PMLR 119 (2020), 2658--2667.
+\href{https://proceedings.mlr.press/v119/drori20a.html}{Article and supplement}.
+
+\bibitem{hz}
+A.~Hollender and M.~Zampetakis.
+The computational complexity of finding stationary points in non-convex optimization.
+\emph{Math. Program.} 213 (2025), 281--341.
+\href{https://doi.org/10.1007/s10107-024-02139-3}{DOI}.
+
+\bibitem{six}
+S.~Li (project lead).
+\emph{A lower bound with log-log loss for randomized stationarity search
+in six dimensions}.
+\href{https://github.com/SatoriYoukai/six-dimensional-stationarity}{AI-generated research note},
+30 December 2026.
+
+\bibitem{opw}
+W.~Ou, A.~Paudice and X.~Wang.
+Finding stationary points in fixed dimension: the optimality of gradient
+descent and the power of randomization.
+\href{https://arxiv.org/abs/2612.42959v1}{arXiv:2612.42959v1}, 2026.
+
+\bibitem{vavasis}
+S.~A.~Vavasis.
+\emph{Black-box complexity of local minimization}.
+Cornell University, \href{https://ecommons.cornell.edu/entities/publication/902bd7ca-0e36-4c6c-8849-6cf52650f7bf}{TR 90-1132}, 1990.
+
+\bibitem{zhang}
+K.~Zhang. Compensated convexity and its applications.
+\emph{Ann. Inst. H. Poincar\'e C Anal. Non Lin\'eaire} 25 (2008), 743--771.
+\href{https://doi.org/10.1016/j.anihpc.2007.08.001}{DOI}.
+
+\bibitem{zhts}
+H.~Zhou, A.~Han, A.~Takeda and M.~Sugiyama.
+The adaptive complexity of finding a stationary point.
+\emph{Proc. COLT}, PMLR 291 (2025), 6091--6123.
+\href{https://proceedings.mlr.press/v291/huanjian25a.html}{Article}.
+
+\bibitem{zls}
+H.~Zhou, C.~Liu and T.~Suzuki.
+Gradient descent is optimal for nonconvex optimization when $d\ge7$.
+\href{https://arxiv.org/abs/2612.39689v1}{arXiv:2612.39689v1}, 2026.
+
+\bibitem{zss}
+H.~Zhou, M.~Sugiyama and T.~Suzuki.
+Finding stationary points under higher-order smoothness: trapping algorithms
+and first-order lower bounds.
+\href{https://arxiv.org/abs/2610.02791v1}{arXiv:2610.02791v1}, 2026.
+\end{thebibliography}
+\end{document}

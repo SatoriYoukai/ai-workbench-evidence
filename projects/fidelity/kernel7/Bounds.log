@@ -1,0 +1,15 @@
+UTC 2027-01-01T04:59:19+00:00
+Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+lean -j1 -o Bounds.olean Bounds.lean
+Source SHA256 e6680ed9636b4f0da0e801ca72a1a8f6c70655dba1df42f836ec9f278da38db8
+'Kernel7.size' does not depend on any axioms
+'Kernel7.row_count' does not depend on any axioms
+'Kernel7.multiplicities_exact' does not depend on any axioms
+'Kernel7.assignment_mass' does not depend on any axioms
+Kernel7.base_bound : 1000 * Kernel7.L * Kernel7.fact 7 * Kernel7.E > 1141 * Kernel7.U ^ 2
+Kernel7.coarse_bound : 20 * Kernel7.D * Kernel7.fact 7 * Kernel7.E > 19 * Kernel7.U ^ 2
+Kernel7.growth_bound : Kernel7.D * Kernel7.E > 2000000 * Kernel7.V ^ 2
+'Kernel7.base_bound' does not depend on any axioms
+'Kernel7.coarse_bound' does not depend on any axioms
+'Kernel7.growth_bound' does not depend on any axioms
+Exit 0  elapsed 2.58 s

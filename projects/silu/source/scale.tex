@@ -1,0 +1,25 @@
+\subsection{Why every hidden width enters the scale}
+The order of the entry test based on the smooth loss is necessary in the following precise sense. A single example suffices. It also shows why matching the two margins at a fixed architecture as $r\to\infty$ gives no uniform estimate over arbitrary widths without a scale condition.
+
+\begin{proposition}[A matching obstruction at any specified layer]\label{prop:scale}
+Fix $D\ge2$ and $1\le j<D$. For the single example $x=y=1$ and standard SiLU there are architectures with width $m$ at layer $j$ and all other hidden widths one, and initializations with
+\[
+ r(0)\sim\sqrt{D-1+s^2}\ m^{1/(2j)},\qquad
+ \frac{F(0)}{r(0)^D}\longrightarrow
+ \frac{\mu}{(D-1+s^2)^{D/2}}>0
+ \quad(m\to\infty),
+\]
+where $s<0$ minimizes SiLU and $\mu=-\phi(s)$. For each fixed $m$, under either loss and every allowed training rule, $L\to0$, $r\to\infty$, $\gamma^\phi\to0$ and the same-weight ReLU score is always zero.
+Consequently in both inequalities of~\eqref{eq:entry} one cannot simultaneously replace $B$ by a scale $o(m^{1/(2j)})$ on this family, even with different fixed constants $R,K$.
+\end{proposition}
+\begin{proof}
+Put $T=m^{1/(2j)}$ and use weight $T$ on the first $j-1$ scalar layers. Their final activation $a$ satisfies $a\sim T^{j-1}$, including $a=1$ if $j=1$. Give each row of $W_j$ the weight $s/a$, so every preactivation there is $s$. In $W_{j+1}$ use the row with all entries $-T/\sqrt m$. Use $T$ on all remaining scalar layers. This includes the case $j+1=D$ where the negative row is the readout. Then
+\[
+ r^2=(D-1)T^2+ms^2/a^2,\qquad h\sim\mu\sqrt m\,T^{D-j}=\mu T^D
+\]
+at initialization. Since $F=h+O(1)$ there for large $m$, the initial estimates follow.
+
+The derivative at $s$ vanishes, so all weights through layer $j$ remain fixed, although they are all trainable. This invariant set follows by direct substitution for descent and uniqueness for flow. The negative row becomes strictly more negative entrywise and subsequent positive scalar weights strictly increase, since all downstream preactivations are positive and their active slopes are positive. If the norm stayed bounded, the trajectory would lie in a compact box on which at least one of these signed update speeds per unit physical time is bounded below by a positive constant. This contradicts infinite time or divergent step sum. As any of the downstream magnitudes diverges, the fixed positive lower bounds on the others imply $h\to\infty$. Yet $h\le\mu\sqrt m\,r^{D-j}$ since $|\phi(u)|\le|u|$. This proves the zero limit at fixed $m$. The positive upstream inputs and the negative $j$th layer force its ReLU activations to vanish identically.
+\end{proof}
+
+The obstruction uses an initially zero ReLU margin. It establishes necessity for the order of the loss-based test as stated, without determining its best constant or the sharp test under a positive initial ReLU margin.

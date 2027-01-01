@@ -1,0 +1,128 @@
+{
+  "numpy": "2.2.6",
+  "scipy": "1.15.2",
+  "cases": [
+    {
+      "depth": 3,
+      "width": 4,
+      "S": 6.0,
+      "psi": 0.35,
+      "u_plus": 1.1,
+      "u_minus": 0.9,
+      "perturbation_sd": 0.02,
+      "seed": 20270105,
+      "loss": "exp",
+      "observations": [
+        {
+          "r": 12.468788590655938,
+          "silu_over_opt": 0.2758764812443154,
+          "relu_over_opt": 0.32140326764026095,
+          "within_class_scatter": 2.8296141404734864e-05,
+          "scatter_upper_bound": 2.1806640292387205,
+          "norm_drift": 0.0,
+          "signed_score_range_normalized": 0.0014836528371517787
+        },
+        {
+          "r": 20.969919256877986,
+          "silu_over_opt": 0.9400872880228948,
+          "relu_over_opt": 0.9294291288996733,
+          "within_class_scatter": 8.579875165091567e-06,
+          "scatter_upper_bound": 0.19563355106073246,
+          "norm_drift": 1.796023707534289e-08,
+          "signed_score_range_normalized": 1.0534189167979435e-06
+        },
+        {
+          "r": 35.267059862537074,
+          "silu_over_opt": 0.9865553420779144,
+          "relu_over_opt": 0.981974964928141,
+          "within_class_scatter": 2.9678847405177024e-06,
+          "scatter_upper_bound": 0.049518080764681546,
+          "norm_drift": 6.605337277143519e-09,
+          "signed_score_range_normalized": 8.038916905067639e-08
+        },
+        {
+          "r": 59.311888429891155,
+          "silu_over_opt": 0.9958293453457452,
+          "relu_over_opt": 0.9950662005424619,
+          "within_class_scatter": 1.0394647447735886e-06,
+          "scatter_upper_bound": 0.013524264795020642,
+          "norm_drift": 2.946207278142765e-09,
+          "signed_score_range_normalized": 4.599238150049256e-09
+        },
+        {
+          "r": 99.75030872524748,
+          "silu_over_opt": 0.9986052020273481,
+          "relu_over_opt": 0.9983787458128768,
+          "within_class_scatter": 3.67354903044974e-07,
+          "scatter_upper_bound": 0.004441635790213389,
+          "norm_drift": 1.3051790759277537e-09,
+          "signed_score_range_normalized": 3.0528415906339035e-10
+        }
+      ],
+      "radial_min_on_solver_calls": 0.044453662759894604,
+      "bdf_calls": 749,
+      "max_difference_on_tolerance_refinement": 2.649054657855032e-07
+    },
+    {
+      "depth": 3,
+      "width": 8,
+      "S": 6.0,
+      "psi": 0.35,
+      "u_plus": 1.1,
+      "u_minus": 0.9,
+      "perturbation_sd": 0.02,
+      "seed": 20270109,
+      "loss": "logistic",
+      "observations": [
+        {
+          "r": 12.498481521302747,
+          "silu_over_opt": 0.2653493574954112,
+          "relu_over_opt": 0.3068838658855762,
+          "within_class_scatter": 3.5996274847663304e-05,
+          "scatter_upper_bound": 2.2391651603749225,
+          "norm_drift": 1.1102230246251565e-16,
+          "signed_score_range_normalized": 0.0018861405007486003
+        },
+        {
+          "r": 21.019856614756545,
+          "silu_over_opt": 0.9400270466456582,
+          "relu_over_opt": 0.926391755028745,
+          "within_class_scatter": 9.533650544522696e-06,
+          "scatter_upper_bound": 0.20416266793601848,
+          "norm_drift": 2.403841914411231e-08,
+          "signed_score_range_normalized": 1.1452156045491102e-06
+        },
+        {
+          "r": 35.35104415299171,
+          "silu_over_opt": 0.9865509710029742,
+          "relu_over_opt": 0.9819349061561672,
+          "within_class_scatter": 3.3763237138446034e-06,
+          "scatter_upper_bound": 0.0496284652897276,
+          "norm_drift": 9.381396437468936e-09,
+          "signed_score_range_normalized": 7.887749190610416e-08
+        },
+        {
+          "r": 59.45313260745303,
+          "silu_over_opt": 0.9958296814774723,
+          "relu_over_opt": 0.9950757815401928,
+          "within_class_scatter": 1.197105725567604e-06,
+          "scatter_upper_bound": 0.013497980250055953,
+          "norm_drift": 4.798977215614286e-09,
+          "signed_score_range_normalized": 4.4590488662565875e-09
+        },
+        {
+          "r": 99.98785217042195,
+          "silu_over_opt": 0.9986039710164795,
+          "relu_over_opt": 0.9983797080021454,
+          "within_class_scatter": 4.2494765283976843e-07,
+          "scatter_upper_bound": 0.004438999035419221,
+          "norm_drift": 1.9980939125474606e-09,
+          "signed_score_range_normalized": 3.0183836680075515e-10
+        }
+      ],
+      "radial_min_on_solver_calls": 0.042667407352908415,
+      "bdf_calls": 682,
+      "max_difference_on_tolerance_refinement": 3.235455755534744e-07
+    }
+  ]
+}

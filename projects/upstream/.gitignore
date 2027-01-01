@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+dist/
+build/
+*.egg-info/
+catalog-cache/
+replay-results.json
+*.mo
+*.tar.gz

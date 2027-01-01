@@ -1,0 +1,93 @@
+\documentclass[10pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[letterpaper,margin=0.98in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Sset}{\mathcal S}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\inn}[2]{\langle #1,#2\rangle}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\relu}{\operatorname{ReLU}}
+\newcommand{\silu}{\operatorname{SiLU}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\gstar}{\gamma_*}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\proj}{P_v}
+\newcommand{\bx}{\bar x}
+\newcommand{\G}{\mathcal G}
+\newcommand{\dtheta}{\mathcal D}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{1.5em}
+\title{Finitely many positive limiting margins across all widths\\[2pt]
+\large Forward and backward ReLU compression for smooth network training}
+\author{Research draft for internal review}
+\date{1 January 2027}
+\begin{document}
+\maketitle
+\begin{abstract}
+Fix $n$ training samples and the depth of a bias-free fully connected classifier. Across all finite widths, only finitely many positive normalized margin limits are possible at diverging parameter norm. For exponential or logistic loss, this holds for SiLU and a class of smooth ReLU approximations under gradient flow and full-batch gradient descent with bounded positive steps of divergent sum.
+We compress formal ReLU stationary points of nonzero margin to at most $n^2$ units per hidden layer by preserving forward and backward Gram matrices. A second compression gives a width-independent bound on the length of the normalized trajectory after large-radius entry with fixed positive slack.
+For ReLU networks this compression also preserves layerwise neural tangent kernels. For a single hidden layer, keeping the total training kernel, outputs and layer norms requires asymptotically $n^2/2$ units in the worst case. Keeping the two kernels separately doubles the leading cost.
+
+For any two separable, oppositely labelled inputs and at least two hidden layers, every positive limiting margin at diverging norm equals the optimal ReLU margin at the same widths and depth. We compute the hidden representation angles, give a reduction for groups of samples, and prove stability of an optimal branch in a four-sample SiLU construction under asymmetric perturbations of the initial weights.
+\end{abstract}
+
+\section{The question and the model}\label{sec:model}
+An earlier fixed-architecture theorem gives finitely many limiting margins on trajectories with diverging parameter norm and bounded loss, allowing arbitrary slopes at zero ReLU preactivations \cite{fixed}. A countable union of finite sets could still be infinite. Here we show that a single finite set suffices for \emph{all} finite widths, with no restriction on the input Gram matrix. The set depends on the data and depth. It is an upper bound on attainable values. A solution of our static equations need not arise from a training trajectory.
+
+We consider $n\ge1$ fixed samples $(x_i,y_i)\in\R^d\times\{-1,1\}$. The network has $D\ge2$ independently trained weight matrices, no biases, $p=D-1$ hidden layers of finite positive widths $m_1,\ldots,m_p$, componentwise activations and a scalar linear readout. Write
+\[
+ f_\theta(x)=W_D\phi_{p}(W_{p}\cdots\phi_1(W_1x)),\qquad
+ r^2=\norm{\theta}^2=\sum_{l=1}^{D}\norm{W_l}_F^2,\qquad v=\theta/r .
+\]
+Each scalar activation, which may depend on the unit, is fixed during training and is $C^2$. We assume a common bound
+\begin{equation}\label{eq:smooth}
+ |\phi(t)-[t]_+|+|t\phi'(t)-\phi(t)|+|\phi'(t)|+|\phi''(t)|\le M,\qquad M\ge1.
+\end{equation}
+For $\silu(t)=t/(1+e^{-t})$ the first two errors are bounded by $|t|e^{-|t|}$ and $t^2e^{-|t|}$, respectively, and differentiating twice gives the derivative bounds. We take the arithmetic mean loss
+$L=n^{-1}\sum_i\ell(h_i)$ for $h_i=y_i f_\theta(x_i)$, with either
+$\ell(h)=e^{-h}$ or $\ell(h)=\log(1+e^{-h})$.
+All parameters follow Euclidean gradient flow, or full-batch gradient descent with $0<\eta_j\le\bar\eta<\infty$ and $\sum_j\eta_j=\infty$.
+The two margins and the comparison optimum are
+\[
+ \gamma^\phi(\theta)=r^{-D}\min_i h_i,\qquad
+ \gamma(v)=\min_i y_i f_v^0(x_i),\qquad
+ \Gamma=\max_{\norm{v}=1}\gamma(v),
+\]
+where $f^0$ uses ReLU throughout. Thus $\Gamma$ refers to the same depth and architecture.
+
+\paragraph{How the arguments fit together.}
+Section~\ref{sec:spectrum} compresses a stationary point, then proves finiteness.
+Section~\ref{sec:profile} compresses a single forward and backward pass even when its projected gradient is nonzero.
+Section~\ref{sec:training} proves that the two margins of a loss-vanishing trajectory converge, and controls the total length of the direction after entry.
+Section~\ref{sec:two} determines the only positive stationary value for a pair at any separable angle and gives a projection test for larger samples. The all-angle statement requires at least two hidden layers.
+Section~\ref{sec:four} identifies the positive limit of the matched SiLU construction of~\cite{combined} and proves that this value persists on a full-dimensional open set.
+
+\paragraph{Related results.}
+Jacot et al.\ \cite[Propositions 3, 7 and Remark 4]{jacot} use pairs of Gram matrices before and after activation to prove saturation of optimal representation costs and regularized global minima beyond width $n(n+1)$. They point out that the covariance reformulation can lose critical points. Shenouda et al.\ \cite[Theorem 10]{shenouda} prove a rank-dependent bound of at most $n^2$ units at weight-decay minima. The proof of Ongie and Parhi \cite[Theorem 9.6, Eqs.~(F.41)--(F.42)]{ongie} also preserves training outputs at nonincreasing cost from a general finite ReLU network. Zhang et al.\ \cite[Theorems 4.8 and 5.2]{embedding} give embeddings from smaller to larger homogeneous networks using neuron splitting. Their isometry and gradient identities also preserve the total training kernel at differentiable points under that particular widening. Our compression starts from a given network and uses its backward signals as well as its forward values. It preserves specified training statistics. It makes no prediction about the subsequent trajectory of the compressed network. We use the fixed-architecture formal-gate method of \cite{fixed}, including its corrected margin and rescaled clock. We give the estimates needed for constants independent of widths below.
+
+\input{spectrum}
+\input{profile}
+\input{kernel}
+\input{separate-general}
+\input{checks}
+\input{training}
+\input{weighted}
+\input{scale}
+\input{two}
+\input{acute}
+\input{group-gram}
+\input{group-gap}
+\input{four}
+\input{flowchecks}
+\input{references}
+\end{document}

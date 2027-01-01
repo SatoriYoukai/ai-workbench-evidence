@@ -1,0 +1,21 @@
+[build-system]
+requires = ["hatchling >=1.27,<2"]
+build-backend = "hatchling.build"
+
+[project]
+name = "babel-brace-check"
+version = "0.2.1"
+description = "Check Python translation arguments in Babel catalogs without formatting values"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["Babel>=2.17,<2.20"]
+
+[project.entry-points."babel.checkers"]
+python_brace_format = "babel_brace_check.core:python_brace_format"
+
+[project.scripts]
+babel-brace-check = "babel_brace_check.cli:main"
+babel-brace-compile = "babel_brace_check.stage:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/babel_brace_check"]

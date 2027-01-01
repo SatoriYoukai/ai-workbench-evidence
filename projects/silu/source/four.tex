@@ -1,0 +1,91 @@
+\section{From matched starts to an open optimal basin}\label{sec:four}
+Consider the four unit inputs of \cite[Sections 5--7]{combined}, with two labels of each sign and
+\[
+ x_i^\top x_j=\rho y_i y_j\quad (i\ne j),\qquad
+ \rho=3/20,\qquad a^2=(1+\rho)/2=23/40 .
+\]
+Write $\bx_+,\bx_-$ for the two class means. Their squared norms are $a^2$, their inner product is $-\rho$, and every point has the same inner product with either mean as its own class mean does.
+
+\begin{proposition}[Symmetric starts]\label{prop:symmetric}
+Suppose $D\ge3$ with all hidden widths at least two. If $W_1x_i$ is initially constant within each class and training reaches a positive limiting margin with $r\to\infty$, the limiting margin is the same-architecture global ReLU optimum
+\begin{equation}\label{eq:four}
+ \Gamma=\sqrt{23/40}\,(2D)^{-D/2}.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+On the subspace of within-class equality the gradient of each first-layer row is a linear combination of the two means. Such updates preserve the equality, and all subsequent layers see identical within-class activations. By uniqueness for flow and induction for descent the full trajectory is exactly the trajectory trained on the two class means with equal weights. Theorem~\ref{thm:path} applies because a positive limiting margin at diverging radius forces loss decay. Theorem~\ref{thm:two} identifies the value for the two means.
+
+For clarity, the upper bound for the original four inputs is a separate step. We repeat the argument of \cite[Proposition 1]{depth} in this case. For every first-layer row $w$,
+\[
+ \sum_i [w^\top x_i]_+^2\le(1+\rho)\norm{w}^2 .
+\]
+Indeed for nonnegative unit coefficients $b_i$, the squared norm of $\sum_i b_i x_i$ is at most $1+\rho$ by dropping the nonpositive cross-class terms and bounding the two within-class Gram blocks. Take the supremum over the nonnegative unit ball. Pick the sample with smallest first-layer column norm in each class and follow these two samples. For a separating ReLU network the two columns stay nonzero and linearly independent. Use their adjusted norms $e_{l,i}$ as in the preceding section. Summing the row bound gives first-layer squared cost at least $\sum_i(e_{1,i}/a)^2$, where the sum is now over the two selected samples. For every subsequent hidden layer the squared cost is at least~\eqref{eq:angle}. To see this, project each weight row onto the span of the preceding two columns. For fixed nonnegative outputs the minimizing preactivations equal the outputs, since the column cosine is nonnegative and a zero output permits a nonpositive preactivation. In detail, the cost for dot products $x,y$ on the two unit columns is $(x^2+y^2-2cxy)/(1-c^2)$, minimized over $y\le0$ at zero when $x\ge0$ and $c\ge0$. If both outputs vanish take both dot products zero.
+Expression~\eqref{eq:angle} is at least $u^2+w^2$ by $2uw\le u^2+w^2$ and $\cosh(t_l-t_{l-1})\ge1$. The readout has squared cost at least $\sum_i(\gamma/e_{p,i})^2$ for minimum signed score $\gamma>0$ by the opposite signs. Along each sample the $D$ ratios multiply to $\gamma/a$, so the unit norm gives $1\ge2D(\gamma/a)^{2/D}$. Equality is achieved by two separate chains with first directions $\bx_i/a$, second and later hidden weights on their respective diagonals, readout signs given by the labels, and all chain factors of magnitude $(2D)^{-1/2}$. Indeed each class has inner product $a$ with its own first direction and a negative one with the other. This verifies~\eqref{eq:four} for all four samples.
+\end{proof}
+
+\subsection{A finite-time certificate for the paired positive start}
+We use standard SiLU from here on. Let $s<0$ be its unique negative minimizer, so $\phi'(s)=0$ and $\phi'\ge0$ on $[s,\infty)$. For width two consider the following family, with $S$ large, $u_+,u_-$ in a fixed compact subinterval of $(0,\infty)$ and $0\le\psi\le2$:
+\begin{equation}\label{eq:seed}
+ \begin{gathered}
+ W_1x_+=(u_+,s)^\top,\qquad W_1x_-=(s,u_-)^\top,\qquad
+ W_2=S\begin{pmatrix}1&0\\-\psi&1\end{pmatrix},\\
+ W_k=\begin{pmatrix}S&-1\\-1&S\end{pmatrix}\quad(3\le k<D),
+ \qquad W_D=S(1,-1).
+ \end{gathered}
+\end{equation}
+The notation $x_\pm$ here stands for either point of the given class. We take the inputs in $\R^4$, and their Gram matrix is positive definite, so $W_1$ is specified uniquely.
+
+\begin{lemma}[Entry uniformly over schedules]\label{lem:entry}
+For any fixed $C_0>0$, the trajectories from~\eqref{eq:seed}, for all sufficiently large $S$, reach $F/r^p>C_0$ at $r\asymp S$. For each fixed such $S$ this occurs within a finite physical time bound common to both losses, flow and all allowed descent schedules. For descent physical time is $\sum_{j<k}\eta_j$.
+\end{lemma}
+\begin{proof}
+We include the finite-interval argument from \cite[proof of exact pairing]{combined}, spelling out the freedom to increase the target. Let $Q_i$ be the sum of $-\ell'(h_k)/4$ over class $i$, $Q_0=Q_++Q_-$ and $\pi_i=Q_i/Q_0$. Use $d\sigma=S^p Q_0\,dt$ in flow and $\Delta\sigma=\eta_j S^pQ_0$ at the left endpoint in descent, linearly interpolating each step. Let $u_i,v_i$ denote the first-layer row $i$ on its own and on the other class. Set $\psi_+=0,\psi_-=\psi$ and let $\bar i$ denote the opposite class.
+
+Fix a horizon $T_0$ before choosing $S$. On $[0,T_0]$ temporarily keep $u_i$ above half its uniform initial lower bound, $v_i\le s/2$, all four coordinates bounded in magnitude by a large $C_{T_0}$ and downstream weights within $1/4$ of their initial entries. On this compact range $\phi(v_i)$ is negative and bounded away from zero. The correct second-layer preactivation is positive of order $S$, and the wrong one is at most $-c_{T_0} S$. At each later hidden layer the active component is of order $S^{k-1}$ and the other preactivation is negative of magnitude at least $c_{T_0} S^{k-2}$ because the off-diagonal entry is below $-1/2$. Exponential decay on the negative tail and exponential accuracy to the identity on the positive tail therefore give, for the common score of class $i$,
+\[
+ h_i/S^p=\phi(u_i)-\psi_i\phi(v_{\bar i})+O_{T_0}(S^{-1})\ge c>0 .
+\]
+The same expansion holds after differentiating the equality once in the first-layer coordinates, with differentiated leading terms. Derivatives of $h_i$ in downstream weights are $O_{T_0}(S^{p-1})$, by the forward product bounds, so those weights move by at most $O_{T_0}(1/S)$.
+For descent the full step length from this region is $\operatorname{poly}(S)e^{-cS^p}$ or smaller. Replacing its left-endpoint scaled velocity by the current one along the segment incurs $o(1)$ uniformly: score gradients, score Hessians and derivatives of $Q_i/Q_0$ on the positive tail grow at most polynomially in $S$. The latter bound follows by differentiating the normalized weights and using $|\ell''|\le-\ell'$ on that tail. These estimates hold up to first exit and on the part of any crossing step in the region.
+
+Taking inner products of the first-layer row velocities with the means gives, with dot denoting $d/d\sigma$,
+\[
+ \begin{aligned}
+ \dot u_i&= a^2\pi_i\phi'(u_i)+\rho\psi_{\bar i}\pi_{\bar i}\phi'(v_i)+o(1),\\
+ \dot v_i&=-\rho\pi_i\phi'(u_i)-a^2\psi_{\bar i}\pi_{\bar i}\phi'(v_i)+o(1),\\
+ \dot u_i+(\rho/a^2)\dot v_i&=(a^2-\rho^2/a^2)\pi_i\phi'(u_i)+o(1).
+ \end{aligned}
+\]
+The velocities are bounded by an absolute constant plus $o(1)$, so choose $C_{T_0}$ accordingly. On $s\le v_i\le s/2$ we have $\dot v_i\le o(1)$, whence $v_i\le s+o(1)$. The last identity then gives $u_i\ge u_i(0)-o(1)$. This closes the temporary bounds by first exit.
+
+At each regular time some $\pi_i\ge1/2$, and $\phi'(u_i)\ge1/2$. The last identity gives $\norm{\dot\theta}\ge c_1>0$ with $c_1$ independent of the horizon for sufficiently large $S$. Since
+$\dot\theta=S^{-p}\sum_k[-\ell'(h_k)/(4Q_0)]\nabla h_k+o(1)$ and $Q_0/L=1+o(1)$,
+\[
+ \frac{d}{d\sigma}(F/S^p)=(Q_0/L)(\norm{\dot\theta}^2+o(1))\ge c_1^2/2 .
+\]
+Now $r^2/S^2=2p+\psi^2+o(1)$. Choose $T_0$ so $c_1^2T_0/2>(C_0+1)(2p+4)^{p/2}$ and then $S$ sufficiently large. The last step changes the ratio by $o(1)$. For fixed $S$ the controlled region is bounded, $Q_0$ has a strictly positive lower bound there, and the horizon is therefore reached in uniformly bounded physical time, allowing one extra step of size at most $\bar\eta$.
+\end{proof}
+
+\subsection{An open set in every wider architecture}
+\begin{theorem}[Robust attainment near the positive center]\label{thm:open}
+Fix $D\ge3$, the data above, the compact range of $u_\pm$, and the step cap. For all sufficiently large $S$, every center~\eqref{eq:seed} has limiting margin~\eqref{eq:four}. In any fixed finite architecture at this depth with hidden widths at least two, pad the center by zeros. There is an open ball around this padded center, common to both losses, flow and every allowed descent schedule, on which the two margins converge to~\eqref{eq:four}. The ball is in the full parameter space. Its radius may depend on the center and the architecture.
+\end{theorem}
+\begin{proof}
+Apply Lemma~\ref{lem:entry} at width two with $C_0>K\sqrt2+1$ using Theorem~\ref{thm:path}. The resulting gap $J-K\sqrt2/r$ is at least $d_S>0$, uniformly over the allowed training rules for each fixed large $S$. Theorem~\ref{thm:path} and Proposition~\ref{prop:symmetric} prove the center assertion. Zero padding preserves its trajectory exactly. Newly added hidden units have zero forward activation because $\phi(0)=0$, zero outgoing weights and zero backward signals. Every added weight therefore has zero update.
+
+It remains to prove uniformity of the perturbation radius over schedules. Choose $0<\delta<\Gamma/4$ with
+$\Sset\cap[\Gamma-4\delta,\Gamma)=\varnothing$
+using Theorem~\ref{thm:n2}. At width two, among class-symmetric states with large $r$ and
+\[
+ J-K\sqrt2/r\in[d_S,\Gamma-\delta],
+\]
+the tangential norm $Z$ is bounded away from zero. Otherwise a sequence with $r\to\infty$, $Z\to0$ would give a positive formal stationary value in this interval \emph{on the two class means}: the exact gradient, loss and scores on such states agree with the two-mean problem, and the gate residual tends to zero by the estimates in Section~\ref{sec:training}. Compactness and Theorem~\ref{thm:two} give a contradiction.
+
+Consequently the center reaches arbitrarily large prescribed radius and $J-K\sqrt2/r>\Gamma-\delta$ within a uniform finite physical time for fixed $S$ and target radius. Indeed after entry $(\log r)'$ in~\eqref{eq:clock} is bounded above and bounded below by a positive constant depending on $d_S$. After reaching the radius at which the tangential bound applies,~\eqref{eq:increase} gives a uniform positive rate until the corrected value crosses its target. The required rescaled time is bounded, including one bounded overshoot in descent, so $r$ remains bounded above on that interval. Thus $Lr^{D-2}$ has a positive lower bound there and physical time is bounded as well.
+
+For the prescribed wider architecture choose the target radius above $2RB$ and large enough that $KB/r<\delta$ there. The padded trajectories then all attain $r>2RB$ and $J-KB/r>\Gamma-2\delta$ in uniformly bounded physical time, with a common upper bound on the norm up to the hitting time. A compact ball containing these trajectories and a unit buffer gives a common Lipschitz constant $C$ for the two gradient fields. For the same schedule the distance between a perturbed trajectory and the center is bounded by $e^{Ct}$ times its initial distance up to first exit from the buffer, by Gronwall in flow and $\prod_j(1+C\eta_j)\le e^{Ct}$ in descent. A sufficiently small initial ball prevents exit until the center's hitting time and ensures $r>RB$, $J-KB/r>\Gamma-3\delta$ then, by uniform continuity. Theorem~\ref{thm:path} traps the perturbed limit in $\Sset\cap(\Gamma-3\delta,\Gamma]$, which contains only $\Gamma$.
+\end{proof}
+
+\paragraph{What changes in the matched construction.}
+For each sufficiently large fixed $T$, the positive center in \cite[Sections 5--7 and the exact-pairing appendix]{combined} has~\eqref{eq:seed} with $S\asymp T$ and $u_\pm$ in a compact positive range. Theorem~\ref{thm:open} identifies its limit exactly, independently of $T$ in that range. The negative result there gives a matched center with limiting margin zero. Zero padding preserves both center trajectories and all their initial equalities, including the norm, all SiLU training scores and the minimum ReLU score. This does not match all individual ReLU scores. The open ball in Theorem~\ref{thm:open} concerns optimality of the positive branch. It does not preserve the matching equations, prove stability of the padded zero branch, cover asymmetric data perturbations, or quantify occurrence under random initialization. The construction does not exchange the infinite-time and large-$T$ limits.

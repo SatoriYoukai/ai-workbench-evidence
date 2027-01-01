@@ -1,0 +1,498 @@
+{
+  "numpy": "2.2.6",
+  "scipy": "1.15.2",
+  "cases": [
+    {
+      "depth": 3,
+      "hidden_width": 8,
+      "input_cosine": -0.2608695652173913,
+      "input_norm": 0.758287544405155,
+      "optimum": 0.05159493228057418,
+      "predicted_hidden_cosines": [
+        0.0,
+        0.0
+      ],
+      "fixed_point_iterations": 0,
+      "radau_rhs_calls": 1953,
+      "full_gradient_discrepancy": 1.3877787807814457e-17,
+      "finite_difference_abs_error": 2.697457535116854e-11,
+      "min_radial_factor_on_solver_calls": 0.11310110876789475,
+      "observations": [
+        {
+          "r": 10.777754868245983,
+          "silu_over_opt": 0.6560704947160272,
+          "relu_over_opt": 0.8376522465093126,
+          "relu_over_opt_upper_violation": 0.0,
+          "activation_cosines_silu": [
+            -0.13126587057220412,
+            -0.09696989542249095
+          ],
+          "max_relative_gram_error_silu": 0.7485510131499166,
+          "last_wrong_preactivation": -0.6007247744323467,
+          "norm_drift": 0.0,
+          "signed_score_asymmetry": 0.0
+        },
+        {
+          "r": 21.555509736491967,
+          "silu_over_opt": 0.9658490713860239,
+          "relu_over_opt": 0.9960242410659592,
+          "relu_over_opt_upper_violation": 0.0,
+          "activation_cosines_silu": [
+            -0.14774443814077254,
+            -0.006790268445414647
+          ],
+          "max_relative_gram_error_silu": 0.17465986337491807,
+          "last_wrong_preactivation": -3.589426186027634,
+          "norm_drift": 2.8606006452491783e-12,
+          "signed_score_asymmetry": 0.0
+        },
+        {
+          "r": 43.111019472983934,
+          "silu_over_opt": 0.9992459119868955,
+          "relu_over_opt": 0.9986047298303066,
+          "relu_over_opt_upper_violation": 0.0,
+          "activation_cosines_silu": [
+            -0.08038854208442749,
+            -6.098199912715451e-06
+          ],
+          "max_relative_gram_error_silu": 0.08073855606326434,
+          "last_wrong_preactivation": -10.258237255515828,
+          "norm_drift": 1.9695356456850277e-13,
+          "signed_score_asymmetry": 0.0
+        },
+        {
+          "r": 86.22203894596785,
+          "silu_over_opt": 0.999629329009329,
+          "relu_over_opt": 0.9993351464452805,
+          "relu_over_opt_upper_violation": 0.0,
+          "activation_cosines_silu": [
+            -0.017424322609294073,
+            -1.6522773123806154e-10
+          ],
+          "max_relative_gram_error_silu": 0.01745822861504783,
+          "last_wrong_preactivation": -20.06257685032826,
+          "norm_drift": 1.9406698470447736e-13,
+          "signed_score_asymmetry": 0.0
+        },
+        {
+          "r": 172.4440778919357,
+          "silu_over_opt": 0.9998144694118981,
+          "relu_over_opt": 0.9998092275635873,
+          "relu_over_opt_upper_violation": 0.0,
+          "activation_cosines_silu": [
+            -0.0005749404146642028,
+            -2.8134858174513355e-17
+          ],
+          "max_relative_gram_error_silu": 0.0005782063204080928,
+          "last_wrong_preactivation": -34.81404975092382,
+          "norm_drift": 1.9095836023552692e-14,
+          "signed_score_asymmetry": 1.3877787807814457e-17
+        },
+        {
+          "r": 344.88815578387147,
+          "silu_over_opt": 0.9999521029752846,
+          "relu_over_opt": 0.9999521004521329,
+          "relu_over_opt_upper_violation": 0.0,
+          "activation_cosines_silu": [
+            -5.52135858246479e-07,
+            -2.6568514291578035e-32
+          ],
+          "max_relative_gram_error_silu": 4.301864565961129e-05,
+          "last_wrong_preactivation": -68.70366840654133,
+          "norm_drift": 1.042499420123022e-13,
+          "signed_score_asymmetry": 0.0
+        },
+        {
+          "r": 689.7763115677427,
+          "silu_over_opt": 0.9999880257980827,
+          "relu_over_opt": 0.9999880257980817,
+          "relu_over_opt_upper_violation": 0.0,
+          "activation_cosines_silu": [
+            -4.975896393710337e-13,
+            -1.9394323059601982e-62
+          ],
+          "max_relative_gram_error_silu": 1.075277419104737e-05,
+          "last_wrong_preactivation": -137.40280360070204,
+          "norm_drift": 2.4424906541753444e-15,
+          "signed_score_asymmetry": 0.0
+        }
+      ],
+      "max_margin_ratio_difference_on_tolerance_refinement": 8.522466066196444e-10
+    },
+    {
+      "depth": 5,
+      "hidden_width": 64,
+      "input_cosine": -0.2608695652173913,
+      "input_norm": 0.758287544405155,
+      "optimum": 0.002397915761656359,
+      "predicted_hidden_cosines": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "fixed_point_iterations": 0,
+      "radau_rhs_calls": 1393,
+      "full_gradient_discrepancy": 4.336808689942018e-18,
+      "finite_difference_abs_error": 7.696070343510275e-13,
+      "min_radial_factor_on_solver_calls": 0.006811210695934984,
+      "observations": [
+        {
+          "r": 39.3547964039963,
+          "silu_over_opt": 0.5394163306157793,
+          "relu_over_opt": 0.7100314005469939,
+          "relu_over_opt_upper_violation": 0.0,
+          "activation_cosines_silu": [
+            -0.1308509442465758,
+            -0.04064359708411777,
+            -4.133085567051473e-08,
+            -1.359177658887083e-51
+          ],
+          "max_relative_gram_error_silu": 0.8228687310563007,
+          "last_wrong_preactivation": -115.1633016748453,
+          "norm_drift": 0.0,
+          "signed_score_asymmetry": 2.168404344971009e-19
+        },
+        {
+          "r": 78.7095928079926,
+          "silu_over_opt": 0.9534146788247239,
+          "relu_over_opt": 0.9833803172436263,
+          "relu_over_opt_upper_violation": 0.0,
+          "activation_cosines_silu": [
+            -0.14787401279635604,
+            -1.512338749448528e-06,
+            -3.0529194983315845e-41,
+            0.0
+          ],
+          "max_relative_gram_error_silu": 0.1671412500484289,
+          "last_wrong_preactivation": -1997.7540858940138,
+          "norm_drift": 9.306999615432687e-12,
+          "signed_score_asymmetry": 0.0
+        },
+        {
+          "r": 157.4191856159852,
+          "silu_over_opt": 0.9978722311697121,
+          "relu_over_opt": 0.9964974507183688,
+          "relu_over_opt_upper_violation": 0.0,
+          "activation_cosines_silu": [
+            -0.07959333805720072,
+            -1.0229848880293047e-16,
+            -6.70890229605501e-163,
+            0.0
+          ],
+          "max_relative_gram_error_silu": 0.08157540525690414,
+          "last_wrong_preactivation": -17363.242334326143,
+          "norm_drift": 2.4145130339547904e-12,
+          "signed_score_asymmetry": 0.0
+        },
+        {
+          "r": 314.83837123197037,
+          "silu_over_opt": 0.9992080885331068,
+          "relu_over_opt": 0.9988389661454674,
+          "relu_over_opt_upper_violation": 0.0,
+          "activation_cosines_silu": [
+            -0.01724820405020703,
+            -1.3380554028675614e-31,
+            0.0,
+            0.0
+          ],
+          "max_relative_gram_error_silu": 0.01750698675609918,
+          "last_wrong_preactivation": -139738.5550383073,
+          "norm_drift": 5.773159728050814e-14,
+          "signed_score_asymmetry": 0.0
+        },
+        {
+          "r": 629.6767424639407,
+          "silu_over_opt": 0.9996929745459143,
+          "relu_over_opt": 0.9996864828034095,
+          "relu_over_opt_upper_violation": 0.0,
+          "activation_cosines_silu": [
+            -0.0005702614210260853,
+            -2.547445409980358e-55,
+            0.0,
+            0.0
+          ],
+          "max_relative_gram_error_silu": 0.0015993231268560393,
+          "last_wrong_preactivation": -1119898.71262075,
+          "norm_drift": 2.233768725545815e-13,
+          "signed_score_asymmetry": 4.336808689942018e-19
+        },
+        {
+          "r": 1259.3534849278817,
+          "silu_over_opt": 0.9999217972118039,
+          "relu_over_opt": 0.9999217940868776,
+          "relu_over_opt_upper_violation": 0.0,
+          "activation_cosines_silu": [
+            -5.477589419790657e-07,
+            -9.694643591234244e-108,
+            0.0,
+            0.0
+          ],
+          "max_relative_gram_error_silu": 0.00040453177817912966,
+          "last_wrong_preactivation": -8964548.851803137,
+          "norm_drift": 1.1546319456101628e-13,
+          "signed_score_asymmetry": 0.0
+        },
+        {
+          "r": 2518.7069698557625,
+          "silu_over_opt": 0.9999804760028983,
+          "relu_over_opt": 0.9999804760028969,
+          "relu_over_opt_upper_violation": 0.0,
+          "activation_cosines_silu": [
+            -4.93678639761163e-13,
+            -2.1256043309002393e-213,
+            0.0,
+            0.0
+          ],
+          "max_relative_gram_error_silu": 0.00010110256568987447,
+          "last_wrong_preactivation": -71727274.85239089,
+          "norm_drift": 1.6653345369377348e-15,
+          "signed_score_asymmetry": 0.0
+        }
+      ],
+      "max_margin_ratio_difference_on_tolerance_refinement": 7.860840534057445e-09
+    },
+    {
+      "depth": 3,
+      "hidden_width": 32,
+      "input_cosine": 0.8,
+      "input_norm": 1.0,
+      "optimum": 0.04564354645876484,
+      "predicted_hidden_cosines": [
+        0.5000000000000002,
+        1.8439632324747212e-17
+      ],
+      "fixed_point_iterations": 22,
+      "radau_rhs_calls": 2737,
+      "full_gradient_discrepancy": 4.163336342344337e-17,
+      "finite_difference_abs_error": 3.882413140976482e-11,
+      "min_radial_factor_on_solver_calls": 0.08131097292061283,
+      "observations": [
+        {
+          "r": 21.555509736491967,
+          "silu_over_opt": 0.5519187937846688,
+          "relu_over_opt": 0.5883628463397201,
+          "relu_over_opt_upper_violation": 0.0,
+          "activation_cosines_silu": [
+            0.7355179244645808,
+            0.6561392058809001
+          ],
+          "max_relative_gram_error_silu": 0.5630393197599296,
+          "last_wrong_preactivation": 4.145897058582227,
+          "norm_drift": 0.0,
+          "signed_score_asymmetry": 6.938893903907228e-18
+        },
+        {
+          "r": 43.111019472983934,
+          "silu_over_opt": 1.0248461132705093,
+          "relu_over_opt": 0.9516963013399626,
+          "relu_over_opt_upper_violation": 0.0,
+          "activation_cosines_silu": [
+            0.5154942617418001,
+            0.0013707416752217652
+          ],
+          "max_relative_gram_error_silu": 0.0644293103164282,
+          "last_wrong_preactivation": 0.07094946018454529,
+          "norm_drift": 1.1777467889828586e-11,
+          "signed_score_asymmetry": 6.938893903907228e-18
+        },
+        {
+          "r": 86.22203894596787,
+          "silu_over_opt": 1.0279711822808015,
+          "relu_over_opt": 0.9799976535034494,
+          "relu_over_opt_upper_violation": 0.0,
+          "activation_cosines_silu": [
+            0.494203001922877,
+            -0.00028004161752285384
+          ],
+          "max_relative_gram_error_silu": 0.05525081343671216,
+          "last_wrong_preactivation": -0.06167818601570589,
+          "norm_drift": 5.253575352526241e-13,
+          "signed_score_asymmetry": 1.3877787807814457e-17
+        },
+        {
+          "r": 172.4440778919357,
+          "silu_over_opt": 1.006555193888788,
+          "relu_over_opt": 0.9949911128905464,
+          "relu_over_opt_upper_violation": 0.0,
+          "activation_cosines_silu": [
+            0.4740822397177622,
+            -6.264721953933002e-05
+          ],
+          "max_relative_gram_error_silu": 0.054349293468875445,
+          "last_wrong_preactivation": -0.053633440748029455,
+          "norm_drift": 1.6083800957744643e-12,
+          "signed_score_asymmetry": 0.0
+        },
+        {
+          "r": 344.8881557838714,
+          "silu_over_opt": 1.0000922523869855,
+          "relu_over_opt": 0.9996884319360971,
+          "relu_over_opt_upper_violation": 0.0,
+          "activation_cosines_silu": [
+            0.48620729549670194,
+            -1.3108269139782078e-06
+          ],
+          "max_relative_gram_error_silu": 0.03365500053762511,
+          "last_wrong_preactivation": -0.0043594720868916645,
+          "norm_drift": 3.7636560534792807e-14,
+          "signed_score_asymmetry": 6.938893903907228e-18
+        },
+        {
+          "r": 689.7763115677429,
+          "silu_over_opt": 0.9999892564179427,
+          "relu_over_opt": 0.999988940111272,
+          "relu_over_opt_upper_violation": 0.0,
+          "activation_cosines_silu": [
+            0.49635871512691493,
+            1.7076258228741956e-09
+          ],
+          "max_relative_gram_error_silu": 0.009116823881440814,
+          "last_wrong_preactivation": 2.2697117692426917e-05,
+          "norm_drift": 2.3792079417717105e-13,
+          "signed_score_asymmetry": 0.0
+        },
+        {
+          "r": 1379.5526231354854,
+          "silu_over_opt": 0.9999993168082159,
+          "relu_over_opt": 0.9999993167943965,
+          "relu_over_opt_upper_violation": 0.0,
+          "activation_cosines_silu": [
+            0.49909151132971863,
+            2.7203044449546862e-11
+          ],
+          "max_relative_gram_error_silu": 0.0022852142806074247,
+          "last_wrong_preactivation": 1.4468801329640658e-06,
+          "norm_drift": 5.662137425588298e-15,
+          "signed_score_asymmetry": 0.0
+        }
+      ],
+      "max_margin_ratio_difference_on_tolerance_refinement": 2.0253103638623315e-09
+    },
+    {
+      "depth": 4,
+      "hidden_width": 16,
+      "input_cosine": 0.8,
+      "input_norm": 1.0,
+      "optimum": 0.010968758340747387,
+      "predicted_hidden_cosines": [
+        0.6245364464257339,
+        0.350667022425936,
+        1.6566885763865561e-16
+      ],
+      "fixed_point_iterations": 27,
+      "radau_rhs_calls": 4244,
+      "full_gradient_discrepancy": 6.938893903907228e-18,
+      "finite_difference_abs_error": 3.5122035488277525e-12,
+      "min_radial_factor_on_solver_calls": 0.025188426476998774,
+      "observations": [
+        {
+          "r": 17.6,
+          "silu_over_opt": 0.5511795088190413,
+          "relu_over_opt": 0.5694570872008788,
+          "relu_over_opt_upper_violation": 0.0,
+          "activation_cosines_silu": [
+            0.73406876301595,
+            0.6466495066748272,
+            0.47629236728920527
+          ],
+          "max_relative_gram_error_silu": 0.5855833876913313,
+          "last_wrong_preactivation": 9.923593493526353,
+          "norm_drift": 1.1102230246251565e-16,
+          "signed_score_asymmetry": 1.734723475976807e-18
+        },
+        {
+          "r": 35.2,
+          "silu_over_opt": 1.0137427468176652,
+          "relu_over_opt": 0.9345563849260482,
+          "relu_over_opt_upper_violation": 0.0,
+          "activation_cosines_silu": [
+            0.6327750218751577,
+            0.3854388929807993,
+            -0.0005279858968155875
+          ],
+          "max_relative_gram_error_silu": 0.19153350805213043,
+          "last_wrong_preactivation": -0.292910517956592,
+          "norm_drift": 2.27018404075352e-11,
+          "signed_score_asymmetry": 5.204170427930421e-18
+        },
+        {
+          "r": 70.4,
+          "silu_over_opt": 1.0185729915833828,
+          "relu_over_opt": 0.9801553861481915,
+          "relu_over_opt_upper_violation": 0.0,
+          "activation_cosines_silu": [
+            0.6119487106500593,
+            0.34846610902085157,
+            -7.343817989755532e-05
+          ],
+          "max_relative_gram_error_silu": 0.05000384445086598,
+          "last_wrong_preactivation": -0.341847124131295,
+          "norm_drift": 3.336109166696133e-12,
+          "signed_score_asymmetry": 0.0
+        },
+        {
+          "r": 140.79999999999998,
+          "silu_over_opt": 1.0019966611210982,
+          "relu_over_opt": 0.9975384790499712,
+          "relu_over_opt_upper_violation": 0.0,
+          "activation_cosines_silu": [
+            0.6090536630082286,
+            0.3413456115417209,
+            -8.705481355479658e-06
+          ],
+          "max_relative_gram_error_silu": 0.04650007660511376,
+          "last_wrong_preactivation": -0.31523540288955987,
+          "norm_drift": 5.551115123125783e-14,
+          "signed_score_asymmetry": 0.0
+        },
+        {
+          "r": 281.59999999999997,
+          "silu_over_opt": 0.9999795362251351,
+          "relu_over_opt": 0.9999483469777061,
+          "relu_over_opt_upper_violation": 0.0,
+          "activation_cosines_silu": [
+            0.6194799221290959,
+            0.34748556761026683,
+            -1.0535132759115166e-06
+          ],
+          "max_relative_gram_error_silu": 0.01665085944236804,
+          "last_wrong_preactivation": -0.30338985449269906,
+          "norm_drift": 2.6645352591003757e-15,
+          "signed_score_asymmetry": 0.0
+        },
+        {
+          "r": 563.2,
+          "silu_over_opt": 0.9999976685463805,
+          "relu_over_opt": 0.9999976023948047,
+          "relu_over_opt_upper_violation": 0.0,
+          "activation_cosines_silu": [
+            0.6232736691903853,
+            0.34987188842639716,
+            -1.3151192169834192e-07
+          ],
+          "max_relative_gram_error_silu": 0.004203679216050604,
+          "last_wrong_preactivation": -0.3032460367638128,
+          "norm_drift": 1.887379141862766e-13,
+          "signed_score_asymmetry": 1.734723475976807e-18
+        },
+        {
+          "r": 1126.3999999999996,
+          "silu_over_opt": 0.9999998551082521,
+          "relu_over_opt": 0.9999998468906164,
+          "relu_over_opt_upper_violation": 0.0,
+          "activation_cosines_silu": [
+            0.6242213507480269,
+            0.35046863084484564,
+            -1.643527396324823e-08
+          ],
+          "max_relative_gram_error_silu": 0.0010514381561981727,
+          "last_wrong_preactivation": -0.30325039426748235,
+          "norm_drift": 0.0,
+          "signed_score_asymmetry": 0.0
+        }
+      ],
+      "max_margin_ratio_difference_on_tolerance_refinement": 6.7161580741270654e-09
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+\begin{remark}[Fixed positive sample weights]\label{rem:weights}
+Theorem~\ref{thm:path} also holds for $L=\sum_i \omega_i\ell(h_i)$ with
+fixed $\omega_i>0$, $\sum_i\omega_i=1$. Constants can depend on
+$\omega_{\min}=\min_i\omega_i$. Indeed, replace $q_i$ by
+$\omega_i d_i/\sum_j\omega_jd_j$ in the training proof. The tail estimate
+now uses $\ell(h_i)\le L/\omega_{\min}$, giving
+$h_i\ge F-\log(2/\omega_{\min})$. Factoring out the exponential of the
+smallest score leaves a sum bounded below by $\omega_{\min}$ for the
+exponential loss, or by $\omega_{\min}/2$ on the logistic tail. This gives
+the same $O(1)$ bounds on $F-\min_i h_i$ and the weighted score gap.
+The common factor in the scaled gradient becomes
+$(\sum_i\omega_i d_i)/L=1+O(e^{-c r^{D-1}})$.
+All estimates using $|\ell'|,|\ell''|\le\ell$ are unchanged under a
+positive weighted average. The residual inequality permits any probability
+vector, so the remaining argument applies without change.
+\end{remark}

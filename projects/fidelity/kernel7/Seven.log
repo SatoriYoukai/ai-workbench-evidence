@@ -1,0 +1,5 @@
+UTC 2027-01-01T05:13:17+00:00
+Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+lean -j1 -o Seven.olean Seven.lean
+Source SHA256 d733f1d5b0afe1e9c5f58336d46e5e9c087ac881ecd1ccae80c84ea1a8b89a71
+Exit 0  elapsed 12.31 s

@@ -1,0 +1,48 @@
+\section{An arbitrary forward and backward pass}\label{sec:profile}
+To obtain uniform bounds along training trajectories we also need to compress nonstationary states. We continue to use the exact forward pass~\eqref{eq:pass}. Now $q$ can be any probability vector, and the gates $\Lambda_l$ may be arbitrary in $[-M,M]$ even away from kinks. Define $\G,Q$ by~\eqref{eq:back} and the residual
+\begin{equation}\label{eq:res}
+ \mathcal R^2=\sum_i q_i^2(s_i-\gamma)^2+
+ \sum_{l=1}^p\norm{H_l-\Lambda_l\odot Z_l}_F^2 .
+\end{equation}
+Its zeros are exactly the formal gate and support conditions, without stationarity.
+
+\begin{lemma}[Compression away from stationarity]\label{lem:pass}
+With $N=4n^2+2n+1$ there is a network of width $N$ throughout preserving all $s_i$, the vector $q$, the gate bound, $\mathcal R$, each $\norm{V_l}_F$, $\norm{Q}$ and the Gram matrices of the concatenated column arrays
+$[H_l,U_l]$ and $[Z_l,E_l]$ in each hidden layer.
+\end{lemma}
+
+\begin{proof}
+At each hidden layer attach to a row $(h,u,z,e)$ the two outer products of $(h,u)$ and $(z,e)$ and the scalar $\norm{h-\Lambda_{\mathrm{row}}\odot z}^2$. The two symmetric matrices of size $2n$ and this scalar have $N$ coordinates in total. Apply the same conic elimination as in Theorem~\ref{thm:n2}, scaling the four rows together by a nonnegative square root and retaining the slopes. Pad with zero rows to width $N$ and denote the resulting arrays by tildes. Both $\widetilde H_l=[\widetilde Z_l]_+$ and $\widetilde E_l=\widetilde\Lambda_l\odot\widetilde U_l$ hold.
+
+Equal Gram matrices give partial isometries $A_l$ and $B_l$ taking the original columns $[H_l,U_l]$ and $[Z_l,E_l]$, respectively, to their new columns. For example, send a linear combination of the old columns to the same combination of the new ones. The Gram identity makes this well-defined and isometric on their span. Set the map to zero on the orthogonal complement. Use $A_0=I$ at the input and $B_D=I$ at the output, with input and output arrays unchanged. Define
+\[
+ T_l=B_lV_l A_{l-1}^\top .
+\]
+Then $T_l\widetilde H_{l-1}=\widetilde Z_l$ and
+$T_l^\top\widetilde E_l=\widetilde U_{l-1}$, since $A_{l-1}^\top A_{l-1}$ and $B_l^\top B_l$ act as the identity on the respective original columns. In particular $T_D\widetilde H_{D-1}=H_D$.
+
+The squared Frobenius norm of $T_l$ cannot exceed that of $V_l$. If it falls short at a hidden layer, choose a unit vector $a$ perpendicular to the columns of $[\widetilde Z_l,\widetilde E_l]$, possible since $N>2n$. Choose a unit vector $b$ perpendicular to $\widetilde H_{l-1}$. At $l=1$ this last vector exists whenever there is a shortfall, since $V_1$ maps the input span into the span of $Z_1$ where $B_1$ is isometric. At later layers $N>n$ suffices. The matrix $ab^\top$ is Frobenius-orthogonal to $T_l$ and annihilates the required forward and backward columns in the two products. Add
+$\sqrt{\norm{V_l}_F^2-\norm{T_l}_F^2}\,ab^\top$ to $T_l$.
+At the scalar readout there is no shortfall, since $E_D\ne0$ and $U_{D-1}=V_D^\top E_D$ spans the readout direction whenever that row is nonzero.
+
+This constructs a unit-norm network with the prescribed passes. Each $\norm{\G_l}_F^2$ is the trace of the product of the Gram matrices of $E_l$ and $H_{l-1}$. Also $\inn{V_l}{\G_l}=\inn{Z_l}{E_l}$. These identities preserve the projected norm, since
+$\norm{Q}^2=\norm{\G}^2-\inn{v}{\G}^2$. The row scalars and unchanged scores give~\eqref{eq:res}.
+\end{proof}
+
+\begin{lemma}[Uniform inequality with a residual]\label{lem:kl}
+There are constants $C<\infty$, $a\in(0,1]$ and $\beta\in[1/2,1)$ depending only on the data, $D$ and $M$, such that at all finite widths
+\begin{equation}\label{eq:kl}
+ \dist(\gamma,\Sset)^\beta\le C\big(\norm{Q}+\mathcal R^{a\beta}\big).
+\end{equation}
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{lem:pass} it suffices to work at the one fixed width $N$. The parameter sphere, the simplex and the gate box give a compact semialgebraic domain. On it $\gamma$, $Q$ and $\mathcal R$ are Lipschitz, as follows directly from the finite matrix products, ReLU and~\eqref{eq:res}. The closed nonempty set $\mathcal A=\{\mathcal R=0\}$ is semialgebraic as well.
+
+First work on $\mathcal A$. Fix $\lambda\in\Sset$. Minimize $\norm{Q}$ on the levels $|\gamma-\lambda|=t$. For $t$ positive and small enough the minimum is positive whenever the level is nonempty, by Theorem~\ref{thm:n2}. If nonempty levels accumulate at zero they contain a full right neighborhood by semialgebraicity. Select minimizers semialgebraically. On a smaller interval the selected curve is $C^1$, the signs and active constraints are fixed, and $\gamma=\lambda\pm t$. As in the chain rule above,
+$1=|\inn{Q}{v'(t)}|$.
+A bounded one-variable semialgebraic curve satisfies
+$\norm{v'(t)}\le C t^{\alpha-1}$ for some $0<\alpha\le1/2$ by the Puiseux expansion of its coordinates \cite{puiseux}. This proves the desired inequality on these levels with exponent $1-\alpha$ and zero residual. Use the largest of the finitely many exponents and compactness away from the levels in $\Sset$.
+
+Finally, on the full compact domain, the semialgebraic power inequality \cite{coste} gives
+$\dist((v,q,\Lambda),\mathcal A)\le C\mathcal R^a$ for some $a\in(0,1]$, since the two sides vanish together. Transfer the estimate on $\mathcal A$ by Lipschitz continuity and $(b+c)^\beta\le b^\beta+c^\beta$ for $b,c\ge0$. This proves~\eqref{eq:kl}.
+\end{proof}

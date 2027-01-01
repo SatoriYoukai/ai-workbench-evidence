@@ -1,0 +1,226 @@
+\documentclass[10pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[letterpaper,margin=0.98in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\C}{\mathcal C}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{1.5em}
+\title{Sharp positive-entry thresholds at every shallow width\\[3pt]
+\large Stable paired starts on two orthogonal examples}
+\author{Research note for internal review}
+\date{1 January 2027}
+\begin{document}
+\maketitle
+\begin{abstract}
+Consider linearly independent inputs, one hidden layer of fixed width $m\ge2$, and mean exponential or logistic loss $L$. We study thresholds on $(-\log L)/r$ at large parameter norm $r$ that guarantee a positive limiting normalized SiLU margin under gradient flow and full-batch descent with bounded positive steps of divergent sum. With $\mu=-\min\mathrm{SiLU}$, the universal threshold infimum is $\mu\sqrt{m-1}$ if every signed ReLU score is positive at entry, and $\mu\sqrt m$ without that restriction. On two orthogonal examples, two starts below the first threshold agree on the norm and every initial SiLU and ReLU training score. Their normalized margins converge to zero and $1/4$, respectively. Both outcomes persist in full parameter balls of fixed radius as the initialization norm grows. The smaller ReLU score at the centers is a positive constant independent of that norm.
+\end{abstract}
+
+\section{Statement and relation to the earlier example}
+Take $x_+=e_1$, $x_-=e_2$ in $\R^2$, with labels $+1,-1$. Let
+\[
+ f(x)=-\sum_{i=1}^m b_i\phi(u_i x_1+v_i x_2),\qquad
+ \phi(z)=z\sigma(z),\quad \sigma(z)=(1+e^{-z})^{-1},\qquad
+ r^2=\sum_i(u_i^2+v_i^2+b_i^2).
+\]
+Write $h_+=f(x_+)$, $h_-=-f(x_-)$, $H=\min(h_+,h_-)$ and use superscript $0$ for the same weights with $\phi$ replaced by ReLU. Let $L$ be the arithmetic mean of $\ell(h_+)$ and $\ell(h_-)$, where $\ell(z)=e^{-z}$ or $\log(1+e^{-z})$. Write $\C=(-\log L)/r$. Train all parameters by Euclidean gradient flow or full-batch gradient descent with $0<\eta_j\le\bar\eta<\infty$, $\sum_j\eta_j=\infty$. Let $s=\arg\min\phi$, $\mu=-\phi(s)\simeq0.278465$.
+
+\begin{theorem}\label{thm:boundary}
+Fix $k=m-1\ge1$, $\bar\eta>0$ and $0<\kappa<\mu\sqrt k$. For all sufficiently large $T$ there are centers $Z_T,P_T$ of common norm tending to infinity as $T\to\infty$, with identical $h_+,h_-,h_+^0,h_-^0$ at initialization. There are $\rho,d>0$ independent of $T$ such that throughout both open parameter balls of radius $\rho$,
+\[
+ H^0\ge d,\qquad \kappa<\C<\mu\sqrt k
+\]
+at initialization. The smaller initial ReLU score at either center is a fixed positive constant. For either loss and every stated training rule the following hold.
+\begin{enumerate}
+\item From either ball, $r\to\infty$ and $L\to0$.
+\item From the ball around $Z_T$, eventually $H^0=0$ forever, $\C\to\mu\sqrt m$, both normalized margins $H/r^2,H^0/r^2$ tend to zero, and the normalized weights converge to zero in the first layer and to $-1/\sqrt m$ in every readout entry.
+\item From the ball around $P_T$, both normalized margins tend to $1/4$, the global ReLU optimum at unit norm.
+\end{enumerate}
+\end{theorem}
+
+The width-two example in \cite[appendix on the two-point examples]{combined} uses exponential-loss gradient flow and matches $r,h_+,h_-,H^0$. Its small positive $H^0$ is chosen by continuity at each $T$. Here both ReLU scores match individually, and a single pair works for both losses and every stated rule. Matching is asserted only at the centers. Our orthogonal construction keeps $H^0$ bounded at the centers. The question with $H^0\ge d r$ on these same inputs is separate.
+
+\begin{corollary}\label{cor:threshold}
+Fix $m\ge2$ and a step cap. Consider all fixed linearly independent finite input samples with binary labels, using the same bias-free depth-two architecture, mean loss and training conventions. Call a number $K$ sufficient if on each instance a finite $R$ exists such that a visit to $r\ge R$, $\C\ge K$, together with any stated extra restriction at that visit, guarantees a common positive limit of the two normalized margins. The infimum of sufficient $K$ is
+\begin{enumerate}
+\item $\mu\sqrt{m-1}$ with at least one positive preactivation per example, or with $H^0>0$,
+\item $\mu\sqrt m$ without either restriction.
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+The upper bounds are \cite[Section 5, sufficient criterion]{combined}. For the first lower bound use $Z_T$ in Theorem~\ref{thm:boundary}, since $H^0>0$ implies a positive preactivation for each example. For the second, take arbitrarily late points along any one of its zero-limit trajectories. The strict failure at both endpoints is proved in Section~\ref{sec:endpoints}.
+\end{proof}
+
+\section{The clocks and the exact pair}
+Set $g=-\phi$, $q_\pm=-\ell'(h_\pm)/2$, $dP=q_+dt$ and $dN=q_-dt$. For descent, $dt$ denotes the current step size, $d$ an exact increment, and all integrands use left endpoints. Thus
+\begin{gather}
+ h_+=\sum_i b_i g(u_i),\qquad h_-=\sum_i b_i\phi(v_i),\nonumber\\
+ du_i=-b_i\phi'(u_i)dP,\qquad
+ dv_i=b_i\phi'(v_i)dN,\qquad
+ db_i=g(u_i)dP+\phi(v_i)dN .\label{eq:flow}
+\end{gather}
+Flow exists globally by energy dissipation and Cauchy--Schwarz on finite intervals. Direct differentiation gives $1+s+e^s=0$, $-1.3<s<-1.2$, $\operatorname{sign}\phi'(z)=\operatorname{sign}(z-s)$, $|\phi'|\le M=2$, $\phi'\ge1/2$ on $[0,\infty)$ and $M_2=\sup|\phi''|<\infty$. In particular bounded $P+N$ would bound $r$ by Gronwall, since $|\phi(z)|\le |z|$. This would bound $q_\pm$ below by positive constants. Hence $P+N$ diverges, also in descent. When $h_\pm\ge0$,
+\[
+ e^{-h_\pm}/4\le q_\pm\le e^{-h_\pm}/2,\qquad H\le-\log L\le H+\log 4 .
+\]
+
+Choose $\alpha>0$ small, then $v_0>0$, so that
+\[
+ \kappa\sqrt{k+\alpha^2}< k\phi(v_0)<k\mu.
+\]
+Take compact intervals $I\subset(-\infty,0)$ and $J\subset(0,1/2)$ about $s$ and $v_0$, respectively, so small that $\max_J\phi<\min_I g$ and $k\min_J\phi>\kappa\sqrt{k+\alpha^2}$. This is possible since $\phi(1/2)>\mu$. We will take a small constant $\eps>0$ independent of $T$. Use $k$ ordinary rows and one distinguished row with coordinates $(u,v,b)$, as follows.
+\[
+ \begin{array}{c|cc}
+ &\text{ordinary }(u_i,v_i,b_i),\ i\le k&\text{distinguished }(u,v,b)\\ \hline
+ Z_T&(s,v_0,T)&(\eps,\alpha T,-\eps)\\
+ P_T&(s_t,w_t,tT)&(\eps,-B_T(t),-\eps)
+ \end{array}
+\]
+For $1\le t\le1+\delta$ take
+\[
+ g(s_t)=\mu/t,\quad s_t\ge s,\qquad
+ w_t=(v_0-\eps\alpha/k)/t,\qquad
+ B_T(t)^2=(\alpha^2-k(t^2-1))T^2+k(s^2+v_0^2-s_t^2-w_t^2).
+\]
+Choose $\delta>0$ so small that $k((1+\delta)^2-1)<\alpha^2/2$, $s_t$ stays in the interior of $I$, and $w_t\ge v_0/2$ for all small $\eps$. Take the positive square root, of order $T$ uniformly. These choices match $r,h_+,h_+^0,h_-^0$, with
+\[
+ h_+=k\mu T+\eps\phi(\eps),\qquad
+ h_+^0=\eps^2,\qquad h_-^0=(k v_0-\eps\alpha)T .
+\]
+For equality of $h_-$ solve
+\[
+ R_T(t)=kt\phi(w_t)-(\eps/T)\phi(-B_T(t))-k\phi(v_0)+(\eps/T)\phi(\alpha T)=0 .
+\]
+The continuous functions $R_T$ converge uniformly to $kt\phi(w_t)-k\phi(v_0)+\eps\alpha$. At $t=1$ the limit is positive since $\phi'<1$ on $[0,v_0]$. At $t=1+\delta$ it is negative for every sufficiently small $\eps>0$, since at $\eps=0$ the derivative of $t\phi(v_0/t)$ is $-(v_0/t)^2\sigma'(v_0/t)<0$. This proves existence for large $T$.
+
+At either center
+\[
+ r/T\to\sqrt{k+\alpha^2},\qquad
+ \C\to\frac{k\phi(v_0)-\eps\alpha}{\sqrt{k+\alpha^2}}\in(\kappa,\mu\sqrt k).
+\]
+The single row with $u>0$ has $u\ge\eps/2$ and $-b\ge\eps/2$ in sufficiently small balls. The other ReLU score is of order $T$ and positive. Perturbations of size $\rho\le1$ change $r$ by at most $\rho$ and scores by $O(\rho T)$ uniformly in $T$. Thus the initial inequalities follow upon reducing $\rho$ after $\eps$ has been fixed.
+
+\section{The zero-limit branch}
+Work uniformly on a small ball about $Z_T$. Initially the ordinary rows have $u_i$ in the interior of $I$, $v_i$ in the interior of $J$, $b_i=T+O(1)$. The last row has
+\[
+ \eps/2\le u\le2\eps,\qquad -2\eps\le b\le-\eps/2,\qquad
+ v=\alpha T+O(1) .
+\]
+Below, the notation $a_0$ denotes a positive constant independent of $T$ which may decrease between estimates. In all finite stages $H\ge a_0 T$ will hold. Thus in descent both clock increments are $O(e^{-a_0T})$ with the chosen step cap. All estimates up to a stopping level include the step first crossing it, with exponentially small overshoot in those clocks.
+
+\paragraph{The readout crosses zero.}
+Initially $h_+-h_-\ge a_0 T$ and $H\ge a_0 T$, uniformly for all sufficiently small $\eps$. Take a small fixed $\tau_0>0$ independent of $\eps$ and stop at $\tau=T(P+N)=\tau_0$. On this interval the ordinary preactivations move by $O(\tau_0)$ and stay in $I,J$, their readouts change by $O(1/T)$, and $b$ changes by $O(\tau_0)$ while $u,v$ change by $O(1/T)$. Indeed, by~\eqref{eq:flow} all parameters are $O(T)$ by Gronwall, so all changes are $O(\tau_0)$, after which bounded coordinates in~\eqref{eq:flow} give the improved estimates. For small $\tau_0$ the two score bounds persist with smaller constants, since changes are $O(\tau_0 T)$. Equivalently stop also at a first violation of half the initial bounds. The estimates, with an additional $o(1)$ in the stopping level for descent, exclude it. Divergence of the clocks ensures crossing. Now $dP\le2e^{-a_0 T}dN$ and
+\[
+ b(\tau_0)=b(0)+\alpha\tau_0+o(1)\ge b_*:=\alpha\tau_0/2
+\]
+for small $\eps$ and large $T$, since $\phi(v)/T\to\alpha$. Also $0<u\le3\eps$, all $v_i$ and $v$ are positive, and each ordinary $b_i\ge T-1$ upon taking the initial radius small.
+
+\paragraph{The positive preactivation crosses zero.}
+Reset the clocks and stop at $P=1$ or $N=32/T$, whichever comes first. On this rectangle
+\begin{align}
+ u_i&\in I,\quad b_i=T+O(1),\quad
+ \min J+(T-1)N/2\le v_i=O(1),\label{eq:rect}\\
+ s&\le u\le3\eps,\quad b_*/2\le b=O(1),\quad v=\alpha T+O(1).\nonumber
+\end{align}
+Here is a bootstrap justification. While the preactivations on the first sample lie in the stated intervals, the second-sample preactivations and all $b_i,b$ are positive, and $H\ge a_0T$, the $P$ updates move each first preactivation toward $s$ without overshoot. For descent this uses $b_i M_2 dP\le1$ and its distinguished analogue. In fact every row satisfies
+\[
+ b_i+v_i\le(b_i(0)+v_i(0)+\mu P)e^{M N}
+\]
+with $0$ referring to the reset time, and likewise for $b+v$. Thus all $v_i$ and $v$ grow by $O(TN)=O(1)$, and each readout increases by at most $\mu P+O(TN)$. Ordinary $b_i$ never decrease, so $dv_i\ge(T-1)dN/2$. Also $b\ge b_*-3\eps P>b_*/2$ for small $\eps$. The ordinary rows alone give both scores at least fixed positive multiples of $T$, and the distinguished row costs at most $O(1)$ in the first and contributes positively to the second. This closes the bounds by first exit, taking $a_0$ small and allowing a clock increment beyond either boundary. It also verifies the no-overshoot estimates.
+
+If $N$ reaches $16/T$ first, all ordinary $v_i$ then exceed 7, so $h_--h_+\ge a_0 T$ until the stop. The remaining increase of $N$ before the stop is at most $2e^{-a_0T}(1+o(1))$, using $dN\le2e^{-a_0 T}dP$. Hence $P$ reaches 1 first. Choose $d_0>0$ and $\eps>0$ small enough that $\phi'\ge1/3$ on $[-d_0,3\eps]$, $-d_0>s$ and $3\eps+d_0<b_*/6$. Until $u\le-d_0$, $du\le-b_*dP/6$. Thus $u\le-d_0$ at the stop. All smallness conditions on $\eps$ were imposed after fixing $\tau_0$ independently of $\eps$. We can now fix $\eps$, then $\rho$, then a sufficiently large lower bound for $T$.
+
+\paragraph{The infinite tail.}
+Reset $P,N$ again and include the distinguished row in indices $1\le i\le m$. All $b_i,v_i$ are positive, each $u_i$ lies in a fixed compact negative interval containing $s$, and $\sum_i b_i\ge k(T-1)$. This region persists. Indeed $b_i,v_i$ increase, $H\ge a_0\sum_i b_i$, and the $u_i$ updates move toward $s$ without overshoot because $\bar\eta M_2 b_i q_+$ is uniformly small. Thus $H^0=0$ and $b_i\ge b_i(0)+a_0P$.
+
+If $N$ diverged, all $v_i\ge v_i(0)+b_i(0)N/2$ would tend to infinity. Eventually $h_--h_+\ge\sum_i b_i$, hence
+\[
+ dN\le2e^{-\sum_i b_i}dP .
+\]
+The right hand side has finite integral even for left sums because $dP$ is bounded and $b_i\ge a_0P$. Thus $N$ is finite and $P\to\infty$. The exponential bound for $b_i+v_i$ in the preceding paragraph now gives $b_i+v_i=O(1+P)$ for each fixed initialization. Consequently
+\[
+ v_i=o(P),\qquad \int\phi(v_i)dN=o(P).
+\]
+Indeed both growth bounds reduce to $\int(1+P)dN=o(P)$, by splitting at a fixed time with arbitrarily small remaining $N$ mass. The monotone $u_i$ tend to $s$ since away from $s$ the $P$ speed has magnitude bounded below. Therefore $b_i/P\to\mu$ by~\eqref{eq:flow} and averaging. We obtain
+\[
+ r/P\to\mu\sqrt m,\qquad h_+/P\to m\mu^2,\qquad
+ h_-/P\to\mu\sum_i\phi(v_i(\infty))
+\]
+in the extended sense. The last limit cannot be smaller than $m\mu^2$, since then $q_-/q_+\to\infty$, contradicting finite $N$. This proves all assertions about the zero branch.
+
+\section{The optimal branch}
+Now start near $P_T$. Keep the distinguished variables $u>0$, $w=v<s$ and write $a=-b>0$. For each ordinary row, $u_i\in I$, $v_i\ge v_0/3$, $b_i\ge T/2$. The scores take the form
+\[
+ h_+=\sum_{i\le k} b_i g(u_i)+a\phi(u),\qquad
+ h_-=\sum_{i\le k} b_i\phi(v_i)+a g(w).
+\]
+All $b_i,v_i,a,u$ increase, and $u_i,w$ move toward $s$. These signs persist. Indeed $H$ is bounded below by a fixed positive multiple of $\sum_{i\le k} b_i$, so $\eta_j b_i q_+ M_2<1$ in descent for ordinary rows. For the distinguished row,
+\[
+ |\phi'(w)|\le C_0(s-w)g(w)\qquad(w\le s)
+\]
+by continuity at $s$ after dividing out $s-w$ and the asymptotics at $-\infty$. Hence the step in $w$ is at most
+\[
+ C_0\bar\eta e^{-a_0T}(s-w)\sup_{x\ge0} x e^{-x},
+\]
+using $h_-\ge a_0T+a g(w)$. This prevents overshoot and proves invariance. Both clock increments in descent are uniformly exponentially small in $T$.
+
+There is a fixed $C$, for instance $4$ after reducing the radius, such that $u\le Ca$ and $v_i\le C b_i$. For the first inequality use $du\le M a\,dP$ and $da\ge u\,dP/2$. In descent
+\[
+ (u+du)-C(a+da)\le (1-C\,dP/2)(u-Ca)+(M-C^2/2)a\,dP .
+\]
+The other inequality follows identically with $N$. Conversely,
+\[
+ da\le u\,dP+\mu\,dN\le2C\,du+\frac{2\mu}{b_1(0)}\,dv_1,\qquad
+ db_i\le\mu\,dP+v_i\,dN\le\frac{2\mu}{a(0)}\,du+2C\,dv_i .
+\]
+Set $V=\max_{i\le k}v_i$. Since $w$ and the ordinary $u_i$ stay bounded for each initial point, $r\le C_T(u+V)$ for some finite constant $C_T$ allowed to depend on the initialization. At least one of $u,V$ diverges by divergence of the clocks.
+
+The two positive scales are comparable along the whole trajectory. Indeed, allowing $C_T$ to increase,
+\begin{gather*}
+ u^2/(2C)\le h_+\le C_T(u+V)(u+1),\qquad
+ V^2/(2C)\le h_-\le C_T(u+V)(V+1).
+\end{gather*}
+Take $K_T$ large. When $u>K_T V$, we have $h_+-h_-\ge u^2/(4C)$ since $V$ has a positive lower bound. Thus
+\[
+ du\le C_T u e^{-u^2/(4C)}\,dN\le dV,
+\]
+using $dV\ge(\min_i b_i(0))dN/2$ over the ordinary rows, and increasing $K_T$ if needed. Likewise, when $V>K_T u$ we have
+$dV\le\max_{i\le k}dv_i\le C_T V e^{-V^2/(4C)}dP\le du$. In flow the maximum of finitely many smooth functions is locally absolutely continuous and these inequalities apply almost everywhere. In descent a first crossing of either ratio threshold has bounded overshoot. For instance from $u\le K_T V$, the next ratio is at most $K_T+C_T(K_T+1)\bar\eta$ by~\eqref{eq:flow}, and while above the threshold it cannot increase. The reverse ratio is treated in the same way.
+
+It follows that $r\to\infty$ and $H/r^2$ has positive lower limit. In particular $L\to0$. For the fixed depth-two architecture with SiLU and these two orthogonal unit inputs, \cite[Theorems 4.1 and 5.3]{widths} give convergence to a positive formal stationary value and identify that value with the global ReLU optimum $1/4$. This completes Theorem~\ref{thm:boundary}.
+
+\section{Neither threshold endpoint is sufficient}\label{sec:endpoints}
+The width-two endpoint examples in \cite[appendix on the two-point examples]{combined} extend to all widths and to common neighborhoods for the stated training rules. Here the positive ReLU score can depend on the scale.
+
+\begin{corollary}
+For every fixed $m\ge2$ and fixed positive step cap the sufficient constants of Corollary~\ref{cor:threshold} form the \emph{open} ray above the stated infimum in each case. On the two orthogonal inputs there are open sets at arbitrarily large radius with $\C$ strictly above the corresponding endpoint and zero limiting margins, simultaneously for both losses and all allowed training rules. In the restricted case these sets have $H^0>0$ at initialization.
+\end{corollary}
+\begin{proof}
+Consider starts with the $k=m-1$ ordinary rows satisfying $b_i>T/2$, $v_i>1$, $u_i\in I$ as in Section~2. On the last row allow $b\ge0$, $v>1$, $u\le0$, $b+v\le 2T$. All readouts $b_i$ and all $v_i$ are nondecreasing and the $u_i$ move toward $s$. To see this also in descent, reset $P,N$ at this start. As long as these signs and the ordinary intervals persist, writing $S=\sum_{i\le m}b_i$ gives
+\[
+ S\ge c_0(T+P),\qquad c_0(T+P)\le h_+\le\mu S,\qquad h_-\ge\phi(1)S
+\]
+with $c_0>0$ since ordinary readouts grow at least as fast as $(\min_I g)P$. Thus $dN\le 2e^{-(\phi(1)-\mu)S}dP$ and $N$ stays bounded by a numerical constant, also for left sums since $dP\le1$ for large $T$. Gronwall gives $b+v\le(2T+\mu P)e^{M N}$. For ordinary rows $b_i\le h_+/\min_I g$. Consequently $b_i M_2 dP<1$ on every row, including the last, for large $T$. This prevents overshoot and proves persistence by induction. In particular $H^0=0$, $P\to\infty$, $r\to\infty$, $L\to0$ and $H/r^2\le\mu\sqrt{m}/r\to0$.
+
+For the unrestricted endpoint take all $m$ rows equal to $(s,2,T)$. These are interior points of the preceding region and $-\log L-\mu\sqrt{m}\,r\to\log 2$ at initialization. Indeed the lower score is $m\mu T$, the other exceeds it by a positive multiple of $T$, and both losses are asymptotic to $e^{-h}$ at large $h$. The first-layer contribution to $r$ beyond $\sqrt m\,T$ is $O(1/T)$.
+
+For the restricted endpoint take $k$ ordinary rows $(s,2,T)$ and last row $(\zeta,2,-\zeta)$. First put $\zeta=0$. We show that, at fixed large $T$, a neighborhood of this point enters the region above uniformly in the loss and rule. Use physical time $t$ in flow and cumulative step size in descent. Up to time $2+2\bar\eta$ the zero-perturbation paths stay within $o_T(1)$ of their starting points, by the preceding lower bound on scores and the resulting exponentially small update per unit time. In particular $u$ is near zero, $\phi'(u)\ge1/3$ and $v\ge2$. At this fixed $T$, the two $q_\pm$ are bounded below on this compact neighborhood by some $\nu_T>0$, possibly extremely small. Then $b(t)\ge \phi(2)\nu_T t$ and $-du\ge b\nu_T dt/3$. At time $2+\bar\eta$ or the first iterate reaching it, $b$ and $-u$ therefore have strictly positive lower bounds uniform in the rule. In descent the steps starting at times at least 1 up to this stopping point have total length at least 1, since the first iterate reaching 1 is at most $1+\bar\eta$.
+
+All inequalities defining the preceding starting region now hold with uniform strict slack. The two vector fields are Lipschitz on a compact enlargement of the finite-time paths. Perturbations of the initial parameters multiply by at most $\exp(C_T(2+2\bar\eta))$ there, by Gronwall or the product of the bounds $1+C_T\eta_j$. Taking the perturbation small keeps the paths in that enlargement up to the stopping point and preserves the strict inequalities there. Choose $0<\zeta=\zeta_T\le1/T$ inside this common neighborhood. Initially $H^0=\zeta_T^2>0$ and $-\log L-\mu\sqrt{k}\,r\to\log 2$, by the same estimate as above using $h_+=k\mu T+\zeta_T\phi(\zeta_T)$. All desired initial inequalities persist on a sufficiently small open ball at each such $T$.
+\end{proof}
+
+\paragraph{Scope.}
+This is an AI-generated research draft for verification. The exact threshold infima use the earlier sufficient criterion. Neither the proof of matching nor the lower bounds require any estimate of the radius in that criterion.
+
+\begin{thebibliography}{2}
+\bibitem{combined} \emph{Unpublished notes on smooth ReLU training and paired initializations}. Combined internal manuscript, 30 December 2026. Sections 5--7 and appendix on the two-point examples.
+\bibitem{widths} \emph{Finitely many positive limiting margins across all widths}. Internal research draft, 1 January 2027. Theorems 4.1 and 5.3.
+\end{thebibliography}
+\end{document}

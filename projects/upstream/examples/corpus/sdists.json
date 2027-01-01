@@ -1,0 +1,121 @@
+[
+  {
+    "project": "picard",
+    "version": "3.0.6",
+    "archive": "picard-3.0.6.tar.gz",
+    "url": "https://files.pythonhosted.org/packages/5f/2d/69178b8c86d4b3a85d38c675e1ab8264a9156d8941fc8d2f4ec2cff51df1/picard-3.0.6.tar.gz",
+    "digest": "318f0d11688bb6ab5295f1c4f787b0a08bd7efa9b2d609886d0a6091551bd48c"
+  },
+  {
+    "project": "gramps",
+    "version": "6.0.8",
+    "archive": "gramps-6.0.8.tar.gz",
+    "url": "https://files.pythonhosted.org/packages/7f/e0/aa7c297696db5e4f5288dead53fac051f61117294af35958573648a83043/gramps-6.0.8.tar.gz",
+    "digest": "d095528cd01d4e0838a39ee623c6ddcfb92b50025a1efe7ff3a02f9513fbd3d0"
+  },
+  {
+    "project": "nicotine-plus",
+    "version": "3.3.11",
+    "archive": "nicotine_plus-3.3.11.tar.gz",
+    "url": "https://files.pythonhosted.org/packages/7c/b9/883c0dbe7476b591852ac56c306b014574615d34cb95b8c9b2f6497355b1/nicotine_plus-3.3.11.tar.gz",
+    "digest": "e27f562e3ba835116483bebf906aef5dab4cbe87b338e4511fa10ad6db14becc"
+  },
+  {
+    "project": "deluge",
+    "version": "2.2.0",
+    "archive": "deluge-2.2.0.tar.gz",
+    "url": "https://files.pythonhosted.org/packages/d5/d7/b655ee66d208002564c35179b49b0cc9f22916a309785dec2676c85d7c05/deluge-2.2.0.tar.gz",
+    "digest": "f0fc64e052334ef294ca3951975dd926f129d62813f6c909bb523d914abe6537"
+  },
+  {
+    "project": "calibreweb",
+    "version": "0.6.28",
+    "archive": "calibreweb-0.6.28.tar.gz",
+    "url": "https://files.pythonhosted.org/packages/2e/01/5e04617f67dd2b85114da227832ae9e3e18ebf02144b6aecdd77ee8fe3d4/calibreweb-0.6.28.tar.gz",
+    "digest": "b94ba3d12cd92fb40bf3d6c6c54793ffeb4e1cc7f46a81a465fb4adfafa875db"
+  },
+  {
+    "project": "weblate",
+    "version": "2026.12.2",
+    "archive": "weblate-2026.12.2.tar.gz",
+    "url": "https://files.pythonhosted.org/packages/ca/09/190bd0045cdf6d13a37ac2a52f3a02535c7a6c8568cec7fb2bd27fcd6831/weblate-2026.12.2.tar.gz",
+    "digest": "469e5599084f9d89598d07f25d7520d455387d8f5f7372e1e536660efc78b319"
+  },
+  {
+    "project": "horizon",
+    "version": "27.0.0",
+    "archive": "horizon-27.0.0.tar.gz",
+    "url": "https://files.pythonhosted.org/packages/0c/9e/2bcfde737388940a9b45c98852e5d87ce37eac9f471bf8678be101ef533e/horizon-27.0.0.tar.gz",
+    "digest": "b1e16e3be554b543b1858df3b35dee3e4212e3ed61513512fddbe49584658cc0"
+  },
+  {
+    "project": "tryton",
+    "version": "8.2.3",
+    "archive": "tryton-8.2.3.tar.gz",
+    "url": "https://files.pythonhosted.org/packages/82/94/e9982e9865690a871363c9584d0325573fd2c7fa307d64b373365ec79b03/tryton-8.2.3.tar.gz",
+    "digest": "9a5b7c69a4b0d73a437d3715156e559f0d0de0261658f9cd37222d9d54ed5ac0"
+  },
+  {
+    "project": "trytond",
+    "version": "8.2.7",
+    "archive": "trytond-8.2.7.tar.gz",
+    "url": "https://files.pythonhosted.org/packages/42/7b/ea28527380127e009c70c8ab7487d9cd4583136792f8646ed57301c5d31e/trytond-8.2.7.tar.gz",
+    "digest": "6b08f53b15ac03a766ba6cc291399f5a5d9f776b5b695ecbb759a06cf02dddc3"
+  },
+  {
+    "project": "trac",
+    "version": "1.6",
+    "archive": "Trac-1.6.tar.gz",
+    "url": "https://files.pythonhosted.org/packages/6b/d7/9109f5ca0a50116980c29ebc4e52ecc50babf978a6042b46a8b8087f77d7/Trac-1.6.tar.gz",
+    "digest": "61d73c61f670d68ffc346829d24b2f1d2050aa561aa71cb98e2fb43992c27304"
+  },
+  {
+    "project": "guake",
+    "version": "3.10",
+    "archive": "guake-3.10.tar.gz",
+    "url": "https://files.pythonhosted.org/packages/31/f7/34364994983bd3923fe97c2070a6cb719e30b2319bcbcdc46dd48463256b/guake-3.10.tar.gz",
+    "digest": "c0eed162959638b26903281dccaa6db0d41fb94e3ed3cb3a4dbf44dfd3f8c129"
+  },
+  {
+    "project": "nikola",
+    "version": "8.3.3",
+    "archive": "nikola-8.3.3.tar.gz",
+    "url": "https://files.pythonhosted.org/packages/e8/06/4bf838226b0e914a42b4927ab8a15def3152f3153bb8801489674c9eed6b/nikola-8.3.3.tar.gz",
+    "digest": "636d7d6ffc2ab24f4c2649e8695f8bb5604e309153ea4b60b786facae03ab1c7"
+  },
+  {
+    "project": "fava",
+    "version": "1.31",
+    "archive": "fava-1.31.tar.gz",
+    "url": "https://files.pythonhosted.org/packages/87/5d/830cbe095ceed599c0df147f2d351d5880144634305e75cdfa0509883164/fava-1.31.tar.gz",
+    "digest": "4be02838a8a83738ecd38e51b4fe35c2af69f15c7b22a877a9e54a14b759860d"
+  },
+  {
+    "project": "git-cola",
+    "version": "4.21.0",
+    "archive": "git_cola-4.21.0.tar.gz",
+    "url": "https://files.pythonhosted.org/packages/21/75/495aebfc9adb937c29e9f3947491adeac6f50cd98fa647446864b63b34e7/git_cola-4.21.0.tar.gz",
+    "digest": "165ece686af6e223d0902eb4ed97ed56d68d3855039a453d1f57816369de5f45"
+  },
+  {
+    "project": "pympress",
+    "version": "1.8.6",
+    "archive": "pympress-1.8.6.tar.gz",
+    "url": "https://files.pythonhosted.org/packages/87/66/fb9f8f2975740ea8880de293eb16b543965387881c71ca323a00a5d77d8a/pympress-1.8.6.tar.gz",
+    "digest": "243dc5dd225acd13fb6bae680e2de1816d521203b98a9cff588b66f141fffd9a"
+  },
+  {
+    "project": "wagtail-localize",
+    "version": "1.15",
+    "archive": "wagtail_localize-1.15.tar.gz",
+    "url": "https://files.pythonhosted.org/packages/d3/45/3b19e04d4bf175199220e6f982c3b127404df169e30502a604a9d2835b9e/wagtail_localize-1.15.tar.gz",
+    "digest": "f0427dc7cf9fcb0c618dc409dd9ca9b03b796e56e09b5e25562776bf57455c17"
+  },
+  {
+    "project": "djangorestframework",
+    "version": "3.18.3",
+    "archive": "djangorestframework-3.18.3.tar.gz",
+    "url": "https://files.pythonhosted.org/packages/8d/b2/1cee76b188301f7d03169ca77fab2b3d3ec5d01b3469189f944af2d7f11a/djangorestframework-3.18.3.tar.gz",
+    "digest": "446a9b352e7eff630421ab3f2328bd2401b109a9470afa4a31189994911ed030"
+  }
+]

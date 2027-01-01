@@ -1,0 +1,10 @@
+UTC 2027-01-01T05:02:02+00:00
+Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+lean -j1 -o Lift.olean Lift.lean
+Source SHA256 bd66b2a0073f76056a7cebf15ffaba38f07aedfb8ef6882b05267a33d4124dd7
+Kernel7.all_factors (s : Nat) : 1141 * Kernel7.upper6 s ^ 2 < 1000 * (Kernel7.lower5 s * Kernel7.lower7 s)
+Kernel7.count_gap (s N5 N6a N6b N7 : Nat) (h5 : Kernel7.lower5 s ≤ N5) (h6a : N6a ≤ Kernel7.upper6 s)
+  (h6b : N6b ≤ Kernel7.upper6 s) (h7 : Kernel7.lower7 s ≤ N7) : 1141 * (N6a * N6b) < 1000 * (N5 * N7)
+'Kernel7.all_factors' depends on axioms: [propext, Quot.sound]
+'Kernel7.count_gap' depends on axioms: [propext, Quot.sound]
+Exit 0  elapsed 1.88 s

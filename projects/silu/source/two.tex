@@ -1,0 +1,65 @@
+\section{Two inputs force a unique positive value}\label{sec:two}
+
+For orthogonal unit inputs, earlier work \cite{mixed} established the optimal value $6^{-3/2}$ for a specific mixed-sign regime of two-hidden-layer SiLU gradient flow. We treat all positive formal stationary values, including at nonpositive input inner products and arbitrary fixed depth $D\ge3$.
+
+\begin{theorem}[Two-input rigidity]\label{thm:two}
+Suppose $D\ge3$, each hidden width is at least two, and the two inputs $x_+,x_-$ are nonzero, oppositely labelled and satisfy $\inn{x_+}{x_-}\le0$. Every positive formal stationary margin equals
+\begin{equation}\label{eq:twoopt}
+ \Gamma=\left(D\sum_{i\in\{+,-\}}\norm{x_i}^{-2/D}\right)^{-D/2}.
+\end{equation}
+At such points the two columns of every hidden ReLU activation matrix have disjoint supports. In the first layer each nonzero row is a positive multiple of the input of its active class. In particular any trajectory covered by Theorem~\ref{thm:path} with a positive limiting margin at diverging norm attains~\eqref{eq:twoopt}.
+\end{theorem}
+
+\begin{proof}
+Use the rescaled backward arrays of~\eqref{eq:product}. Both multipliers must be positive. Otherwise the readout, proportional to the signed last hidden column for the other input, could not give opposite signs on two nonnegative columns. Thus the two signed scores are both $\gamma>0$. Every hidden matrix $H_l$ has full column rank two. A zero column or two positively proportional columns would prevent the two output signs by positive homogeneity.
+
+\paragraph{Removing the inactive inequalities after the first layer.}
+For $2\le l<D$ the previous Gram matrix $G_{l-1}$ has positive diagonal and nonnegative off-diagonal. If a row of $Z_l=E_lG_{l-1}$ had a negative entry in column $i$, its backward coordinate $e_i$ would vanish. Its other coordinate $e_j$ cannot be negative, as that would give $z_j=e_j(G_{l-1})_{jj}<0$ and hence $e_j=0$. This implies $z_i=e_j(G_{l-1})_{ji}\ge0$, a contradiction. Thus
+\begin{equation}\label{eq:minimumrows}
+ Z_l=H_l,\quad E_l=H_lG_{l-1}^{-1},\quad V_l=H_lG_{l-1}^{-1}H_{l-1}^\top \qquad (2\le l<D).
+\end{equation}
+The readout is $V_D=(\gamma,-\gamma)G_p^{-1}H_p^\top$ since it is in the span of the two last columns.
+
+Any smooth variation of the weights that keeps both scores fixed and every zero preactivation zero has zero first variation of the squared norm at this point. Indeed, differentiating the scores along such a variation uses the original formal slopes at all gates, including arbitrary slopes times zero derivatives. By stationarity, $\sum_l\inn{V_l}{V_l'}=\sum_i q_i s_i'/(D\gamma)=0$. The variation need not preserve the norm. We may therefore vary the two nonnegative columns of any $H_l$ within their fixed supports and define the subsequent weights by~\eqref{eq:minimumrows} and the readout formula. At layer one we give the corresponding construction below.
+
+\paragraph{The cost of overlap.}
+Write $a_{l,i}$ for the two column norms in $H_l$, $c_l$ for their cosine, and
+\[
+ t_l=\operatorname{arctanh} c_l\ge0,\qquad e_{l,i}=a_{l,i}(1-c_l^2)^{1/4}.
+\]
+Here the scalar $e_{l,i}$ denotes an adjusted forward norm, distinct from a row of $E_l$. For $2\le l<D$ the squared layer norm is $\tr(G_lG_{l-1}^{-1})$. With $u=e_{l,+}/e_{l-1,+}$ and $w=e_{l,-}/e_{l-1,-}$ this equals
+\begin{equation}\label{eq:angle}
+ (u^2+w^2)\cosh t_l\cosh t_{l-1}
+ -2uw\sinh t_l\sinh t_{l-1}.
+\end{equation}
+At readout the cost is $(u^2+w^2)\cosh t_p+2uw\sinh t_p$ with $u=\gamma/e_{p,+}$ and $w=\gamma/e_{p,-}$.
+
+If $t_l>0$, vary it locally with both adjusted norms $e_{l,i}$ fixed, without changing which entries are positive. Here are the details. First keep the ordinary column norms fixed. If some row is positive in just one column, that column has both shared and exclusive positive entries, since the overlap is positive. Scale its shared entries by a factor near one and its exclusive entries by the unique positive factor preserving its norm. The cosine scales by the first factor. If there are no exclusive rows, both columns are positive on their common support and linearly independent. Moving one unit column along its normalized projection of the other onto the tangent space varies the cosine with nonzero derivative. Finally multiply both columns by the required common factor to keep their adjusted norms fixed. All these variations are smooth on a two-sided interval.
+
+\paragraph{The input layer.}
+Set $a_i=\norm{x_i}$ and write the inner product of the unit inputs as $-c$ with $0\le c\le1$. When $c=1$, the inputs are antiparallel so $t_1=0$ automatically. Otherwise divide the columns of $H_1$ by $a_i$. For a row positive on both points with scaled values $x,y$, the squared row norm is
+\[
+ \frac{x^2+y^2+2cxy}{1-c^2}.
+\]
+Indeed the row is in the span of the two unit inputs by~\eqref{eq:product}. A row positive only on the first point costs $x^2$ when the opposite preactivation is strictly negative, since the corresponding backward coefficient vanishes. It costs $x^2/(1-c^2)$ when that preactivation is zero. The other exclusive case is identical with $y$ in place of $x$. A row with both outputs zero has squared norm $\sum_i e_i z_i=0$ using its backward row and preactivation row. The formulas continue smoothly under the variations just described, by keeping the same strict signs and zero entries and using the unique row in the input span with the prescribed inner products, or the parallel row in the strict exclusive case.
+
+If $t_1>0$, the same variation increasing the cosine strictly increases first-layer cost to first order. At fixed ordinary norms the cost is a common factor $1/(1-c^2)$ times the sum of the two squared scaled column norms plus twice $c$ times their inner product, less $c^2/(1-c^2)$ times the squared entries on strict exclusive rows. This last squared sum does not increase as mass moves to shared entries. With no exclusive entries it is zero. Restoring the adjusted norms multiplies the entire cost by a factor proportional to $\cosh t_1$, strictly increasing at $t_1>0$. Hence the assertion holds also for $c=0$.
+
+\paragraph{A maximum principle for the angles.}
+Suppose the largest $t_l$ is positive. Choose the last index at which it is attained and vary just that angle at fixed adjusted norms. In~\eqref{eq:angle} the partial derivative in a variable $t$ with neighbor $s\le t$ is at least $2uw\sinh(t-s)\ge0$. The right-hand contribution is strictly positive, since the next angle is smaller or the next layer is the readout. The left-hand contribution is nonnegative, including at the input layer by the preceding paragraph. This contradicts the vanishing first variation. Thus every cosine is zero, and the nonnegative columns have disjoint supports.
+
+\paragraph{Eliminating first-layer kinks and balancing.}
+The existence of a second hidden layer now matters. From~\eqref{eq:minimumrows},
+$K_2=G_1^{-1}G_2G_1^{-1}$ is diagonal. Hence $U_1=H_1K_2$ and $E_1=\Lambda_1\odot U_1$ vanish wherever $H_1$ vanishes. By~\eqref{eq:product}, every active row of $V_1$ aligns with its own input, including for antiparallel inputs. The squared norm of the network is therefore
+\[
+ \sum_{i\in\{+,-\}}\left[
+ \left(\frac{a_{1,i}}{\norm{x_i}}\right)^2+
+ \sum_{l=2}^p\left(\frac{a_{l,i}}{a_{l-1,i}}\right)^2+
+ \left(\frac{\gamma}{a_{p,i}}\right)^2\right].
+\]
+Varying any one $a_{l,i}$ by positive rescaling, keeping the scores fixed by the displayed layer formulas, preserves the zero pattern. Differentiation with respect to its logarithm equates the two adjacent squared ratios. Each class therefore contributes $D(\gamma/\norm{x_i})^{2/D}$. The norm is one, proving~\eqref{eq:twoopt} for every positive stationary value. A network with two disjoint chains, one aligned with each input, realizes positive margin. Its best possible margin is formal stationary by Corollary~\ref{cor:opt}, so it too equals~\eqref{eq:twoopt}.
+\end{proof}
+
+\begin{remark}[Why one hidden layer is different]\label{rem:shallow}
+In the absence of the second hidden layer, $K_2$ is the Gram matrix of the signed output multipliers, which need not be diagonal. For example let $D=2$, $\norm{x_i}=1$ and $\inn{x_+}{x_-}=-c$ with $0<c<1$. Take one hidden row per input, in their span, producing inner product $\sqrt{1-c^2}/2$ on its own input and zero on the other. Take readout $(1/2,-1/2)$, $q_+=q_-=1/2$ and gate $-c$ at each zero. The network has unit norm and directly satisfies~\eqref{eq:back} with $\G=2\gamma v$, yet $\gamma=\sqrt{1-c^2}/4<1/4$. The separate aligned chains achieve $1/4$. This is a formal obstruction. Actual shallow SiLU trajectories at small $c$ are studied in \cite{shallow}.
+\end{remark}

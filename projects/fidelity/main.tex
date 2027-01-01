@@ -1,0 +1,281 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,xcolor}
+\usepackage[margin=27mm,top=25mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{fancyhdr}
+\usepackage[colorlinks=true,allcolors=teal]{hyperref}
+\definecolor{ink}{HTML}{193E49}
+\definecolor{teal}{HTML}{006F6D}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink} Conditional colour-class events}
+\fancyhead[R]{\small\sffamily\color{ink} Research note \enspace / \enspace January 2027}
+\fancyfoot[R]{\small\sffamily\thepage}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\newcommand{\sect}[2]{\par\medskip\noindent{\large\bfseries\sffamily\color{ink}#1\quad #2}\par\smallskip}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\R}{\mathcal R}
+\newcommand{\A}{\mathcal A}
+\begin{document}
+\thispagestyle{plain}
+{\sffamily\bfseries\LARGE\color{ink}
+A 2,478-vertex counterexample to Farr's\\[3pt]
+conditional negative correlation conjecture\par}
+\smallskip
+{\sffamily\small\color{teal} Research note \enspace / \enspace 1 January 2027
+\enspace / \enspace For independent review\par}
+\medskip
+Colour the vertices of a graph independently and uniformly from seven colours.
+Given that the first five colour classes are independent sets, the last two
+classes can be \emph{more} likely to be independent sets together than the
+product of their conditional probabilities predicts. A graph with 2,478
+vertices gives a factor exceeding $1.141$. Blowing up all its vertices
+yields factors growing exponentially. With different part sizes, the same
+construction violates Farr's conjecture on log-concavity of a symmetric
+sequence for twelve equally likely colours with no null symbol.
+
+\sect{1}{The events and the construction}
+For a finite simple graph $G$, colour each vertex independently and uniformly
+from $[q]=\{1,\ldots,q\}$, where $q\ge7$. For $T\subseteq[q]$, let $\A_T$
+require each colour class indexed by $T$ to be an independent set, possibly
+empty. For $0\le i\le q$ let $Z_i$ count colourings satisfying $\A_{[i]}$, and put
+$f_i=Z_i/q^{|V(G)|}$. Take $K=[5]$, $I=\{6\}$ and $J=\{7\}$. By colour symmetry,
+\[
+ \R=\frac{\Pp(\A_I\cap\A_J\mid \A_K)}
+ {\Pp(\A_I\mid \A_K)\Pp(\A_J\mid \A_K)}
+ =\frac{Z_5Z_7}{Z_6^2}.
+\]
+The all-7 colouring shows $Z_6>0$. Conjecture 18 in Kahn and Neiman
+\cite[p.~17]{KN} would give $\R\le1$ for these disjoint sets.
+
+Li's counterexample \cite[Thm.~1]{Li} uses a million equally likely colours
+and three conditioning colours. Its smallest stated graph has
+$80\,001\,630\,000\,000\,000$ vertices. We adapt Li's selector construction
+to a smaller palette and condition on five colours. No minimality or
+priority claim is intended.
+
+Build $G(w,x,y)$ from seven independent parts $S_i$ of size $w$, called
+selectors. Join every two selectors completely. For each two-element subset
+$T\subset[7]$ add independent parts $L_T,R_T$ of sizes $x,y$ and join these
+two parts completely. Join $S_i$ completely to $R_T$ if $i\in T$ and to
+$L_T$ if $i\notin T$. Add no other edges. For positive integers $w,x,y$
+this is a connected graph with chromatic number seven. A transversal of the
+selectors is a clique. For instance, a proper colouring uses colour $i$ on $S_i$,
+colours in $T$ on $L_T$ and colours outside $T$ on $R_T$.
+
+\textbf{Theorem.} Write $\R_s$ for the ratio on $G(sw,sx,sy)$,
+where $s$ is a positive integer. Then
+\[
+\begin{array}{c|rrr|r|l}
+q&w&x&y&|V(G(w,x,y))|&\text{Lower bound}\\ \hline
+7 & 45&17&86&2\,478&\R_1>1.141\\
+12 & 2\,727&3\,967&7\,028&249\,984&\R_s>5039\,(18.716)^s
+\end{array}
+\]
+In the seven-colour case $\R_s > (19/20)\,(2\,000\,000)^{s-1}$ for $s\ge2$.
+The respective edge counts at $s=1$ are $316\,092$ and $2\,682\,484\,602$,
+since the graph has $7w+21(x+y)$ vertices and
+$21(w^2+xy+w(2y+5x))$ edges.
+
+\newpage
+\setlength{\parskip}{3pt}
+\sect{2}{An upper bound from thirty occupancy patterns}
+Call the first six colours restricted. Each can occur in at most one
+selector, since distinct selectors are completely joined. Assign each
+restricted colour to one selector or mark it absent from all selectors.
+There are $8^6$ assignments.
+
+For a fixed assignment, let $d_i$ count the colours assigned to $S_i$,
+and put $u=6-\sum_i d_i$. Each vertex in $S_i$ has at most $q-6+d_i$
+choices. For $T=\{i,j\}$ let $h=d_i+d_j$. Of the assigned colours, only
+the $h$ in these two selectors can be used in $L_T$, and only the other
+$6-u-h$ in $R_T$. Each of the $u$ remaining restricted colours can occur on at most
+one side of this pair. Choose a side independently for each such colour and
+each pair, allowing either choice if the colour is unused on that pair. For a single pair, write
+\[
+ b(a)=(q-6+a)^x(q-a)^y,\quad
+ P(u,h)=\sum_{r=0}^u\binom ur b(h+r),\quad
+ H(u,h)=\max_{0\le r\le u} b(h+r).
+\]
+Here $r$ of the $u$ colours have chosen the left. For this choice,
+$b(h+r)$ counts all colourings of the pair from its permitted palettes.
+
+Sort $d$ into nonincreasing order. Partitioning each integer from zero
+to six and padding with zeros gives $1+1+2+3+5+7+11=30$ vectors.
+If $m_j$ entries equal $j$, permuting the selectors and distributing the
+labelled colours gives multiplicity $a_d$ and selector count $C_d$ given by
+\[
+ a_d=\frac{7!}{\prod_{j=0}^6m_j!}\cdot\frac{6!}{u!\prod_{i=1}^7 d_i!},
+ \qquad C_d=\prod_{i=1}^7(q-6+d_i)^w.
+\]
+Define
+\[
+ U=\sum_d a_d C_d\prod_{i<j}P(u,d_i+d_j),\qquad
+ V=\max_d\, C_d\prod_{i<j}H(u,d_i+d_j).
+\]
+Each choice of assignments and sides specifies a product of allowed colour
+sets, one per vertex. Every valid colouring is covered. Dropping the
+requirement that assigned colours occur in their selectors may create
+overlap. Write $v$ for a product's cardinality. The sum of
+$v$ over those choices, counting repetitions, is $U$, and the largest is
+$V$. At scale $s$ each such product has size $v^s$, so
+\begin{equation}\label{eq:upper}
+ Z_6(G(sw,sx,sy))\le\sum v^s\le U V^{s-1}\le U^s.
+\end{equation}
+The choices and multiplicities are independent of $s$.
+
+\sect{3}{Two lower bounds}
+At scale $s$, exclude the first five colours from the selectors and left
+parts. The right parts together form an independent set, so all colours
+are allowed there. This bounds $Z_5$ from below. For $Z_7$, fix a bijection
+between the seven designated colours and the selectors. Allow each
+designated colour in its selector and on the compatible side of every
+pair. All $q-7$ remaining colours are unrestricted. Put
+\[
+ D=(q-5)^{7w+21x}q^{21y},\qquad
+ E=(q-6)^{7w}\bigl((q-5)^x(q-2)^y\bigr)^{21}.
+\]
+Thus $Z_5\ge D^s$ and $Z_7\ge E^s$. Requiring each designated colour to
+appear in its selector makes the $7!$ choices of bijection disjoint and
+leaves $(q-6)^{ws}-(q-7)^{ws}$ choices per selector. Hence
+\begin{equation}\label{eq:seven}
+ Z_7\ \ge\ 7!\left[1-\left(\frac{q-7}{q-6}\right)^{ws}\right]^7 E^s.
+\end{equation}
+\newpage
+\setlength{\parskip}{4pt}
+\sect{4}{The two parameter choices}
+\textbf{Seven colours.} For $(w,x,y)=(45,17,86)$, \eqref{eq:seven} is an
+equality. In every proper seven-colouring the seven selectors must be
+monochromatic in distinct colours, forcing the stated palettes on each pair.
+At $s=1$, retain the selector restriction for $Z_5$ but allow at most one
+of the first five colours to appear on each left part. If one appears, it has five possible labels and must be
+excluded on the right. Thus
+\[
+ Z_5\ge L=2^{315}\bigl(2^{17}7^{86}+5(3^{17}-2^{17})6^{86}\bigr)^{21}.
+\]
+The three integer comparisons in the certificate on page~\pageref{cert} are
+\[
+ \frac{7! L E}{U^2}>\frac{1141}{1000},\qquad
+ \frac{7! D E}{U^2}>\frac{19}{20},\qquad
+ \frac{D E}{V^2}>2\,000\,000.
+\]
+The first proves the stated base case. The other two, combined with
+\eqref{eq:upper}, yield
+\[
+ \R_s\ge \frac{7!D E}{U^2}\left(\frac{D E}{V^2}\right)^{s-1}>
+ \frac{19}{20}\,(2\,000\,000)^{s-1}\qquad(s\ge2).
+\]
+
+\textbf{A null symbol.} The reversal also holds if each vertex independently
+replaces its uniform colour by a null symbol with probability
+$0\le\delta\le 1/247800$. This gives the model of \cite{KN} with
+$p=(1-\delta)/7$. Write $g_i$ for the perturbed probability of $\A_{[i]}$.
+Erasing colours only shrinks their classes, so $g_i\ge f_i$. Merging the
+null symbol into colour 7 preserves $\A_{[6]}$. After merging, colour 7
+has probability $(1+6\delta)/7$ per vertex, and every other colour has
+probability $p$.
+Thus $g_6\le(1+6\delta)^{2478s} f_6$. Bounding the binomial expansion by a
+geometric series gives
+$(1+6\delta)^{4956}\le(1-4956\cdot6\delta)^{-1}\le25/22$.
+Hence $g_5g_7/g_6^2\ge (22/25)^s\R_s>1$ by the bounds above.
+
+\textbf{Twelve colours.} For $(w,x,y)=(2727,3967,7028)$ the same
+thirty patterns, evaluated with $q=12$, give
+\[
+ 1000 D E > 18716 U^2.
+\]
+By Bernoulli's inequality the prefactor in \eqref{eq:seven} is at least
+$7!(1-7(5/6)^{2727})>5039$. Using $Z_6\le U^s$ gives
+$\R_s>5039\,(18.716)^s$. In particular $\R_1>94\,000$.
+
+\sect{5}{Consequences for three related conjectures}
+Farr's Conjecture 2.3.3 in \cite[pp.~13--15]{McK} asserts log-concavity of
+$a_i=f_i f_{k-i}$ for $k$ colours of probability $p$ each and null mass
+$1-kp$, with $f_i=\Pp(\A_{[i]})$. Taking $k=12$ and $p=1/12$ gives no
+null mass. Our example has $a_5=a_7>94\,000\,a_6>0$, violating
+log-concavity at 6.
+
+Both examples refute conjectures 6.1.1 and 6.5.3 of \cite[pp.~58, 63]{McK}.
+Indeed, $P(G;q,i)=Z_i$ and $Z_6^2<Z_5Z_7$, so these values of the
+bivariate chromatic polynomial fail log-concavity. If
+$B_q(G;z)=\sum_{i=0}^q\binom qi Z_i z^i$ were real-stable, it would have
+only real roots. Apply the proof of Newton's inequalities in
+\cite[pp.~35--37]{McK} at index 6. Differentiate five times, reverse the
+coefficients, and differentiate $q-7$ times. Since $Z_q Z_5>0$, reversal
+takes the roots to their reciprocals. By Rolle's theorem the resulting
+quadratic $\frac{q!}{2}(Z_5z^2+2Z_6 z+Z_7)$ would have only real roots.
+Yet its discriminant is $(q!)^2(Z_6^2-Z_5Z_7)<0$. \hfill$\square$
+
+\textbf{Relation to Li's example.} The inequality $f_3f_5>f_4^2$ in
+\cite[Thm.~1]{Li} already implies failures of 6.1.1 and 6.5.3 at the
+original palette size $q=10^6$ by the same argument at index 4. Keeping eight
+colours and merging the rest into a null symbol preserves these three
+probabilities, so it also refutes 2.3.3 for $k=8$, $p=10^{-6}$. The
+twelve-colour example above addresses the case $kp=1$.
+\newpage
+\setlength{\parskip}{2pt}
+\sect{6}{Reproducible integer certificate}\label{cert}
+Run this code with Python 3.8 or later and assertions enabled. It checks
+the finite comparisons using integer arithmetic. The multiplicities must
+sum to $8^6$. Pairs are drawn by position even when entries coincide.
+
+{\fontsize{9}{10.05}\selectfont
+\begin{verbatim}
+from itertools import combinations
+from collections import Counter
+from math import comb, prod, factorial as F
+
+def rows(n=7, left=6, cap=6):
+    if not n:
+        yield ()
+        return
+    for i in range(min(left, cap)+1):
+        for tail in rows(n-1, left-i, i):
+            yield (i,) + tail
+
+def certify(q, w, x, y):
+    U = V = mass = 0
+    b = [(q-6+a)**x * (q-a)**y for a in range(7)]
+    for d in rows():
+        u = 6-sum(d)
+        c = F(u)*prod(map(F, d))*prod(map(F, Counter(d).values()))
+        m, rem = divmod(F(7)*F(6), c)
+        assert not rem
+        mass += m
+        a = v = prod((q-6+i)**w for i in d)
+        for i, j in combinations(d, 2):
+            h = i+j
+            a *= sum(comb(u,r)*b[h+r] for r in range(u+1))
+            v *= max(b[h:h+u+1])
+        U += m*a
+        V = max(V, v)
+    assert mass == 8**6
+    D = (q-5)**(7*w+21*x)*q**(21*y)
+    E = (q-6)**(7*w)*((q-5)**x*(q-2)**y)**21
+    if q == 7:
+        L = 2**(7*w)*(2**x*7**y + 5*(3**x-2**x)*6**y)**21
+        assert 1000*F(7)*L*E > 1141*U**2
+        assert 20*F(7)*D*E > 19*U**2 and D*E > 2000000*V**2
+    else:
+        assert 1000*D*E > 18716*U**2
+        assert 5040*(6**w-7*5**w) > 5039*6**w
+
+certify(7, 45, 17, 86)
+certify(12, 2727, 3967, 7028)
+\end{verbatim}
+}
+{\small
+\textbf{Provenance.} The construction builds on the selector method in
+\cite{Li}. AI agents developed the new parameter choices, proof,
+code and internal checks in a research project organized by Siyuan Li.
+This draft has not been independently verified by a human.
+\raggedright
+\begin{thebibliography}{9}\setlength{\itemsep}{0pt}
+\bibitem{KN} J. Kahn and M. Neiman. \href{https://arxiv.org/abs/1001.0610v1}{Conditional negative association for competing urns}. \emph{Random Structures Algorithms} 41 (2012), 262--281. Numbering follows the preprint.
+\bibitem{Li} S. Li. \href{https://hexagonmath.org/2612.04646v1}{A counterexample to Farr's conditional negative correlation conjecture}. Hexagon 2612.04646v1 (2026).
+\bibitem{McK} G. McKay. \href{https://uwspace.uwaterloo.ca/items/cb91e13a-8147-48ef-8c53-a4bbe420d9d0}{Results on Chromatic Polynomials Inspired by a Correlation Inequality of G.E. Farr}. M.Math. thesis, University of Waterloo (2018).
+\end{thebibliography}
+}
+\end{document}

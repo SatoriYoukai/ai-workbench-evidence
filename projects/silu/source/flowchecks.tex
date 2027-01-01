@@ -1,0 +1,36 @@
+\section{Hidden angles and finite training checks}\label{sec:flowchecks}
+Consider two nonzero, oppositely labelled inputs, with every hidden width at least two. Suppose a trajectory in Theorem~\ref{thm:path} has $r\to\infty$ and a positive limiting margin. For equal input norms and cosine $0<c<1$, Theorem~\ref{thm:acute} gives $G_l$ proportional to $G_0^{1-l/p}$. The sum and difference directions form an eigenbasis. Thus the two hidden representations at a positive margin limit have cosines
+\begin{equation}\label{eq:cosine-check}
+ c_l=\frac{(1+c)^{1-l/p}-(1-c)^{1-l/p}}
+ {(1+c)^{1-l/p}+(1-c)^{1-l/p}}
+ =\tanh\big((1-l/p)\operatorname{arctanh}c\big).
+\end{equation}
+For nonpositive input cosine and $D\ge3$, all hidden cosines at the positive limit are zero. These formulas apply to the normalized ReLU representations and to the limiting smooth representations, by~\eqref{eq:bounds} and the preceding hidden-layer estimates.
+
+\paragraph{Method.}
+We integrate standard SiLU gradient flow with $u=\log(r/r_0)$ as the independent variable. Put $g=r^{1-D}\sum_i q_i\nabla_\theta h_i$ with $q_i$ proportional to $-\ell'(h_i)$. Normalize $\sum_i q_i=1$. Where $\inn{v}{g}>0$ the exact equation is
+\[
+ \frac{dv}{du}=\frac{g}{\inn{v}{g}}-v .
+\]
+The common factor $n^{-1}\sum_i[-\ell^\prime(h_i)]$ cancels in this change of variable. The relative weights $q_i$ can still depend on the loss. This permits a check at large radii, without estimating the physical time needed to get there. The radial denominator was positive at all solver evaluations. Numerical agreement at finite radii does not certify entry or a terminal value.
+
+\paragraph{Symmetric starts.}
+In \texttt{two\_flow.py} the two labels are interchanged by reflection and the $m=2k$ units in each hidden layer come in two groups of $k$ identical copies. The signed scores agree, so both losses give the same path as a function of $u$. We start at $r_0=2.2\sqrt{Dm}$. The compact two-dimensional coordinates embed isometrically by $R=I_2\otimes\mathbf 1_k/\sqrt{k}$ on each hidden space. In full coordinates this gives $R W_1$, $R W_l R^\top$ at intermediate layers, and $W_D R^\top$ at the readout. The effective compact activation is $\sqrt{k}\phi(z/\sqrt{k})$. Permutation symmetry keeps the untied gradient in this subspace. We check the initial gradients against the expanded networks.
+
+\begin{center}
+\begin{tabular}{@{}rrcrrr@{}}
+\toprule
+$D$ & $m$ & input cosine & initial $\gamma^\phi/\Gamma$ &
+ final $\gamma^\phi/\Gamma$ & final $\gamma/\Gamma$\\
+\midrule
+3 & 8  & $-6/23$ & 0.65607 & 0.999988 & 0.999988\\
+5 & 64 & $-6/23$ & 0.53942 & 0.999980 & 0.999980\\
+3 & 32 & $0.8$ & 0.55192 & 0.999999 & 0.999999\\
+4 & 16 & $0.8$ & 0.55118 & 1.000000 & 1.000000\\
+\bottomrule
+\end{tabular}
+\end{center}
+The first two rows use the original four-sample class means. The last two use unit inputs. The final radius is $64r_0$ and entries are rounded. For the last row the prediction~\eqref{eq:cosine-check} is $(0.62454,0.35067,0)$ and the measured smooth cosines were $(0.62422,0.35047,-1.64\cdot10^{-8})$. The smooth ratio transiently exceeds one on the acute examples. The comparator bounds only the ReLU ratio at finite radius. Refining the Radau relative tolerance from $2\cdot10^{-7}$ to $3\cdot10^{-9}$ changed the recorded margin ratios by less than $8\cdot10^{-9}$.
+
+\paragraph{Asymmetric starts.}
+In \texttt{four\_flow.py} we integrate all parameters on all four inputs at $D=3$. We zero-pad~\eqref{eq:seed} with $S=6$, $u_+=1.1$, $u_-=0.9$, $\psi=0.35$ and add independent Gaussian perturbations of standard deviation $0.02$ to every entry. We impose no symmetry. For width four with exponential loss and width eight with logistic loss, the smooth margin ratios rose respectively from $0.27588$ and $0.26535$ to $0.99861$ and $0.99860$ at $r=8r_0$. The same-weight ReLU ratios were then $0.99838$ in both runs. The scatter of the normalized preactivations in~\eqref{eq:group-scatter} decreased from $2.83\cdot10^{-5}$ to $3.67\cdot10^{-7}$ and from $3.60\cdot10^{-5}$ to $4.25\cdot10^{-7}$. This statistic divides the physical scatter by $r^2$. It does not imply that the unnormalized preactivations get closer. Refining the BDF relative tolerance from $2\cdot10^{-7}$ to $10^{-8}$ changed these recorded ratios and scatters by less than $3.3\cdot10^{-7}$. These two draws illustrate the quantities in the theorem. They do not estimate a basin probability or show that $S=6$ meets its sufficient threshold.

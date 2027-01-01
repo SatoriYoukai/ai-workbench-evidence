@@ -1,0 +1,148 @@
+\subsection{Sharp leading order for separate layer kernels}
+For a bias-free scalar network $f(x)=a^\top[Wx]_+$ write $X=(x_1,\ldots,x_n)$,
+$H=[WX]_+$ and $G=X^\top X$. Write $\Lambda$ for the matrix of ReLU
+slopes on these samples, allowing any real slope at zero. The two training
+kernels in the ambient Euclidean parameters are
+\[
+ \mathcal K_2=A=H^\top H,\qquad
+ \mathcal K_1=G\odot B,\qquad B=\Lambda^\top\operatorname{diag}(a_j^2)\Lambda .
+\]
+The sample output vector is $H^\top a$. Let $p_m$ be the largest completely
+positive rank of an $m$-by-$m$ matrix, where the rank of $C$ in this sense
+is the least number of rows in a nonnegative factor $P$ with $C=P^\top P$.
+
+\begin{theorem}\label{thm:separate-general}
+Let $w_n^{\rm sep}$ be the least universal hidden width sufficient to preserve
+the two kernels separately, the sample outputs and both layer norms for every
+finite-width network on $n$ samples. For integers $r,k\ge2$ with
+$m=rk$ and $m+r+2\le n$, put
+\[
+ d_{r,k}=1+r(k-1)+\binom r2(k-1)^2.
+\]
+Then
+\[
+ p_m+d_{r,k}+1\ \le\ w_n^{\rm sep}\ \le\ n(n+1)+n+2,
+ \qquad w_n^{\rm sep}=n^2+O(n^{3/2}).
+\]
+The lower bound holds even if the replacement need only match the two
+kernels and the output at one specified sample, with no norm constraints.
+The source network can have unit parameter norm, no zero training
+preactivations and positive margin for a classification problem with both
+labels. The replacement may use arbitrary real slopes at its kinks.
+\end{theorem}
+
+\begin{proof}
+For the upper bound, add the contributions of individual hidden units to
+the two symmetric matrices, the output vector and the two squared layer
+norms. Scaling the input weight vector and scalar readout of a unit by
+$\sqrt t$ for $t>0$ scales its tuple by $t$, with unchanged gates. Conic
+elimination therefore keeps at most $n(n+1)+n+2$ units. Indeed, from a
+dependent family with positive coefficients subtract a multiple of a linear
+dependence, reversing its sign if needed, until a coefficient first vanishes.
+Iterate, then absorb the remaining coefficients by scaling.
+
+\paragraph{A finite family of masks.}
+Partition $m$ coordinates into $r$ groups of size $k$, and let $\mathcal B$
+consist of the zero-one vectors selecting one coordinate in each group.
+There are positive weights $w_b$ such that
+\[
+ B_*=\sum_{b\in\mathcal B} w_b\,bb^\top
+\]
+requires at least $d_{r,k}$ terms in any nonnegative combination of these
+same generators. The dimension of the span of the $bb^\top$ is the rank
+of the matrix whose columns list their entries. Its rows, viewed as
+functions of the $r$ choices, span the constant, the indicators of each
+nonreference choice in one group, and products of two such indicators in
+different groups. Each of these functions is in the span since a diagonal
+entry is a single indicator and the indicators of one group sum to one.
+Conversely, substitute one minus the sum of the other indicators for each
+reference indicator. The listed functions are independent by evaluating
+first at the all-reference choice, then at choices differing in one group
+and finally in two groups. This gives dimension $d_{r,k}$. Strictly positive
+combinations contain a relatively open set in the span, as one can vary
+the coefficients on a basis. The finitely many spans of fewer than
+$d_{r,k}$ generators cannot cover this set.
+
+\paragraph{The source.}
+Index the samples by the $m$ main coordinates $M$, a pivot $0$, a marker
+$t$, and one auxiliary index $d_g$ for each group $g$. Additional samples
+will be dealt with below. Use linearly independent unit inputs in
+$\mathbb R^n$ with $G=(I+\mathbf 1\mathbf 1^\top)/2$. All entries of $G$
+are nonzero, so matching $\mathcal K_1$ matches $B$ entrywise.
+Choose $P\ge0$ with $P^\top P$ of completely positive rank $p_m$.
+Construct the following rows of $H$, with entries denoted by $h$.
+\begin{itemize}
+\item For each $b\in\mathcal B$ take $h_M=\sqrt{w_b}\,b^\top$,
+$h_0=\sqrt{w_b}$ and $h_t=h_{d_g}=0$ for every $g$.
+\item For each row of $P$ take that row on $M$, set $h_0=h_t=0$,
+and set $h_{d_g}=\sum_{i\in g}h_i$.
+\item Take one more row with $h_t=h_{d_g}=1$ for every $g$ and
+$h_0=0$, $h_M=0$.
+\end{itemize}
+In each row take readout $a_j=h_0-h_t$. Realize $H$ by prescribing
+preactivation $-1$ wherever $H$ vanishes and the requested positive
+entry elsewhere. At extra samples repeat the pivot preactivation column
+before solving for $W$. This is possible since $X$ is invertible.
+The outputs are positive on the pivot, main and extra samples, and negative on
+the marker and auxiliaries. Taking their signs as labels gives positive
+margin. Common positive scaling of $W,a$ normalizes the parameters.
+It multiplies both kernels and all outputs by the same positive factor,
+so any replacement can be rescaled back. We work before normalization.
+
+\paragraph{What the two kernels force.}
+Reuse $H,a,\Lambda$ for any replacement, and $h$ for one of its rows.
+The identities among activation columns of the source are inherited from
+$A$, since $\|Hc\|^2=c^\top A c$. Also, orthogonal nonnegative columns
+have disjoint supports. Thus, row by row,
+\[
+ \sum_{i\in g}h_i+h_t=h_0+h_{d_g}\quad\text{for every }g,\qquad
+ h_0h_t=h_0h_{d_g}=0,\qquad h_t h_i=0\quad(i\in M).
+\]
+In particular, if $h_0>0$, every group sums to $h_0$. Let
+$J=\{j:H_{j0}>0\}$. In the source $f(x_0)=A_{00}=B_{00}>0$.
+Since the pivot slope is one on $J$, the matched pivot output gives
+\[
+ A_{00}^2
+ =\left(\sum_{j\in J} a_j H_{j0}\right)^2
+ \le A_{00}\sum_{j\in J}a_j^2
+ \le A_{00} B_{00}=A_{00}^2.
+\]
+Equality and the positive pivot output force $a_j=H_{j0}$ on $J$.
+
+In the source $B_{MM}=B_*$ and $\operatorname{tr}B_*=rA_{00}$.
+Every row in $J$ has at least one positive entry per group, each with
+slope one. Consequently
+\[
+ rA_{00}=\operatorname{tr} B_{MM}
+ =\sum_j a_j^2\sum_{i\in M}\Lambda_{ji}^2
+ \ge r\sum_{j\in J}a_j^2=rA_{00}.
+\]
+All terms are nonnegative. Each row in $J$ therefore has exactly one
+positive entry per group, all other main slopes zero, and all rows outside
+$J$ contribute zero to $B_{MM}$. By the group sums, the main part of a
+row in $J$ is exactly $a_j b^\top$ for some $b\in\mathcal B$. Thus $J$
+alone represents $B_*$ by the specified masks and $|J|\ge d_{r,k}$.
+The contribution of these same rows to $A_{MM}$ equals $B_*$. The other
+rows must therefore contribute $A_{MM}-B_*=P^\top P$, requiring at
+least $p_m$ rows with nonzero main part. Finally $A_{tt}>0$ requires
+a row with $h_t>0$, disjoint from both counted collections.
+This proves the lower bound.
+
+Take $r=k=\lfloor\sqrt n\rfloor-1$ for large $n$, so $m=n-O(\sqrt n)$
+and $d_{r,k}=n^2/2+O(n^{3/2})$. The asymptotic estimate follows from
+$p_m=m^2/2+O(m^{3/2})$ of Bomze, Schachinger and Ullrich~\cite{cprank}.
+\end{proof}
+
+\begin{remark}[What changes if no output is matched?]
+If arbitrary real slopes at zero are allowed and \emph{only} the separate
+kernels and layer norms must be kept, the worst-case width returns to
+$n^2/2+O(n^{3/2})$. The readout kernel alone gives the lower bound $p_n$
+using $X=I$ and a maximal-rank nonnegative factor. For the upper bound,
+compress the tuples $(hh^\top,\|w\|^2)$ to $n(n+1)/2+1$ rows and give
+these rows zero readout. If $\|a\|>0$, append $n$ units of input weight
+zero and equal readout $\|a\|/\sqrt n$. Choose their formal slopes so
+that each slope row times its readout is a row of a square root of $B$.
+This restores $B$ and the readout norm while leaving $A$ unchanged.
+For zero readout norm no extra rows are needed. This upper bound uses
+the freedom of formal slopes and need not apply under stricter conventions.
+\end{remark}

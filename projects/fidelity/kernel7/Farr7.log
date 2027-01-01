@@ -1,0 +1,5 @@
+UTC 2027-01-01T05:13:30+00:00
+Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+lean -j1 -o Farr7.olean Farr7.lean
+Source SHA256 bc29f17c0dc9afaa4aeb20e12d2ca60c50c7231f97f2103b9be166f7f9b9556b
+Exit 0  elapsed 14.85 s

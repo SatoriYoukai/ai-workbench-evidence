@@ -1,0 +1,215 @@
+\documentclass[10pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[letterpaper,margin=0.98in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\C}{\mathcal C}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{1.5em}
+\title{The initial tangent kernels do not determine\\the limiting SiLU margin}
+\author{Research note for internal review}
+\date{1 January 2027}
+\begin{document}
+\maketitle
+\begin{abstract}
+On any two acute, oppositely labelled unit inputs, we construct two SiLU classifiers with identical training scores, input gradients and layerwise neural tangent kernels at initialization. These identities hold separately for SiLU and the same-weight ReLU networks. The ReLU training paths even agree in their predictions up to the first gate change. Yet SiLU training loses the normalized margin on one branch and attains the global ReLU optimum on the other. Both conclusions persist in fixed-radius parameter balls. The proof uses three special rows and a local moment adjustment in eleven groups of ordinary rows.
+\end{abstract}
+
+\section{Statement}
+For two unit inputs $x_+,x_-\in\R^2$ with $c=x_+^\top x_-\in(0,1)$ and labels $+1,-1$, write
+\[
+ f_\psi(x)=-\sum_{i=1}^m b_i\psi(w_i^\top x),\qquad
+ W_1=(w_i^\top)_{i=1}^m,\quad W_2=-b^\top,\quad
+ r^2=\norm{W_1}_F^2+\norm b^2 .
+\]
+Use $\phi(z)=z/(1+e^{-z})$ for SiLU and $\psi_0(z)=[z]_+$ for ReLU. The layer-$j$ training neural tangent kernel of the scalar output is
+\[
+ K^\psi_j(p,q)=
+ \langle\nabla_{W_j} f_\psi(x_p),\nabla_{W_j} f_\psi(x_q)\rangle_F,\qquad p,q\in\{+,-\}.
+\]
+Let $h_+=f_\phi(x_+)$, $h_-=-f_\phi(x_-)$, $H=\min(h_+,h_-)$, and use superscript $0$ for $\psi_0$. Train \emph{SiLU} by gradient flow or full-batch gradient descent on
+\[
+ L=\tfrac12[\ell(h_+)+\ell(h_-)],\quad
+ \ell(h)=e^{-h}\ \text{or}\ \log(1+e^{-h}),\qquad \C=(-\log L)/r.
+\]
+All parameters are trained. Use $0<\eta_j\le\bar\eta$ and $\sum_j\eta_j=\infty$ in descent. Write $s=\arg\min\phi$, $\mu=-\phi(s)$.
+
+\begin{theorem}\label{thm:main}
+Fix $c\in(0,1)$, $\lambda\in(0,1)$ and a finite positive step cap $\bar\eta$. There are $d,\rho>0$ such that for every sufficiently large finite width $m$ and all sufficiently large $T$ depending on $m$, there exist two initializations $Z_T,P_T$, of identical norm tending to infinity with $T$, having all the following properties.
+\begin{enumerate}
+\item Their readout vectors, Gram matrices $W_1^\top W_1$, vectors $W_1x_+$ and training gate patterns $\mathbf1_{\{W_1x_p>0\}}$ agree. All training preactivations are nonzero.
+\item For each $\psi\in\{\phi,\psi_0\}$, they agree on both training outputs, both input gradients $\nabla_x f_\psi(x_p)$ and both full matrices $K^\psi_1,K^\psi_2$.
+\item On the two open Euclidean parameter balls of radius $\rho$ about these centers, initially
+\[
+ H^0\ge d r,\qquad
+ \lambda\mu\sqrt{m-1}<\C<\mu\sqrt{m-1}.
+\]
+For either loss and every allowed rule, $r\to\infty$ and $L\to0$ in training from either ball. From the ball around $Z_T$, eventually $H^0=0$ forever and both $H/r^2,H^0/r^2$ converge to zero. From the ball around $P_T$, both converge to the global unit-norm ReLU optimum $\sqrt{1-c^2}/4$.
+\end{enumerate}
+\end{theorem}
+
+The equalities hold at the centers. The constants may depend on $c,\lambda,\bar\eta$. All training limits keep the width and initialization fixed. We use the estimates of the companion note \cite{pair} and give the changes needed for three special rows, perturbed ordinary rows and arbitrary $0<c<1$. The analytic adjustment below permits very small $d,\rho$ and gives no practical width bound.
+
+\section{The construction}
+Write $u_i=w_i^\top x_+$, $v_i=w_i^\top x_-$, $g=-\phi$. These two preactivations determine each $w_i$ uniquely. Put $k=m-3$, $\beta=a\sqrt k$, with $a>0$ small and independent of $k$. Each ordinary row has $b_i=T$, each of three special rows has $b_i=-\beta T$. The special rows all have $u_i=U=3$. Set
+\[
+ D_0=1/2,\qquad V=1+(U+2)/c,\qquad R=4V-3D_0,\qquad J=3V-2D_0.
+\]
+Their $v$ coordinates are
+\begin{equation}\label{eq:special}
+ Z_T:\ (V,V,R),\qquad P_T:\ (D_0,J,J).
+\end{equation}
+The two triples have the same sum and the same sum of squares. All $v_i$ are positive at both centers. The remaining $k$ rows have $(u_i,v_i)$ in a small open rectangle $\mathcal U$ about $(s,v_0)$ with $0<v_0<\xi$, where $\phi(\xi)=\mu$, $\xi>0$. Take $v_0$ sufficiently close to $\xi$ and $\mathcal U$ sufficiently small, as specified below. In particular
+\begin{equation}\label{eq:ordinary}
+ u<0,\quad v>0,\qquad
+ \lambda\mu<\phi(v)<\mu,\qquad
+ g(u)>\phi(v)\qquad ((u,v)\in\overline{\mathcal U}).
+\end{equation}
+Between $Z_T$ and $P_T$ only the ordinary $v_i$ still have to be adjusted. Each $u_i$ is kept fixed.
+
+\subsection{Eleven scalar moments}
+Define a row statistic with $z=b_i/T$ by
+\begin{align*}
+ \Psi_z(u,v)=\big(&v,uv,v^2,\ z\phi(v),\ \phi(v)^2,\ \phi(u)\phi(v),\\
+                 &z^2\phi'(v)^2,\ z^2\phi'(u)\phi'(v),\
+                    z\phi'(u)v,\ zu\phi'(v),\ zv\phi'(v)\big).
+\end{align*}
+We will match the two sums $\sum_i\Psi_{b_i/T}(u_i,v_i)$ exactly.
+
+\begin{lemma}\label{lem:span}
+The vectors $\partial_v\Psi_1(u,v)$ for $(u,v)$ in any nonempty open rectangle span $\R^{11}$.
+\end{lemma}
+\begin{proof}
+A linear dependence among the eleven component functions would extend to all $\R^2$ by real analyticity. The four functions $1,u,\phi(u),\phi'(u)$ are linearly independent. Indeed the first two coefficients must vanish at $-\infty$ by the exponential decay of the latter pair, and the other two vanish at $+\infty$ by $\phi(u)\sim u$ and $\phi'(u)\to1$. Collecting coefficients of $u,\phi(u),\phi'(u)$ in a putative dependence of the derivatives gives, respectively, a linear combination of $1,\phi''(v)$, a multiple of $\phi'(v)$ and a linear combination of $1,\phi''(v)$. All five coefficients vanish. It remains to check independence of
+\[
+ 1,\quad v,\quad \phi'(v),\quad \phi(v)\phi'(v),\quad
+ \phi'(v)\phi''(v),\quad v\phi''(v).
+\]
+At $-\infty$ the first two coefficients must again vanish. After division by $e^v$ the terms from $\phi'$ and $v\phi''$ have respective expansions $1+v+o(1)$ and $v(2+v)+o(1)$, and the two products are $o(1)$. Hence both polynomial coefficients vanish. Dividing the remaining identity by $\phi'$ on $(0,\infty)$ leaves $\phi,\phi''$, independent since the first is unbounded there and the second tends to zero and is not identically zero.
+\end{proof}
+
+Choose eleven ordinary types $(u_j,v_j)\in\mathcal U$ with independent derivative vectors. Use multiplicities $n_j$ differing by at most one and summing to $k$, with $p_j=n_j/k$. At $Z_T$ use the chosen types. At $P_T$ replace $v_j$ by $v_j+h_j$ for every row of type $j$. Write $\Delta_{\rm sp}$ for the sum of $\Psi_{-\beta}$ on the special rows of $Z_T$ minus the corresponding sum at $P_T$. The equation is
+\begin{equation}\label{eq:IFT}
+ \sum_{j=1}^{11}p_j
+ \big(\Psi_1(u_j,v_j+h_j)-\Psi_1(u_j,v_j)\big)=\Delta_{\rm sp}/k.
+\end{equation}
+At $p_j=1/11$ and $h=0$ the derivative in $h$ is invertible. The implicit function theorem gives a solution keeping all types inside $\mathcal U$ for all nearby proportions and all sufficiently small right hand sides, uniformly in those proportions. Each component on the right is $O_c(k^{-1}+a/\sqrt k+a^2)$ by~\eqref{eq:special}. We can thus first take $a>0$ sufficiently small and then all $k$ sufficiently large. No choice here depends on $T$.
+
+\subsection{Checking the equalities}
+Let $u,v,b\in\R^m$ denote the full column vectors. The ordinary and the special blocks separately match the Gram matrix of the four columns $\mathbf1,u,v,b$. Indeed~\eqref{eq:special} matches the first three moment sums on the special block, so~\eqref{eq:IFT} preserves them on the ordinary block. The other entries follow because $u$ is unchanged and $b$ is constant on each block. Consequently a block-diagonal orthogonal transformation $O$ sends these four columns at $Z_T$ to their counterparts at $P_T$, by extending the isometry between the column spans in each block. In particular $W_1^P=OW_1^Z$, $b^P=Ob^Z=b^Z$. Both ReLU gate matrices are constant on each block, hence commute with $O$. This gives the claimed ReLU equalities, including the input gradients.
+
+For SiLU, put $z_{i,+}=u_i$, $z_{i,-}=v_i$. Direct differentiation gives
+\begin{align*}
+ K^\phi_2(p,q)&=\sum_i \phi(z_{i,p})\phi(z_{i,q}),\\
+ K^\phi_1(p,q)&=(x_p^\top x_q)\sum_i b_i^2\phi'(z_{i,p})\phi'(z_{i,q}),\\
+ x_q^\top\nabla_x f_\phi(x_p)&=-\sum_i b_i\phi'(z_{i,p}) z_{i,q}.
+\end{align*}
+In the moment identity the fourth coordinate gives $f_\phi(x_-)$, the fifth through eighth give the changing kernel entries, and the last three give the changing input derivatives against the basis $x_+,x_-$. All quantities involving only $u,b$ already agree.
+
+\subsection{What these measurements predict}
+For each activation separately, equality of the layer kernels implies equality of the initial score velocities under gradient flow, also for distinct fixed learning rates by layer. Furthermore
+\[
+ \langle W_1,\nabla_{W_1} f_\psi(x_p)\rangle_F
+ =x_p^\top\nabla_x f_\psi(x_p),\qquad
+ \langle W_2,\nabla_{W_2} f_\psi(x_p)\rangle_F=f_\psi(x_p).
+\]
+Thus the two starts give identical layer norms even after one finite gradient step with the same layerwise step sizes. Expand each updated squared norm using the radial inner product and the appropriate kernel. This last statement concerns norms, with no assertion of exact one-step equality of SiLU outputs.
+
+For an auxiliary run training ReLU from the centers, the two trajectories stay related by $(W_1,b)\mapsto(OW_1,Ob)$ for as long as both keep their initial strict training gates. With the gates fixed, this map is a Euclidean isometry preserving all training outputs, so it intertwines the gradients. Uniqueness or induction gives the claim. In fact any fixed physical horizon is covered at sufficiently large $T$ for fixed $k$. The initial gate distances from zero are bounded below and, as shown next, $H^0\ge d r$. Until leaving a sufficiently small fixed ball the gradients are $O_k(T e^{-d' T})$ with $d'>0$, which precludes leaving over the chosen horizon. These observations concern training on the two specified examples.
+
+\section{The two basins}
+The following arguments use the clocks $dP=q_+dt$, $dN=q_-dt$, $q_\pm=-\ell'(h_\pm)/2$ of \cite[Section 2]{pair}, with $dt=\eta_j$ and left-endpoint actual increments in descent. At the present $c$ the same equations apply,
+\begin{align}
+ du_i&=-b_i\phi'(u_i)dP+c b_i\phi'(v_i)dN,\nonumber\\
+ dv_i&=-c b_i\phi'(u_i)dP+b_i\phi'(v_i)dN,\label{eq:flow}\\
+ db_i&=g(u_i)dP+\phi(v_i)dN.\nonumber
+\end{align}
+In particular $P+N$ diverges, since bounded clocks bound all weights by Gronwall. The two cross terms cancel in $d(u_i-cv_i)$ and $d(v_i-cu_i)$ respectively, leaving one term with factor $1-c^2$. We use $M=2\ge\sup|\phi'|$ and $M_2=\sup|\phi''|<\infty$.
+
+\paragraph{Constants and initialization.}
+Take $I=[s-1/10,s+1/10]$, $b_*=\min(1/2,\min_I g)$, $l=(1-c^2)b_*/2$, and take $B_*>0$ so small that $12M B_*<1/20$. These are the constants of \cite[Section 6]{pair} at the new $c$. Choose $0<\xi-v_0<lB_*/16$ with $\phi(v_0)>\lambda\mu$, $0<\delta<l B_*/32$, then $\overline{\mathcal U}$ inside the $\delta/4$ coordinate neighborhood of $(s,v_0)$ and satisfying~\eqref{eq:ordinary}. Take $a>0$ small enough for~\eqref{eq:IFT} and also
+\[
+ \min_{\overline{\mathcal U}}\phi(v)>\lambda\mu\sqrt{1+3a^2}.
+\]
+All these choices precede taking $k$ large, then $T$ large at fixed $k$.
+
+At the centers $r^2=k(1+3a^2)T^2+O_c(k)$, $h_+^0=3U\beta T$, and $h_-^0$ is positive of order $kT$ for large $k$. The smaller SiLU score is $h_-$ by~\eqref{eq:ordinary}, with
+\[
+ \frac{h_-}{kT}=\frac1k\sum_{i\le k}\phi(v_i)+O_c(\beta/k).
+\]
+For nonnegative scores $0\le -\log L-H\le\log4$. As $(m-1)/k\to1$, these inequalities give the required strict relative bounds for $\C$ with fixed relative slack. A perturbation of norm $\rho\le1$ changes either smooth score or $h_-^0$ by $O_c(\rho kT)$. Taking $\rho$ small keeps all signs strict, and $h_+^0\ge 3U\beta T/4$ since only the three special rows are active there. Thus $H^0\ge dr$ for some $d>0$ independent of $k,T$. By further shrinking $\rho$, ordinary coordinates still satisfy~\eqref{eq:ordinary} with uniform slack and start within $\delta/2$ of $(s,v_0)$.
+
+\paragraph{The positive branch.}
+We give the changes to the finite-clock argument of \cite[Section 4]{pair}. On any fixed interval $\tau=T(P+N)\le A$ at fixed large $k$, the readouts retain their signs with changes $O_{k,A}(1/T)$ and all preactivations are $O_{k,A}(1)$ by~\eqref{eq:flow}. Ordinary $v_i$ stay above $v_0/2$ because $u_i\ge\min(s,u_i(0))$ and $v_i-cu_i$ is nondecreasing while $v_i>0$. On the special row starting near $(U,D_0)$, while $u_i>0$ the $P$ term for $v_i$ is positive and the $N$ term is attractive to $s$. Hence $v_i\ge s$ and
+\[
+ u_i\ge u_i(0)+c(s-v_i(0))>1
+\]
+for small $\rho$, since $U=3$, $D_0=1/2$, $s>-1.3$ and $c<1$. This precludes a first exit. No positivity is needed on the two other special rows over this interval.
+
+As in the cited proof, restrict first to $H\ge H(0)/2$. This prevents attractive descent terms from overshooting, since $\bar\eta |b_i|M_2 q_\pm=o_T(1)$. For each row the squared gradient in $w_i$ is at least
+\[
+ (1-c)b_i^2\big(q_+^2\phi'(u_i)^2+q_-^2\phi'(v_i)^2\big).
+\]
+The special row just controlled and one ordinary row therefore give $\norm{\nabla L}^2\ge c_k T^2(q_++q_-)^2$ with $c_k>0$ independent of $A$. The loss Hessian in a descent step is $O_{k,A}(T^2e^{-H(0)/2})$, as the parameter change is $O_{k,A}(T e^{-H(0)/2})$ and the score changes are $o_T(1)$. Hence
+\[
+ d(-\log L)\ge\norm{\nabla L}^2dt/(2L)\ge (c_k/4) T\,d\tau
+\]
+by $L\le2(q_++q_-)$. This ensures $H\ge H(0)-\log4>H(0)/2$ through the crossing step and closes the restriction. Since $r/T\to\sqrt{k(1+3a^2)}$ on the interval, one can choose $A$ large enough and then $T$ large enough for entry by \cite[Theorem 4.1]{widths}. The positive limiting value is $\sqrt{1-c^2}/4$ by \cite[Theorem 5.3]{widths}, which applies to both unit inputs at the given acute angle.
+
+\paragraph{The zero branch until the special rows turn negative.}
+Use a short clock $\sigma=\beta T N$ up to the fixed value $A_0=4R$. The ordinary rows stay within $\delta$ of $(s,v_0)$ and the three special rows all reach
+\begin{equation}\label{eq:landing}
+ s<v_i\le2,\qquad u_i<s-1/4,\qquad b_i=-\beta T+O(1)
+\end{equation}
+by that time, in the sense that these inequalities hold simultaneously at the stopping point.
+
+Here are the details. Allow a slightly enlarged compact ordinary rectangle, still with the strict gaps in~\eqref{eq:ordinary}, and a bounded neighborhood of the following special-row reference paths,
+\[
+ \frac{d\bar v_i}{d\sigma}=-\phi'(\bar v_i),\qquad
+ \bar u_i=U+c(\bar v_i-\bar v_i(0)),\qquad
+ \bar v_i(0)\in\{V,R\}
+\]
+with the starting values of the $Z_T$ triple. They remain strictly above $s$ in $\bar v_i$ for finite time and reach $\bar v_i\le 1$ by $A_0$, since $\phi'\ge1/2$ on positive arguments. Then $\bar u_i\le U+c(1-V)=-2$.
+
+Until first exit, allowing readout changes up to 1, the gaps imply $H\ge e kT$ and $h_+-h_-\ge e kT$ with some $e>0$ independent of large $k,T$. The three special rows cost $O_c(\beta T)=o_k(kT)$. Thus $dP\le2e^{-e kT}dN$, and the descent mesh in $\sigma$ tends to zero. Readout changes are $O_c(1/(\beta T))$, and ordinary preactivations change by $O_c(1/\beta)$. For each special row,
+\[
+ dv_i=\big(-\phi'(v_i)+o_T(1)\big)d\sigma,\qquad
+ d(u_i-cv_i)=o_T(1)d\sigma .
+\]
+The error estimates hold uniformly at fixed $k$ on this interval. The bounded derivative of $\phi'$ and Gronwall give deviations $O_c(\rho)+o_T(1)$ from the reference paths, also for descent because the local truncation errors are $O_c((d\sigma)^2)$ and sum to $o_T(1)$. Shrink $\rho$ using the positive minimum of $\bar v_i-s$ on this fixed interval, then take $k$ large and $T$ large. The bounds exclude an earlier exit, allow the last crossing step and imply~\eqref{eq:landing}. Divergence of the clocks with $dP\ll dN$ here ensures the stopping level is reached.
+
+\paragraph{The zero branch for the rest of training.}
+Reset $P,N$ at~\eqref{eq:landing} and set $W=T+P$, $B=\int W\,dN$. We spell out how the estimates of \cite[Section 6]{pair} apply. Work up to a potential crossing of $B_*$ with $B\le 2B_*$ to cover a last step. Use the same first-exit bounds $H\ge e_1 kW$, $u_i\in I$ and $v_0/2<v_i<1$ for ordinary rows, and $u_i<-1/2$ for all special rows. Here $e_1>0$ is sufficiently small. The score bound makes a single update of size $O_{k,c}(W)dP$ or $O_{k,c}(W)dN$ uniformly $o_T(1)$ in descent.
+
+For each ordinary row $b_* W\le b_i\le2W$, since $b_i$ starts at $T+O(1)$, $\min_I g\le g(u_i)\le\mu$ and $N\le 2B_*/T$. Attraction in $u_i$ and the identity for $v_i-cu_i$ give
+\[
+ s-\delta\le u_i\le s+\delta+2cM B,\qquad
+ v_0-2\delta+lB\le v_i\le v_0+3\delta+2M B .
+\]
+These bounds use $0<c<1$ and the chosen $l$ and lie strictly inside the required intervals. When $B\ge B_*/2$ they imply $\phi(v_i)\ge\mu+lB_*/8$.
+
+On each special row separately, until its first nonnegative readout $b_i$, $v_i$ stays at most its reset value because $u_i<s$ gives a negative $P$ term for $v_i$, and $N$ attracts it toward $s$. Then $u_i-cv_i$ is nonincreasing, so $u_i$ stays below $s-1/4$. As in \cite[Section 6]{pair}, throughout the bootstrap, $|b_i|=O_{k,c}(W)$ and $[v_i]_+=O_{k,c}(1)$ follow by Gronwall from
+\[
+ |db_i|\le\mu dP+(\mu+[v_i]_+)dN,\qquad [v_i]_+\le C_c+M\int |b_i|\,dN .
+\]
+In particular attractive steps cannot overshoot and $[b_i]_+\le W$. After the first nonnegative $b_i$, one has $[-b_i]_+\le\mu N$. On each excursion of $u_i$ above $s$ and up to $-1/2$, $g(u_i)$ is bounded below by a fixed positive number. Therefore on that excursion $b_i$ can be negative only during the first $O(1/T)$ of the $P$ clock, plus one exponentially small crossing step, by the equation for $db_i$. These negative portions contribute $O(T^{-2})$ to upward $P$ motion. All remaining upward displacement from $s$ is bounded by $2cM B+o_T(1)$, including the first crossing step of an excursion, so no special row reaches $-1/2$.
+
+Consequently the three rows together can subtract at most $O_c((1+\beta)W)$ from either score, or from $h_-^0$. Before any individual sign change this uses $v_i\le2$, and afterwards a negative $b_i$ can cost at most $\mu N\,O_{k,c}(1)$, absorbed for large $T$. Their total upper contribution to $h_+$ is at most $3\mu W$. Since $\sum_{i\le k}b_i\ge k b_* W$, the ordinary rows give $H>2e_1 k W$ and $h_-^0>0$ after these costs. This closes the first-exit bounds. From $B_*/2$ onward we would have $h_--h_+\ge e_2 k W$ for some $e_2>0$, by the improved ordinary $\phi(v_i)$ bound. The remaining possible increase of $B$ is then at most $\int 2W e^{-e_2 kW}dP=o_T(1)$ including left sums, since $dP\le1$ and the crossing step of $B_*/2$ is negligible. Thus $B_*$ is never reached.
+
+Now $N$ is bounded and $P\to\infty$. The readout bounds imply $r\to\infty$, and $H\ge e_1kW$ gives $L\to0$. All $u_i<0$ on this tail, so $H^0=0$ and $H\le\mu\sqrt m\,r$. This proves Theorem~\ref{thm:main}.
+
+\paragraph{Scope.}
+This is an AI-generated research note for verification. The construction concerns finite width with all parameters trained. It neither imposes a frozen-kernel regime nor identifies the two initial parameter gradients as vectors for SiLU. The two example-wise Jacobian Gram matrices by layer agree at initialization. The proof makes no claim about their later equality during SiLU training.
+
+\begin{thebibliography}{2}
+\bibitem{pair} \emph{Identical training scores, opposite limits}. Internal research note, 1 January 2027. Sections 2 and 4--6.
+\bibitem{widths} \emph{Finitely many positive limiting margins across all widths}. Internal research draft, 1 January 2027. Theorems 4.1 and 5.3.
+\end{thebibliography}
+\end{document}

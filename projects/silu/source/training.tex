@@ -1,0 +1,95 @@
+\section{Training and a width-uniform length bound}\label{sec:training}
+The width scale below accounts for the Euclidean size of the bounded per-unit error at each hidden layer. Define
+\begin{equation}\label{eq:width}
+ B=\max\{1,\max_{1\le l<D}m_l^{1/(2l)}\},\quad b=B/r,\quad
+ F=-\log L,\quad J=F/r^D.
+\end{equation}
+In particular, if all widths equal $m$, then $B=\sqrt m$. The scale in this argument is sufficient. It need not give the sharp constant for any one architecture.
+
+\begin{theorem}[Uniform large-radius entry and finite length]\label{thm:path}
+Fix the data, $D,M$ and the step cap. There are constants $R,K$ independent of the widths such that one visit to
+\begin{equation}\label{eq:entry}
+ r\ge RB,\qquad J-Kb>0
+\end{equation}
+implies $r\to\infty$, $L\to0$, and convergence of both margins to a common positive value in $\Sset$ at least as large as $J-Kb$ at that visit.
+For any $d_0>0$, if $J-Kb\ge d_0$ there, the remaining length of $v$ is bounded by a constant depending only on the fixed quantities and $d_0$. For descent, length means the sum of Euclidean distances between successive normalized iterates.
+
+For every fixed finite architecture, if $r\to\infty$ and $L$ stays bounded then the two margins converge to the same nonnegative value in $\Sset$. In particular this conclusion holds whenever $L\to0$. If this common limit is positive, the normalized parameters converge to a formal stationary point. All assertions concern a fixed architecture along each trajectory.
+\end{theorem}
+
+\begin{proof}
+We give the uniformity details, keeping $C$ for constants that may increase and depend only on the fixed quantities in the first sentence.
+
+\paragraph{Forward and derivative estimates.}
+In the region $r\ge B$, let $\widehat H_l$ be the physical hidden activation divided by $r^l$, with $\widehat H_0=H_0$, and let $\widehat Z_l=V_l\widehat H_{l-1}$. Set $\Lambda_l$ equal to the exact smooth slopes at the physical preactivations. The two scalar error bounds in~\eqref{eq:smooth} give
+\[
+ \norm{\widehat H_l-[\widehat Z_l]_+}_F+
+ \norm{\widehat H_l-\Lambda_l\odot\widehat Z_l}_F
+ \le C\sqrt{m_l}/r^l\le C b .
+\]
+Induction gives bounded normalized activations and
+$\norm{\widehat H_l-H_l}_F+\norm{\widehat Z_l-Z_l}_F\le Cb$.
+In particular
+\begin{equation}\label{eq:bounds}
+ \max_i|r^{-D}h_i-s_i|\le Cb,\qquad
+ \norm{\nabla h_i}\le Cr^{D-1},\qquad
+ \norm{\nabla^2 h_i}_{\rm op}\le Cr^{2D-3}.
+\end{equation}
+For the derivative estimates the physical activation at level $l$ has norm at most $Cr^l$. Differentiating a matrix applied to the previous activation gives first and second derivative bounds $Cr^{l-1}$ and $Cr^{2l-2}$ through the hidden layers by induction. The second derivative of a coordinatewise activation applies a bounded multiple of a coordinatewise product, whose Euclidean norm is at most the product of the two norms. Thus the bounds are operator bounds with no factor for the number of parameters. The linear readout gives the displayed exponents.
+
+\paragraph{Passage to the compressed inequality.}
+Keep $r\ge B$. On $F\ge r^{D-1}$ at large radius all $h_i\ge F-\log(2n)$, since $\ell(h_i)\le nL$ and the two losses are bounded below by $e^{-h_i}/2$ on the positive tail. Put
+\[
+ d_i=-\ell'(h_i),\quad q_i=d_i/\sum_j d_j,\quad
+ U=r^{1-D}\nabla F,\quad A=\inn{v}{U},\quad Z=\norm{\proj U},
+ \qquad \proj=I-vv^\top .
+\]
+Here the unindexed $U,Z$ refer to the full gradient and its tangential norm. The indexed arrays $U_l,Z_l$ still refer to~\eqref{eq:pass}--\eqref{eq:back}. Both $\ell(h_i)$ and $d_i$ are $e^{-h_i}(1+O(e^{-h_i}))$. Thus
+$F=\min_i h_i+O(1)$, $\sum_i q_i(h_i-\min_j h_j)=O(1)$, and $\sum_i d_i/(nL)=1+O(e^{-c r^{D-1}})$ with $c>0$. The second bound follows by bounding $u e^{-u}$ for nonnegative gaps $u$.
+The layer-$l$ block of $U$ is $\big((\sum_i d_i)/(nL)\big) E_l\widehat H_{l-1}^\top$, with $E_l$ computed by~\eqref{eq:back} using $q$ and the exact smooth slopes. The backward norms are bounded by a constant depending only on $D,M$. We obtain
+\[
+ |J-\gamma|+\norm{U-\G}+\mathcal R\le Cb,\qquad
+ \norm{U}\le C,\qquad |A-DJ|\le Cb.
+\]
+For the residual, use~\eqref{eq:bounds} and the weighted score gap, and replace $\widehat H_l,\widehat Z_l$ by $H_l,Z_l$ in the slope estimate. For the last bound use
+$\inn{Z_l}{E_l}=\inn{\Lambda_l\odot Z_l}{U_l}
+=\inn{H_l}{U_l}+O(b)$ and telescope toward the readout. Lemma~\ref{lem:kl} now gives
+\begin{equation}\label{eq:klpath}
+ \dist(J,\Sset)^\beta\le C(Z+b^{a\beta}).
+\end{equation}
+
+\paragraph{Clock and monotonicity.}
+Use $d\tau=Lr^{D-2}dt$ in flow, and $\Delta\tau=\eta_j Lr^{D-2}$ at the left endpoint in descent. A prime denotes differentiation or the corresponding forward difference quotient. We have $\theta'=rU$. Whenever $F\ge2r^{D-1}$ and $r\ge RB$ for sufficiently large $R$, uniformly in the widths,
+\begin{align}
+ (\log r)'&=A+O(r^{-4}),&
+ J'&= Z^2+A(A-DJ)+O(r^{-4}),\label{eq:clock}\\
+ \norm{v'}&\le Z+O(r^{-4}),&
+ (b^\nu)'&=-\nu b^\nu\big(A+O(r^{-4})\big)\quad(0<\nu\le1).\notag
+\end{align}
+The remainders vanish in flow. For descent, $\Delta\tau\le\bar\eta r^{D-2}e^{-2r^{D-1}}$ and the parameter segment has length at most $Cr\Delta\tau$. It stays at radius at least $B$ for $R\ge2$ sufficiently large, with scores and $F$ varying by $O(r^D\Delta\tau)$, by~\eqref{eq:bounds} and $|\ell'|\le\ell$. Since $|\ell''|\le\ell$, the Hessian bounds give $\norm{\nabla^2F}_{\rm op}\le Cr^{2D-2}$ and $\norm{\nabla^2J}_{\rm op}\le Cr^{D-2}$ there. The Taylor errors divided by $\Delta\tau$ in~\eqref{eq:clock} are at most $Cr^D\Delta\tau$, with a further factor $\nu b^\nu$ for the last expression since $\|\nabla^2(b^\nu)\|_{\rm op}\le 2\nu b^\nu/r^2$ for $0<\nu\le1$. This also applies on a possible first exit step.
+
+Choose $K\ge2$ exceeding the constant in $|A-DJ|\le Cb$ by at least two. In~\eqref{eq:entry} we have $A\ge D(J-Kb)+2b$. Increasing $R$ if necessary,~\eqref{eq:clock} implies
+\begin{equation}\label{eq:increase}
+ (\log r)'\ge A/2,\qquad (J-Kb)'\ge Z^2+Ab .
+\end{equation}
+Indeed $b\ge1/r$, so the $O(r^{-4})$ errors can be absorbed. These inequalities maintain the entry region and a strictly positive lower bound on $A$. Physical flow exists globally by the energy identity, which bounds its length on $[0,T]$ by $\sqrt{T L(0)}$. If the rescaled clock were bounded, the upper bound on $(\log r)'$ would keep $r$ bounded. Then $L$ would stay bounded below, contradicting infinite physical time or divergent step sum. Thus $\tau,r\to\infty$ and $L\to0$. The bounded monotone quantity $J-Kb$ converges, so $J$ and both margins have the same positive limit $\gstar$. Also $\int Z^2\,d\tau<\infty$ in flow or $\sum Z_j^2\Delta\tau_j<\infty$ in descent. Hence $Z\to0$ on a subsequence and~\eqref{eq:klpath} gives $\gstar\in\Sset$.
+
+\paragraph{Length without knowing the terminal value.}
+Assume the entry gap is at least $d_0$. Constants in the rest of this paragraph may depend on $d_0$. Choose $0<\nu<\min(1,2a\beta)$ and set
+$P=J-Kb-b^\nu$ and $Y=Z+b^{\nu/2}$.
+By~\eqref{eq:increase}, $A\ge Dd_0$, and~\eqref{eq:clock},
+\[
+ P'\ge cY^2,\qquad \norm{v'}\le CY,\qquad
+ \dist(P,\Sset)^\beta\le CY
+\]
+for some $c>0$. For the last inequality use~\eqref{eq:klpath}, $\nu/2<a\beta$ and $\beta\ge1/2$. For descent linearly interpolate $P,v$ in the new clock and keep $Y$ constant at each left endpoint. The first two inequalities hold on each open segment. The third also holds with a larger constant, since $|P-P_j|\le C\Delta\tau_j$ there and $(\Delta\tau_j)^\beta\le C b_j^{\nu/2}$. The range of $P$ lies in a bounded interval $I$ independent of widths. Thus
+\begin{equation}\label{eq:length}
+ \int \norm{v'}\,d\tau\le C\int_I\dist(u,\Sset)^{-\beta}\,du<\infty .
+\end{equation}
+Indeed $P$ is strictly increasing and $\norm{v'}/P'\le C/Y\le C\dist(P,\Sset)^{-\beta}$ away from the finitely many levels. This argument does not require a bound on how long the path stays near a lower stationary value. It proves the claimed uniform length estimate.
+
+In particular $v$ converges on each such trajectory. For its fixed architecture, take a further subsequence of the times with $Z\to0$ on which the slopes and $q$ converge. The residual bound and $U-\G\to0$ show that the limiting direction is formal stationary. If $r\to\infty$ while $L$ remains bounded, all scores are bounded below. Thus the margins have nonnegative lower limits by~\eqref{eq:bounds}. Any positive upper limit supplies a visit to~\eqref{eq:entry}, and otherwise both margins converge to zero. A vanishing loss forces $r\to\infty$ since the scores are bounded on parameter balls.
+\end{proof}
+
+\paragraph{An implication for comparable experiments.}
+If the initial ReLU margin is at least a fixed $\gamma_0>0$, then $r\ge C(\gamma_0)B$ suffices for $J-Kb\ge\gamma_0/2$ by~\eqref{eq:bounds} and the loss tail. At fixed depth this gives the same direction-length bound for all widths. No common iteration count for convergence follows.

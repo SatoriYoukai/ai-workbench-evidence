@@ -1,0 +1,79 @@
+{
+  "babel": "2.19.0",
+  "counts": {
+    "ambiguous-template": 12,
+    "catalog-error": 62,
+    "exit_0": 4070,
+    "exit_1": 7,
+    "exit_2": 62,
+    "files_checked": 4139,
+    "fuzzy-catalog": 185,
+    "invalid-format": 10,
+    "obsolete-history": 299,
+    "omitted-argument": 25,
+    "po": 4156,
+    "test_fixtures": 17
+  },
+  "errors_and_literal_warnings": [
+    {
+      "code": "invalid-format",
+      "file": "sphinx/locale/el/LC_MESSAGES/sphinx.po",
+      "line": 588,
+      "project": "sphinx"
+    },
+    {
+      "code": "invalid-format",
+      "file": "sphinx/locale/el/LC_MESSAGES/sphinx.po",
+      "line": 595,
+      "project": "sphinx"
+    },
+    {
+      "code": "invalid-format",
+      "file": "sphinx/locale/fa/LC_MESSAGES/sphinx.po",
+      "line": 596,
+      "project": "sphinx"
+    },
+    {
+      "code": "invalid-format",
+      "file": "mailman/messages/ca/LC_MESSAGES/mailman.po",
+      "line": 965,
+      "project": "mailman"
+    },
+    {
+      "code": "invalid-format",
+      "file": "mailman/messages/ko/LC_MESSAGES/mailman.po",
+      "line": 897,
+      "project": "mailman"
+    },
+    {
+      "code": "invalid-format",
+      "file": "weblate/locale/de/LC_MESSAGES/django.po",
+      "line": 24093,
+      "project": "weblate"
+    },
+    {
+      "code": "invalid-format",
+      "file": "translations/nikola.messages/ar.po",
+      "line": 103,
+      "project": "nikola"
+    },
+    {
+      "code": "invalid-format",
+      "file": "translations/nikola.messages/ar.po",
+      "line": 106,
+      "project": "nikola"
+    },
+    {
+      "code": "invalid-format",
+      "file": "translations/nikola.messages/sk.po",
+      "line": 104,
+      "project": "nikola"
+    },
+    {
+      "code": "invalid-format",
+      "file": "translations/nikola.messages/sk.po",
+      "line": 107,
+      "project": "nikola"
+    }
+  ]
+}

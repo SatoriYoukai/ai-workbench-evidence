@@ -1,0 +1,91 @@
+\section{One finite set for every choice of widths}\label{sec:spectrum}
+Write $V_l=W_l/r$, so the concatenated matrices $v=(V_l)_{l=1}^D$ have norm one. In this section all forward values use ReLU:
+\begin{equation}\label{eq:pass}
+ H_0=(x_1,\ldots,x_n),\qquad Z_l=V_lH_{l-1},\qquad
+ H_l=[Z_l]_+\ (l<D),\qquad H_D=V_DH_{D-1}.
+\end{equation}
+Here $s_i=y_i(H_D)_i$ and $\gamma=\min_i s_i$. Choose $q_i\ge0$ with
+$\sum_i q_i=1$, supported on indices with $s_i=\gamma$. For each hidden layer choose a matrix $\Lambda_l$ of slopes equal to one on $Z_l>0$ and zero on $Z_l<0$, with \emph{any real value} allowed at each zero. Define
+\begin{equation}\label{eq:back}
+ E_D=(q_i y_i)_{i=1}^n,\qquad U_{l-1}=V_l^\top E_l,\qquad
+ E_l=\Lambda_l\odot U_l\quad(1\le l<D),
+ \qquad \G_l=E_l H_{l-1}^\top .
+\end{equation}
+We use the descending recursion starting at $D$. Denote by $\G$ the array of matrices $\G_l$, and let $Q=(I-vv^\top)\G$ after flattening.
+Since $\Lambda_l\odot Z_l=H_l$,
+\[
+ \inn{V_l}{\G_l}=\inn{Z_l}{E_l}=\sum_iq_i s_i=\gamma\qquad(1\le l\le D).
+\]
+In this display $Z_D=H_D$. A \emph{formal stationary point} satisfies $Q=0$, equivalently $\G_l=D\gamma V_l$ for every $l$. These equations are defined by formal backpropagation. In particular, they do not require a Clarke subgradient at a kink.
+
+\begin{theorem}[Simultaneous compression at stationarity]\label{thm:n2}
+Every nonzero formal stationary value at arbitrary finite widths occurs at widths at most $n^2$ in every hidden layer. The compressed point has exactly the same training outputs, multipliers, layer norms and forward activation Gram matrices. The backward Gram matrices are preserved as well. Any prescribed gate bound $\max_{j,i}|(\Lambda_l)_{ji}|\le M$ with $M\ge1$ is preserved.
+Consequently, the set $\Sset$ consisting of zero and all formal stationary values over all finite widths is finite and depends only on $X,y,D$.
+\end{theorem}
+
+\begin{proof}
+For $\gamma\ne0$, divide \emph{every} $E_l$ and $U_l$ by $D\gamma$ and keep the same letters in this proof. The output row is now $(q_i y_i/(D\gamma))_i$. Put
+$G_l=H_l^\top H_l$ and $K_l=E_l^\top E_l$.
+Stationarity and its forward and backward consequences are
+\begin{equation}\label{eq:product}
+ V_l=E_lH_{l-1}^\top,\quad Z_l=E_lG_{l-1},\quad
+ U_l=H_lK_{l+1}\ (l<D),\quad
+ \norm{V_l}_F^2=\tr(K_lG_{l-1}).
+\end{equation}
+For any hidden row, write $h,e,z$ for the corresponding rows of $H_l,E_l,Z_l$. Then
+\[
+ z=eG_{l-1},\qquad h=[z]_+,\qquad e=\Lambda_{l,\mathrm{row}}\odot(hK_{l+1}).
+\]
+Multiplying coordinatewise gives the $n$ linear relations on the pair of symmetric matrices $A=h^\top h$, $B=e^\top e$,
+\begin{equation}\label{eq:diag}
+ \diag(AK_{l+1})=\diag(BG_{l-1}).
+\end{equation}
+If every input has nonzero output, all diagonal entries of $G_{l-1}$ are positive. In that case these relations are independent, as the coefficients of the diagonal entries of $B$ already have rank $n$.
+More generally let $I=\{i:(G_{l-1})_{ii}>0\}$.
+For $i\notin I$, column $i$ of $H_{l-1}$ vanishes, hence $h_i=0$. Use the $|I|$ independent relations indexed by $I$ and in addition $A_{ii}=0$ for $i\notin I$.
+In all cases the dimension of the space containing the row pairs is at most $n(n+1)-n=n^2$.
+
+Now $(G_l,K_l)$ is the sum of these row pairs. It is a nonnegative combination of at most $n^2$ of them. Indeed, whenever the active generators are linearly dependent, subtract a multiple of a dependence with some positive coefficient, increasing the multiple until a coefficient in the combination first reaches zero. Repeat until the remaining generators are independent.
+Multiply each retained $h,e,z$ by the square root of its new coefficient and keep its slopes. This preserves the row equations by positive homogeneity. Zero rows can be appended with slopes zero.
+Choose the compressed rows in \emph{all} layers using the original Gram matrices. Since each pair of Gram matrices is unchanged, defining $V_l$ anew by the first identity in~\eqref{eq:product} verifies the forward and backward equations simultaneously. The output is $E_DG_{D-1}$, unchanged, and the trace identity preserves every layer norm. Undo the common backward rescaling. We have the original stationary equations on the smaller network.
+
+All smaller architectures can be padded by zero rows and columns to width $n^2$ throughout. At these fixed widths the equations, sign conditions and support constraints are semialgebraic. The set of stationary values is semialgebraic by projection. If it were infinite it would contain a nontrivial interval. Semialgebraic selection and one-variable regularity \cite{coste,choice} then give, on a subinterval, a $C^1$ curve of such points parameterized by their value $t$, with fixed signs of preactivations and fixed active constraints. Along this curve each zero preactivation stays zero. Its derivative can therefore be multiplied by any of the chosen slopes in the chain rule. Each active signed score has derivative one, and hence
+\[
+ 1=\sum_i q_i s_i'=\inn{\G}{v'}=D t\,\inn{v}{v'}=0.
+\]
+The $q_i$ here weight the derivatives of the scores. No derivatives of $q_i$ enter. This contradiction proves finiteness.
+\end{proof}
+
+\begin{corollary}[How many positive values?]\label{cor:count}
+For each fixed sample the number of positive formal stationary values is at most
+\[
+ 4\cdot7^{5(D-1)n^3+3n+1}.
+\]
+The bound applies separately to each sample, independently of input dimension and widths. If the input Gram matrix has algebraic entries, these values are real algebraic numbers.
+\end{corollary}
+\begin{proof}
+Use width $n^2$ and the rescaled equations~\eqref{eq:product}. An equivalent real algebraic system for positive values uses five $n^2$-by-$n$ arrays per hidden layer, $H_l,E_l,\Lambda_l,A_l,B_l$. Put $Z_l=E_lG_{l-1}$ by substitution. Impose entrywise
+\[
+ H_l=A_l^2,\quad H_l-Z_l=B_l^2,\quad H_l\odot(H_l-Z_l)=0,\quad
+ H_l\odot(\Lambda_l-1)=0,\quad (H_l-Z_l)\odot\Lambda_l=0,
+\]
+and $E_l=\Lambda_l\odot(H_lK_{l+1})$. The remaining variables are three $n$-vectors $\lambda,a,b$ and two scalars $\gamma,t$. Set $E_D=(y_i\lambda_i)_i$ by substitution and impose
+\[
+ \lambda_i=a_i^2,\quad y_i(E_DG_p)_i-\gamma=b_i^2,\quad
+ \lambda_i b_i^2=0,\quad \gamma t^2=1,\quad
+ \sum_{l=1}^D\tr(K_lG_{l-1})=1.
+\]
+Every solution reconstructs the network by~\eqref{eq:product}. Layerwise Euler identities give $1=D\gamma\sum_i\lambda_i$, so $q_i=D\gamma\lambda_i$ recover the required probability weights. Conversely every positive formal stationary value has such a solution.
+Each equation has degree at most four, and there are $k=5(D-1)n^3+3n+2$ variables. The component bound \cite[Theorem 4.7]{coste} gives at most $4\cdot7^{k-1}$ connected components. The image of any such component in the already finite set of $\gamma$ values is a singleton. For algebraic data the last assertion follows by real quantifier elimination, since a finite semialgebraic subset of the line defined over the real algebraic numbers consists of algebraic points.
+\end{proof}
+
+\begin{corollary}[Global values]\label{cor:opt}
+For any fixed widths, the largest achievable ReLU margin $\Gamma$ is formal stationary with gates in $[0,1]$. If it is positive then the same value can be realized using at most $n^2$ units per hidden layer. In particular the best positive value across all widths, when it exists, is achieved within this bound.
+\end{corollary}
+\begin{proof}
+On the unit sphere replace each ReLU by $\eps\log(1+\exp(t/\eps))$ and the minimum by $-\eps\log\sum_i\exp(-s_i/\eps)$. These smooth objectives converge uniformly to the margin for the fixed architecture by the scalar approximation errors and bounded layer norms. At a maximizer the projected gradient vanishes. Along a subsequence as $\eps\downarrow0$ take limits of parameters, soft-min weights and gate slopes in $[0,1]$. The resulting multipliers are supported on minimal scores, and slopes off zero have the prescribed signs. Thus the limiting maximizer satisfies the formal equations. Apply Theorem~\ref{thm:n2} to any positive optimum.
+\end{proof}
+
+\begin{remark}
+The compression may depend on the chosen multipliers and slopes. It preserves training values and their joint stationary certificate. It need not preserve the function on new inputs, the basin of attraction, or which smoothed trajectories attain a given value.
+\end{remark}

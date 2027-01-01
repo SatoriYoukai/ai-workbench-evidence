@@ -1,0 +1,173 @@
+\subsection{Replacing groups by their means}\label{sec:group-gram}
+
+The two-input computation can describe the optimum on many inputs.
+The point to check is whether a network that distinguishes members of a
+group could improve the margin.
+
+\begin{proposition}[A projection test for groups]\label{prop:group-gram}
+Partition the sample into nonempty groups $I_g$, $1\le g\le b$, with
+a common label in each group. Write
+\[
+ \mu_g=|I_g|^{-1}\sum_{i\in I_g}x_i,\quad
+ U=(\mu_1,\ldots,\mu_b),\quad C=U^\top U,\quad
+ \delta_i=x_i-\mu_g\ \ (i\in I_g),\quad
+ S_g=|I_g|^{-1}\sum_{i\in I_g}\delta_i\delta_i^\top .
+\]
+Assume that $C$ is positive definite and $U^\top\delta_i=0$ for every
+$i$. Assume also that
+\begin{equation}\label{eq:group-test}
+ \sum_{g=1}^b(C^{-1})_{gg}S_g\preceq I .
+\end{equation}
+Then the full-sample and group-mean ReLU optima agree at the same
+depth and widths. More precisely, under~\eqref{eq:group-test}, for
+each first-layer matrix $W$ there is a selection of one example
+$j_g\in I_g$ per group and a matrix $\widetilde W$ with
+$\norm{\widetilde W}_F\le\norm W_F$ and $\widetilde W\mu_g=W x_{j_g}$
+for every $g$. Conversely, even without~\eqref{eq:group-test}, a first
+layer on the means can be realized on all original inputs, constantly
+within groups, at no greater cost.
+\end{proposition}
+
+\begin{proof}
+Choose $j_g$ independently and uniformly within each group, and write
+$R=(x_{j_1},\ldots,x_{j_b})$. The least-norm linear realization on the
+means is $\widetilde W=WR C^{-1}U^\top$. Indeed it has the prescribed
+values and vanishes on the orthogonal complement of the column space of
+$U$. For $P=UC^{-1}U^\top$, the orthogonal projection onto this space,
+\[
+ \mathbb E[R C^{-1}R^\top]=P+\sum_g(C^{-1})_{gg}S_g\preceq I .
+\]
+The cross terms disappear by centering and independence. The covariance
+sum vanishes on the range of $P$, so~\eqref{eq:group-test} bounds it by
+$I-P$. Thus
+\[
+ \mathbb E\norm{\widetilde W}_F^2
+ =\tr\big(W\,\mathbb E[R C^{-1}R^\top]\,W^\top\big)
+ \le\norm W_F^2.
+\]
+Some single selection works for all rows together. In the other direction
+replace a matrix $W$ on the means by $WP$, using $Px_i=\mu_g$ for
+$i\in I_g$. Both constructions preserve the specified first preactivations,
+so any fixed subsequent computation preserves the corresponding outputs.
+In the first direction the minimum signed score cannot decrease when
+restricting to the selected examples. In the reverse direction the scores
+are repeated. Consequently the best margins on the unit balls agree.
+For homogeneous ReLU networks the unit-ball and unit-sphere optima
+agree, since zero is attainable on the sphere and a positive margin
+can be scaled up to the sphere.
+\end{proof}
+
+\begin{corollary}[Two groups and training]\label{cor:group-training}
+Suppose the groups are the two nonempty classes and the hypotheses of
+Proposition~\ref{prop:group-gram}, including~\eqref{eq:group-test},
+hold. Take all hidden widths at least two and $D\ge3$.
+The case $D=2$ is also allowed when
+$\inn{\mu_+}{\mu_-}\ge0$. Start with $W_1x_i$ constant within each
+class. Use the arithmetic mean loss on the original sample, with either
+training rule and either loss function in Theorem~\ref{thm:path}.
+If $r\to\infty$ and either normalized margin has positive upper limit,
+the directions converge and both margins converge to the full-sample
+ReLU optimum. This optimum is given by the two-input formulas with
+$x_\pm$ replaced by $\mu_\pm$.
+\end{corollary}
+
+\begin{proof}
+When first preactivations agree within each class, the downstream
+computation and the derivative of the loss with respect to those
+preactivations agree within that class. Each first-layer gradient row
+therefore lies in the span of the means. Updates preserve the equalities
+because all residuals are orthogonal to this span. In fact, the entire
+gradient equals that on the two means with loss weights $|I_g|/n$.
+These weights account for class sizes. Arbitrary unequal weights within
+a class need not preserve the equalities, since the weighted sum of
+its residuals need not vanish.
+Uniqueness for flow and induction for descent give identical trajectories,
+including any constant first-layer component orthogonal to the means.
+The same-weight ReLU evaluations repeat within classes as well.
+Apply the positive-weight version of Theorem~\ref{thm:path}
+(Remark~\ref{rem:weights}) to the two means. A positive upper limit
+at diverging radius ensures entry by
+\eqref{eq:bounds} and~\eqref{eq:entry}. The positive stationary value
+is the two-input optimum by Theorem~\ref{thm:two} or
+Theorem~\ref{thm:acute}, including the orthogonal case of the latter
+for $D=2$. Proposition~\ref{prop:group-gram} identifies it with the
+full-sample optimum.
+\end{proof}
+
+\paragraph{Two equicorrelation families.}
+Take any positive class sizes $k_+,k_-$, $0\le\rho<1$ and unit inputs
+whose Gram matrix is either
+\begin{equation}\label{eq:group-examples}
+ (1-\rho)I+\rho\mathbf1\mathbf1^\top
+ \qquad\text{or}\qquad
+ (1-\rho)I+\rho yy^\top .
+\end{equation}
+Put $\alpha_g=\rho+(1-\rho)/k_g$ for $g\in\{+,-\}$. Then
+$\norm{\mu_g}^2=\alpha_g$ and $\inn{\mu_+}{\mu_-}$ is $\rho$ in the
+first family and $-\rho$ in the second. The mean Gram matrix $C$ is
+positive definite. All residuals are orthogonal to both means, and
+the residual spaces of the two classes are mutually orthogonal.
+Within class $g$ the residual Gram matrix is
+$(1-\rho)(I-\mathbf1\mathbf1^\top/k_g)$ by direct subtraction.
+Hence the largest eigenvalue of $S_g$ is at most $(1-\rho)/k_g$,
+including the zero covariance for a singleton. For the opposite class
+$\bar g$,
+\[
+ (C^{-1})_{gg}\,\frac{1-\rho}{k_g}
+ =\frac{\alpha_{\bar g}(\alpha_g-\rho)}
+        {\alpha_+\alpha_--\rho^2}\le1 .
+\]
+The orthogonal residual spaces give~\eqref{eq:group-test}.
+
+Assume all hidden widths are at least two. Under the training and
+initialization hypotheses of Corollary~\ref{cor:group-training}, its
+conclusion holds for both families at $D\ge3$, even for unequal class
+sizes. At $D=2$ the corollary covers the first family for all $\rho$
+and the second only for $\rho=0$.
+
+With the same width assumption, the full-sample ReLU optimum for the
+second family at $D\ge3$ is
+$[D(\alpha_+^{-1/D}+\alpha_-^{-1/D})]^{-D/2}$ by~\eqref{eq:twoopt}.
+For the first family with $\rho>0$ and $D\ge2$ use~\eqref{eq:fixedpoint}
+and~\eqref{eq:acute}. At equal class sizes put
+$\alpha=\alpha_+=\alpha_-$ and $c=\rho/\alpha$. Then~\eqref{eq:acute-equal}
+gives
+\[
+ \Gamma=\frac{\sqrt\alpha}{(2D)^{D/2}}
+ \left(\frac{(1+c)^{-1/p}+(1-c)^{-1/p}}{2}\right)^{-p/2}.
+\]
+At $\rho=0$ the families coincide. For any class sizes their optimum
+is $[D(\alpha_+^{-1/D}+\alpha_-^{-1/D})]^{-D/2}$ for every $D\ge2$.
+For $D=2$ this follows from the orthogonal case of
+Theorem~\ref{thm:acute}, where~\eqref{eq:fixedpoint} gives
+$d_g=\sqrt{\alpha_g}$. At equal class sizes the value also agrees
+with the limit of the displayed formula as $\rho\downarrow0$.
+
+For equal class sizes $m\ge2$ and $0<\rho<1$ the second family's optimum
+already follows from \cite[Proposition 1]{depth}. Indeed each within-class
+Gram matrix maps $\mathbf1$ to $m\alpha\mathbf1$, and the cross-class
+entries are $-\rho$. The same proof works for $m=1$. The cited result
+also covers small perturbations for which the cross-class inner products
+remain nonpositive and the within-class hypotheses persist, without
+requiring orthogonality of the residuals to the class means. The projection
+test also handles positive cross-class inner products and gives a direct
+reduction of the symmetric training problem.
+
+\begin{remark}[A limitation of within-class symmetry]\label{rem:group-limit}
+With the same within-class initialization and arithmetic mean loss,
+orthogonality of the residuals to the means ensures the training
+reduction but does not ensure equality of optima. Let $e_1,\ldots,e_4$ be orthonormal,
+take positive inputs $e_1\pm T e_3$ and negative inputs $e_2\pm T e_4$,
+and let $T>2^{D/2}$. At all hidden widths at least four and $D\ge3$,
+the mean optimum is $(2D)^{-D/2}$ by~\eqref{eq:twoopt}.
+Four disjoint chains in directions $e_3,-e_3,e_4,-e_4$, with readout
+signs $+,+,-,-$ and all chain factors of magnitude $(4D)^{-1/2}$,
+have unit parameter norm and full-sample margin $T(4D)^{-D/2}$,
+strictly larger. Here the covariance sum in~\eqref{eq:group-test}
+has largest eigenvalue $T^2$.
+Indeed, starting at a sufficiently large positive multiple of the two
+mean-optimal chains in directions $e_1,e_2$ gives within-class equality
+and a positive smooth limiting margin by~\eqref{eq:bounds}
+and~\eqref{eq:entry}. The two-mean training reduction then gives the
+strictly suboptimal mean value on the full data.
+\end{remark}

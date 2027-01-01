@@ -1,0 +1,129 @@
+% Insert after group-gram.tex. The last corollary also treats the boundary case.
+\subsection{A margin bound without symmetric initialization}\label{sec:group-gap}
+
+\begin{corollary}[Cost of leaving the mean subspace]\label{cor:group-gap}
+Under Proposition~\ref{prop:group-gram}, put
+\[
+ P=UC^{-1}U^\top,\qquad
+ \lambda=\left\|\sum_g(C^{-1})_{gg}S_g\right\|_{\rm op},\qquad
+ \Delta=1-\lambda .
+\]
+For every unit-norm ReLU network with positive margin $\gamma(v)$,
+\begin{equation}\label{eq:group-gap}
+ \frac{\gamma(v)}{\Gamma}
+ \le \left[1-\Delta\,\norm{V_1(I-P)}_F^2\right]^{D/2}.
+\end{equation}
+If $\Delta>0$ and $\Gamma>0$, the full-sample optimizers are exactly
+the optimizers on the group means, with the same weights. In particular
+every such first layer satisfies $V_1=V_1P$. There is no restriction on
+initialization in these statements.
+\end{corollary}
+\begin{proof}
+The expectation in Proposition~\ref{prop:group-gram} satisfies
+$\mathbb E[R C^{-1}R^\top]\preceq P+\lambda(I-P)$.
+Thus some selection gives a network on the means with squared total
+norm at most $1-\Delta\norm{V_1(I-P)}_F^2$ and margin at least
+$\gamma(v)$. Scaling to unit norm gives~\eqref{eq:group-gap} by
+homogeneity and equality of the optima. When $\Delta>0$, every optimizer
+on the full sample must satisfy $V_1=V_1P$, so its outputs on the means
+are the corresponding full-sample outputs. Conversely, any optimizer
+on the means with positive margin already has $V_1=V_1P$, since otherwise
+replacing $V_1$ by $V_1P$ and scaling up would improve it. Its outputs
+therefore repeat on the original groups.
+\end{proof}
+
+\paragraph{An observable bound for the two equicorrelation families.}
+For either Gram matrix in~\eqref{eq:group-examples}, the nonzero
+eigenvalues on the residual space of class $g$ of size $k_g\ge2$,
+for $0<\rho<1$, are all
+\[
+ \frac{\alpha_{\bar g}(\alpha_g-\rho)}{\alpha_+\alpha_--\rho^2}
+ =1-\frac{\rho k_g}{1+(n-1)\rho}.
+\]
+Here the operator is $\sum_g(C^{-1})_{gg}S_g$, and a singleton contributes
+no residual space. Consequently, if some class has at least two members,
+\[
+ \Delta=\frac{\rho\min_{g:\,k_g\ge2} k_g}{1+(n-1)\rho}.
+\]
+If both classes are singletons, $\Delta=1$. Let $g(i)$ denote the class
+of $i$. For the second inequality below assume $\Delta>0$.
+At $\rho=0$ with a nonsingleton class only the first inequality is
+asserted, since then $\Delta=0$. The nonzero eigenvalues of $\sum_i\delta_i\delta_i^\top$
+are all $1-\rho$ and its range is orthogonal to the means, so
+\begin{equation}\label{eq:group-scatter}
+ \sum_i\norm{V_1(x_i-\mu_{g(i)})}^2
+ \le (1-\rho)\norm{V_1(I-P)}_F^2
+ \le \frac{1-\rho}{\Delta}
+       \left[1-\left(\frac{\gamma(v)}{\Gamma}\right)^{2/D}\right].
+\end{equation}
+The left side is the total within-class squared deviation of the
+normalized first preactivations. It can be computed directly from a
+training snapshot. The margin on the right is the same-weight ReLU
+margin, assumed positive.
+
+\begin{corollary}[Two groups at the boundary]\label{cor:group-boundary}
+Under the data, depth and width hypotheses of
+Corollary~\ref{cor:group-training}, the two sets of optimizers still
+coincide when $\Delta=0$. For fixed data and depth there are constants
+$C_0<\infty$ and $\eta>0$ independent of the widths such that, on every
+parameter sphere of radius one with all hidden widths at least two,
+\[
+ \norm{V_1(I-P)}_F^2\le C_0\big(\Gamma-\gamma(v)\big)^\eta.
+\]
+\end{corollary}
+\begin{proof}
+At a full-sample optimum, every choice of one point per class in the
+proof of Proposition~\ref{prop:group-gram} must produce a network on
+the means with total norm at least one. Otherwise its positive margin
+could be increased by scaling up, exceeding the common optimum. The
+expected squared norm is at most one and every choice has positive
+probability. Hence every selection gives a unit-norm optimizer on the
+means. These optimizers all have the same $V_2,\ldots,V_D$.
+
+We show that they must also have identical first preactivations on the
+means. Each optimizer $v_*$ is formal stationary. Indeed, in the
+smoothing argument of Corollary~\ref{cor:opt}, subtract
+$\norm{v-v_*}^2$ from each smooth objective. The limiting objective
+now has unique maximizer $v_*$, so its smooth maximizers converge
+to $v_*$ and the added gradient vanishes in the limit.
+Its hidden Gram matrices are determined by the two means and $\Gamma$.
+For acute inputs this follows from Theorem~\ref{thm:acute} after undoing
+the common rescaling, as it does for orthogonal inputs when $D=2$.
+For nonpositive inner product and $D\ge3$ the two disjoint chains and
+the balancing identities in Theorem~\ref{thm:two} give diagonal $G_l$
+with
+\[
+ (G_l)_{gg}=\norm{\mu_g}^2
+       \left(\frac{\Gamma}{\norm{\mu_g}}\right)^{2l/D}.
+\]
+In all cases $G_p$ is diagonal. Since the two output scores are
+$\Gamma,-\Gamma$ and the readout is in the span of the two nonnegative
+last columns, its positive and negative parts determine these columns.
+Explicitly, $(H_p)_{:,g}=(G_p)_{gg}[y_g V_D^\top]_+/\Gamma$ with $y_g$
+the class sign. Going backwards for $l=p,\ldots,2$,
+\[
+ H_{l-1}^\top=G_{l-1}G_l^{-1}H_l^\top V_l
+\]
+by~\eqref{eq:minimumrows}. This determines $H_1$. For nonnegative
+inner product $Z_1=H_1$. For negative inner product, each active first
+row is a positive multiple of its own mean by Theorem~\ref{thm:two},
+with the multiple fixed by its positive entry. A row with both entries
+zero has zero weight by~\eqref{eq:product} and the backward equations.
+Thus $Z_1$ is also determined in this case.
+
+Since every selection yields the same $Z_1$, the original $V_1x_i$
+are constant within each class. Replacing $V_1$ by $V_1P$ therefore
+leaves all scores unchanged. Optimality forces $V_1=V_1P$. The converse
+is as in Corollary~\ref{cor:group-gap}.
+
+Finally, $\Gamma$ is the same at all the indicated widths by the two-input
+formulas. On the compact sphere at width $4n^2+2n+1$, the continuous
+semialgebraic functions $\Gamma-\gamma(v)$ and $\norm{V_1(I-P)}_F^2$
+satisfy the required zero-set inclusion. The semialgebraic power
+inequality~\cite[Theorem 2.12]{coste} yields the claimed constants
+there. Lemma~\ref{lem:pass} preserves $\gamma(v)$, the first layer norm
+and $Z_1^\top Z_1$. These determine $\norm{V_1(I-P)}_F^2$, since the
+columns of $V_1U$ are group averages of columns of $Z_1$ and
+$\norm{V_1P}_F^2=\tr(C^{-1}U^\top V_1^\top V_1 U)$.
+This transfers the bound to all finite widths in the statement.
+\end{proof}

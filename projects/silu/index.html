@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:">
+<title>深层 SiLU 的最优间隔与夹角 · 计算页</title>
+<style>
+:root{color-scheme:light dark;--bg:#f7f7f3;--paper:#fff;--ink:#122b36;--mid:#52646b;--line:#d4dddd;--sel:#075e62;--tint:#e5f2ee;--warm:#9b4c22;--chip:#efefea}
+@media(prefers-color-scheme:dark){:root{--bg:#10191e;--paper:#15242b;--ink:#ecf5f6;--mid:#b3c4ca;--line:#3b4d57;--sel:#66dfcc;--tint:#143e40;--warm:#ffb790;--chip:#263942}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,"PingFang SC","Microsoft YaHei",sans-serif;font-size:15px;line-height:1.65}
+main{max-width:1000px;margin:auto;padding:30px 28px 46px}header,footer,.line{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}header{border-bottom:1px solid var(--line);padding-bottom:14px}header strong{color:var(--sel);letter-spacing:.08em}a{color:var(--sel);text-decoration-thickness:1px;text-underline-offset:4px}
+h1,h2,h3,p{margin:0}h1{font-weight:660;letter-spacing:-.035em;line-height:1.3;font-size:clamp(24px,4vw,37px);margin:22px 0 8px}h2{line-height:1.45;font-size:19px}p{max-width:54em}small,.muted,footer,header{font-size:13px;color:var(--mid)}.mono,output,td:not(:first-child),.meter strong{font-variant-numeric:tabular-nums;font-family:ui-monospace,Consolas,monospace}
+.presets{display:flex;flex-wrap:wrap;gap:8px;margin:19px 0 14px}button,input,select{font:inherit;accent-color:var(--sel)}button,select{color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:7px 11px}button:hover{background:var(--tint)}button{cursor:pointer}.presets button[aria-pressed=true]{color:var(--sel);background:var(--tint);border-color:var(--sel);font-weight:600}
+.workspace{display:grid;grid-template-columns:290px 1fr;min-width:0;background:var(--paper);border:1px solid var(--line);border-radius:12px;overflow:hidden}.controls,.answer{padding:24px}.controls{border-right:1px solid var(--line)}.controls select{width:100%;margin:6px 0 2px}.tune{margin-top:18px}.line output{font-size:16px;color:var(--sel);font-weight:650}input[type=range]{width:100%;margin:5px 0 0;height:23px}.hint{color:var(--mid);font-size:13px;margin-top:16px}.answer{min-width:0}.result{display:flex;gap:24px;align-items:end;justify-content:space-between;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:17px;margin-bottom:17px}.result .big{font-size:clamp(24px,3.7vw,34px);font-weight:570;color:var(--sel);line-height:1.3;margin-top:5px}.result .smallval{font-size:21px}.meter{margin:19px 0}.layer{display:grid;grid-template-columns:68px 1fr 80px;gap:10px;align-items:center;margin:10px 0}.track{height:15px;position:relative;background:var(--chip);border-radius:2px}.track:after{content:"";position:absolute;height:21px;top:-3px;left:50%;width:1px;background:var(--mid)}.bar{position:absolute;top:0;height:100%;background:var(--sel)}.negative{background:var(--warm)}.layer strong{text-align:right;font-size:14px}.axis{display:flex;justify-content:space-between;color:var(--mid);font-size:12px;margin:0 90px 0 78px}.reason{font-size:14px;background:var(--tint);padding:13px 16px;border-radius:7px}
+section.note{margin:26px 0}section.note h2{margin:12px 0 6px}section.note p+p{margin-top:8px}details{border-top:1px solid var(--line);padding:13px 0}summary{font-weight:600;cursor:pointer}details p{margin-top:8px;color:var(--mid)}table{border-collapse:collapse;margin-top:9px;font-size:14px;width:100%;line-height:1.5}td,th{text-align:right;padding:8px 4px;border-bottom:1px solid var(--line);font-weight:400}th{font-size:13px;color:var(--mid)}td:first-child,th:first-child{text-align:left}footer{margin-top:19px;padding-top:16px;border-top:1px solid var(--line)}
+@media(max-width:740px){main{padding:16px 14px 32px}.workspace{grid-template-columns:1fr}.controls{border-right:0;border-bottom:1px solid var(--line)}.controls,.answer{padding:16px}.tune{margin-top:10px}.result{gap:12px}.layer{grid-template-columns:58px 1fr 70px;gap:7px;font-size:13px}.layer strong{font-size:13px}.axis{margin:0 77px 0 65px}.presets button{font-size:14px}button{min-height:44px}table{font-size:12px}th{font-size:12px}header{gap:5px}}
+@media print{.presets,input[type=range]{display:none}body{background:white;color:black}.workspace{break-inside:avoid}main{padding:0}.bar{print-color-adjust:exact}details{break-inside:avoid}}
+</style>
+</head>
+<body>
+<main>
+<header><strong>深层 SiLU　/　训练间隔</strong><span>内部研究稿　2027.01.01　·　<a href="paper.pdf#page=12">打开英文证明</a></span></header>
+<h1>两类样本到哪一层才分开？</h1>
+<p>看两类表示向量的余弦。零表示正交，越接近 1 表示方向越接近。改变输入几何和深度，可以算出全局最优间隔，以及取到这个值时各层的余弦。</p>
+<div class="presets" aria-label="样例">
+<button type="button" data-demo="0">锐角两点</button>
+<button type="button" data-demo="1">合稿四点</button>
+<button type="button" data-demo="2">两类样本数不同</button>
+</div>
+<div class="workspace">
+<div class="controls">
+<label for="family">输入结构</label>
+<select id="family">
+<option value="pair">两点，标签相反</option>
+<option value="same">所有不同点内积都为 ρ</option>
+<option value="signed">同类内积 ρ，异类内积 −ρ</option>
+</select>
+<div class="tune"><div class="line"><label for="D">权重层数 D</label><output id="depth" for="D"></output></div><input id="D" type="range" min="3" max="12" value="4" step="1"></div>
+<div class="tune"><div class="line"><label for="c" id="cName">输入余弦 c</label><output id="corr" for="c"></output></div><input id="c" type="range" min="-1" max=".98" value=".80" step=".01"></div>
+<div class="tune"><div class="line"><label for="a" id="aName">正类输入范数</label><output id="plus" for="a"></output></div><input id="a" type="range" min=".20" max="2" value="1" step=".05"></div>
+<div class="tune"><div class="line"><label for="b" id="bName">负类输入范数</label><output id="minus" for="b"></output></div><input id="b" type="range" min=".20" max="2" value="1" step=".05"></div>
+<p class="hint" id="setup"></p>
+</div>
+<div class="answer" aria-live="polite">
+<div class="result">
+<div><p class="muted">单位参数范数下的最优间隔 Γ</p><div id="margin" class="mono big"></div></div>
+<div><p class="muted">同范数正交基准的比例</p><div id="fraction" class="mono smallval"></div></div>
+</div>
+<h2>两类表示的余弦</h2>
+<div class="meter"><div id="rows"></div><div class="axis mono"><span>−1</span><span>0</span><span>1</span></div></div>
+<div class="reason" id="finding"></div>
+</div>
+</div>
+<noscript>本页需要浏览器启用 JavaScript。数学证明与数值记录可直接打开同目录 paper.pdf。</noscript>
+<section class="note">
+<h2>这些数字能说明什么</h2>
+<p>全连接网络无偏置，每个隐藏层至少两个单元。最优值按 ReLU 计算，所有权重合在一起的平方和为 1。宽度不会改变这里的最优值，可能改变训练能否抵达它。</p>
+<p id="scope"></p>
+<p>训练结论均要求参数范数趋于无穷、归一化间隔的上极限为正，适用于指数或逻辑损失的全参数梯度流，以及有界正步长且步长和发散的全批梯度下降。有限时刻的平滑间隔可以超过同权 ReLU 所受的上界。</p>
+</section>
+<details open>
+<summary>核对一组实测结果</summary>
+<p>固定样例取两点余弦 0.8、两个单位输入、三层隐藏层各宽 16。采用类交换对称的 SiLU 梯度流，参数范数为初始值 64 倍时记录。表中实测值不会随上方的计算器变化。</p>
+<table><thead><tr><th>隐藏层</th><th>理论极限</th><th>有限半径实测</th></tr></thead>
+<tbody><tr><td>第 1 层</td><td>0.62454</td><td>0.62422</td></tr><tr><td>第 2 层</td><td>0.35067</td><td>0.35047</td></tr><tr><td>第 3 层</td><td>0</td><td>−1.64 × 10⁻⁸</td></tr></tbody></table>
+<p><a href="paper.pdf#page=21">查看实验方法</a>　<a href="experiments/flow-results.json">查看记录</a></p>
+</details>
+<details><summary>如何计算与复核</summary>
+<p>令 p = D − 1。两个等长输入的余弦 c 为正时，第 ℓ 层的余弦是 tanh[(1 − ℓ/p) arctanh c]。若输入余弦非正，每个隐藏层的余弦都为零。</p>
+<p>不等长且锐角时，程序按定理 5.3 迭代两个正数，在对数坐标中每轮的收缩率小于 1/2。多点模式下用类均值做两点运算。基准只改变两输入或两均值间的余弦，保持其范数并令它们正交。</p>
+<p><a href="paper.pdf#page=14">不等长公式</a>　<a href="paper.pdf#page=15">类均值归约</a>　<a href="paper.pdf#page=17">对最优解的限制</a></p>
+</details>
+<footer><span>数值由当前输入直接计算，所有资料保留在本机。</span><span>AI 研究稿，尚未经人类同行审查</span></footer>
+</main>
+<script id="math">
+"use strict";
+// Symmetric 2x2 matrices are encoded as [a,b,d]. Sandwich returns A B A.
+function sandwich(A,B) {
+  const [a,b,d]=A, [u,v,w]=B;
+  return [a*a*u+2*a*b*v+b*b*w,a*b*u+(a*d+b*b)*v+b*d*w,b*b*u+2*b*d*v+d*d*w];
+}
+function pow2(A,t) {
+  const [a,b,d]=A, gap=Math.hypot(a-d,2*b);
+  const hi=(a+d+gap)/2, lo=(a*d-b*b)/hi;
+  if (!(lo>0)) throw new Error("Expected a positive definite matrix.");
+  if(gap<1e-14*hi) return [hi**t,0,hi**t];
+  const slope=lo**t*Math.expm1(t*Math.log1p(gap/lo))/gap;
+  return [lo**t+slope*(a-lo),slope*b,lo**t+slope*(d-lo)];
+}
+function theory(D,a,b,c) {
+  const p=D-1, base=(D*(a**(-2/D)+b**(-2/D)))**(-D/2);
+  if(c<=0) return {gamma:base,base,cosines:[c,...Array(p).fill(0)]};
+  const G=[a*a,a*b*c,b*b], sq=pow2(G,.5), inv=pow2(G,-.5);
+  const point=(u,v,t)=>sandwich(sq,pow2(sandwich(inv,[u,0,v]),t));
+  let u=1,v=1;
+  for(let i=0;i<100;i++) {
+    const [x,z,y]=point(u,v,(p-1)/p), det=x*y-z*z;
+    const h=Math.sqrt(det/y), k=Math.sqrt(det/x);
+    const change=Math.max(Math.abs(Math.log(h/u)),Math.abs(Math.log(k/v)));
+    u=h;v=k;
+    if (change<5e-13) break;
+    if (i===99) throw new Error("Fixed point failed to converge.");
+  }
+  const cosines=[c];
+  for(let l=1;l<p;l++) {
+    const [x,z,y]=point(u,v,l/p);
+    cosines.push(Math.min(1,Math.max(0,z/Math.sqrt(x*y))));
+  }
+  cosines.push(0);
+  return {gamma:(D*(1/u+1/v))**(-D/2),base,cosines};
+}
+function inputs(f,a,b,c) {
+  if(f==="pair")return [a,b,c];
+  const x=Math.sqrt(c+(1-c)/a), y=Math.sqrt(c+(1-c)/b);
+  return [x,y,(f==="same"?1:-1)*c/(x*y)];
+}
+</script>
+<script>
+const el=id=>document.getElementById(id);
+const labels=["family","D","a","b","c"], examples=[["pair",4,1,1,.8],["signed",3,2,2,.15],["same",5,4,11,.4]];
+const set=(id,t)=>{el(id).textContent=t};
+function configure(pair) {
+  el("c").min=pair?"-1":"0";
+  if(!pair&&+el("c").value<0)el("c").value=.15;
+  for(const id of ["a","b"]) {
+    const x=el(id);
+    x.min=pair?".2":"1"; x.max=pair?"2":"24"; x.step=pair?".05":"1";
+    x.value=pair?1:2;
+  }
+  set("cName",pair?"输入余弦 c":"成对内积的绝对值 ρ");
+  set("aName",pair?"正类输入范数":"正类样本数");
+  set("bName",pair?"负类输入范数":"负类样本数");
+}
+function update() {
+  const f=el("family").value, pair=f==="pair", D=+el("D").value,a=+el("a").value,b=+el("b").value,r=+el("c").value;
+  const [x,y,c]=inputs(f,a,b,r);
+  const z=theory(D,x,y,c);
+  set("depth",D);set("corr",r.toFixed(2));set("plus",a.toFixed(pair?2:0));set("minus",b.toFixed(pair?2:0));
+  set("margin",z.gamma.toPrecision(7));set("fraction",(100*z.gamma/z.base).toFixed(2)+"%");
+  set("setup",pair?"D 包括最后的线性读出。两个输入非零且不为正倍数。":"各原始输入为单位向量。类均值的范数是 "+x.toFixed(4)+" 和 "+y.toFixed(4)+"，内积为 "+(f==="same"?r:-r).toFixed(2)+"。");
+  const target=el("rows");target.replaceChildren();
+  z.cosines.forEach((value,i)=>{
+    const row=document.createElement("div");row.className="layer";
+    const label=document.createElement("span");label.textContent=i?"第 "+i+" 层":pair?"输入":"类均值";
+    const track=document.createElement("div");track.className="track";track.setAttribute("aria-hidden","true");
+    const bar=document.createElement("span");bar.className=value<0?"bar negative":"bar";
+    bar.style.left=(50+Math.min(value,0)*50)+"%";bar.style.width=(Math.abs(value)*50)+"%";track.append(bar);
+    const number=document.createElement("strong");number.textContent=value.toFixed(5).replace("-","−");
+    row.append(label,track,number);target.append(row);
+  });
+  set("finding",c>0?"前 "+(D-2)+" 层仍有共同激活的单元。到第 "+(D-1)+" 层，两类表示的支撑才完全分离。":"从第 1 层起，两类激活向量的支撑就互不相交。");
+  set("scope",pair?"两点模式下，满足下列条件的 SiLU 训练都会达到上面的最优间隔。":"多点模式下，最优值适用于全部初值作比较。要用两点定理保证训练抵达它，还需所有样本等权，且同类样本在首层的初始预激活完全相同。任意不对称初值未获这一保证。");
+  document.querySelectorAll("[data-demo]").forEach(btn=>{
+    const example=examples[+btn.dataset.demo];btn.setAttribute("aria-pressed",String([f,D,a,b,r].every((v,i)=>v===example[i])));
+  });
+}
+function preset(j) {
+  const ex=examples[j];configure(ex[0]==="pair");
+  labels.forEach((name,i)=>{el(name).value=ex[i]});update();
+}
+el("family").addEventListener("change",()=>{configure(el("family").value==="pair");update()});
+for(const id of labels.slice(1)) el(id).addEventListener("input",update);
+document.querySelectorAll("[data-demo]").forEach(btn=>btn.addEventListener("click",()=>preset(+btn.dataset.demo)));
+preset(0);
+</script>
+</body>
+</html>

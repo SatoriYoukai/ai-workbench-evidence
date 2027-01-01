@@ -1,0 +1,464 @@
+{
+  "sphinx": [
+    {
+      "run": "baseline",
+      "language": "en",
+      "trigger": "explicit",
+      "build_exit": 0,
+      "config_handler_error": false
+    },
+    {
+      "run": "baseline",
+      "language": "en",
+      "trigger": "inferred",
+      "build_exit": 0,
+      "config_handler_error": false
+    },
+    {
+      "run": "baseline",
+      "language": "el",
+      "trigger": "explicit",
+      "build_exit": 2,
+      "config_handler_error": true
+    },
+    {
+      "run": "baseline",
+      "language": "el",
+      "trigger": "inferred",
+      "build_exit": 2,
+      "config_handler_error": true
+    },
+    {
+      "run": "baseline",
+      "language": "fa",
+      "trigger": "explicit",
+      "build_exit": 0,
+      "config_handler_error": false
+    },
+    {
+      "run": "baseline",
+      "language": "fa",
+      "trigger": "inferred",
+      "build_exit": 2,
+      "config_handler_error": true
+    },
+    {
+      "run": "baseline",
+      "language": "fa:el",
+      "trigger": "explicit",
+      "build_exit": 0,
+      "config_handler_error": false
+    },
+    {
+      "run": "baseline",
+      "language": "fa:el",
+      "trigger": "inferred",
+      "build_exit": 2,
+      "config_handler_error": true
+    },
+    {
+      "run": "baseline",
+      "language": "el:fa",
+      "trigger": "explicit",
+      "build_exit": 2,
+      "config_handler_error": true
+    },
+    {
+      "run": "baseline",
+      "language": "el:fa",
+      "trigger": "inferred",
+      "build_exit": 2,
+      "config_handler_error": true
+    },
+    {
+      "run": "fixed",
+      "language": "en",
+      "trigger": "explicit",
+      "build_exit": 0,
+      "config_handler_error": false
+    },
+    {
+      "run": "fixed",
+      "language": "en",
+      "trigger": "inferred",
+      "build_exit": 0,
+      "config_handler_error": false
+    },
+    {
+      "run": "fixed",
+      "language": "el",
+      "trigger": "explicit",
+      "build_exit": 0,
+      "config_handler_error": false
+    },
+    {
+      "run": "fixed",
+      "language": "el",
+      "trigger": "inferred",
+      "build_exit": 0,
+      "config_handler_error": false
+    },
+    {
+      "run": "fixed",
+      "language": "fa",
+      "trigger": "explicit",
+      "build_exit": 0,
+      "config_handler_error": false
+    },
+    {
+      "run": "fixed",
+      "language": "fa",
+      "trigger": "inferred",
+      "build_exit": 0,
+      "config_handler_error": false
+    },
+    {
+      "run": "fixed",
+      "language": "fa:el",
+      "trigger": "explicit",
+      "build_exit": 0,
+      "config_handler_error": false
+    },
+    {
+      "run": "fixed",
+      "language": "fa:el",
+      "trigger": "inferred",
+      "build_exit": 0,
+      "config_handler_error": false
+    },
+    {
+      "run": "fixed",
+      "language": "el:fa",
+      "trigger": "explicit",
+      "build_exit": 0,
+      "config_handler_error": false
+    },
+    {
+      "run": "fixed",
+      "language": "el:fa",
+      "trigger": "inferred",
+      "build_exit": 0,
+      "config_handler_error": false
+    },
+    {
+      "run": "strict",
+      "language": "en",
+      "trigger": "explicit",
+      "build_exit": 1,
+      "config_handler_error": false
+    },
+    {
+      "run": "strict",
+      "language": "en",
+      "trigger": "inferred",
+      "build_exit": 1,
+      "config_handler_error": false
+    },
+    {
+      "run": "strict",
+      "language": "el",
+      "trigger": "explicit",
+      "build_exit": 1,
+      "config_handler_error": false
+    },
+    {
+      "run": "strict",
+      "language": "el",
+      "trigger": "inferred",
+      "build_exit": 1,
+      "config_handler_error": false
+    },
+    {
+      "run": "strict",
+      "language": "fa",
+      "trigger": "explicit",
+      "build_exit": 1,
+      "config_handler_error": false
+    },
+    {
+      "run": "strict",
+      "language": "fa",
+      "trigger": "inferred",
+      "build_exit": 1,
+      "config_handler_error": false
+    },
+    {
+      "run": "strict",
+      "language": "fa:el",
+      "trigger": "explicit",
+      "build_exit": 1,
+      "config_handler_error": false
+    },
+    {
+      "run": "strict",
+      "language": "fa:el",
+      "trigger": "inferred",
+      "build_exit": 1,
+      "config_handler_error": false
+    },
+    {
+      "run": "strict",
+      "language": "el:fa",
+      "trigger": "explicit",
+      "build_exit": 1,
+      "config_handler_error": false
+    },
+    {
+      "run": "strict",
+      "language": "el:fa",
+      "trigger": "inferred",
+      "build_exit": 1,
+      "config_handler_error": false
+    }
+  ],
+  "nikola-release": [
+    {
+      "run": "baseline",
+      "language": "en",
+      "level": "monthly",
+      "exit": 0,
+      "warnings": 0
+    },
+    {
+      "run": "baseline",
+      "language": "en",
+      "level": "daily",
+      "exit": 0,
+      "warnings": 0
+    },
+    {
+      "run": "baseline",
+      "language": "ar",
+      "level": "monthly",
+      "exit": 3,
+      "warnings": 0
+    },
+    {
+      "run": "baseline",
+      "language": "ar",
+      "level": "daily",
+      "exit": 3,
+      "warnings": 0
+    },
+    {
+      "run": "baseline",
+      "language": "sk",
+      "level": "monthly",
+      "exit": 3,
+      "warnings": 0
+    },
+    {
+      "run": "baseline",
+      "language": "sk",
+      "level": "daily",
+      "exit": 3,
+      "warnings": 0
+    },
+    {
+      "run": "baseline",
+      "language": "pl",
+      "level": "monthly",
+      "exit": 0,
+      "warnings": 0
+    },
+    {
+      "run": "baseline",
+      "language": "pl",
+      "level": "daily",
+      "exit": 0,
+      "warnings": 0
+    },
+    {
+      "run": "baseline",
+      "language": "zh_cn",
+      "level": "monthly",
+      "exit": 0,
+      "warnings": 0
+    },
+    {
+      "run": "baseline",
+      "language": "zh_cn",
+      "level": "daily",
+      "exit": 0,
+      "warnings": 0
+    },
+    {
+      "run": "baseline",
+      "language": "cs",
+      "level": "monthly",
+      "exit": 0,
+      "warnings": 0
+    },
+    {
+      "run": "baseline",
+      "language": "cs",
+      "level": "daily",
+      "exit": 0,
+      "warnings": 0
+    },
+    {
+      "run": "baseline",
+      "language": "cz",
+      "level": "monthly",
+      "exit": 3,
+      "warnings": 0
+    },
+    {
+      "run": "baseline",
+      "language": "cz",
+      "level": "daily",
+      "exit": 3,
+      "warnings": 0
+    },
+    {
+      "run": "local",
+      "language": "en",
+      "level": "monthly",
+      "exit": 0,
+      "warnings": 0
+    },
+    {
+      "run": "local",
+      "language": "en",
+      "level": "daily",
+      "exit": 0,
+      "warnings": 0
+    },
+    {
+      "run": "local",
+      "language": "ar",
+      "level": "monthly",
+      "exit": 0,
+      "warnings": 0
+    },
+    {
+      "run": "local",
+      "language": "ar",
+      "level": "daily",
+      "exit": 0,
+      "warnings": 0
+    },
+    {
+      "run": "local",
+      "language": "sk",
+      "level": "monthly",
+      "exit": 0,
+      "warnings": 0
+    },
+    {
+      "run": "local",
+      "language": "sk",
+      "level": "daily",
+      "exit": 0,
+      "warnings": 0
+    },
+    {
+      "run": "local",
+      "language": "pl",
+      "level": "monthly",
+      "exit": 0,
+      "warnings": 0
+    },
+    {
+      "run": "local",
+      "language": "pl",
+      "level": "daily",
+      "exit": 0,
+      "warnings": 0
+    },
+    {
+      "run": "local",
+      "language": "zh_cn",
+      "level": "monthly",
+      "exit": 0,
+      "warnings": 0
+    },
+    {
+      "run": "local",
+      "language": "zh_cn",
+      "level": "daily",
+      "exit": 0,
+      "warnings": 0
+    },
+    {
+      "run": "local",
+      "language": "cs",
+      "level": "monthly",
+      "exit": 0,
+      "warnings": 0
+    },
+    {
+      "run": "local",
+      "language": "cs",
+      "level": "daily",
+      "exit": 0,
+      "warnings": 0
+    },
+    {
+      "run": "local",
+      "language": "cz",
+      "level": "monthly",
+      "exit": 0,
+      "warnings": 0
+    },
+    {
+      "run": "local",
+      "language": "cz",
+      "level": "daily",
+      "exit": 0,
+      "warnings": 0
+    }
+  ],
+  "gramps-6.0.8": {
+    "catalog_keys": 7329,
+    "changed_keys": [
+      "between\u0004{long_month} {year}"
+    ],
+    "counts": {
+      "4": {
+        "recovered": 576,
+        "unchanged": 0
+      },
+      "2": {
+        "recovered": 576,
+        "unchanged": 0
+      },
+      "0": {
+        "recovered": 0,
+        "unchanged": 576
+      },
+      "1": {
+        "recovered": 0,
+        "unchanged": 576
+      },
+      "3": {
+        "recovered": 0,
+        "unchanged": 576
+      },
+      "5": {
+        "recovered": 0,
+        "unchanged": 576
+      }
+    },
+    "sdist_sha256": "d095528cd01d4e0838a39ee623c6ddcfb92b50025a1efe7ff3a02f9513fbd3d0",
+    "msgfmt": "msgfmt (GNU gettext-tools) 0.21",
+    "original_po_sha256": "a2d89849bc910869a90a3ac319053cf2f8d2915c7d50148a417a8b60fda8d5d2",
+    "patched_po_sha256": "24d1af4afc9df989bf7d88e19f318cf3215abaaa258639ec57cf8b275fe045b3",
+    "original_mo_sha256": "3d8504fdc769fb1ff20e6a61f1aed674997fef3551d461802c24149ca5787039",
+    "patched_mo_sha256": "6f46f574965d4f2fc5f1ce37f51b5af4d9ce9f0a61d420f36e279ffb5faafda2"
+  },
+  "test_runs": [
+    [
+      "Python 3.12.5 Babel 2.17.0 Wheel 0.2.1",
+      "65 passed in 2.42s"
+    ],
+    [
+      "Python 3.12.5 Babel 2.18.0 Wheel 0.2.1",
+      "65 passed in 2.25s"
+    ],
+    [
+      "Python 3.13.18 Babel 2.19.0 Wheel 0.2.1",
+      "65 passed in 3.16s"
+    ]
+  ]
+}

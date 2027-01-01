@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:">
+<title>同样的分数，两个训练结果 · SiLU 研究读本</title>
+<style>
+:root{color-scheme:light dark;--bg:#f7f7f3;--paper:#fff;--ink:#122b36;--mid:#52646b;--line:#d4dddd;--sel:#075e62;--tint:#e5f2ee;--warm:#9b4c22;--chip:#efefea}
+@media(prefers-color-scheme:dark){:root{--bg:#10191e;--paper:#15242b;--ink:#ecf5f6;--mid:#b3c4ca;--line:#3b4d57;--sel:#66dfcc;--tint:#143e40;--warm:#ffb790;--chip:#263942}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,"PingFang SC","Microsoft YaHei",sans-serif;font-size:15px;line-height:1.65}
+main{max-width:1000px;margin:auto;padding:30px 28px 46px}header,footer,.line{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}header{border-bottom:1px solid var(--line);padding-bottom:14px}header strong{color:var(--sel);letter-spacing:.08em}a{color:var(--sel);text-decoration-thickness:1px;text-underline-offset:4px}
+h1,h2,h3,p{margin:0}h1{font-weight:660;letter-spacing:-.035em;line-height:1.3;font-size:clamp(24px,4vw,37px);margin:22px 0 8px}h2{line-height:1.45;font-size:19px}p{max-width:54em}small,.muted,footer,header{font-size:13px;color:var(--mid)}.mono,output,td:not(:first-child),.meter strong{font-variant-numeric:tabular-nums;font-family:ui-monospace,Consolas,monospace}
+.presets{display:flex;flex-wrap:wrap;gap:8px;margin:19px 0 14px}button,input,select{font:inherit;accent-color:var(--sel)}button,select{color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:7px 11px}button:hover{background:var(--tint)}button{cursor:pointer}.presets button[aria-pressed=true]{color:var(--sel);background:var(--tint);border-color:var(--sel);font-weight:600}
+.workspace{display:grid;grid-template-columns:290px 1fr;min-width:0;background:var(--paper);border:1px solid var(--line);border-radius:12px;overflow:hidden}.controls,.answer{padding:24px}.controls{border-right:1px solid var(--line)}.controls select{width:100%;margin:6px 0 2px}.tune{margin-top:18px}.line output{font-size:16px;color:var(--sel);font-weight:650}input[type=range]{width:100%;margin:5px 0 0;height:23px}.hint{color:var(--mid);font-size:13px;margin-top:16px}.answer{min-width:0}.result{display:flex;gap:24px;align-items:end;justify-content:space-between;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:17px;margin-bottom:17px}.result .big{font-size:clamp(24px,3.7vw,34px);font-weight:570;color:var(--sel);line-height:1.3;margin-top:5px}.result .smallval{font-size:21px}.meter{margin:19px 0}.layer{display:grid;grid-template-columns:68px 1fr 80px;gap:10px;align-items:center;margin:10px 0}.track{height:15px;position:relative;background:var(--chip);border-radius:2px}.track:after{content:"";position:absolute;height:21px;top:-3px;left:50%;width:1px;background:var(--mid)}.bar{position:absolute;top:0;height:100%;background:var(--sel)}.negative{background:var(--warm)}.layer strong{text-align:right;font-size:14px}.axis{display:flex;justify-content:space-between;color:var(--mid);font-size:12px;margin:0 90px 0 78px}.reason{font-size:14px;background:var(--tint);padding:13px 16px;border-radius:7px}
+section.note{margin:26px 0}section.note h2{margin:12px 0 6px}section.note p+p{margin-top:8px}details{border-top:1px solid var(--line);padding:13px 0}summary{font-weight:600;cursor:pointer}details p{margin-top:8px;color:var(--mid)}table{border-collapse:collapse;margin-top:9px;font-size:14px;width:100%;line-height:1.5}td,th{text-align:right;padding:8px 4px;border-bottom:1px solid var(--line);font-weight:400}th{font-size:13px;color:var(--mid)}td:first-child,th:first-child{text-align:left}footer{margin-top:19px;padding-top:16px;border-top:1px solid var(--line)}
+@media(max-width:740px){main{padding:16px 14px 32px}.workspace{grid-template-columns:1fr}.controls{border-right:0;border-bottom:1px solid var(--line)}.controls,.answer{padding:16px}.tune{margin-top:10px}.result{gap:12px}.layer{grid-template-columns:58px 1fr 70px;gap:7px;font-size:13px}.layer strong{font-size:13px}.axis{margin:0 77px 0 65px}.presets button{font-size:14px}button{min-height:44px}table{font-size:12px}th{font-size:12px}header{gap:5px}}
+@media print{.presets,input[type=range]{display:none}body{background:white;color:black}.workspace{break-inside:avoid}main{padding:0}.bar{print-color-adjust:exact}details{break-inside:avoid}}
+
+
+
+nav,.choice{display:flex;flex-wrap:wrap;gap:10px}nav{margin:17px 0 24px;gap:12px 20px}button[aria-pressed=true]{font-weight:600;background:var(--tint);color:var(--sel);border-color:var(--sel)}
+section{margin:24px 0}.panel{padding:22px 24px;background:var(--paper);border-radius:12px;border:1px solid var(--line)}
+.flex{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:18px}.metric{padding:12px 16px;background:var(--tint);border-radius:7px;margin-top:12px;font-size:14px}
+.fig{display:grid;gap:0;margin:12px 0 16px}.row{display:grid;grid-template-columns:82px 1fr 104px 104px;align-items:center;gap:12px;font-size:14px;border-bottom:1px solid var(--line);padding:7px 0}
+.row .data,.row>span:nth-last-child(-n+2){text-align:right}.data{font-variant-numeric:tabular-nums;font-family:ui-monospace,Consolas,monospace}.row:first-child{font-size:13px;color:var(--mid)}.tracks{display:grid;gap:3px}.tracks .track{height:8px;background:var(--chip)}.tracks .track:after{display:none}.track i{display:block;height:100%}.P{color:var(--sel)}.Z{color:var(--warm)}.track .P{background:var(--sel)}.track .Z{background:var(--warm)}
+.sources{display:grid;grid-template-columns:1fr 1fr;gap:0 26px}.sources>div{border-top:1px solid var(--line);padding:16px 0}.sources p{font-size:14px;color:var(--mid);margin-top:6px}
+.panel h2+p{margin-top:7px}
+@media(max-width:700px){.panel{padding:14px}.sources{grid-template-columns:1fr}.row{grid-template-columns:52px 1fr 73px 73px;gap:6px;font-size:12px}.row:first-child{font-size:11px}button{padding:7px 11px;font-size:14px;min-height:44px}.choice{gap:6px}.metric{padding:10px}.flex{gap:8px}header{gap:6px}}
+@media(max-width:360px){.row{grid-template-columns:42px 1fr 65px 65px;gap:4px;font-size:11px}.panel{padding:10px}.row:first-child{font-size:11px}button{font-size:13px;padding:5px 8px}}
+@media print{.panel{break-inside:avoid}.track i{print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<main>
+<header><strong>SiLU　/　训练间隔</strong><span>内部研究稿　2027.01.01　·　<a href="index.html">计算最优间隔和夹角</a></span></header>
+<h1>初始分数相同，结局相同吗？</h1>
+<p>取两个互相垂直、标签相反的单位向量。两组网络初始范数相同，每个样本的 SiLU 分数相同，把激活换成 ReLU 后分数也逐一相同。两组都训练 SiLU。看同权 ReLU 间隔，一组很快失去分离，另一组接近全局最优。</p>
+<nav><a href="boundary.pdf">正交两点的证明</a><a href="matched.pdf">连训练核都相同时</a><a href="paper.pdf#page=18">回到合稿四点</a></nav>
+
+<section class="panel">
+<div class="flex">
+<div class="choice" aria-label="实验设置">
+<button data-test="0" aria-pressed="true">宽 2 · 指数损失</button>
+<button data-test="1" aria-pressed="false">宽 8 · 逻辑损失</button>
+</div>
+<div class="choice" aria-label="显示间隔">
+<button data-mode="relu" aria-pressed="true">同权 ReLU</button>
+<button data-mode="silu" aria-pressed="false">训练用 SiLU</button>
+</div>
+</div>
+<h2 id="title"></h2>
+<p class="muted">每行按相同参数范数比较，上条为正分支 P，下条为零分支 Z。满格对应单位参数范数下的 ReLU 最优间隔 1/4。</p>
+<div id="chart" class="fig" role="table" aria-label="归一化间隔占最优值百分比"></div>
+<div id="finding" class="metric" aria-live="polite"></div>
+<details>
+<summary>核对初始值和计算方法</summary>
+<p id="start"></p>
+<p>有符号分数以标签乘输出，间隔取最小分数除以总参数范数的平方。横条长度是间隔占最优值的百分比。梯度流以对数范数为时钟，每个神经元独立训练。初始相同的普通行因置换对称保持相同。</p>
+<p>这里展示有限半径的梯度流。没有估计达到这些半径的物理时间，也没有用样例认定理论门槛已达到。宽度和损失随样例同时改变，不能据此比较损失的优劣。</p>
+<p><a href="experiments/paired_flow.py">复算程序</a>　·　<a href="experiments/pairs.json">全部观测值</a></p>
+</details>
+</section>
+<h2>四份证明各回答什么</h2>
+<section class="sources">
+<div><a href="paper.pdf">一　加宽后还会有多少种极限？</a><p>固定训练样本和深度后，所有有限宽度共享有限多个候选间隔。主稿最后把原合稿四点的正分支定位到全局最优，并容许打破对称性的初始化扰动。</p></div>
+<div><a href="boundary.pdf">二　正交两点能把阈值定到哪一步？</a><p>单隐层任意固定宽度，从两个样本给出正性检验的精确阈值下确界，并证明端点不充分。上图的两个小实验采用这一配对。</p></div>
+<div><a href="linear.pdf">三　初始 ReLU 分数和范数一起长呢？</a><p>换成夹角 60° 的两个单位向量。充分大宽度下，要求最小 ReLU 分数至少与范数成正比，仍可能出现两种结局。</p></div>
+<div><a href="matched.pdf">四　连分数对训练的初始响应都一样呢？</a><p>任意固定锐角，连输入梯度和两种激活的分层训练核都可以同时配平。这个存在性结果没有给出实际所需宽度。上图的小实验只配平范数和四个分数。</p></div>
+</section>
+<footer><span>文稿和复核均由 AI 完成，未经人类同行评审。</span><a href="复算.md">复算说明</a></footer>
+</main>
+<script id="samples" type="application/json">[{"width":2,"T":80,"loss":"exp","match_abs":3.552713678800501e-15,"initial":[83.5331938338712,22.277163545917155,19.14600512359892,2.5e-7,31.988],"Z":{"max_margin_ratio_change":2.6142700417647324e-10,"observations":[{"radius_ratio":1,"silu_over_opt":0.01097539069124932,"relu_over_opt":1.4331175903793774e-10,"special_u":0.0005,"special_b":-0.0005},{"radius_ratio":1.0009999999999994,"silu_over_opt":0.01275870311825833,"relu_over_opt":0,"special_u":-0.008083042179876517,"special_b":0.06222151948909633},{"radius_ratio":1.0100000000000013,"silu_over_opt":0.012660617588256717,"relu_over_opt":0,"special_u":-0.13743920117247935,"special_b":0.15882774402467778},{"radius_ratio":1.0499999999999856,"silu_over_opt":0.012626338156939752,"relu_over_opt":0,"special_u":-1.2596581290163462,"special_b":2.9150609347394156},{"radius_ratio":1.1999999999231643,"silu_over_opt":0.012301635060903659,"relu_over_opt":0,"special_u":-1.2784645427742878,"special_b":14.79807671430041},{"radius_ratio":2.0000000005234466,"silu_over_opt":0.00874698170391047,"relu_over_opt":0,"special_u":-1.278464542751392,"special_b":68.90345600766194},{"radius_ratio":3.9999999997885824,"silu_over_opt":0.004631520702071739,"relu_over_opt":0,"special_u":-1.2784645427467596,"special_b":191.42633972186158},{"radius_ratio":7.999999999958991,"silu_over_opt":0.0023469061791275866,"relu_over_opt":0,"special_u":-1.278464542761279,"special_b":429.7842719332932}]},"P":{"max_margin_ratio_change":2.4720210878292903e-9,"observations":[{"radius_ratio":1,"silu_over_opt":0.01097539069124932,"relu_over_opt":1.4331175903793774e-10,"special_u":0.0005,"special_b":-0.0005},{"radius_ratio":1.0010000000000012,"silu_over_opt":0.012773599366640954,"relu_over_opt":1.936430524028363e-10,"special_u":0.0005817974511218382,"special_b":-0.0005817768589595048},{"radius_ratio":1.0100000000000016,"silu_over_opt":0.012669561648649838,"relu_over_opt":3.1760478796475843e-9,"special_u":0.0023778207995385887,"special_b":-0.0023768887156849},{"radius_ratio":1.0499999999993497,"silu_over_opt":0.01643874059244328,"relu_over_opt":0.00442563274817902,"special_u":3.0605624360695494,"special_b":-2.7810635217182327},{"radius_ratio":1.2000000000092836,"silu_over_opt":0.4042899271216089,"relu_over_opt":0.3947786705694899,"special_u":31.51608501644584,"special_b":-31.466040041744506},{"radius_ratio":2.0000000000012017,"silu_over_opt":0.9128636591896864,"relu_over_opt":0.9086842486648419,"special_u":79.63785590069689,"special_b":-79.6180642422128},{"radius_ratio":3.999999999491586,"silu_over_opt":0.9915268339873963,"relu_over_opt":0.9897539395858093,"special_u":166.21303884079813,"special_b":-166.2035569478429},{"radius_ratio":8.000000000000485,"silu_over_opt":0.9988875697221762,"relu_over_opt":0.9980406697932631,"special_u":333.80763723717837,"special_b":-333.8029160143727}]}},{"width":8,"T":80,"loss":"logistic","match_abs":2.842170943040401e-14,"initial":[213.04591359988504,155.94014407123257,134.0940358651897,2.5e-7,223.988],"Z":{"max_margin_ratio_change":1.9463195985447435e-10,"observations":[{"radius_ratio":1,"silu_over_opt":0.011817429944441455,"relu_over_opt":2.2031982757834967e-11,"special_u":0.0005,"special_b":-0.0005},{"radius_ratio":1.0010000000000006,"silu_over_opt":0.01372906805633918,"relu_over_opt":0,"special_u":-0.0038499358362948277,"special_b":0.03138174167431078},{"radius_ratio":1.0100000000000007,"silu_over_opt":0.013608483477746463,"relu_over_opt":0,"special_u":-0.061377333525175146,"special_b":0.07049585951931957},{"radius_ratio":1.050000000000005,"silu_over_opt":0.01314508877010611,"relu_over_opt":0,"special_u":-1.2024041964426462,"special_b":2.240348706086568},{"radius_ratio":1.200000000271418,"silu_over_opt":0.011699634289259684,"relu_over_opt":0,"special_u":-1.2784645427636754,"special_b":14.234728153634016},{"radius_ratio":2.0000000004719776,"silu_over_opt":0.007261416894328701,"relu_over_opt":0,"special_u":-1.2784645427604555,"special_b":76.3676930947981},{"radius_ratio":4.000000000592797,"silu_over_opt":0.0036804892746499316,"relu_over_opt":0,"special_u":-1.278464542792501,"special_b":228.37231776335105},{"radius_ratio":8.000000000020524,"silu_over_opt":0.0018464148147385984,"relu_over_opt":0,"special_u":-1.2784645427612247,"special_b":530.3359596155695}]},"P":{"max_margin_ratio_change":3.533698889057746e-10,"observations":[{"radius_ratio":1,"silu_over_opt":0.011817429944441455,"relu_over_opt":2.2031982757834974e-11,"special_u":0.0005,"special_b":-0.0005},{"radius_ratio":1.0010000000000001,"silu_over_opt":0.013731336833512514,"relu_over_opt":2.930192238479485e-11,"special_u":0.0005772084155593008,"special_b":-0.0005771889921679832},{"radius_ratio":1.0100000000000002,"silu_over_opt":0.013610516255736074,"relu_over_opt":3.957721311294055e-10,"special_u":0.0021407383194098086,"special_b":-0.0021399853469428218},{"radius_ratio":1.050000000000757,"silu_over_opt":0.013237795439039326,"relu_over_opt":0.00017019038898869333,"special_u":1.5423428416377685,"special_b":-1.3804450778177326},{"radius_ratio":1.200000000000149,"silu_over_opt":0.3910937769888551,"relu_over_opt":0.3808566970573306,"special_u":78.89695611316336,"special_b":-78.87697854935043},{"radius_ratio":2.0000000000000586,"silu_over_opt":0.9197917733161725,"relu_over_opt":0.9153615977603076,"special_u":203.83454563029716,"special_b":-203.826813873056},{"radius_ratio":4.000000000003103,"silu_over_opt":0.9951151689160944,"relu_over_opt":0.9932634311903851,"special_u":424.65605908449186,"special_b":-424.652347902395},{"radius_ratio":8.000000000001375,"silu_over_opt":0.999921105212455,"relu_over_opt":0.9990409484668004,"special_u":851.7758374639285,"special_b":-851.7739872467705}]}}]</script>
+
+<script>
+"use strict";
+const byId=id=>document.getElementById(id);
+const tests=JSON.parse(byId("samples").textContent);
+let test=0, mode="relu";
+function pct(f) {
+  const x=f*100;
+  return x===0?"0%":(Math.abs(x)<.001?x.toExponential(2):x.toFixed(3))+"%";
+}
+function draw(){
+  for(const b of document.querySelectorAll("[data-test]")) b.setAttribute("aria-pressed",Number(b.dataset.test)===test);
+  for(const b of document.querySelectorAll("[data-mode]")) b.setAttribute("aria-pressed",b.dataset.mode===mode);
+  const c=tests[test], key=mode+"_over_opt", p=c.P.observations, z=c.Z.observations;
+  byId("title").textContent="宽 "+c.width+" 的 "+(mode==="relu"?"同权 ReLU":"SiLU")+" 间隔占最优值的比例";
+  const head='<div class="row" role="row"><span role="columnheader">范数倍数</span><span role="columnheader">占比</span><span class="P" role="columnheader">上 · P</span><span class="Z" role="columnheader">下 · Z</span></div>';
+  const bar=(x,name)=>'<div class="track"><i class="'+name+'" style="width:'+(100*x)+'%"></i></div>';
+  byId("chart").innerHTML=head+p.map((row,i)=>{
+    const a=row[key],b=z[i][key];
+    return '<div class="row" role="row"><span class="mono" role="cell">'+Number(row.radius_ratio.toFixed(3))+'×</span><div class="tracks" role="cell" aria-hidden="true">'+bar(a,"P")+bar(b,"Z")+'</div><span class="data P" role="cell">'+pct(a)+'</span><span class="data Z" role="cell">'+pct(b)+'</span></div>';
+  }).join("");
+  const small=mode==="relu"?"初始时两条间隔都严格为正。范数增加 0.1% 时，Z 已降到零。":"Z 的训练分数仍为正。随着范数变大，按范数平方归一化的间隔在后几个节点持续变小。";
+  byId("finding").textContent=small+" 到 8 倍范数时，P 占最优值的 "+pct(p.at(-1)[key])+"，Z 为 "+pct(z.at(-1)[key])+"。";
+  const [r,hp,hn,p0,n0]=c.initial;
+  byId("start").textContent="起始范数约为 "+r.toFixed(6)+"，SiLU 两分数约为 "+hp.toFixed(6)+" 和 "+hn.toFixed(6)+"，ReLU 两分数为 "+p0.toExponential(1)+" 和 "+n0.toFixed(3)+"。两中心五个统计量最大绝对差约 "+c.match_abs.toExponential(2)+"。";
+}
+for(const b of document.querySelectorAll("[data-test]")) b.onclick=()=>{test=Number(b.dataset.test);draw()};
+for(const b of document.querySelectorAll("[data-mode]")) b.onclick=()=>{mode=b.dataset.mode;draw()};
+draw();
+</script>
+</body>
+</html>

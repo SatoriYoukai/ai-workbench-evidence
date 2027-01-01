@@ -1,0 +1,71 @@
+\subsection{Acute inputs and a two-scalar computation}\label{sec:acute}
+At a positive formal stationary point for acute inputs, the hidden activation columns overlap in every hidden layer except the last, where their supports are disjoint. A matrix recurrence replaces the angle argument. We use the positive definite matrix mean
+\[
+ A\#_t B=A^{1/2}(A^{-1/2}BA^{-1/2})^tA^{1/2},\qquad 0\le t\le1 .
+\]
+
+\begin{theorem}[Positive input inner product]\label{thm:acute}
+Let $D=p+1\ge2$, all hidden widths at least two, and take two linearly independent, oppositely labelled inputs with $\inn{x_+}{x_-}>0$. At $p=1$ the orthogonal case is allowed as well. Write $G_0=X^\top X$ and $s=(p-1)/p$. There is a unique positive vector $d=(d_+,d_-)$ satisfying
+\begin{equation}\label{eq:fixedpoint}
+ d_i=\left(\left[(G_0\#_s\diag(d))^{-1}\right]_{ii}\right)^{-1/2}.
+\end{equation}
+In log coordinates, iteration of the right side contracts the maximum norm by a factor at most $s/2$. Every positive formal stationary margin is the global optimum
+\begin{equation}\label{eq:acute}
+ \Gamma=\left[D\,(d_+^{-1}+d_-^{-1})\right]^{-D/2}.
+\end{equation}
+At a positive stationary point, rescale the weights by $\gamma^{-1/D}$ to give unit signed scores. The activation Gram matrix in layer $l$ after this rescaling is exactly $G_0\#_{l/p}\diag(d)$, $1\le l\le p$. The two supports are disjoint only at $l=p$.
+
+For equal input norms $a$ and cosine $c\in(0,1)$,
+\begin{equation}\label{eq:acute-equal}
+ \Gamma=\frac{a}{(2D)^{D/2}}
+ \left(\frac{(1+c)^{-1/p}+(1-c)^{-1/p}}2\right)^{-p/2}.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Both constraints are active and every hidden Gram matrix is positive definite as in Theorem~\ref{thm:two}. For the moment take the unit-norm parameters and the rescaled backward arrays of~\eqref{eq:product}. The nonnegative off-diagonal of $G_0$ now gives~\eqref{eq:minimumrows} even at layer one. In particular
+$E_l=H_lG_{l-1}^{-1}$ at every hidden layer.
+
+\paragraph{Overlap forces a recurrence.}
+At each positive coordinate of a row $h$ of $H_l$ the corresponding coordinate of $h(K_{l+1}-G_{l-1}^{-1})$ vanishes, by~\eqref{eq:product} and the gate being one there. Suppose the columns of $H_l$ overlap. A row positive in both coordinates annihilates the full symmetric difference matrix. If there are two independent such rows, the difference is zero. Otherwise full rank requires a row positive in exactly one coordinate. This forces the corresponding diagonal entry of the difference to vanish. The doubly positive row then forces both remaining entries to vanish. Consequently
+\[
+ K_{l+1}=G_{l-1}^{-1}.
+\]
+Since $K_D$ has rank one, the last hidden columns have disjoint supports. At any overlapping layer $l<p$ the equality becomes
+\begin{equation}\label{eq:geodesic}
+ G_{l+1}=G_lG_{l-1}^{-1}G_l,
+\end{equation}
+by $K_{l+1}=G_l^{-1}G_{l+1}G_l^{-1}$.
+
+If $G_l$ is diagonal and $G_{l-1}$ has positive off-diagonal, then $G_{l+1}$ cannot be diagonal when $l<p$. Otherwise $K_{l+1}$ is diagonal, so $E_l=\Lambda_l\odot(H_lK_{l+1})$ vanishes off the support of $H_l$, contrary to $E_l=H_lG_{l-1}^{-1}$. Nor can $G_{l+1}$ have positive off-diagonal in this situation. Indeed, starting from a diagonal $G_l$ followed by overlap, conjugate the subsequent matrices by $G_l^{-1/2}$. Equation~\eqref{eq:geodesic} makes them successive positive integer powers of $G_l^{-1/2}G_{l+1}G_l^{-1/2}$ up to and including the next diagonal matrix. Every such power has positive off-diagonal, a contradiction since $G_p$ is diagonal. Thus the first diagonal hidden Gram matrix occurs at $p$.
+
+Starting now at $G_0$ and conjugating by $G_0^{-1/2}$ gives successive powers of a positive definite matrix all the way to $p$. Taking its unique positive definite $p$th root from the endpoint gives
+\[
+ G_l=G_0\#_{l/p}G_p .
+\]
+This also holds for $p=1$, where no recurrence is needed.
+
+\paragraph{The terminal equations.}
+Since $G_p$ is diagonal, the readout $V_D=E_DH_p^\top$ and the scores give $E_{D,i}=\gamma y_i/(G_p)_{ii}$. On each positive coordinate of $H_p$ we have equality between the corresponding entries of $H_pG_{p-1}^{-1}$ and $H_pK_D$. Thus
+\[
+ (G_{p-1}^{-1})_{ii}=\gamma^2/(G_p)_{ii}^2 .
+\]
+Rescaling all weights by $\gamma^{-1/D}$ multiplies $G_l$ by $\gamma^{-2l/D}$. The interpolating formula is preserved, and the terminal equations become~\eqref{eq:fixedpoint} with $d_i=\gamma^{-2p/D}(G_p)_{ii}$. The squared norm of the rescaled readout is $\sum_i d_i^{-1}$. Every layer has this same squared norm by the stationary Euler identities, proving~\eqref{eq:acute}.
+
+\paragraph{Uniqueness and computation.}
+For fixed $A$ the mean $A\#_s B$ is increasing in $B$ for the positive semidefinite order. For completeness, when $0<s<1$, the scalar substitution $\lambda=xu$ followed by spectral decomposition gives
+\[
+ C^s=c_s\int_0^\infty \big[I-\lambda(C+\lambda I)^{-1}\big]\lambda^{s-1}\,d\lambda,\qquad
+ c_s^{-1}=\int_0^\infty u^{s-1}/(1+u)\,du .
+\]
+Inversion reverses the order on positive definite matrices (conjugate by a square root and diagonalize), so the formula proves monotonicity. The case $s=0$ is immediate. The map on the right of~\eqref{eq:fixedpoint} is therefore increasing componentwise and homogeneous of degree $s/2$. For any positive $u,v$ with $\|\log u-\log v\|_\infty\le b$, we have $e^{-b}v\le u\le e^b v$. The same inequalities hold for their images with $b$ replaced by $bs/2$. This proves contraction, hence existence and uniqueness and convergence from every positive initial vector.
+
+A separating network exists by solving for first-layer rows with prescribed dot products $(1,0)$ and $(0,1)$ and continuing with disjoint chains. Thus the global maximum margin over all unit-norm networks of the prescribed architecture is positive. By Corollary~\ref{cor:opt} it is formal stationary. The uniqueness just proved forces every positive formal stationary margin to equal this optimum. At equal input norms, symmetry gives $d_+=d_-=d_0$. Now $G_0\#_s(d_0I)=d_0^s G_0^{1/p}$ and $G_0$ has eigenvalues $a^2(1\pm c)$ with equal squared entries in its normalized eigenvectors. Substitution gives~\eqref{eq:acute-equal}.
+\end{proof}
+
+\begin{corollary}[Two examples at any separable angle]\label{cor:allangles}
+Take $D\ge3$ and all hidden widths at least two. For \emph{any} two nonzero, oppositely labelled inputs that are not positive multiples of each other, every trajectory as in Theorem~\ref{thm:path} with $r\to\infty$ and $\limsup\gamma^\phi>0$ converges in direction and both margins converge to the global ReLU optimum. The same holds with $\limsup\gamma(v)>0$ in place of the smooth condition.
+\end{corollary}
+\begin{proof}
+The two upper limits agree by~\eqref{eq:bounds}. A positive upper limit gives a large-radius visit satisfying~\eqref{eq:entry}, by taking a subsequence of positive margins bounded away from zero. The conclusion follows from Theorems~\ref{thm:path}, \ref{thm:two} and~\ref{thm:acute}. Positive multiples cannot have opposite signs under a homogeneous ReLU network.
+\end{proof}

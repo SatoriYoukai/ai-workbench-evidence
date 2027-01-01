@@ -1,0 +1,235 @@
+Verified 26 distributed file hashes.
+Verified 11 recorded Lean commands and 31 axiom checks.
+Fresh replay UTC 2027-01-01T05:16:32+00:00
+Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+
+lean -j1 -o Bounds.olean Bounds.lean
+Source SHA256 e6680ed9636b4f0da0e801ca72a1a8f6c70655dba1df42f836ec9f278da38db8
+'Kernel7.size' does not depend on any axioms
+'Kernel7.row_count' does not depend on any axioms
+'Kernel7.multiplicities_exact' does not depend on any axioms
+'Kernel7.assignment_mass' does not depend on any axioms
+Kernel7.base_bound : 1000 * Kernel7.L * Kernel7.fact 7 * Kernel7.E > 1141 * Kernel7.U ^ 2
+Kernel7.coarse_bound : 20 * Kernel7.D * Kernel7.fact 7 * Kernel7.E > 19 * Kernel7.U ^ 2
+Kernel7.growth_bound : Kernel7.D * Kernel7.E > 2000000 * Kernel7.V ^ 2
+'Kernel7.base_bound' does not depend on any axioms
+'Kernel7.coarse_bound' does not depend on any axioms
+'Kernel7.growth_bound' does not depend on any axioms
+Exit 0 elapsed 3.38 s
+
+lean -j1 -o Lift.olean Lift.lean
+Source SHA256 bd66b2a0073f76056a7cebf15ffaba38f07aedfb8ef6882b05267a33d4124dd7
+Kernel7.all_factors (s : Nat) : 1141 * Kernel7.upper6 s ^ 2 < 1000 * (Kernel7.lower5 s * Kernel7.lower7 s)
+Kernel7.count_gap (s N5 N6a N6b N7 : Nat) (h5 : Kernel7.lower5 s ≤ N5) (h6a : N6a ≤ Kernel7.upper6 s)
+  (h6b : N6b ≤ Kernel7.upper6 s) (h7 : Kernel7.lower7 s ≤ N7) : 1141 * (N6a * N6b) < 1000 * (N5 * N7)
+'Kernel7.all_factors' depends on axioms: [propext, Quot.sound]
+'Kernel7.count_gap' depends on axioms: [propext, Quot.sound]
+Exit 0 elapsed 2.25 s
+
+lean -j1 -o Ordered.olean Ordered.lean
+Source SHA256 78d347366eda28280d54ed8296a15e75907a05cc518f5fd84efc3a59fb2ab2ce
+'Kernel7.ordered_mass' does not depend on any axioms
+'Kernel7.ordered_U' does not depend on any axioms
+'Kernel7.ordered_W' does not depend on any axioms
+'Kernel7.W_step' does not depend on any axioms
+Exit 0 elapsed 25.73 s
+
+lean -j1 -o Assignments.olean Assignments.lean
+Source SHA256 bc06d0bb0bea7bf4ffa52d7c641219c7db07ebdad8e3fec36ca19a1d68c1f82c
+Exit 0 elapsed 14.12 s
+
+lean -j1 -o Model.olean Model.lean
+Source SHA256 a98913ac484d4b293e000581ec5e066dccb01a98331f732201ab8e8fd8a23616
+Exit 0 elapsed 14.00 s
+
+lean -j1 -o Upper.olean Upper.lean
+Source SHA256 77ea674cb7dcb8f5f80d77810b0c447c29ee9b79c3695f909ac95b65b1729885
+Exit 0 elapsed 15.95 s
+
+lean -j1 -o Five.olean Five.lean
+Source SHA256 f810b9a96f29364edab19070f2ee885457e843da555c79b2a180d2b2eb587ca3
+Exit 0 elapsed 15.05 s
+
+lean -j1 -o Seven.olean Seven.lean
+Source SHA256 d733f1d5b0afe1e9c5f58336d46e5e9c087ac881ecd1ccae80c84ea1a8b89a71
+Exit 0 elapsed 13.48 s
+
+lean -j1 -o Farr7.olean Farr7.lean
+Source SHA256 bc29f17c0dc9afaa4aeb20e12d2ca60c50c7231f97f2103b9be166f7f9b9556b
+Exit 0 elapsed 15.22 s
+
+lean -j1 -o Public.olean Public.lean
+Source SHA256 9737d02403aca27e04a68af523087ae0aeb73b29a3367e6444f08ab3e0caac1b
+Exit 0 elapsed 12.59 s
+
+lean -j1 -o Audit.olean Audit.lean
+Source SHA256 42760523bd2a0b09dbdeccebfe7703e1df08e51dc2f27501c66c7b979ab47b50
+def Kernel7.w : ℕ :=
+45
+def Kernel7.x : ℕ :=
+17
+def Kernel7.y : ℕ :=
+86
+@[reducible] def Kernel7.C : Type :=
+Fin 7
+@[reducible] def Kernel7.Pair : ℕ → Type :=
+fun n => { p // p.1 < p.2 }
+@[reducible] def Kernel7.Node : Type :=
+Kernel7.C × Fin Kernel7.w ⊕ Kernel7.EdgeIndex × (Fin Kernel7.x ⊕ Fin Kernel7.y)
+@[reducible] def Kernel7.Vertex : ℕ → Type :=
+fun t => Fin t × Kernel7.Node
+def Kernel7.hits : Kernel7.EdgeIndex → Kernel7.C → Prop :=
+fun p i => i = (↑p).1 ∨ i = (↑p).2
+def Kernel7.adjacent : Kernel7.Node → Kernel7.Node → Prop :=
+fun x x_1 =>
+  match x, x_1 with
+  | Sum.inl (i, snd), Sum.inl (j, snd_1) => i ≠ j
+  | Sum.inl (i, snd), Sum.inr (p, Sum.inl val) => ¬Kernel7.hits p i
+  | Sum.inr (p, Sum.inl val), Sum.inl (i, snd) => ¬Kernel7.hits p i
+  | Sum.inl (i, snd), Sum.inr (p, Sum.inr val) => Kernel7.hits p i
+  | Sum.inr (p, Sum.inr val), Sum.inl (i, snd) => Kernel7.hits p i
+  | Sum.inr (p, Sum.inl val), Sum.inr (q, Sum.inr val_1) => p = q
+  | Sum.inr (p, Sum.inr val), Sum.inr (q, Sum.inl val_1) => p = q
+  | x, x_2 => False
+def Kernel7.graph : (t : ℕ) → SimpleGraph (Kernel7.Vertex t) :=
+fun t => { Adj := fun a b => Kernel7.adjacent a.2 b.2, symm := ⋯, loopless := ⋯ }
+@[reducible] def Kernel7.Painting : ℕ → Type :=
+fun t => Kernel7.Vertex t → Kernel7.C
+def Kernel7.probability : {t : ℕ} → Finset (Kernel7.Painting t) → ℝ :=
+fun {t} A => ↑A.card / ↑(Fintype.card (Kernel7.Painting t))
+def Kernel7.conditional : {t : ℕ} → Finset (Kernel7.Painting t) → Finset (Kernel7.Painting t) → ℝ :=
+fun {t} A B => Kernel7.probability (A ∩ B) / Kernel7.probability B
+def Kernel7.good : {t : ℕ} → SimpleGraph (Kernel7.Vertex t) → Finset Kernel7.C → Finset (Kernel7.Painting t) :=
+fun {t} G T => {σ | ∀ c ∈ T, ∀ (a b : Kernel7.Vertex t), σ a = c → σ b = c → ¬G.Adj a b}
+def Kernel7.I : Finset Kernel7.C :=
+{5}
+def Kernel7.J : Finset Kernel7.C :=
+{6}
+def Kernel7.K : Finset Kernel7.C :=
+{0, 1, 2, 3, 4}
+Kernel7.base_bound : 1000 * Kernel7.L * Kernel7.fact 7 * Kernel7.E > 1141 * Kernel7.U ^ 2
+Kernel7.coarse_bound : 20 * Kernel7.D * Kernel7.fact 7 * Kernel7.E > 19 * Kernel7.U ^ 2
+Kernel7.growth_bound : Kernel7.D * Kernel7.E > 2000000 * Kernel7.V ^ 2
+Kernel7.all_factors (s : ℕ) : 1141 * Kernel7.upper6 s ^ 2 < 1000 * (Kernel7.lower5 s * Kernel7.lower7 s)
+Kernel7.ordered_U : Kernel7.weighted Kernel7.assignmentBound 7 6 = Kernel7.U
+Kernel7.ordered_W : Kernel7.biggest Kernel7.assignmentBound 7 6 = Kernel7.W
+Kernel7.assigned_sum_le_U {T : Finset Kernel7.C} (hT : T.card = 6) :
+  ∑ B ∈ Kernel7.family T 7, Kernel7.assignmentBound (Kernel7.occupancy B) ≤ Kernel7.U
+Kernel7.assigned_le_W {T : Finset Kernel7.C} {B : Fin 7 → Finset Kernel7.C} (hT : T.card = 6) (h : Kernel7.Valid T B) :
+  Kernel7.assignmentBound (Kernel7.occupancy B) ≤ Kernel7.W
+Kernel7.event_graph (t : ℕ) (T : Finset Kernel7.C) (f : Kernel7.Trial t) :
+  f ∈ Kernel7.event t T ↔
+    ∀ c ∈ T,
+      ∀ (a b : Kernel7.Vertex t),
+        (Kernel7.encoding t) f a = c → (Kernel7.encoding t) f b = c → ¬(Kernel7.graph t).Adj a b
+Kernel7.independent_uniform (t : ℕ) (B : Kernel7.Vertex t → Finset Kernel7.C) :
+  Kernel7.probability {σ | ∀ (v : Kernel7.Vertex t), σ v ∈ B v} = ∏ v, ↑(B v).card / 7
+Kernel7.five_count {T : Finset Kernel7.C} (s : ℕ) (hT : T.card = 5) : Kernel7.lower5 s ≤ (Kernel7.event (s + 1) T).card
+Kernel7.six_count {T : Finset Kernel7.C} (s : ℕ) (hT : T.card = 6) :
+  (Kernel7.event (s + 1) T).card ≤ Kernel7.U * Kernel7.W ^ s
+Kernel7.seven_count (s : ℕ) (T : Finset Kernel7.C) : Kernel7.lower7 s ≤ (Kernel7.event (s + 1) T).card
+Kernel7.counts (s : ℕ) {T A B : Finset Kernel7.C} (R : Finset Kernel7.C) (ht : T.card = 5) (ha : A.card = 6)
+  (hb : B.card = 6) (_hr : R.card = 7) :
+  1141 * ((Kernel7.event (s + 1) A).card * (Kernel7.event (s + 1) B).card) <
+    1000 * ((Kernel7.event (s + 1) T).card * (Kernel7.event (s + 1) R).card)
+Kernel7.image_event (t : ℕ) (T : Finset Kernel7.C) :
+  Finset.image (⇑(Kernel7.encoding t)) (Kernel7.event t T) = Kernel7.good (Kernel7.graph t) T
+Kernel7.graph_gap (t : ℕ) (ht : 0 < t) {A B T : Finset Kernel7.C} (ha : A.card = 1) (hb : B.card = 1) (hc : T.card = 5)
+  (hab : Disjoint A B) (hat : Disjoint A T) (hbt : Disjoint B T) :
+  0 < Kernel7.probability (Kernel7.good (Kernel7.graph t) T) ∧
+    0 < Kernel7.conditional (Kernel7.good (Kernel7.graph t) A) (Kernel7.good (Kernel7.graph t) T) ∧
+      0 < Kernel7.conditional (Kernel7.good (Kernel7.graph t) B) (Kernel7.good (Kernel7.graph t) T) ∧
+        1141 / 1000 <
+            Kernel7.conditional (Kernel7.good (Kernel7.graph t) A ∩ Kernel7.good (Kernel7.graph t) B)
+                (Kernel7.good (Kernel7.graph t) T) /
+              (Kernel7.conditional (Kernel7.good (Kernel7.graph t) A) (Kernel7.good (Kernel7.graph t) T) *
+                Kernel7.conditional (Kernel7.good (Kernel7.graph t) B) (Kernel7.good (Kernel7.graph t) T)) ∧
+          Kernel7.conditional (Kernel7.good (Kernel7.graph t) A) (Kernel7.good (Kernel7.graph t) T) *
+              Kernel7.conditional (Kernel7.good (Kernel7.graph t) B) (Kernel7.good (Kernel7.graph t) T) <
+            Kernel7.conditional (Kernel7.good (Kernel7.graph t) A ∩ Kernel7.good (Kernel7.graph t) B)
+              (Kernel7.good (Kernel7.graph t) T)
+Kernel7.graph_counterexample (t : ℕ) (ht : 0 < t) :
+  Fintype.card (Kernel7.Vertex t) = 2478 * t ∧
+    Fintype.card Kernel7.C = 7 ∧
+      Kernel7.I.card = 1 ∧
+        Kernel7.J.card = 1 ∧
+          Kernel7.K.card = 5 ∧
+            Disjoint Kernel7.I Kernel7.J ∧
+              Disjoint Kernel7.I Kernel7.K ∧
+                Disjoint Kernel7.J Kernel7.K ∧
+                  0 < Kernel7.probability (Kernel7.good (Kernel7.graph t) Kernel7.K) ∧
+                    0 <
+                        Kernel7.conditional (Kernel7.good (Kernel7.graph t) Kernel7.I)
+                          (Kernel7.good (Kernel7.graph t) Kernel7.K) ∧
+                      0 <
+                          Kernel7.conditional (Kernel7.good (Kernel7.graph t) Kernel7.J)
+                            (Kernel7.good (Kernel7.graph t) Kernel7.K) ∧
+                        1141 / 1000 <
+                            Kernel7.conditional
+                                (Kernel7.good (Kernel7.graph t) Kernel7.I ∩ Kernel7.good (Kernel7.graph t) Kernel7.J)
+                                (Kernel7.good (Kernel7.graph t) Kernel7.K) /
+                              (Kernel7.conditional (Kernel7.good (Kernel7.graph t) Kernel7.I)
+                                  (Kernel7.good (Kernel7.graph t) Kernel7.K) *
+                                Kernel7.conditional (Kernel7.good (Kernel7.graph t) Kernel7.J)
+                                  (Kernel7.good (Kernel7.graph t) Kernel7.K)) ∧
+                          Kernel7.conditional (Kernel7.good (Kernel7.graph t) Kernel7.I)
+                                (Kernel7.good (Kernel7.graph t) Kernel7.K) *
+                              Kernel7.conditional (Kernel7.good (Kernel7.graph t) Kernel7.J)
+                                (Kernel7.good (Kernel7.graph t) Kernel7.K) <
+                            Kernel7.conditional
+                              (Kernel7.good (Kernel7.graph t) Kernel7.I ∩ Kernel7.good (Kernel7.graph t) Kernel7.J)
+                              (Kernel7.good (Kernel7.graph t) Kernel7.K)
+Kernel7.graph_counterexample 1
+  (of_decide_eq_true
+    (id
+      (Eq.refl
+        true))) : Fintype.card (Kernel7.Vertex 1) = 2478 * 1 ∧
+  Fintype.card Kernel7.C = 7 ∧
+    Kernel7.I.card = 1 ∧
+      Kernel7.J.card = 1 ∧
+        Kernel7.K.card = 5 ∧
+          Disjoint Kernel7.I Kernel7.J ∧
+            Disjoint Kernel7.I Kernel7.K ∧
+              Disjoint Kernel7.J Kernel7.K ∧
+                0 < Kernel7.probability (Kernel7.good (Kernel7.graph 1) Kernel7.K) ∧
+                  0 <
+                      Kernel7.conditional (Kernel7.good (Kernel7.graph 1) Kernel7.I)
+                        (Kernel7.good (Kernel7.graph 1) Kernel7.K) ∧
+                    0 <
+                        Kernel7.conditional (Kernel7.good (Kernel7.graph 1) Kernel7.J)
+                          (Kernel7.good (Kernel7.graph 1) Kernel7.K) ∧
+                      1141 / 1000 <
+                          Kernel7.conditional
+                              (Kernel7.good (Kernel7.graph 1) Kernel7.I ∩ Kernel7.good (Kernel7.graph 1) Kernel7.J)
+                              (Kernel7.good (Kernel7.graph 1) Kernel7.K) /
+                            (Kernel7.conditional (Kernel7.good (Kernel7.graph 1) Kernel7.I)
+                                (Kernel7.good (Kernel7.graph 1) Kernel7.K) *
+                              Kernel7.conditional (Kernel7.good (Kernel7.graph 1) Kernel7.J)
+                                (Kernel7.good (Kernel7.graph 1) Kernel7.K)) ∧
+                        Kernel7.conditional (Kernel7.good (Kernel7.graph 1) Kernel7.I)
+                              (Kernel7.good (Kernel7.graph 1) Kernel7.K) *
+                            Kernel7.conditional (Kernel7.good (Kernel7.graph 1) Kernel7.J)
+                              (Kernel7.good (Kernel7.graph 1) Kernel7.K) <
+                          Kernel7.conditional
+                            (Kernel7.good (Kernel7.graph 1) Kernel7.I ∩ Kernel7.good (Kernel7.graph 1) Kernel7.J)
+                            (Kernel7.good (Kernel7.graph 1) Kernel7.K)
+'Kernel7.base_bound' does not depend on any axioms
+'Kernel7.coarse_bound' does not depend on any axioms
+'Kernel7.growth_bound' does not depend on any axioms
+'Kernel7.all_factors' depends on axioms: [propext, Quot.sound]
+'Kernel7.ordered_U' does not depend on any axioms
+'Kernel7.ordered_W' does not depend on any axioms
+'Kernel7.assigned_sum_le_U' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kernel7.assigned_le_W' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kernel7.vertex_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kernel7.event_graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kernel7.independent_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kernel7.five_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kernel7.six_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kernel7.seven_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kernel7.counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kernel7.image_event' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kernel7.graph_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kernel7.graph_counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+Exit 0 elapsed 13.08 s
+Fresh replay passed for 11 modules with 31 axiom checks.

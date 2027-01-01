@@ -1,0 +1,8 @@
+UTC 2027-01-01T05:19:01+00:00
+Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+lean -j1 -o PeakOrdered.olean PeakOrdered.lean
+Source SHA256 4c6ed43f76ab10009934b262fd67dc64f4f69120ea24442f0fd62c7eb214f9aa
+'Kernel7.ordered_V' does not depend on any axioms
+'Kernel7.coarse_all' depends on axioms: [propext, Quot.sound]
+'Kernel7.geometric_gap' depends on axioms: [propext, Quot.sound]
+Exit 0  elapsed 11.79 s

@@ -1,0 +1,9 @@
+UTC 2027-01-01T05:02:04+00:00
+Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+lean -j1 -o Ordered.olean Ordered.lean
+Source SHA256 78d347366eda28280d54ed8296a15e75907a05cc518f5fd84efc3a59fb2ab2ce
+'Kernel7.ordered_mass' does not depend on any axioms
+'Kernel7.ordered_U' does not depend on any axioms
+'Kernel7.ordered_W' does not depend on any axioms
+'Kernel7.W_step' does not depend on any axioms
+Exit 0  elapsed 25.56 s
