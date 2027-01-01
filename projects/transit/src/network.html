@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:,">
+<title>波士顿地铁档案核验 · 全网逐日查询</title>
+<style>
+:root{--bg:#f7f6f1;--fg:#152f38;--dim:#52666c;--rule:#d5ddd9;--white:#fffefa;--teal:#185e54;--red:#ac372f;--warm:#925114;--shade:#eef4ef;--mono:"Cascadia Mono",Consolas,monospace}
+*{box-sizing:border-box}body{margin:0;font:16px/1.62 "Segoe UI","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--fg);font-variant-numeric:tabular-nums}
+main,header,footer{width:min(1160px,93%);margin:auto}header,footer,.spread{display:flex;align-items:center;justify-content:space-between;gap:14px}
+header{padding:20px 0;border-bottom:1px solid var(--rule);font-size:14px}
+a{color:var(--teal);text-underline-offset:4px}h1,h2,p{margin:0}h1{font-size:clamp(26px,3.4vw,43px);line-height:1.28}h2{font-size:21px;line-height:1.45}
+.kicker,.muted,.links,.legend,label,.sub{font-size:13px;color:var(--dim)}.kicker{font-weight:700;letter-spacing:.08em;margin-bottom:8px;color:var(--teal)}
+.intro{display:grid;grid-template-columns:1fr 1fr;gap:6%;align-items:end;padding:32px 0 26px}.intro>p{color:var(--dim);font-size:15px}
+button,input,select{font:inherit;color:inherit;border:1px solid #becdc6;background:var(--white);border-radius:6px;padding:8px 11px;cursor:pointer;min-width:0}
+button:hover{background:var(--shade)}button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #3989ad;outline-offset:2px}button[aria-pressed=true]{background:var(--fg);border-color:var(--fg);color:white}
+input,select{display:block;width:100%;font-size:14px}input{cursor:text}button:disabled{opacity:.4;cursor:default}
+.samples,.controls,.legend,.nav{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.samples{margin-bottom:16px;font-size:14px}
+.status-dot{display:inline-block;background:var(--teal);width:9px;height:9px;border-radius:20px;margin-right:8px}
+.controls{padding:14px 16px;border:1px solid var(--rule);background:#eef1eb;border-radius:11px 11px 0 0;display:grid;grid-template-columns:150px 114px 1fr 1.45fr 110px;gap:12px}
+.controls label{min-width:0;display:grid;gap:4px}
+.wrapper{background:var(--white);border:1px solid var(--rule);border-top:none;border-radius:0 0 11px 11px;padding:20px}
+#title{overflow-wrap:anywhere}.numbers{display:flex;gap:18px;align-items:baseline;margin:8px 0 15px;flex-wrap:wrap}.numbers strong{font:700 22px/1.2 var(--mono);margin-right:6px}
+.numbers span{color:var(--dim);font-size:14px}.numbers strong{color:var(--fg)}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(286px,31%);gap:22px;align-items:stretch;padding-top:14px;border-top:1px solid var(--rule)}
+#calendar{display:grid;grid-template-columns:2.3em repeat(31,minmax(0,1fr));gap:3px;align-items:center;margin:5px 0 12px}
+#calendar>span{font-size:12px;text-align:center;color:var(--dim)}#calendar>.month{text-align:left}
+#calendar button,.chip{height:22px;width:100%;background:#dcebe3;border-radius:3px;border:0;padding:0;margin:0;position:relative}
+#calendar button.active{outline:2px solid var(--fg);outline-offset:1px;z-index:1}#calendar button:hover{box-shadow:inset 0 0 0 2px #2f6879}
+#calendar button.flag:after{content:"";position:absolute;background:white;height:5px;width:5px;left:calc(50% - 2.5px);top:calc(50% - 2.5px);border-radius:20px;box-shadow:0 0 0 1px #701c19}
+#calendar button.tiny{background-image:linear-gradient(45deg,transparent 44%,#8a908c 45%,#8a908c 50%,transparent 51%)}
+.legend{font-size:12px;gap:8px 14px}.legend span{display:inline-flex;align-items:center;gap:5px}.chip{display:inline-block;height:12px;width:12px}
+#detail{padding:14px;background:#f3f5f0;border-radius:9px;overflow-wrap:anywhere;min-width:0}
+.nav{justify-content:space-between;flex-wrap:nowrap}.nav button{padding:5px 10px}.nav input{width:164px;background:var(--white)}
+#signal{font-weight:700;font-size:18px;margin:13px 0 6px}#signal.warn{color:var(--red)}
+#description{font-size:14px;min-height:70px}
+dl{margin:11px 0;font-size:14px}dt,dd{padding:5px 0;border-top:1px solid var(--rule)}dt{float:left;clear:left;color:var(--dim)}
+dd{text-align:right;font-family:var(--mono);font-weight:650}.links{margin-top:14px}
+#hover{min-height:26px;margin:12px 0;overflow-wrap:anywhere}.mini{font-size:13px;padding:6px 10px}
+hr{height:1px;background:var(--rule);border:none;margin:14px 0}
+details{margin-top:16px;border-top:1px solid var(--rule);padding-top:14px}
+summary{cursor:pointer;font-weight:600}details p{font-size:14px;line-height:1.8;color:var(--dim);max-width:960px;margin-top:8px}
+#alerts{display:grid;gap:6px;margin-top:12px}#alerts button{font-size:14px;text-align:left}
+footer{padding:24px 0 36px;align-items:flex-start}.offline{white-space:nowrap}
+[hidden]{display:none!important}
+@media(max-width:960px){
+.layout{grid-template-columns:1fr}.controls{grid-template-columns:1fr 1fr 1fr}.controls label:nth-child(4){grid-column:1/3}
+#description{min-height:0}.nav{justify-content:flex-start}.intro{grid-template-columns:1fr;gap:12px}
+}
+@media(max-width:600px){
+main,header,footer{width:94%}header{padding:14px 0;font-size:12px;gap:8px}.intro{padding:22px 0 16px}.intro>p{font-size:14px}
+.controls{grid-template-columns:1fr 1fr;gap:9px;padding:10px}
+.controls label:nth-child(3),.controls label:nth-child(4){grid-column:1/3}
+.controls label:last-child{grid-column:1/3;grid-template-columns:1fr 1fr;align-items:center}
+.samples{font-size:12px;gap:6px}.samples button{padding:6px 8px}
+.spread{align-items:flex-start;flex-wrap:wrap}h2{font-size:17px}.wrapper{padding:12px}
+.numbers{gap:7px 12px}.numbers span{font-size:12px}.numbers strong{font-size:17px;margin-right:3px}
+#calendar{gap:2px;grid-template-columns:27px repeat(31,minmax(0,1fr))}#calendar button{height:23px}
+#calendar>span{font-size:10px}#calendar>.dayhead:not(.major){color:transparent}
+#calendar button.flag:after{width:4px;height:4px;left:calc(50% - 2px);top:calc(50% - 2px)}
+.legend{font-size:11px;gap:5px 9px}
+footer{flex-direction:column;font-size:12px}.layout{gap:12px}
+}
+</style></head>
+<body>
+<header><strong><i class="status-dot"></i>波士顿地铁档案核验</strong><span>2026 年 1 月 1 日 — 12 月 30 日</span></header>
+<main>
+<section class="intro">
+<div><p class="kicker">MBTA LAMP　/　全网逐日查询</p><h1>哪一站缺了时间记录？</h1></div>
+<p>363 份官方日表，共 14,733,104 条记录。先查相邻站之间是否缺少移动时间，再回到站台原始行，看看缺失的到站时间有没有让记录在配对之前就被排除。</p>
+</section>
+<div class="samples" aria-label="核查示例">
+<button data-preset="red">红线 · 缺失开始</button>
+<button data-preset="blue">蓝线 · 午后连续缺失</button>
+<button data-preset="raw">蓝线 · 反向到站缺失</button>
+<button data-preset="empty">9 月 9 日 · 空日表</button>
+<button data-preset="missing">1 月 6 日 · 索引未列</button>
+</div>
+<div class="controls">
+<label>查看对象<select id="mode"><option value="pair">相邻区间</option><option value="stop">站台到站时间</option><option value="move">站台移动时间</option></select></label>
+<label>线路<select id="line"><option value="">全部线路</option></select></label>
+<label>按站名或站台号筛选<input type="search" id="filter" placeholder="英文站名或数字"></label>
+<label><span id="found">方向与站台</span><select id="target"></select></label>
+<label>连缺门槛<select id="limit"><option>10</option><option selected>20</option><option>30</option><option>50</option></select></label>
+</div>
+<div class="wrapper">
+<p hidden id="noMatch">找不到相应记录。请改用英文站名或站台号，或清空筛选。</p>
+<section id="dashboard">
+<div class="spread"><h2 id="title"></h2><button class="mini" id="export">保存该项逐日 CSV</button></div>
+<div class="numbers" id="totals"></div>
+<div class="layout">
+<div>
+<div id="calendar" aria-label="逐日缺失比例，点选查看详情"></div>
+<div class="legend"><span><i class="chip"></i>无缺失</span><span><i class="chip" style="background:#e7b35b"></i>约一半</span><span><i class="chip" style="background:#ac372f"></i>全部缺失</span><span><i class="chip" style="background:#e2e4e3"></i>无样本</span><span><i class="chip" style="background:#7e878e"></i>空日表</span><span><i class="chip" style="background:#162f38"></i>索引未列</span></div>
+<p class="muted" id="hover"></p>
+<div class="spread"><span class="muted" id="legendHelp"></span><button class="mini" id="peak">定位最大缺失数</button></div>
+</div>
+<aside id="detail">
+<div class="nav"><button id="prev" aria-label="前一天">←</button><input aria-label="选中日期" type="date" id="date" min="2026-01-01" max="2026-12-30"><button id="next" aria-label="后一天">→</button></div>
+<div aria-live="polite"><p id="signal"></p><p id="description"></p><dl id="values"></dl></div>
+<button id="jump" class="mini">查看下站原始行</button>
+<p class="links"><a id="src" href="">下载所选日表</a></p>
+</aside></div>
+</section>
+<details open><summary id="alertHeadline">连续缺失提醒</summary><div id="alerts"></div><p>按各区间、服务日分别计算，不把两个日期连成一段。工作日、周末、节假日使用相同规则。每日占比法要求合格对数达到当前连缺门槛，且当日缺失率至少为 95%。</p></details>
+<details><summary>计算口径与局限</summary>
+<p>按服务日、线路、方向及车次把原始行分组，先按站序，再按站台号排序。仅保留相邻两行站序增加 10，且两站到站时间相差 1 至 600 秒的记录对。区间模式下，站名箭头从前站指向后站，缺失指后站的 move_timestamp 为空。该字段可以近似表示前站发车，不能用来确认关门时刻。当日最长连缺按后站到站时间、再按车次号排序计算，遇到一个非空值即重新计数。分母只含符合上述条件的记录对。</p>
+<p>看站台时不筛到站、移动时刻或站序。0 和 1 是官方方向编号。起点、终点、未停靠、施工改线、定位遗漏等情况都可能影响原始字段。没有行、无合格对、整份日表为零行和索引没有列出该日是不同情况，均不能单凭缺失判断服务是否正常。原始平台范围包括有记录的 277 个站台号。区间只列出截至 12 月 30 日至少有一对合格记录的组合。</p>
+<p>图表及导出离线可用，原件下载需联网。该工具采用档案中的时间顺序回查，不提供实时通知。请对照 <a href="https://github.com/mbta/lamp/blob/main/Data_Dictionary.md">MBTA 字段说明</a> 与 <a href="https://performancedata.mbta.com/lamp/subway-on-time-performance-v1/index.csv">日表索引</a>。</p></details>
+</div></main>
+<footer class="muted"><span>Data provided by the Massachusetts Department of Transportation (MassDOT), via MBTA LAMP and GTFS.<br>Independent analysis. No agency endorsement or guarantee.</span><span class="offline">本地档案查询　·　波士顿时间</span></footer>
+<script type="application/json" id="records">/*__DATA__*/</script>
+<script>/*__APP__*/</script>
+</body></html>
+

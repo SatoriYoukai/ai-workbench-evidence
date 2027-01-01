@@ -1,0 +1,2 @@
+PASS: system simulation completed in 145245 cycles (52 host TX bytes, 79 DUT TX bytes)
+verification/system/tb_system.v:668: $finish called at 12103743252 (1ps)

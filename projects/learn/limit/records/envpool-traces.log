@@ -1,0 +1,21 @@
+old 14 aligned 0 max obs difference 8.940696716308594e-08
+same observed start 20000270 20271153 same public trajectory False
+same observed start 20000321 20270569 same public trajectory False
+same observed start 20001966 20271251 same public trajectory False
+same observed start 20270546 20270953 same public trajectory False
+four 14 aligned 0 max obs difference 1.1920928955078125e-07
+same observed start 20000270 20271153 same public trajectory False
+same observed start 20000321 20270569 same public trajectory False
+same observed start 20001966 20271251 same public trajectory False
+same observed start 20270546 20270953 same public trajectory False
+alternate 14 aligned 0 max obs difference 1.1920928955078125e-07
+same observed start 20000270 20271153 same public trajectory False
+same observed start 20000321 20270569 same public trajectory False
+same observed start 20001966 20271251 same public trajectory False
+same observed start 20270546 20270953 same public trajectory False
+gain 20000529 first different tick 33 directions 1 -1 -1
+gain 20001335 first different tick 33 directions 1 -1 -1
+gain 20001694 first different tick 37 directions -1 1 1
+gain 20270746 first different tick 12 directions -1 1 1
+gain 20272096 first different tick 37 directions -1 1 1
+Linux_peak_RSS_kb=118360 elapsed_s=21.15 cpu_user_s=5.26 cpu_sys_s=8.04

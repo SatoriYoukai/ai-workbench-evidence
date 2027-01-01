@@ -1,0 +1,28 @@
+{
+  "url": "https://performancedata.mbta.com/lamp/tableau/alerts/LAMP_RT_ALERTS.parquet",
+  "retrieved_utc": "2027-01-01T03:46:40.199035+00:00",
+  "last_modified": "Fri, 01 Jan 2027 03:38:04 GMT",
+  "etag": "\"c58fdd4909428ccda18cbe98566d5988-17\"",
+  "groups": [
+    81,
+    82,
+    83,
+    84,
+    85,
+    86,
+    87,
+    88,
+    89,
+    90,
+    91,
+    92,
+    93,
+    94
+  ],
+  "byte_range": [
+    60550770,
+    75016160
+  ],
+  "chunk_sha256": "d667d75ed1c006adbf0999470cf4b07fb91641353c550e383dbb27dad18cef66",
+  "footer_last_MiB_sha256": "5891035ac103eb67a0bef4b4557768f7e25461fcf7d18c0dc72c1f7ab4f10ee4"
+}

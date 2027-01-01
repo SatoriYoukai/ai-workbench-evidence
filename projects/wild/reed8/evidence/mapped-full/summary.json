@@ -1,0 +1,148 @@
+{
+  "status": "PASS",
+  "target_kind": "mapped_netlist",
+  "mode": "full",
+  "provenance": {
+    "netlist_mode": true,
+    "rtl_sources_compiled": false,
+    "mapped_netlist_compiled": true,
+    "firmware_loaded_at_sim_runtime": false,
+    "firmware_hex_present_in_workdir": false,
+    "firmware_witness_provided": true,
+    "ebr_init_from_mapped_netlist": true,
+    "port_only_testbench": true,
+    "zero_delay_functional_sim": true,
+    "timing_backannotation_sdf": false
+  },
+  "timing_scope": "Zero-delay functional post-synthesis gate/primitive simulation against Yosys ice40 cells_sim.v (no SDF back-annotation or post-route delay modeling).",
+  "effective_comm": {
+    "clock_hz": 12000000,
+    "clks_per_bit": 104,
+    "nominal_baud": 115200,
+    "effective_baud": 115384.615,
+    "baud_error_pct": 0.1603,
+    "framing": "8N1, idle high, LSB first",
+    "clks_per_byte": 1040
+  },
+  "rtc_capture": {
+    "source": "examples/rtc.bin",
+    "sample_rate_hz": 500000,
+    "div_m1": 23,
+    "clks_per_sample": 24,
+    "edge_mode": true,
+    "pre": 10,
+    "mask": 2,
+    "value": 0,
+    "expected_bytes": 1000,
+    "captured_bytes": 1000,
+    "exact_match": true,
+    "captured_bin": "captured.bin",
+    "captured_sha256": "844982c9250f1f9ae65a6d75beeb358448054f28ead486e1265c9e245b1a8b5e",
+    "expected_sha256": "844982c9250f1f9ae65a6d75beeb358448054f28ead486e1265c9e245b1a8b5e"
+  },
+  "boot_check_capture": null,
+  "second_capture": {
+    "mode": "level",
+    "sample_rate_hz": 1000000,
+    "div_m1": 11,
+    "pre": 4,
+    "mask": 255,
+    "value": 165,
+    "samples": 16,
+    "repeatable_readouts_verified": 2,
+    "discard_verified": true
+  },
+  "counts": {
+    "total_cycles": 1869675,
+    "virtual_time_ms": 155.806,
+    "host_tx_bytes": 349,
+    "dut_tx_bytes": 1342,
+    "requests_sent": 26,
+    "responses_received": 26,
+    "invalid_requests_tested": 4,
+    "recovery_sequences_tested": 2,
+    "rtc_readout_bytes": 1000,
+    "second_capture_bytes": 16,
+    "cpu_traps": 0,
+    "unknown_events": 0,
+    "dut_tx_framing_errors": 0
+  },
+  "playback": {
+    "play_rtc": {
+      "start_cycle": 318724,
+      "end_cycle": 342772,
+      "samples": 1000,
+      "clks_per_sample": 24
+    },
+    "play_synth": {
+      "start_cycle": 1706337,
+      "end_cycle": 1706553,
+      "samples": 16,
+      "clks_per_sample": 12
+    }
+  },
+  "exercised": [
+    "boot_without_unsolicited_uart_traffic",
+    "continuous_cpu_trap_led_and_unknown_monitoring",
+    "cmd_I_identify_22B_ascii_exact",
+    "cmd_S_status_idle_busy_done_aborted",
+    "cmd_R_not_ready_status_5_when_idle_busy_aborted_discarded",
+    "invalid_bad_checksum_status_1_without_state_change",
+    "invalid_unknown_op_status_2",
+    "invalid_params_arm_pre_gt_count_status_3",
+    "invalid_params_edge_mask_zero_status_3",
+    "junk_before_magic_including_repeated_0x52_recovery",
+    "partial_frame_uart_framing_error_bad_stop_bit_recovery",
+    "rtc_edge_arm_D1_falling_pre10_500kHz_1000_samples_exact_match",
+    "busy_rejection_A_E_status_4_R_status_5_and_X_abort",
+    "second_level_acquisition_16B_distinct_pattern_repeatable_R_and_X_discard"
+  ],
+  "inputs": {
+    "cells_sim": "cells_sim.v",
+    "cells_sim_sha256": "7ad132685c7055fa57f624a8c727eb4b8ec04ce58364bcb679d0aef62723e34b",
+    "mapped_netlist": "reed_mapped.v",
+    "mapped_netlist_sha256": "d369f4614b6308a1e247827f07f14ec5f009daa388ef67158683842c1b4d1e2c",
+    "firmware_witness": "artifacts/firmware.hex",
+    "firmware_witness_sha256": "79d8f9414ba9621cc5a7063f286108b432a69539458d93ab566547d08f310d22",
+    "rtc_bin": "examples/rtc.bin",
+    "rtc_bin_sha256": "844982c9250f1f9ae65a6d75beeb358448054f28ead486e1265c9e245b1a8b5e"
+  },
+  "evidence": {
+    "captured_bin": "captured.bin",
+    "frames_log": "frames.log",
+    "frames_json": "frames.json",
+    "summary_json": "summary.json",
+    "compile_log": "compile.log",
+    "sim_log": "sim.log"
+  },
+  "tools": {
+    "iverilog": "Icarus Verilog version 14.0 (devel) (s20260301-1878-g3d9bdcc7e-dirty)",
+    "compile_flags": [
+      "-g2012",
+      "-DNO_ICE40_DEFAULT_ASSIGNMENTS",
+      "-DMAPPED_NETLIST",
+      "-s",
+      "tb_system"
+    ],
+    "compile_command": [
+      "iverilog",
+      "-g2012",
+      "-DNO_ICE40_DEFAULT_ASSIGNMENTS",
+      "-DMAPPED_NETLIST",
+      "-s",
+      "tb_system",
+      "-o",
+      "system_tb.vvp",
+      "cells_sim.v",
+      "reed_mapped.v",
+      "verification/system/tb_system.v"
+    ],
+    "sim_command": [
+      "vvp",
+      "system_tb.vvp",
+      "+RTC_COUNT=1000",
+      "+MAX_CYCLES=6000000"
+    ],
+    "wall_seconds": 1591.297
+  }
+}

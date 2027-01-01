@@ -1,0 +1,441 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.95in,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,xcolor}
+\usepackage{fancyhdr}
+\definecolor{ink}{HTML}{103B4A}
+\definecolor{accent}{HTML}{984318}
+\definecolor{pale}{HTML}{EAF2F2}
+\usepackage[colorlinks=true,linkcolor=ink,urlcolor=ink,citecolor=ink]{hyperref}
+\hypersetup{pdftitle={Nine clocks suffice for pointwise optimal MountainCar}}
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\footnotesize\color{ink}Nine clocks suffice for pointwise optimal MountainCar}
+\rhead{\footnotesize\color{ink}Research draft \quad / \quad \thepage}
+\renewcommand{\headrulewidth}{0.25pt}
+\setlength{\parindent}{1.1em}
+\setlength{\emergencystretch}{1.8em}
+\setlength{\parskip}{2.2pt}
+\newcommand{\lead}[1]{\par\smallskip\noindent\textbf{\color{ink}#1}\enspace}
+\newcommand{\file}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\clip}{\operatorname{clip}}
+\newcommand{\rr}{\mathbb R}
+\newcommand{\Expect}{\mathbb E}
+\newcommand{\free}{^{\mathrm f}}
+\newcommand{\barline}[2]{\parbox[c]{95pt}{\hbox{\color{ink}\rule{#1pt}{4pt}\color{accent}\rule{\dimexpr#2pt-#1pt\relax}{4pt}\color{ink}\rule{\dimexpr95pt-#2pt\relax}{4pt}}}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+\thispagestyle{empty}
+\noindent{\sffamily\small\color{ink} HEURISTIC LEARNING \quad / \quad AI-ASSISTED RESEARCH DRAFT \quad / \quad 1 JANUARY 2027}
+\vspace{9pt}
+
+\noindent{\LARGE\bfseries Nine clocks suffice for pointwise optimal MountainCar\par}
+
+\lead{Abstract}
+A single reading of the starting position suffices to drive discrete MountainCar up the hill in the fewest possible steps from \emph{every} default start. Eight decimal cuts select one of nine timed sequences of full left and right thrusts. No policy can arrive earlier, even with complete feedback and any real thrust in the allowed range. The optimal mean is about $97.655955812$ steps for uniform starts. Every menu of eight fixed sequences incurs a positive loss under the uniform reset. We determine the largest tolerable reading error when the cuts can be redesigned. The mathematical rule in Jiayi Weng's EnvPool contribution loses one step on three short intervals and is optimal everywhere else. These are computer-assisted results for a specified real-arithmetic system. Separately, we bound the effects of perturbed updates and report six simulator traces.
+
+\lead{The policy}
+Read the initial position $s$ once. At a cut take the row beginning there. At zero-based tick $i$, push left if $a\le i<b$ and right otherwise. The bars show switches. Keep pushing right after the last switch until the environment terminates.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lrrl@{}}
+\toprule
+Starting position & $a$ & $b$ & \textcolor{ink}{Right}\quad\textcolor{accent}{Left}\quad\textcolor{ink}{Right again}\\
+\midrule
+$[-0.600,-0.530)$&17&55&\barline{17}{55}\\
+$[-0.530,-0.490)$&15&53&\barline{15}{53}\\
+$[-0.490,-0.474)$&13&51&\barline{13}{51}\\
+$[-0.474,-0.473)$&0&38&\barline{0}{38}\\
+$[-0.473,-0.460)$&0&37&\barline{0}{37}\\
+$[-0.460,-0.447)$&0&36&\barline{0}{36}\\
+$[-0.447,-0.432)$&0&35&\barline{0}{35}\\
+$[-0.432,-0.411)$&0&34&\barline{0}{34}\\
+$[-0.411,-0.400]$&0&33&\barline{0}{33}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\lead{Why it matters for program editing}
+Weng's test report lists $2{,}048$ successful starts, a mean return of $-97.70$, and lengths from $83$ to $104$ steps \cite{pr}. How much could a further edit gain? That sample mean alone cannot tell us. In the nominal model with a continuous uniform reset, the rule leaves about one step per thousand episodes. The 501 equally spaced starts including both endpoints miss \emph{every} improvement. In a targeted Gymnasium replay, seed $15513$ gives a concrete edit. Delay both reversals by one tick, from $(12,50)$ to $(13,51)$. Arrival moves from step $102$ to $101$, matching the model's lower bound.
+
+The proof reduces continuous optimization to interval checks on thrust switches. At each boundary where the optimum drops by one step, the optimal inputs through arrival are unique. At nine such boundaries, attaining the optimum still requires the same first 83 thrust directions just to the right. These facts force the menu size and constrain measurement error.
+\newpage
+
+\section{Question and model}
+An earlier study \cite{clock} settled the \emph{worst-case} question. One clock, $(15,53)$, guarantees 104 steps and a uniform 103-step guarantee is impossible. A clock that is good for the hardest start may waste steps elsewhere. We ask which starts can be solved in each number of steps, and how much information a controller needs to attain all these times simultaneously.
+
+Write $I=[-0.6,-0.4]$. Start at $x_0=s\in I$, $v_0=0$. Put $f(x)=-\cos(3x)/400$. At zero-based tick $i$ the control $u_i$ is applied to give
+\begin{align*}
+ w&=\clip(v_i+u_i/1000+f(x_i)+e_i^v,-0.07,0.07),\\
+ x_{i+1}&=\clip(x_i+w+e_i^x,-1.2,0.6),\\
+ v_{i+1}&=\begin{cases}0& x_{i+1}=-1.2,\ w<0,\\w&\text{otherwise}.\end{cases}
+\end{align*}
+The first $t$ with $x_t\ge0.5,\ v_t\ge0$ is the hitting time $\tau$, set to infinity if absent. The nominal model uses exact reals and $e_i^v=e_i^x=0$. Benchmark actions $0,1,2$ correspond to $u_i=-1,0,1$ \cite{gym,env}. For lower bounds we allow the full interval $u_i\in[-1,1]$. The input sequence may depend on the start, the entire state history and randomness. Each realized sequence must obey our lower bounds. Each step, including the last, earns $-1$. All optimal times are below the 200-step cap. Statements about expectations assume measurable choices and errors.
+
+\begin{theorem}[Pointwise optimum]\label{thm:main}
+Let $m(s)$ be the earliest nominal hitting time. There are 21 strictly increasing transition positions $s_{103}<\cdots<s_{83}$, specified in Table~\ref{tab:roots}, such that
+\[
+ m(s)=83+\sum_{T=83}^{103}\mathbf 1\{s<s_T\}.
+\]
+The nine-row policy on page 1 attains $m(s)$ on all of $I$. At each $s_T$ the first $T$ inputs of any policy attaining $m(s_T)$ are unique. For $s$ uniform on $I$,
+\[
+ 97.655955811155\le\Expect m(s)\le97.655955813255.
+\]
+\end{theorem}
+
+\begin{theorem}[One observation]\label{thm:information}
+A finite menu of open-loop sequences, fixed before reset and selected after observing $s$, needs at least nine entries to attain the optimal uniform mean. Eight entries incur a uniform positive gap, independent of the menu. In a separate nominal model, allow any number of sequences but give the controller only a single reading $y$ with $|y-s|\le\delta$. The largest $\delta$ permitting $m(s)$ for all $s$ and all such readings lies in
+\[
+ [0.0006899601755,\ 0.0006899601955].
+\]
+Section~\ref{sec:info} gives its exact definition and a nine-row policy attaining it.
+\end{theorem}
+
+\section{The 21 boundaries}\label{sec:boundary}
+Let $C(a,b)$ denote the clock on page 1. For a fixed control word, write $X_T(s)$ for its position at time $T$ under the free dynamics, continuing through the goal without either clip or the wall reset. For each row of Table~\ref{tab:roots}, define $s_T$ by
+\[
+ X_T(s_T)=0.5,\qquad |s_T-\widehat s_T|\le 10^{-11},
+ \qquad \text{word }C(a,b)\text{ of length }T .
+\]
+We prove existence and uniqueness within the specified interval. The optimum at a boundary takes the smaller step count. The cuts used to \emph{select} a clock are different, since clocks tie through substantial parts of the intervening plateaux.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$T$ & Coarse edge $b_T$ & Root center $\widehat s_T$ & $a$ & $b$\\
+\midrule
+103 & $-0.589820$ & $-0.589808197485$ & 17 & 55 \\
+102 & $-0.505830$ & $-0.505824809309$ & 15 & 53 \\
+101 & $-0.482350$ & $-0.482299248132$ & 13 & 51 \\
+100 & $-0.473545$ & $-0.473542039254$ & 0 & 38 \\
+99 & $-0.472070$ & $-0.472062350066$ & 0 & 37 \\
+98 & $-0.470455$ & $-0.470451882860$ & 0 & 37 \\
+97 & $-0.468663$ & $-0.468660500832$ & 0 & 37 \\
+96 & $-0.466668$ & $-0.466664920680$ & 0 & 37 \\
+95 & $-0.464441$ & $-0.464438302116$ & 0 & 37 \\
+94 & $-0.461952$ & $-0.461949555360$ & 0 & 37 \\
+93 & $-0.459211$ & $-0.459208424990$ & 0 & 36 \\
+92 & $-0.456254$ & $-0.456251415127$ & 0 & 36 \\
+91 & $-0.452930$ & $-0.452926908384$ & 0 & 36 \\
+90 & $-0.449182$ & $-0.449179113151$ & 0 & 36 \\
+89 & $-0.444980$ & $-0.444977303152$ & 0 & 35 \\
+88 & $-0.440438$ & $-0.440434834285$ & 0 & 35 \\
+87 & $-0.435265$ & $-0.435262389417$ & 0 & 35 \\
+86 & $-0.429359$ & $-0.429356614941$ & 0 & 34 \\
+85 & $-0.422934$ & $-0.422931274648$ & 0 & 34 \\
+84 & $-0.415490$ & $-0.415486000786$ & 0 & 34 \\
+83 & $-0.407095$ & $-0.407092752584$ & 0 & 33 \\
+\bottomrule
+\end{tabular}
+\caption{Each row defines a root. The coarse edge is to its left. Clock $C(a,b)$ makes $b-a$ consecutive left pushes beginning at tick $a$.}\label{tab:roots}
+\end{table}
+
+\lead{A numerical trap}
+Take the $T=101$ row. To the left of $s_{101}$ no admissible controller can arrive in 101 steps. To the right a whole interval admits the simple $(13,51)$ clock. A fine grid brackets the change. It cannot establish equality at the boundary, or exclude a tiny improvement from an intermediate force. We need a separate argument for these last questions.
+
+\section{How to exclude every faster trajectory}
+\subsection{A short list of extremizers}
+Fix a start, a horizon $1\le t\le103$ and the entire sequence of additive errors. The free dynamics then have smooth endpoint functions on the cube $[-1,1]^t$. Conditioning on the errors is legitimate even when they depend on the trajectory. Each realized error sequence is among the fixed ones covered. We recall the switch argument of \cite{clock}, spelling out why it covers \emph{each} maximizing word.
+
+\begin{lemma}[Switches]\label{lem:switch}
+For $\sigma=\pm1$, any maximizer of the free $\sigma x_t$ has the following description in reverse time. Ordinary inputs start at $\sigma$ and alternate sign across marked inputs. There are at most two marks. Each marked input can be any element of $[-1,1]$. If a mark occurs, at least 36 ordinary inputs precede it. Successive marks have index difference at least 36. For $\sigma v_t$ there may be three marks, and the initial 36 becomes 18.
+\end{lemma}
+
+\begin{proof}
+A maximum exists by compactness. For $z_t=x_t$ or $v_t$ put $h_r=1000\,\partial z_t/\partial u_{t-r}$, $1\le r\le t$. Eliminating the velocity gives the first variation
+\[
+ \Delta x_{i+1}=(2+f'(x_i))\Delta x_i-\Delta x_{i-1}+\Delta u_i/1000 ,
+\]
+with $\Delta x_{-1}=\Delta x_0=0$. Successive backward substitutions into $\Delta x_t$ or $\Delta x_t-\Delta x_{t-1}$ give
+\[
+ h_1=1,\qquad h_{r+1}=(2+f'(x_{t-r}))h_r-h_{r-1},\qquad
+ h_0=0\ \text{or}\ 1
+\]
+respectively. A nonzero derivative forces $u_{t-r}=\sigma\,\mathrm{sign}(h_r)$ by a one-coordinate variation.
+
+Let $z$ list the absolute values in a completed strict sign run of length $n$, bordered by zeros or opposite signs. Removing the two outside neighbors can only increase the same-sign sums. For the adjacency matrix $D_n$ of a path, $D_nz\ge (2-3/400)z$ because $f'\ge-3/400$. Taking the inner product with the positive vector $(\sin(j\pi/(n+1)))_{j=1}^n$ yields
+\[
+ 2\cos(\pi/(n+1))\ge2-3/400.
+\]
+Since $2\cos(\pi/36)<2-3/400$, $n\ge36$. For instance, use $\pi>3.14$ and $\cos z\le1-z^2/2+z^4/24$ at $z=3.14/36$. For a completed first velocity run, reflect at the midpoint of indices $0,1$, using $h_0=h_1$. The doubled run has length at least 36.
+
+Interior zeros are isolated and separate opposite signs. Mark every zero among $h_1,\ldots,h_t$, including a possible last one. At an adjacent sign change, mark the first index of the new sign. This can consume one term of a full run, leaving at least 35 ordinary inputs between marks. The first position mark is at reverse index at least 37. The third would be at least 109. For velocity the fourth would be at least 127. This proves the claim.
+\end{proof}
+
+For position with $\sigma=+1$ the resulting forward words have one of the forms
+\[
+ +^t,\qquad -^a\alpha+^b\ (b\ge36),\qquad
+ +^a\alpha-^b\beta+^c\ (b\ge35,\ c\ge36).
+\]
+The nonnegative exponents count ordinary pushes and the marked $\alpha,\beta$ range independently over the full real interval. The lemma concerns maximizers of endpoints. An arbitrary successful trajectory need not have these forms.
+
+\subsection{A coarse bound that accounts for the walls}
+Set $b_{104}=-0.6$ and $b_{82}=-0.4$, completing Table~\ref{tab:roots}. The following lemma also applies to the perturbed model, with $|e_i^x|,|e_i^v|\le\eta=10^{-10}$ and exact clipping and goal thresholds.
+\begin{lemma}[Coarse bound]\label{lem:coarse}
+For $82\le T\le103$, every start in $[b_{T+1},b_T]$ requires at least $T+1$ steps.
+\end{lemma}
+\begin{proof}
+The integer checks in \file{extreme.c}, with the enclosure in Appendix~\ref{app:method}, give for the free system on the entire closed starting interval
+\[
+ x_t<0.5,\quad |v_t|<0.07\quad(1\le t\le T),\qquad
+ x_t>-1.2\quad(1\le t\le T-36).
+\]
+For each of the four signed objectives, Lemma~\ref{lem:switch} reduces the check to finitely many boxes. The file \file{verified.csv} gives $4\cdot22$ rows for the bands and three more for the common wall calculation. Together these use $48{,}370$ families and $63{,}740$ terminal boxes. All comparisons are strict.
+
+Until the first clip, wall contact or hit, the actual and free trajectories agree. On that step the tentative speeds agree, so speed clipping is excluded. The tentative positions therefore agree as well. The first event can only be a left-wall contact, at step $T-35$ or later. At contact the velocity becomes zero if it was negative. Otherwise it is at most $\eta$ since the preceding position was at least $-1.2$. From $(-1.2,v)$, $0\le v\le\eta$, the last three checks give
+\[
+ x_t<0.340,\qquad \eta<v_t<0.063\qquad(1\le t\le35).
+\]
+Consequently no clip occurs, position increases and a return to the left wall is impossible. There is too little time to reach the goal.
+\end{proof}
+
+We need one extra step for the fine calculation. Take $83\le T\le103$ and $s\in[b_T,b_{T-1}]$. Use the checks for horizon $T-1$. A contact by time $T-1$ leaves at most 36 steps. The possible last step adds at most $0.07+\eta$ to a position below $0.340$, so a hit is still impossible. If there was no contact, the actual motion has been free through $T-1$. In the nominal model a negative tentative velocity at $T$ cannot bring the position up to $0.5$ from below. Positive clipping only reduces the position. Thus any hit by $T$ on this band requires the free position at $T$ to be at least $0.5$.
+
+\subsection{Closing each gap and forcing a unique word}
+Let $[L_T,H_T]$ denote the bracket in Table~\ref{tab:roots} and let $C_T$ be the listed length-$T$ word. Write $X_T(s,u)$ for the free position produced by a word $u$. At the critical start $C_T$ lands exactly on the goal. A box containing that start and word cannot pass a strict upper test against $0.5$. The key step in \file{critical.py} is to compare the whole box directly to $C_T$ at the \emph{same} start.
+
+\begin{lemma}[Strict comparison]\label{lem:strict}
+For each $T=83,\ldots,103$, on $[b_T,H_T]$ the word $C_T$ has no clipping, has positive terminal velocity and has strictly increasing terminal position as a function of $s$. We have $X_T(L_T,C_T)<0.5<X_T(H_T,C_T)$. For each fixed $s$ in that band, a maximizing word $u$ for the free position at time $T$ satisfies
+\[
+ X_T(s,u)\ge0.5\quad\Longrightarrow\quad u=C_T .
+\]
+\end{lemma}
+
+\begin{proof}
+Direct interval propagation bounds the two endpoints, the velocity and the initial-position derivative for $C_T$. For the second claim enumerate the marked families from Lemma~\ref{lem:switch}. The variables in a box are $s$ and the accelerations at the marked indices. A box is accepted in one of two ways.
+\begin{enumerate}
+\item The upper bound on $X_T$ is strictly below $0.5$.
+\item All ordinary inputs coincide with $C_T$. Take the rectangular hull of the marked intervals and the corresponding corner of $C_T$, holding the initial-position interval fixed. Over that \emph{whole hull}, each partial derivative of $X_T$ with respect to a marked acceleration is strictly positive if the target input is $+1$, strictly negative if it is $-1$. Move the marked coordinates one by one to their target values. Each nontrivial move strictly increases $X_T$.
+\end{enumerate}
+A maximizer reaching at least $0.5$ must lie in a box of type 2. Any nontrivial move there would contradict maximality. The derivative enclosure is in Appendix~\ref{app:method}. Subdivision settles all $6{,}454$ families with $7{,}712$ boxes of type 1 and $66$ of type 2, maximum depth 9. Different markings can describe the same word. For example at $T=103$ the index pairs $(16,54),(16,55),(17,54),(17,55)$ have type 2 leaves, all pointing to $C(17,55)$. The counts and brackets for each horizon are recorded in \file{roots.json}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Lemma~\ref{lem:strict} isolates $s_T$. On $[b_T,s_T)$, a free maximizer reaching $0.5$ or more would have to equal $C_T$, whose endpoint is strictly below $0.5$ there. The last-step argument excludes actual success there. At $s_T$ the maximum is exactly $0.5$ and every maximizing word equals $C_T$. Any actual success requires such a maximizer. Lemma~\ref{lem:coarse} excludes earlier hits and handles the full interval to the left of $b_T$ by using the rows with horizons at least $T$. In particular no start permits arrival by step 82.
+
+For the upper bound, \file{optimal.py} checks $[-0.6,H_{103}]$ by deadline 104, the intervals $[H_T,H_{T-1}]$ by $T$ for $84\le T\le103$, and $[H_{83},-0.4]$ by 83. It splits at each clock selection cut, checking both choices there. In each of the resulting 30 segments, subdivision verifies no clip on a continued trajectory, a nonnegative terminal speed and a position at least $0.5$. For the latter comparison one either bounds the entire range directly or checks a positive derivative and the left endpoint. There are 39 accepted boxes.
+For each $[s_T,H_T]$ the policy chooses $C_T$ and Lemma~\ref{lem:strict} gives the tighter deadline $T$ there. This proves the pointwise formula, including every equality case. Integration gives
+\[
+ \Expect m(s)=83+5\sum_{T=83}^{103}(s_T+0.6).
+\]
+Inserting the bracket endpoints yields the stated rational bounds.
+\end{proof}
+
+\section{How much information does the car need?}\label{sec:info}
+\subsection{Why eight clocks cannot do it}
+The menu is chosen before reset. After reading $s$ one can pick any entry, with arbitrary computation, but each entry already specifies a complete input sequence. A feedback law that branches again using a later state belongs to a different class.
+
+Consider the nine roots with $T$ in
+\[
+ \{103,102,101,100,99,93,89,86,83\}.
+\]
+The first 83 signs of their unique optimal words are pairwise distinct. For each root, take the open set in $[-1,1]^{83}$ in which all 83 entries have the corresponding strict signs. These nine sets are disjoint. For each set its complement, extended by all remaining $T-83$ controls, is compact. By uniqueness the free position at $s_T$ has maximum strictly below $0.5$ on this complement. The free endpoint is jointly continuous in $s$ and all the controls. Hence the strict inequality still holds on a small right neighborhood $[s_T,s_T+\epsilon_T]$, uniformly over the complement. Since $s_T\le H_T<b_{T-1}$, we can choose $\epsilon_T>0$ so that $s_T+\epsilon_T<b_{T-1}$. Throughout this neighborhood $m(s)=T$ and the last-step argument applies. This continuity step uses the free dynamics to avoid a discontinuity at the wall reset.
+
+A menu of eight misses at least one open set. On the associated neighborhood it loses at least one step by the last-step argument, so its uniform mean loss is at least $5\min_T\epsilon_T>0$. We have no numerical estimate of this last bound. The argument also applies after fixing randomness independent of the start. The menu on page 1 shows that four bits in a fixed-length message suffice to tell an executor which clock to run, while three bits do not.
+
+\subsection{How much error can one measurement tolerate?}
+A single real observation may contain more information than a finite message. Suppose the only datum is $y$ with $|y-s|\le\delta$. The controller can use the entire real number to produce a sequence. We require success in the pointwise minimum time for every admissible reading. Set $q=s_{100}$. Let $p$ be the root near $-0.474921959625$ at which $C(0,38)$ reaches $x=0.5$ at time 101. Define
+\[
+ \delta_*=\tfrac12(q-p),\qquad c=\tfrac12(q+p).
+\]
+Here and below, a new root quoted with twelve decimal places means the unique root within $10^{-11}$ of that number.
+
+\lead{Necessity}
+If $\delta>\delta_*$, the same reading $c$ is possible at $q$ and at $p-\epsilon$ for sufficiently small $\epsilon>0$. At $q$ the unique successful prefix up to time 100 is $C(0,38)$. At $p-\epsilon$ the optimum is 101, yet that prefix cannot reach the goal even with the strongest right thrust at tick 100. Indeed, continuing with this thrust gives exactly $C(0,38)$, whose free position at 101 is strictly increasing near $p$ and less than $0.5$ on the left. Its prefix has no clip. The last update maximizes position by choosing full right thrust, since speed and position clipping are nondecreasing. Thus even infinitely many precomputed clocks cannot make a larger $\delta$ work.
+
+\lead{Sufficiency}
+Keep the page 1 schedule list. Change the third cut to $c$ and the fourth to $-0.4728$. Take the row on the right at equality. For all noisy readings in this paper, extend the first and last rows beyond the ends of $I$. The only delicate pair consists of rows 3 and 4. Reading $y<c$ implies $s<q$, and $y\ge c$ implies $s\ge p$. The reading $c$ itself can serve both $p$ and $q$ with the same clock $C(0,38)$.
+
+The checker \file{observation.py} isolates $p$ by the same strictly increasing endpoint test as in Lemma~\ref{lem:strict}, starting at $-0.474922$. For all ordinary cuts it allows either clock for an extra $0.000690$ on each side. For the exceptional cut it checks row 3 up to $H_{100}$ with deadline 101 where relevant, using $s<q$ to exclude row 3 on the faster side. For row 4, monotonicity covers the tiny interval from $p$ to the upper endpoint of its bracket, then the usual bounds apply. The 30 schedule and deadline pairs pass in 39 boxes. This proves the second part of Theorem~\ref{thm:information}, including attainability at equality. With $c$ replaced by $c_0=-0.474232$, the same schedule tolerates $d_0=0.000689959$ since $c_0-d_0>p$ and $c_0+d_0<q$.
+
+\lead{Relation to existing work}
+Choosing a finite set of actions in advance and selecting one after seeing the scenario is the idea of finite adaptability \cite{adapt}. In a finite-scenario control model, Wang and Javed \cite{sensors} connect the required message alphabet to a suffix cover. They give an incompatibility lower bound and a critical scalar sensing error equal to half the minimum span of an infeasible group. In their finite model a positive, finite critical radius is infeasible under closed error intervals. We use these principles for continuous starts and arbitrary real controls. Here the obstructing pairs approach $(p,q)$ but the limiting pair itself admits a common word. This explains why the critical radius is attained.
+
+\section{What a strong heuristic leaves on the table}
+\label{sec:loss}
+Take the mathematical rule from Weng's EnvPool contribution \cite{pr,rule}. At each tick, use the current $x,v$. Push left if the applicable condition holds and right otherwise.
+\[
+\begin{array}{rl}
+v<0 & x>-0.849+v(8.22+178v),\\
+v\ge0 & x<0,\quad v<0.022,\quad x\ge-0.474+v(6.49-133v).
+\end{array}
+\]
+Denote its nominal hitting time by $h(s)$. Weng's report is a finite experiment after parameter search. We analyze the rule as a real-valued function on a continuum.
+
+\begin{theorem}[The entire difference set]\label{thm:gaps}
+The excess $h(s)-m(s)$ is one on exactly three left-closed, right-open intervals and zero elsewhere. The interval endpoints are defined below. For the continuous uniform reset,
+\[
+ 0.00104556944\le \Expect[h(s)-m(s)]\le0.00104557004 .
+\]
+Hence this rule is optimal on between $99.895442996\%$ and $99.895443056\%$ of starts by length.
+\end{theorem}
+
+\begin{center}
+\small
+\begin{tabular}{@{}rlll@{}}
+\toprule
+$m(s)$ & Interval, approximate endpoints & Faster clock & Guard's first $m(s)$ moves\\
+\midrule
+101 & $[-0.482299248132,-0.482247736350)$ & $(13,51)$ & $(12,50)$\\
+99  & $[-0.472062350066,-0.472010596696)$ & $(0,37)$  & $(0,38)$\\
+84  & $[-0.415385455004,-0.415279606208)$ & $(0,34)$  & $(0,33)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The first two left endpoints are $s_{101}$ and $s_{99}$. Each right endpoint is the root at which the listed heuristic word reaches $0.5$ at the time in the first column. For the third left endpoint, apply 33 left pushes from $s$, then write
+\[
+ G(s)=x_{33}(s)+0.849-v_{33}(s)(8.22+178v_{33}(s)).
+\]
+The endpoint is the zero of $G$. All these root specifications have the $10^{-11}$ bracket convention above.
+
+\begin{proof}
+We first enclose all possible hitting times without deciding which word the heuristic will use. At each box, interval evaluation of the guard gives one or both actions. For each action we propagate the entire box. If success is possible, record the time as a possible lower bound. Continue each branch until success is certain, checking nonnegative velocity at that time and absence of clipping throughout. Treating every ambiguous action as possible enlarges the set of trajectories, so the enclosures apply at equalities as well. Subdivide the starting interval until each box is settled, or retain its rigorous range of times.
+
+The 647 boxes in \file{nominal_envpool.json} span $I$. Intersect them with each optimal plateau expanded to the outer ends of the adjacent root brackets. For each nonempty intersection the heuristic time is at most the target time plus one. Keep intervals where the upper bound exceeds the target time. Their union has 22 components, none containing a point $-0.6+0.0004j$, $0\le j\le500$. This reduction allows us to analyze the only remaining ambiguities directly.
+
+On 19 components around a root $s_T$, the guard provably follows $C_T$ through time $T$ if it has yet to finish. It is therefore optimal on the fast side. On the slow side the enclosures give $h\le T+1=m$. On the first two exceptional components the heuristic word is also fixed through the relevant $T$, but differs from $C_T$. Its terminal position increases strictly across the component and hits $0.5$ at the stated right endpoint. Its terminal velocity is positive. Thus the word loses exactly one step from $s_T$ up to that endpoint.
+
+On the third exceptional component the optimum stays at 84. The guard always starts with 33 left pushes. At tick 33, $v_{33}<0$ and $G$ is strictly decreasing with opposite signs at the ends of the quoted bracket. The derivative check uses $v'_{33}=x'_{33}-x'_{32}$ in $G'=x'_{33}-(8.22+356v_{33})v'_{33}$. Left of the zero the guard makes one more left push. At the zero and to the right it turns immediately. Both continuations choose right on ticks 34 through 83. The earlier turn yields a strictly increasing terminal position, reaching $0.5$ only at the specified right endpoint and above. The strict guard therefore assigns the left endpoint to the slower word. These facts are checked in \file{exact_loss.py}. Summing the three lengths and dividing by $0.2$ gives the bounds.
+\end{proof}
+
+The last interval is a local reversal of the expected trend. A slightly more favorable starting coordinate can delay this controller by a step because it turns one tick earlier. This is a useful place to examine when editing its code. The three intervals arose during analysis of the step transitions. They are targeted diagnostic cases.
+
+\section{Numerical perturbations and real replays}\label{sec:replays}
+The sharp boundaries above concern exact arithmetic. To measure sensitivity, allow the two update errors of Lemma~\ref{lem:coarse}, with the clip and goal thresholds fixed. For the page 1 policy allow a total effective initial reading error of $0.0004$. For the EnvPool rule allow errors of $10^{-7}$ in the position and velocity readings and $10^{-6}$ in each quadratic guard value. The reset speed is read as zero. Errors can vary on each step and need not be independent.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Certificate under perturbations & Boxes & Lower mean & Upper mean\\
+\midrule
+Every controller, including real inputs & 22 bands & $97.6553400$ & ---\\
+Nine clocks, page 1 &402& $97.6558303$ & $97.6560746$\\
+EnvPool rule &624& $97.6568946$ & $97.6571084$\\
+\bottomrule
+\end{tabular}
+\end{center}
+These are outward rounded bounds on continuous uniform means. The first row integrates Lemma~\ref{lem:coarse}. The other rows weight each closed box by length, propagating all possible actions and recording a lower and upper hitting time. The width of every nine-clock time interval is at most one. Zero error is among the cases covered, so the actual time differs from $m(s)$ by at most one. The 64 boxes with positive width have total uniform mass $1/4096$. On the complement the time equals $m(s)$ for all allowed errors. No controller can guarantee zero extra steps everywhere against these errors. At $s_{100}$ let only the position update on tick 99 be perturbed, toward the left. The last-step argument still excludes a hit after wall contact. Otherwise the maximal unperturbed free position is exactly $0.5$, so the negative error prevents a hit. This argument measures delay relative to nominal times.
+
+The table also bounds the value of another edit under these perturbations. Subtracting the outward rounded means, the nine clocks save between $0.0008200$ and $0.0012781$ steps per episode over the guard. Any further improvement over the nine clocks can save at most $0.0007346$ steps per episode on average.
+
+\lead{A small reproducible test}
+For each of the three intervals in the next table, we scanned nonnegative Gymnasium seeds in increasing order and took the first reset in its middle half. No episode outcome entered this selection. The interval endpoints and the candidate policies were developed before these replays. The EnvPool guard was evaluated on a \file{float32} batch of size one using the formula in \cite{rule}. The clock used the selected row of page 1.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lrrll@{}}
+\toprule
+Target reset interval & Seed & Initial $x$ (rounded) & Guard & Clock\\
+\midrule
+$[-0.482292,-0.482251]$ & 15513 & $-0.48226949$ &102 &101\\
+$[-0.472058,-0.472014]$ & 815 & $-0.47204547$ &100 &99\\
+$[-0.415376,-0.415300]$ &1077 & $-0.41535117$ &85 &84\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The checks in \file{switches.py} enlarge each target interval by $10^{-7}$ on both sides. The same pair of hitting times is certified across each enlarged interval under the stated update and guard errors. Each enlarged interval stays more than $0.0004$ from every page 1 cut, so the allowed reading error preserves the listed clock. The intervals lie in the coarse bands for horizons $100,98,83$, respectively. Thus the clocks reach the lower bounds in Lemma~\ref{lem:coarse}. We used Python 3.12, NumPy 1.26.4 and Gymnasium 1.3.0. Each of the six recorded trajectories was independently checked against the original policy method or the clock as appropriate. EnvPool uses a different seed mapping. These trials do not replicate the original EnvPool test panel. A simulator needs its own numerical error justification before the perturbation bounds can be applied to all of its launches.
+
+\section{What this answers for a coding agent}
+Weng's heuristic learning loop \cite{weng} asks an AI to improve programs from feedback. Which feedback should change the editor's next move? For a worst-case deadline of 104 steps, the existing guard already succeeds everywhere in the nominal model. For a uniform mean, Theorem~\ref{thm:gaps} identifies three edits worth testing. Delay both reversals in the first interval. Turn right one tick earlier in the second and one tick later in the third. The opposite directions matter. A blanket change to the turn time would not implement these fixes.
+
+An editor can use the three replays as regression tests. Passing them alone leaves other starts unchecked. To stop optimizing arrival time, use the page 1 policy and Theorem~\ref{thm:main}. Its time matches the lower bound at every start, so no change can improve the mean under \emph{any} reset distribution on $I$ in the nominal model. The old worst-case certificate alone could not justify that decision.
+
+Other related results concern verification of a supplied decision tree \cite{trees}, the numerical performance of evolved trees \cite{ferigo}, or finite-menu selection \cite{adapt,sensors}. The contribution here is the explicit solution of this control problem with its full reset interval and its resulting comparison to a particular heuristic. We make no priority claim. We have not measured the probability that a coding agent will discover the policy, nor the cost of learning such a policy on other tasks.
+
+\appendix
+\section{Reconstructing the integer proofs}\label{app:method}
+All certification comparisons in the main verifiers use integers. The floating point numbers printed in logs only summarize results. We specify the arithmetic here so that the checks need not depend on accepting a particular compiler or a stored list of successful results.
+
+\subsection{Taylor evaluation}
+One integer unit represents $1/S$ in physical coordinates. The C program uses $S=10^{15}$ and the main Python routines use $S=10^{18}$. Given $|z|\le7S$, compute terms $t_0=S$, $t_j=\lfloor t_{j-1}z/(jS)\rfloor$ through degree 48. Alternating the even and odd terms gives approximations to $S\cos(z/S)$ and $S\sin(z/S)$. Each term error is at most $d_j$ with $d_0=0$, $d_j=\lceil7d_{j-1}/j\rceil+1$. Since
+\[
+  7^{49}S < 49!,\qquad 1+\sum_{j=1}^{48}d_j=374<2048,
+\]
+the resulting error is below 2048 in either function.
+
+The C verifier first uses these terms on the nonnegative mesh of increment $1/4096$ in $[0,7]$. The increment has an exact integer representation at this scale. For the residual $0\le q/S<1/4096$, use
+\[
+ c_q=S-\left\lfloor q^2/(2S)\right\rfloor,\qquad
+ s_q=q-\left\lfloor q^3/(6S^2)\right\rfloor.
+\]
+The residual errors are at most $1+S/(24\cdot4096^4)<1.15$ and $1+S/(120\cdot4096^5)<1.01$. Angle addition and one final truncation cost in total less than
+$2048(1+1/4096)+1.15+1.01+1<2100$ units per function, including the mesh error. Apply odd symmetry to the sine if necessary.
+
+\subsection{An affine enclosure}
+Write the scaled state in terms of fixed coordinates $|\xi_j|\le1$ for the initial position and the marked inputs, at most four in all,
+\[
+ S(x,v)=(X,V)+\sum_j(a_j,b_j)\xi_j+\rho,\qquad
+ \|(\rho_x,10\rho_v)\|_2\le r .
+\]
+
+For a start interval, take an integer midpoint and the larger of the two endpoint distances as its first coefficient, with zero velocity and $r=0$. For the wall check take $X=-1.2S$, $V=0$ and $r=10S\eta$. For each marked acceleration use its center and half-width as the relevant contribution at that step. Thus $Su/1000=C+\sum_j A_j\xi_j$ with at most one nonzero $A_j$.
+
+Set $Q=400S$. Compute the trigonometric integers $c,s$ at $z=3X$, put $p=3s$, $k=p/Q$, $d=|p|+|Q/10+10p|$, and $w=r+\sum_j|a_j|$. Require $|3X|\le7S$, $w\le S$ and $5d\le Q$. With $[\,\cdot\,]$ meaning truncation toward zero in C and floor in Python, update
+\begin{align*}
+ V'&=V+C-[c/400],&X'&=X+V',\\
+ b'_j&=b_j+[pa_j/Q]+A_j,&a'_j&=a_j+b'_j .
+\end{align*}
+The Taylor error of $Sf(x)$ is at most $9w^2/(800S)$ because $|f''|\le9/400$. Replacing the center trigonometric values and the derivative by their approximations costs at most $2100(1+3w/S)/400\le21$. Truncating the center and at most four coefficients costs at most five more units. We allow 64 units for these two costs.
+
+The scaled old residual propagates linearly by
+\[
+ M=\begin{pmatrix}1+k&1/10\\10k&1\end{pmatrix}.
+\]
+Its determinant is one. The squared Frobenius norm minus two gives $(\lambda-\lambda^{-1})^2=k^2+(1/10+10k)^2$ for the largest singular value $\lambda\ge1$. Writing $D=d/Q\le1/5$ gives
+$\lambda\le D/2+\sqrt{1+D^2/4}\le1+21D/40$.
+
+An acceleration error enters both velocity and position, with norm cost $\sqrt{101}<11$ per unit. With $E=S\eta$ in the perturbed calculation and $E=0$ in the nominal one we use
+\[
+ r'=r+\left\lceil\frac{21dr}{40Q}\right\rceil+
+ 11\left(\left\lceil\frac{9w^2}{800S}\right\rceil+64+E\right)+E .
+\]
+This proves the state enclosure by induction. Read position using radius $\sum_j|a_j|+r$, and speed using $\sum_j|b_j|+\lceil r/10\rceil$.
+
+\subsection{Enclosing derivatives over a whole box}
+In the nominal Python calculation let $e_j$ enclose, in the same weighted norm, the difference between the true derivative of the scaled state with respect to $\xi_j$ and the pair $(a_j,b_j)$. Initially $e_j=0$. At any state in the box,
+\[
+ |f'(x)-k|\le(9w+3\cdot2048)/Q,\qquad
+ \left|\partial_{\xi_j}(Sx)\right|\le |a_j|+e_j.
+\]
+Transfer the old derivative error with $M$. Bound the derivative mismatch times the true derivative and add a unit for coefficient rounding. A newly injected acceleration derivative is exactly the integer $A_j$. Thus the update
+\[
+ e'_j=e_j+\left\lceil\frac{21de_j}{40Q}\right\rceil+
+ 11\left(1+\left\lceil\frac{(9w+3\cdot2048)(|a_j|+e_j)}{Q}\right\rceil\right)
+\]
+suffices. Strict signs are read by comparing $a_j$ to $\pm e_j$. Every coordinate used for such a comparison has positive half-width. The extension to a corner in Lemma~\ref{lem:strict} uses a fresh propagation over that enlarged box.
+
+\subsection{Enumeration, splitting and integer ranges}
+For a maximum horizon $T$ set $L=36$ for position and $L=18$ for velocity. Enumerate every increasing tuple of marked zero-based indices in $[0,T-L)$ with gaps at least 36, including the empty tuple. For a last mark $j$, one forward pass checks every horizon $j+1+L,\ldots,T$. For no marks start at time 1. Ordinary signs are determined by the parity of the number of marks still to come and the objective sign. For a tuple of size $m\ge1$, subtracting $35(i-1)$ from its $i$th index gives $\binom{T-L-35(m-1)}{m}$ tuples, with zero for insufficient room. At $T=103$ there are 564 position families and 1766 speed families. Fine root comparisons use only the final position at the specified time.
+
+When an upper bound fails, split a widest coordinate, counting a marked acceleration width with weight 12 and the initial position with weight one. The C split of an interval with center $m$ and radius $R$ uses centers $m\pm\lfloor R/2\rfloor$ with radius $R-\lfloor R/2\rfloor$. The closed children cover the parent. Python uses closed halves with a common integer splitting point. Rounding a half-width outward can add an extra unit. Every box must pass. An unresolved branch or exhausted budget invalidates the run.
+
+The C program uses signed 64-bit accumulators and signed 128-bit intermediate products. On the supplied input, magnitudes of nonnegative Taylor terms and partial sums are bounded by $e^7S<2187S$. Each term product is below $2187\cdot7S^2$. The residual cube $q^3$ is below $(S/4096)^3$. For $w\le S$, $d<80S$, the largest radius numerator is at most $21\cdot80S^2$ before adding its denominator for a ceiling. These fit signed 128-bit arithmetic.
+
+A center velocity is bounded by $103(0.001+2/400)S=0.618S$. Before a checked step $|X|\le7S/3$, so $|X'|<3S$. The sum of absolute velocity coefficients increases each step by at most $4S/400$ plus a marked input radius. The total is at most $1.033S$, hence $\sum_j|a'_j|\le2.033S$. With $r'<1.23S$ the intermediate sums and endpoint bounds also fit 64 bits. All input numbers here are the supplied decimal integers, in range. Assertions must remain enabled.
+
+\subsection{Checks on the policy comparisons}
+Given $[l,h]$ for a velocity reading, the main Python check bounds $b+v(m+nv)$ by forming an interval for $m+nv$ and taking all four products with $l,h$. Under perturbations it adds the stated quadratic evaluation tolerance. Split negative and nonnegative velocities and retain both actions at an ambiguous guard. The hitting-time range encloses all decisions even when this relaxation allows mutually incompatible choices at successive steps.
+
+Independent AI review programs use different arithmetic for some of the checks. A $10^{30}$-scale computation with angle division and doubling verifies the roots and the nine-clock upper bounds in 386 boxes. A separate review of the nominal guard uses 808 ordinary boxes and 25 critical brackets. Another checks the sensing threshold and all 417 perturbed clock cases across 402 reset boxes. These checks supplement the main enumeration. The lower-bound search has undergone code and proof review, with repeated runs of the same C algorithm. We do not claim a formal proof-assistant verification or an independent human review.
+
+\section{Reproduction guide}
+The accompanying reader gives the commands and file layout. Preserve the relative paths to the shared modules \file{continuous.py} and \file{envpool_guard.py} in \file{cover/study}. Compile \file{extreme.c} with C11 and signed \file{__int128} support and pass \file{bands.txt}. The 91 output rows must agree with \file{verified.csv}. Run \file{critical.py} to regenerate the table of roots and \file{optimal.py} for the upper bound. Then \file{observation.py} checks the optimal radius. To regenerate the guard enclosures, pass \file{envpool_guard.py} an output path ending in \file{nominal_envpool.json} followed by \file{29 --nominal} for the exact rule. For the perturbed rule use \file{tight_envpool.json} followed by \file{20}. Keep the nominal file and \file{roots.json} in \file{limit/records} for the comparison scripts. The nominal comparison uses \file{comparison.py} and \file{exact_loss.py}. The perturbation checks use \file{robust.py} and \file{switches.py}. These Python checks need only the standard library in addition to the supplied code. The optional simulator script \file{witnesses.py} uses the pinned packages from Section~\ref{sec:replays}.
+
+\begin{thebibliography}{10}
+\small\raggedright
+\bibitem{pr} J. Weng. \href{https://github.com/sail-sg/envpool/pull/458}{EnvPool pull request 458}, MountainCar test and tuning report, 2026.
+\bibitem{rule} J. Weng. \href{https://github.com/sail-sg/envpool/blob/44ad079b35ae0ea22a14ffb324f6632bf35c1033/envpool/classic_control/heuristic.py\#L36-L56}{EnvPool MountainCar heuristic}, commit \file{44ad079b}, lines 36--56.
+\bibitem{clock} \href{https://github.com/SatoriYoukai/heuristic-learning-studies/blob/v1.0/selected/clock/MountainCar-104.pdf}{MountainCar in 104 steps}. Heuristic Learning studies, v1.0, 2026. The switch argument and affine enclosures are adapted from this study.
+\bibitem{gym} Farama Foundation. \href{https://github.com/Farama-Foundation/Gymnasium/blob/v1.3.0/gymnasium/envs/classic_control/mountain_car.py}{Gymnasium 1.3.0, MountainCar environment}.
+\bibitem{env} EnvPool. \href{https://github.com/sail-sg/envpool/blob/912890e1d962e65e6bc384d0ba3268ea44ebeca9/envpool/classic_control/mountain_car.h}{MountainCar implementation in v1.3.0}.
+\bibitem{adapt} D. Bertsimas and C. Caramanis. \href{https://doi.org/10.1109/TAC.2010.2049764}{Finite adaptability in multistage linear optimization}. IEEE Transactions on Automatic Control 55, 2751--2766, 2010.
+\bibitem{sensors} S. Wang and M. Javed. \href{https://doi.org/10.3390/s26237745}{Calibration-aware task-sufficient sensing for robust control of a nonlinear reactor with actuator uncertainty}. Sensors 26, 7745, 2026. Proposition 2, Corollary 1 and Theorem 1.
+\bibitem{weng} J. Weng. \href{https://github.com/Trinkle23897/learning-beyond-gradients/blob/7cff1ca13f6e41c63ac283e3c4ba5c10cb850b15/learning-beyond-gradient.md}{Learning Beyond Gradients}. 2026.
+\bibitem{trees} C. Schilling, A. Lukina, E. Demirovi\'c and K. G. Larsen. \href{https://proceedings.neurips.cc/paper_files/paper/2023/file/2f89a23a19d1617e7fb16d4f7a049ce2-Paper-Conference.pdf}{Safety verification of decision-tree policies in continuous time}. NeurIPS 2023, Appendix B.4.
+\bibitem{ferigo} A. Ferigo, L. L. Custode and G. Iacca. \href{https://doi.org/10.1007/s00521-023-09124-5}{Quality--diversity optimization of decision trees for interpretable reinforcement learning}. Neural Computing and Applications 37, 11681--11692, 2025. Section 2.4.2 and Table 6.
+\end{thebibliography}
+\end{document}

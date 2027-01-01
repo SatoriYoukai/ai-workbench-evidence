@@ -1,0 +1,11 @@
+--- a/src/oscar/locale/ka_GE/LC_MESSAGES/django.po
++++ b/src/oscar/locale/ka_GE/LC_MESSAGES/django.po
+@@ -5755,7 +5755,7 @@
+ #: templates/oscar/basket/partials/basket_totals.html:65
+ #: templates/oscar/order/partials/basket_totals.html:28
+ msgid "Basket total (after discounts)"
+-msgstr "კალათის ჯამური ღირებულება (ფასდაკლებამდე)"
++msgstr "კალათის ჯამური ღირებულება (ფასდაკლების შემდეგ)"
+ 
+ #: templates/oscar/basket/partials/basket_totals.html:77
+ #: templates/oscar/customer/order/order_detail.html:101

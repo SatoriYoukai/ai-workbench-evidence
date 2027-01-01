@@ -1,0 +1,95 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,xcolor}
+\definecolor{ink}{RGB}{21,69,94}
+\usepackage[colorlinks=true,linkcolor=ink]{hyperref}
+\hypersetup{pdftitle={Capped contact weights and a larger certified neighborhood}}
+\newtheorem*{theorem}{Theorem}
+\newcommand{\E}{\mathcal E}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\GG}{\mathcal G}
+\newcommand{\F}{\mathrm F}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\setlength{\parindent}{1.1em}
+\setlength{\parskip}{2pt}
+\begin{document}
+\begin{center}
+{\Large\bfseries\color{ink} Capped contact weights and a larger certified neighborhood\par}
+\vspace{5pt}
+{\small Supplement to \emph{A strict local optimum for 52 points on the sphere in 24 dimensions}\\
+Research note \quad 1 January 2027}
+\end{center}
+The main paper proves local uniqueness of the 52-point code $U$ and two lower bounds for the loss in cosine. The companion note \emph{A larger neighborhood and a steeper local growth bound} separates positive and negative contact gaps. Here we use that argument with a different quadratic form. Squaring the edge weights before forming the contact matrix avoids a loss from the smallest weight. Capping them controls the quadratic error in each gap.
+
+\begin{theorem}
+Let $t=c(U)$ be the largest off-diagonal inner product of the exact code. For any configuration $Y$ of $52$ unit vectors in $\mathbb R^{24}$ put $d=d_{\F}(Y,U)$, the least Frobenius distance over orthogonal transformations and relabelings. For each row below,
+\[
+ d\le A\quad\Longrightarrow\quad c(Y)\ge t+bd.
+\]
+The last column gives a sufficient condition in terms of maximum row distance to the normalized decimal data $\widehat X$.
+\[
+\begin{array}{ccc}
+ A& b&\text{Sufficient condition}\\\hline
+ .00181&19\cdot10^{-6}&d_{\max}(Y,\widehat X)\le 1/4000\\
+ .00410&12\cdot10^{-6}&d_{\max}(Y,\widehat X)\le 1/1800\\
+ .00722& 3\cdot10^{-6}&d_{\max}(Y,\widehat X)\le 1/1000\\
+ .00802& 1\cdot10^{-6}&d_{\max}(Y,\widehat X)\le 1/900
+\end{array}
+\]
+\end{theorem}
+The last row extends the region of uniqueness. The first row improves the original linear coefficient by a factor of $950$. This does not change the value of $t$ or establish global optimality.
+
+\begin{proof}
+We use the notation and the lemma \emph{Transfer to the exact code} in the main paper. The sufficient conditions follow from $d\le\sqrt{52}(d_{\max}(Y,\widehat X)+2\cdot10^{-12})$. The rational weights $w$ and transferred exact equilibrium weights $\omega$ satisfy
+\[
+ .08<w_{ij}<2.32,\quad |w_{ij}-\omega_{ij}|<5\cdot10^{-9},
+ \quad \sum_{\E}\omega_{ij}<718.
+\]
+For $ij\in\E$ set $a_{ij}=\min(w_{ij}-10^{-8},1)$. Thus $0<a_{ij}\le\min(\omega_{ij},1)$. The equilibrium weights remain $\omega$. The capped weights appear only in the quadratic form below.
+\[
+ \HH'_V(Z)=\sum_{\E}a_{ij}^2(J_V Z)_{ij}^2+
+               \tfrac12\norm{C_V Z}^2+\norm{K_V Z}^2.
+\]
+
+\paragraph{Two integer tests.}
+By the integer Cholesky residual test of the main paper, \texttt{tight.py} verifies
+\begin{align*}
+ \HH'_X(Z)&\ge .000350\norm Z_{\F}^2,\\
+ \HH'_X(Z)&\ge .002\GG_{w,\ell}(Z)-.005600\norm Z_{\F}^2.
+\end{align*}
+Here $X$ is the unnormalized decimal matrix. In the block formulas of the main paper we replace $w_{ij}$ in the contact part by $a_{ij}^2$, with denominator $10^{28}$, and the normal coefficient by $1/2$. The stress form still uses $w,\ell$ with denominator $10^{14}$.
+
+Write $\HH'_V(Z)$ as the squared norm of the stacked linear map. Its operator norm for $V=X,U$ is below $20$ and the norm of the difference below $5\cdot10^{-12}$, by the same bounds as in the transfer lemma since $a_{ij}\le 1$ and $\norm{X-U}_{\F}<10^{-12}$. Thus replacing $X$ by $U$ changes the form by at most $2\cdot10^{-10}\norm Z_{\F}^2$. Replacing $\GG_{w,\ell}$ by $\GG=\GG_{\omega,\lambda}$ costs at most $6\cdot10^{-7}\norm Z_{\F}^2$ before multiplication by $.002$. Therefore
+\[
+ \HH'_U(Z)\ge
+ \max\{.000349\norm Z_{\F}^2,\ .002\GG(Z)-.005601\norm Z_{\F}^2\}.
+\]
+
+\paragraph{Bounds on signed gaps.}
+Choose labels and orientation attaining $d$, set $Z=Y-U$ and assume $d>0$. Then $K_U Z=0$. Put $\delta=\max(0,c(Y)-t)$, $g_{ij}=t-y_i\cdot y_j$ and $q_{ij}=z_i\cdot z_j$. As in the main paper,
+\[
+ (J_UZ)_{ij}=-g_{ij}-q_{ij},\qquad
+ S=\sum_{\E}\omega_{ij}g_{ij}=\GG(Z)/2,\qquad s=S/d^2\le30.5 .
+\]
+The last bound follows from the operator norm estimate $61$ for the stress in the main paper. For a vector $u$ on $\E$ write $\norm{au}^2=\sum_{\E}a_{ij}^2u_{ij}^2$. Splitting $g=g_+-g_-$ into nonnegative parts gives
+\[
+ \norm{ag_+}\le\sum_{\E}\omega_{ij}(g_+)_{ij}\le S+718\delta,
+ \qquad \norm{ag_-}\le\sqrt{1060}\,\delta.
+\]
+In particular $\norm{ag}\le S+751\delta$, including when $S$ is negative.
+
+Since $\norm{aq}^2\le\sum_{i<j}\norm{z_i}^2\norm{z_j}^2\le d^4/2$, and the normal term in $\HH'_U$ is at most $d^4/8$, the reverse triangle inequality yields
+\[
+ 751\,\delta/d\ge
+ \sqrt{\max\{.000349,\ .004s-.005601\}-A^2/8}
+       -.708 A-sd .
+\]
+For $s\le1.49$ use $.000349$ under the maximum and $-sd\ge-1.49 A$. On $[1.49,30.5]$ use $.004s-.005601$ and $-sd\ge-sA$. This latter lower bound is concave in $s$, so its minimum is at an endpoint. The three scalar checks are
+\[
+ h-A^2/8>\big((r+.708)A+751b\big)^2
+\]
+for $(r,h)=(1.49,.000349)$ and $(r,.004r-.005601)$ with $r=1.49,30.5$. They hold in every row by rational arithmetic. Thus $\delta>bd>0$, as required.
+\end{proof}
+
+\paragraph{Reproduction.} Run the main checks, then \texttt{python -IBO tight.py} from \texttt{submissions/Capped}. This uses the adjacent \texttt{Rigidity/curvature.py} and \texttt{Sphere52} data. The exact scalar tests avoid square-root roundoff. The check uses Python 3.10 or later and NumPy.
+\end{document}

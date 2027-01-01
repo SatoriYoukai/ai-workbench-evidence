@@ -1,0 +1,47 @@
+{
+  "source": {
+    "url": "https://performancedata.mbta.com/lamp/tableau/rail/LAMP_ALL_RT_fields.parquet",
+    "etag": "\"68430b8ea660ff48358b2f9763dbb3eb-560\"",
+    "last_modified": "Fri, 01 Jan 2027 04:23:04 GMT",
+    "bytes": "4692560889"
+  },
+  "received_utc": "2027-01-01T04:44:23.004312+00:00",
+  "days": [
+    "2026-09-17",
+    "2026-09-18",
+    "2026-09-19"
+  ],
+  "groups": [
+    517,
+    518,
+    519
+  ],
+  "footer_sha256": "5add25b55e845d3fcbebed4ebd116cbca00a61de11a7a0830cf98ead97f779f3",
+  "range_bytes": [
+    4465451775,
+    4471821845
+  ],
+  "compressed_bytes": 6370071,
+  "range_sha256": "19f4cce5a4d2e3154ea025ec750b9683e96f8d83fb1979d480138a0dbdb0d6ce",
+  "projected_stations": {
+    "0": [
+      "70053",
+      "70051",
+      "70049",
+      "70047",
+      "70045",
+      "70043"
+    ],
+    "1": [
+      "70044",
+      "70046",
+      "70048",
+      "70050",
+      "70052",
+      "70054"
+    ]
+  },
+  "rows": 6846,
+  "projection": "tableau-blue-three-days.csv",
+  "sha256": "7401a0486a6b694eb0caa4b150c87d1f5fbe85de6387f48fe42721cab765ef51"
+}

@@ -1,0 +1,211 @@
+{
+  "source": {
+    "url": "https://performancedata.mbta.com/lamp/tableau/rail/LAMP_ALL_RT_fields.parquet",
+    "etag": "\"68430b8ea660ff48358b2f9763dbb3eb-560\"",
+    "last_modified": "Fri, 01 Jan 2027 04:23:04 GMT",
+    "bytes": "4692560889"
+  },
+  "footer_sha256": "5add25b55e845d3fcbebed4ebd116cbca00a61de11a7a0830cf98ead97f779f3",
+  "requested_days": [
+    "2026-07-16",
+    "2026-07-21",
+    "2026-08-12",
+    "2026-08-13",
+    "2026-08-14",
+    "2026-08-28",
+    "2026-09-09",
+    "2026-09-17",
+    "2026-10-23",
+    "2026-11-15",
+    "2026-12-30"
+  ],
+  "projections": [
+    {
+      "etag": "\"68430b8ea660ff48358b2f9763dbb3eb-560\"",
+      "time_utc": "2027-01-01T04:24:05.034927+00:00",
+      "days": [
+        "2026-07-16"
+      ],
+      "row_group": 454,
+      "group_rows": 45728,
+      "byte_range": [
+        4334902106,
+        4337364581
+      ],
+      "chunk_sha256": "f5fc35bf83a0165fe2d250edbc7a00549b3cad1cc93cfbaee7b65b218fa2083d",
+      "projection": "tableau-corridor-454.csv",
+      "selected": 630,
+      "projection_sha256": "aefdc86eb8952af05fa7ecddbdb765df783698abf60ecb590c57ba9f45b3e2ee"
+    },
+    {
+      "etag": "\"68430b8ea660ff48358b2f9763dbb3eb-560\"",
+      "time_utc": "2027-01-01T04:24:08.203554+00:00",
+      "days": [
+        "2026-07-21"
+      ],
+      "row_group": 459,
+      "group_rows": 41031,
+      "byte_range": [
+        4346103700,
+        4348303190
+      ],
+      "chunk_sha256": "f3980df2ee5f21eebbd6fa3db3fe8e6773705d98de23e86fde0e3e78316c15ad",
+      "projection": "tableau-corridor-459.csv",
+      "selected": 401,
+      "projection_sha256": "9490e8d358a5d784d034b66be0c7a02a1076b7b2950adacd43898180f432ae42"
+    },
+    {
+      "etag": "\"68430b8ea660ff48358b2f9763dbb3eb-560\"",
+      "time_utc": "2027-01-01T04:24:09.955923+00:00",
+      "days": [
+        "2026-08-12"
+      ],
+      "row_group": 481,
+      "group_rows": 31190,
+      "byte_range": [
+        4390312255,
+        4392050688
+      ],
+      "chunk_sha256": "43fc644660e6e20e6c4a71cbf25be65f1f4f1aede312bbd0b7fb809a5d80d611",
+      "projection": "tableau-corridor-481.csv",
+      "selected": 622,
+      "projection_sha256": "85e99b4864330d66638327d665d84e419b5a2446de4a887a63b9a469cc5756ef"
+    },
+    {
+      "etag": "\"68430b8ea660ff48358b2f9763dbb3eb-560\"",
+      "time_utc": "2027-01-01T04:24:11.876203+00:00",
+      "days": [
+        "2026-08-13"
+      ],
+      "row_group": 482,
+      "group_rows": 30566,
+      "byte_range": [
+        4392050689,
+        4393755820
+      ],
+      "chunk_sha256": "a412f94615035d7f71a5d6fc202ca2bfaeed568b1b74e6a9dfbadbacb7948b84",
+      "projection": "tableau-corridor-482.csv",
+      "selected": 638,
+      "projection_sha256": "c120d3336e1c9144e75500dde305bd253decdafaf4e7dfda4cf23bba75c9dc32"
+    },
+    {
+      "etag": "\"68430b8ea660ff48358b2f9763dbb3eb-560\"",
+      "time_utc": "2027-01-01T04:24:13.671054+00:00",
+      "days": [
+        "2026-08-14"
+      ],
+      "row_group": 483,
+      "group_rows": 30975,
+      "byte_range": [
+        4393755821,
+        4395481880
+      ],
+      "chunk_sha256": "92fd5d221a216c464edbad9424dc68a1f0698fc1dad110af3d43c44a0fd85045",
+      "projection": "tableau-corridor-483.csv",
+      "selected": 686,
+      "projection_sha256": "53c23f2fb38db521931275af24144d5af2f9b8661e5fd0fd4d7dcc6da79ac039"
+    },
+    {
+      "etag": "\"68430b8ea660ff48358b2f9763dbb3eb-560\"",
+      "time_utc": "2027-01-01T04:24:15.682422+00:00",
+      "days": [
+        "2026-08-28"
+      ],
+      "row_group": 497,
+      "group_rows": 40783,
+      "byte_range": [
+        4421330765,
+        4423547410
+      ],
+      "chunk_sha256": "3993826e8059708c130e4b298adb8c7510b6e9e751e2eed1d7662cab23f93719",
+      "projection": "tableau-corridor-497.csv",
+      "selected": 675,
+      "projection_sha256": "c8e38afdce7190c2cfffead207afbeef4b9029e0179ade93d6e79237fdb738f8"
+    },
+    {
+      "etag": "\"68430b8ea660ff48358b2f9763dbb3eb-560\"",
+      "time_utc": "2027-01-01T04:24:19.002656+00:00",
+      "days": [
+        "2026-09-09"
+      ],
+      "row_group": 509,
+      "group_rows": 47652,
+      "byte_range": [
+        4447527953,
+        4450066685
+      ],
+      "chunk_sha256": "b1de446f304ad304c7c79b3377c48ca5903deeae674eff7a5258cafd2488af58",
+      "projection": "tableau-corridor-509.csv",
+      "selected": 711,
+      "projection_sha256": "c8c54b85abc1943451df053906ecdb8a58e40d16b7b55b8ddf471c00a611e28b"
+    },
+    {
+      "etag": "\"68430b8ea660ff48358b2f9763dbb3eb-560\"",
+      "time_utc": "2027-01-01T04:24:22.652025+00:00",
+      "days": [
+        "2026-09-17"
+      ],
+      "row_group": 517,
+      "group_rows": 45067,
+      "byte_range": [
+        4465451775,
+        4467873075
+      ],
+      "chunk_sha256": "22c3d0d5ae452835f60252e443b44cd046fdee86484926957641e6b4cc17fd90",
+      "projection": "tableau-corridor-517.csv",
+      "selected": 665,
+      "projection_sha256": "21c795fe9802f337d328c173219880ab6d64d5167628bb3bf736d5a69a48c455"
+    },
+    {
+      "etag": "\"68430b8ea660ff48358b2f9763dbb3eb-560\"",
+      "time_utc": "2027-01-01T04:24:25.026876+00:00",
+      "days": [
+        "2026-10-23"
+      ],
+      "row_group": 553,
+      "group_rows": 45620,
+      "byte_range": [
+        4541812486,
+        4544270562
+      ],
+      "chunk_sha256": "35145041f0b9e6cd7f55495b5ca367e563a8a98188fca2786e3fb33a5349bbf9",
+      "projection": "tableau-corridor-553.csv",
+      "selected": 697,
+      "projection_sha256": "ae35cba276f1c333726b2fb12164767c0a4fe33c55da1f104d26639ee4a12663"
+    },
+    {
+      "etag": "\"68430b8ea660ff48358b2f9763dbb3eb-560\"",
+      "time_utc": "2027-01-01T04:24:26.837236+00:00",
+      "days": [
+        "2026-11-15"
+      ],
+      "row_group": 576,
+      "group_rows": 24116,
+      "byte_range": [
+        4588086451,
+        4589450161
+      ],
+      "chunk_sha256": "f211cfe5592b4c366725059f40dbf3ab2e82fc8796be68c96f7309a4d6c38712",
+      "projection": "tableau-corridor-576.csv",
+      "selected": 504,
+      "projection_sha256": "cbfa4ee88c7a6c878dea99bd98df8bd9035ae3803b14628400186046d322a00a"
+    },
+    {
+      "etag": "\"68430b8ea660ff48358b2f9763dbb3eb-560\"",
+      "time_utc": "2027-01-01T04:24:29.019637+00:00",
+      "days": [
+        "2026-12-30"
+      ],
+      "row_group": 621,
+      "group_rows": 84160,
+      "byte_range": [
+        4685090515,
+        4689500177
+      ],
+      "chunk_sha256": "833c756853bd74b634d40bf4809635f14426ea8fbac0a58275192020645ab9fd",
+      "projection": "tableau-corridor-621.csv",
+      "selected": 809,
+      "projection_sha256": "b05c6f0506237ca69f1d4fe300bf51b2d4fe8b6e7cae55f6c0af54b3012b7baf"
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+Generated 1536 transactions, SHA-256 02d85ed02c7d8edc81bd29c3784985c19cd9f52ff31bee0c1e1cbecf30400a43
+Counts: wrong summaries / missing RS frequency / wrong numeric RS codes
+Variant          500 kHz       Synthetic          200 kHz golden
+stock            [1, 1, 1]     [384, 1536, 1152]  232 lines OK
+hours            [0, 1, 1]     [0, 1536, 1152]    232 lines OK
+rate             [1, 0, 0]     [384, 0, 0]        232 lines OK
+both             [0, 0, 0]     [0, 0, 0]          232 lines OK
+PASS. Both failures reproduced and isolated. All other annotations and spans match.

@@ -1,0 +1,10 @@
+[PASS] trace_data.js embedded fallback matches examples/rtc.bin exactly
+[PASS] decodeI2C matches examples/rtc.sigrok.txt sample-for-sample
+[PASS] analyzeDS1307 decodes 20:39:41 (8 PM) and Control 0x03 (RS=11, SQWE=0) on shipped trace
+[PASS] analyzeDS1307 computes live values on synthetic DS1307 trace (SQWE=1, 08:15:22 AM) and disables shipped case study
+[PASS] decodeI2C handles arbitrary multi-transaction I2C, address NACK, and idle waveforms
+[PASS] exportDecodedCSV generates valid header and rows matching decoded bytes
+[PASS] index.html and app.js satisfy offline file:// and DOM contract with the bundled model
+[PASS] integer divider and nearest supported frequency
+[PASS] Compiled WebAssembly full-system RTC replay and invalid-divisor rejection
+All 9 offline instrument checks passed.

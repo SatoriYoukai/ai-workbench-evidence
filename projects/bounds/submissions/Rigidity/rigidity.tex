@@ -1,0 +1,262 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,top=24mm,bottom=24mm,left=26mm,right=26mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{21,69,94}
+\definecolor{secondary}{RGB}{80,86,96}
+\usepackage[colorlinks=true,urlcolor=ink,linkcolor=ink,citecolor=ink]{hyperref}
+\hypersetup{pdftitle={A strict local optimum for 52 points on the sphere in 24 dimensions}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\cmax}{c}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\inner}[2]{\langle #1,#2\rangle}
+\newcommand{\fn}[1]{\norm{#1}_{\mathrm F}}
+\newcommand{\op}[1]{\norm{#1}_{\mathrm{op}}}
+\newcommand{\maxn}[1]{\norm{#1}_{\max}}
+\newcommand{\infn}[1]{\norm{#1}_\infty}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\GG}{\mathcal G}
+\newcommand{\EE}{\mathcal E}
+\newcommand{\ZZ}{\mathcal Z}
+\setlength{\parskip}{2pt}
+\setlength{\parindent}{1.2em}
+\setlength{\emergencystretch}{2em}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries\color{ink} A strict local optimum for 52 points\\[3pt] on the sphere in 24 dimensions\par}
+\vspace{7pt}
+{\small\color{secondary} Research note \quad 1 January 2027}
+\end{center}
+
+\begin{abstract}
+We reconstruct a spherical code with 1,060 equal contacts near the decimal coordinates published by Henry Cohn. A group of order 40 reduces the construction to 22 equations. Integer certificates for the linearized contact constraints and a stress form then give an explicit local growth bound against arbitrary perturbations in dimension 24. The exact code is the unique minimizer, up to isometries and relabeling, in the closed neighborhood allowing each published point to move by $1/4000$ after normalization. Its largest inner product is $0.04438104552552154946644361548757\ldots$. Global optimality remains open.
+\end{abstract}
+
+\section{The code and its neighborhood}
+
+For an ordered set $Y$ of 52 unit row vectors in $\RR^{24}$ put
+$\cmax(Y)=\max_{i<j} y_i\cdot y_j$. Minimizing $\cmax$ maximizes the least pairwise angle. For two configurations $Y,V$, let $d_{\mathrm F}(Y,V)$ be the minimum of $\fn{Y-PVQ}$ over permutation matrices $P$ and orthogonal matrices $Q$. Here $\fn{\cdot}$ is the Frobenius norm. Define $d_{\max}$ in the same way using the largest Euclidean row norm. Write $X$ for the unnormalized decimal matrix in Cohn's online entry \cite{C} downloaded on 1 January 2027, and $\widehat X$ for its row normalization. All decimals used as bounds below are exact.
+
+\begin{theorem}\label{th:main}
+There exists a code $U$ with $\fn{U-X}<10^{-12}$, rank $24$, exactly $1060$ pairs attaining $t=\cmax(U)$, and
+\[
+ \left|t-0.04438104552552154946644361548757353842161761411772\right|
+ <10^{-50}.
+\]
+For every code $Y$ in $\RR^{24}$ with $d_{\max}(Y,\widehat X)\le 1/4000$, writing $d=d_{\mathrm F}(Y,U)$, one has
+\begin{equation}\label{eq:growth}
+ \boxed{\quad \cmax(Y)\ \ge\ t+\max\{10^{-4}d^2,\ 2\cdot10^{-8}d\}.\quad}
+\end{equation}
+In particular $U$ is a strict local minimum modulo orthogonal transformations and relabelings, and is the only minimizer in this neighborhood modulo the same equivalences.
+\end{theorem}
+
+The contact pattern and its symmetry are used to construct $U$. A competitor need satisfy neither. The theorem concerns an exact configuration reconstructed near the published coordinates. The decimal rows themselves have rounding errors. Rounding $t$ upward to twelve decimal places gives the published bound $0.044381045526$. At nine places the integer score is $\lceil10^9t\rceil=44{,}381{,}046$. The result gives no new integer score relative to Cohn's entry.
+
+\paragraph{Context.}
+Vahteristo \cite[Table B1]{V} gives the value $1/22$. A later computation \cite{PR} reported a numerical value near $0.0443810455$ and a rational Gram matrix with score $44{,}381{,}134$. The latter matrix led to the permutation group below. Section~\ref{sec:alignment} verifies its proximity to the current online data. We do not address the priority of the numerical configurations.
+
+Infinitesimal rigidity and equilibrium stresses for spherical codes have an extensive literature \cite{CJKT,Ma}. Our use of a combination of a squared rigidity matrix and a stress form is related to the quantitative estimates of Holmes-Cerfon, Theran and Gortler \cite[Section 3]{HTG}. Canli \cite[Theorems 3.8, 3.10, 3.13 and 3.16, Proposition 3.15]{Canli} gives quantitative local criteria, equal-contact constructions and symmetry reductions. The $(24,52)$ row of that census uses the July 2026 archive and concerns a different configuration with $1034$ near contacts. Our certificates treat the current $1060$-contact pattern and give the constants and radius in \eqref{eq:growth}. We include all estimates needed for this instance.
+
+\section{An exact Gram matrix from 22 variables}\label{sec:root}
+
+Indices run from $0$ to $51$. The certificate \texttt{symmetry.json} gives two permutations. Closing under composition gives a group of order $40$, with vertex orbit sizes $20,10,10,5,4,2,1$. Let $I$ be the union of the two orbits of size $10$ and the orbit of size $4$, and $J$ its complement. There are $59$ orbits on unordered pairs of distinct vertices. The pairs satisfying $x_i\cdot x_j>0.0443$ form a union $\EE$ of $38$ orbits and number $1060$.
+
+Form a symmetric matrix $M(v)$ with diagonal one, one common variable $v_0$ on $\EE$, and $21$ further variables on the remaining pair orbits. Order these orbits by their lexicographically least pair. Write
+\[
+ M(v)=\begin{pmatrix}D&B\\ B^\top&C\end{pmatrix}_{I,J},
+ \qquad F(v)=C-B^\top D^{-1}B .
+\]
+The two blocks of indices are invariant. Hence $F(v)$ is constant on the orbits of unordered pairs in $J$, now including the diagonal. There are exactly $22$ such orbits. Let $f(v)$ list their representative entries, again using the lexicographically least pairs in increasing order. At an invertible $D$ the derivative in any direction with corresponding matrix variation $A$ is
+\[
+ F'(v)[A]=K^\top A K,\qquad K=\binom{-D^{-1}B}{\mathrm{Id}_{28}}.
+\]
+
+\begin{lemma}\label{lem:gram}
+In the closed maximum-norm ball of radius $10^{-60}$ about the center $a$ in \texttt{root.json} (divide the stored integers for $a,L,Q$ by $10^{80}$), $f$ has a unique zero $v_*$. The matrix $M_*=M(v_*)$ is positive semidefinite of rank $24$. Its maximum off-diagonal entry is $t=(v_*)_0$, attained precisely on $\EE$.
+\end{lemma}
+\begin{proof}
+For matrices, $\infn{\cdot}$ denotes maximum absolute row sum and $\maxn{\cdot}$ largest absolute entry. The file supplies two approximate inverses $L$ and $Q$. At $a$ let $\bar K$ be $K$ with $D^{-1}$ replaced by $L$, and let $\bar J$ be the corresponding $22$ by $22$ derivative obtained by substituting $\bar K$ in the displayed derivative. The integer checks in \texttt{verify\_root.py} give
+\begin{align*}
+ &D(a)\succ 0.02\,\mathrm{Id},\quad \infn L<60,\quad \infn Q<80,\quad \maxn{\bar K}<10,\\
+ &\infn{\mathrm{Id}-LD(a)}<10^{-70},\quad
+ \infn{\mathrm{Id}-Q\bar J}<10^{-70},\quad
+ \infn{C(a)-B(a)^\top L B(a)}<10^{-70}.
+\end{align*}
+The noncontact coordinates of $a$ have absolute value below $1/2$ and are less than $0.04$. The first coordinate, including its $10^{-60}$ error, is between $0.04438104552552154946$ and $0.04438104552552154947$. The longer decimal in Theorem~\ref{th:main} follows from the same center and radius.
+
+Throughout the ball, $D$ remains positive definite since $\infn{D-D(a)}\le24\cdot 10^{-60}$. Also $\infn{\mathrm{Id}-LD}<2\cdot10^{-57}$. The geometric series gives $\infn{D^{-1}}<61$ and $\infn{D^{-1}-L}<2\cdot10^{-55}$. At $a$ the latter error is below $61\cdot10^{-70}$, so $\infn{f(a)}<10^{-65}$ by bounding each entry of the Schur correction. On the ball, $\maxn{K-\bar K}<3\cdot10^{-55}$ using $\maxn B\le1$. Every derivative entry is a sum of at most $52^2$ products of two lift entries. The resulting error per entry is below $2\cdot10^{-50}$, hence
+$\infn{\mathrm{Id}-Q f'(v)}<10^{-45}$.
+
+Thus $v\mapsto v-Q f(v)$ is a contraction of the closed ball into itself, moving the center by less than $10^{-62}$. Since $Q$ is nonsingular by its residual bound, the fixed point is precisely a zero. Vanishing of all representative entries gives $F=0$. The rank and sign assertions follow by the Schur complement.
+\end{proof}
+
+\begin{lemma}\label{lem:align}
+There is a realization $U$ of $M_*$ in $\RR^{24}$ with $\fn{U-X}<10^{-12}$.
+\end{lemma}
+\begin{proof}
+The same integer checker verifies $X^\top X\succ\mathrm{Id}$ and
+$\maxn{M(a)-XX^\top}<9\cdot10^{-16}$. Thus $\fn{M_*-XX^\top}<52\cdot10^{-15}$.
+Put $Z_0=X(X^\top X)^{-1}$, so $\op{Z_0}\le1$ for the Euclidean operator norm. If $VV^\top=M_*$, set $A=V^\top Z_0$. Then
+\[
+ \fn{VA-X}<52\cdot10^{-15},\qquad
+ \fn{A^\top A-\mathrm{Id}}<52\cdot10^{-15}.
+\]
+By singular value decomposition there is an orthogonal $O$ with $\fn{O-A}\le\fn{A^\top A-\mathrm{Id}}$, since $|s-1|\le|s^2-1|$ for $s\ge0$. Take $U=VO$ and use $\op V\le\sqrt{52}$.
+\end{proof}
+
+\section{Two positive forms and exact equilibrium}
+
+For a matrix $V$ of points and a perturbation $Z$, define
+\[
+ (J_V Z)_{ij}=v_i\cdot z_j+v_j\cdot z_i\quad(ij\in\EE),\qquad
+ (C_VZ)_i=v_i\cdot z_i .
+\]
+Write $K_V Z$ for the vector of entries strictly above the diagonal in
+$V^\top Z-Z^\top V$. Weights $w_{ij}>0$ on $\EE$ give a symmetric matrix $W$ with zero entries elsewhere. For scalars $\ell_i$ set
+\begin{align*}
+ \HH_{V,w}(Z)&=\sum_{\EE}w_{ij}(J_V Z)_{ij}^2+
+     10\norm{C_V Z}^2+\norm{K_V Z}^2,\\
+ \GG_{w,\ell}(Z)&=\tr\big[Z^\top(\diag(\ell)-W)Z\big].
+\end{align*}
+In sums over $\EE$ each unordered pair is used once. The last term of $\HH$ removes the freedom to rotate. For example, after minimizing $\fn{Y-V}$ over the orientation of $Y$, $V^\top Y$ is symmetric by first variation, so $K_V(Y-V)=0$.
+
+\begin{lemma}[Integer certificates]\label{lem:cert}
+Use the integers in \texttt{stress.json} under \texttt{weights} and \texttt{normal}, divided by $10^{14}$, as $w$ and $\ell$. We verify the following bounds.
+\begin{gather}
+ .08<w_{ij}<2.32,\qquad 716<\sum_{\EE}w_{ij}<717,\qquad
+ \infn{\diag(\ell)-W}<60,\label{eq:weights}\\
+ \fn{WX-\diag(\ell)X}<5\cdot10^{-12},\nonumber\\
+ \HH_{X,w}(Z)\ \ge\ .00090\fn Z^2,\qquad
+ \HH_{X,w}(Z)\ \ge\ .00016\fn Z^2+.00028\GG_{w,\ell}(Z).
+ \label{eq:forms}
+\end{gather}
+\end{lemma}
+\begin{proof}
+The program \texttt{curvature.py} checks \eqref{eq:weights} and bounds the sum of the absolute entries of the residual by $6.3\cdot10^{-15}\sum w_{ij}$. For the two inequalities in \eqref{eq:forms}, let $P$ denote the symmetric matrix representing the left side minus the right side, in row-major order. We give the details of the check, since floating-point eigenvalues alone would not suffice.
+
+Write $x_i$ as a column in block products. Block $(i,j)$ from the rotation term is $(x_i\cdot x_j)\mathrm{Id}-x_j x_i^\top$. For $i\ne j$ the contact term adds $w_{ij}x_j x_i^\top$ with zero for a nonedge. Diagonal block $i$ gets the additional terms $\sum_j w_{ij}x_j x_j^\top+10x_i x_i^\top$. For $\GG$ each scalar entry of $\diag(\ell)-W$ multiplies the identity.
+
+Using integer arithmetic the program computes $A=\lfloor 10^{16}P\rfloor$ entry by entry. A shifted Cholesky factor, scaled by $10^8$ and rounded, suggests an integer matrix $B$. The proof checks
+\[
+ R=A-BB^\top,\qquad
+ R_{ii}-\sum_{j\ne i}|R_{ij}|>1248\quad\text{for all }i.
+\]
+Thus $10^{16}P-BB^\top$ is strictly diagonally dominant with positive diagonal, since there are $1248$ entries per row and each rounding error is below one. This proves $P\succ0$. For reproducibility, the integer products use signed 64-bit arithmetic only after bounding each squared row norm of $B$ by $2^{61}$ in arbitrary precision. Cauchy's inequality bounds every partial dot product by the same number. Each $|A_{ij}|<2^{61}$, and the residual entries are checked to be below $2^{50}$ in absolute value before summing. The choice of factor affects whether this check succeeds, never the implication of a successful check.
+\end{proof}
+
+\begin{lemma}[Transfer to the exact code]\label{lem:transfer}
+There are edge weights $\omega$ and a vector $\lambda$ giving a matrix $\Omega$ with $\Omega U=\diag(\lambda)U$, such that
+\begin{gather*}
+ .079<\omega_{ij}<2.33,\qquad \sum_{\EE}\omega_{ij}<718,\qquad
+ \op{\diag(\lambda)-\Omega}<61,\\
+ \HH_{U,\omega}(Z)\ge .00089\fn Z^2,\qquad
+ \HH_{U,\omega}(Z)\ge .00015\fn Z^2+.00028\GG_{\omega,\lambda}(Z).
+\end{gather*}
+\end{lemma}
+\begin{proof}
+Let $\mathcal L_{V,w}$ stack $\sqrt w\,J_V$, $\sqrt{10}\,C_V$ and $K_V$, using componentwise multiplication by $\sqrt w$. Its squared output norm is $\HH_{V,w}$. For $V=X,U$ one has $\op{\mathcal L_{V,w}}<20$. Indeed $\op{J_V}^2\le 2\cdot51\max_i\norm{v_i}^2$, $\op{C_V}\le\max_i\norm{v_i}$ and $\op{K_V}\le\sqrt2\fn V$. Here each squared row norm of $X$ differs from one by less than $10^{-15}$, checked in \texttt{curvature.py}. For $D=U-X$ one has $\op{J_D}^2\le2\fn D^2$ by summing $2(\norm{d_i}^2\norm{z_j}^2+\norm{d_j}^2\norm{z_i}^2)$ over pairs for $\fn Z=1$. Thus $\op{\mathcal L_{D,w}}<5\cdot10^{-12}$ and replacing $X$ by $U$ changes $\HH$ by at most $2\cdot10^{-10}\fn Z^2$.
+
+Let $\ZZ=\{Z:C_UZ=K_UZ=0\}$ and $A=\sqrt w\,J_U|_{\ZZ}$. The previous estimate and \eqref{eq:forms} imply $\norm{AZ}\ge .029\fn Z$ on $\ZZ$. The functional $Z\mapsto\inner{\sqrt w}{AZ}$ on $\ZZ$ has norm bounded by
+\[
+ \fn{WU-\diag(\ell)U}\ <\ 5\cdot10^{-12}+60\cdot10^{-12}.
+\]
+Indeed $\sum w_{ij}(J_U Z)_{ij}=\inner{WU}{Z}_{\mathrm F}$ and the diagonal term vanishes on tangents. By singular value decomposition there exists $b$ with $A^\top b=-A^\top\sqrt w$ and $\norm b<3\cdot10^{-9}$. Indeed the adjoint maps onto $\ZZ$ with least nonzero singular value at least $.029$, and $65\cdot10^{-12}/.029<3\cdot10^{-9}$. Set $\omega=w+\sqrt w\,b$. Then $|\omega_{ij}-w_{ij}|<5\cdot10^{-9}$ and $\sum\omega_{ij}(J_U Z)_{ij}=0$ for $Z\in\ZZ$.
+
+The latter identity also holds for rotations $Z=US$ with $S^\top=-S$. Within the tangent space $\ker C_U$, the orthogonal complement of these rotations is exactly $\ZZ$, since $U^\top Z$ must be symmetric. Hence the identity holds on all tangents. Varying a single tangent row gives $\Omega U=\diag(\lambda)U$ for some $\lambda$.
+
+The absolute row sums of $\Omega-W$ are below $51\cdot5\cdot10^{-9}$. Using unit rows of $U$ and the preceding residual estimate gives $\max_i|\lambda_i-\ell_i|<2.56\cdot10^{-7}$. Therefore the change of $\GG$ is below $6\cdot10^{-7}\fn Z^2$ for nonzero $Z$. The change in $\HH$ from the new weights alone is at most $102\cdot5\cdot10^{-9}\fn Z^2$. Combining these bounds proves the lemma.
+\end{proof}
+
+\section{A bound against arbitrary perturbations}
+
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+The construction and realization follow from Lemmas~\ref{lem:gram} and \ref{lem:align}. Relabel $Y$ so that some orientation achieves the assumed row bound relative to $\widehat X$. In that orientation the distance from each $y_i$ to $u_i$ is less than $1/4000+2\cdot10^{-12}$. By the triangle inequality the inner products change by at most twice this bound. Consequently the signed contact gaps $g_{ij}=t-y_i\cdot y_j$ satisfy
+\[
+ |g_{ij}|\le k=7/13750\qquad(ij\in\EE).
+\]
+This bound only uses pairs in $\EE$ and is unchanged by a common rotation or reflection of $Y$. Without changing labels, reorient $Y$ to minimize $a=\fn{Y-U}$. Then $a\ge d$, $a^2\le52(1/4000+2\cdot10^{-12})^2<3.26\cdot10^{-6}$, and $Z=Y-U$ has $K_U Z=0$. Put $q_{ij}=z_i\cdot z_j$. Unit length gives $u_i\cdot z_i=-\norm{z_i}^2/2$. It follows that
+\begin{equation}\label{eq:elastic}
+ (J_UZ)_{ij}=-g_{ij}-q_{ij},\qquad
+ S:=\sum_{\EE}\omega_{ij}g_{ij}=\tfrac12\GG_{\omega,\lambda}(Z).
+\end{equation}
+For the second equality, sum the first against $\omega$ and use exact equilibrium.
+
+Write $\delta=\max(0,c(Y)-t)$. Since $-\delta\le g_{ij}$ and $|g_{ij}|\le k$, we have $g_{ij}^2\le k g_{ij}+2k\delta$. By $(g+q)^2\le1.1g^2+11q^2$ and $\sum_{\EE}q_{ij}^2\le a^4/2$,
+\begin{align*}
+ \HH_{U,\omega}(Z)
+ &\le 1.1k S+2.2 k\cdot718\delta+
+       (11\cdot 2.33/2+2.5)a^4\\
+ &\le .00056 S+.805\delta+16a^4 .
+\end{align*}
+The normal term contributes at most $2.5a^4$. By Lemma~\ref{lem:transfer} and \eqref{eq:elastic} the left side is at least $.00015a^2+.00056 S$. Since $1.1 k=.00056$ exactly, the stress terms cancel for either sign of $S$. Hence
+\[
+ .805\delta\ge(.00015-16a^2)a^2\ge .0000805 a^2.
+\]
+Thus $\delta\ge 10^{-4}a^2$.
+
+For the linear bound, the negative gaps contribute at most $718\delta$ in weighted absolute value. Thus
+\[
+ \sum\omega_{ij}|g_{ij}|\le S+1436\delta\le 30.5a^2+1436\delta .
+\]
+The weighted Euclidean norm of $g$ is at most this sum divided by $\sqrt{.079}>.28$. Apply the triangle inequality to \eqref{eq:elastic} and the first lower bound of Lemma~\ref{lem:transfer} to get
+\[
+ .029a\le\sqrt{\HH_{U,\omega}(Z)}
+ \le \frac{30.5a^2+1436\delta}{.28}
+     +(\sqrt{2.33/2}+\sqrt{10}/2)a^2
+ \le 114a^2+5130\delta.
+\]
+For $a\le .0002$ this gives $\delta\ge2\cdot10^{-8}a$. For larger $a$ the quadratic bound gives the same conclusion. If $a>0$, then $\delta>0$ and $c(Y)=t+\delta$. If $a=0$ then $Y$ and $U$ agree in this orientation. Since $a\ge d$, this proves \eqref{eq:growth}. Moreover $U$ lies inside the stated neighborhood since $d_{\max}(U,\widehat X)<2\cdot10^{-12}$.
+\end{proof}
+
+\section{Comparison and reproducibility}\label{sec:alignment}
+
+\paragraph{The earlier rational Gram matrix.}
+Let $V$ be a realization in dimension $24$ of the matrix in \cite{PR}, with rows reordered by \texttt{alignment.json}, and $G=VV^\top$. The published verifier checks that this Gram matrix is feasible. The file also supplies a rational $52$ by $24$ matrix $T$. Direct integer tests in \texttt{check\_alignment.py} give
+\[
+ \fn{T^\top GT-\mathrm{Id}}\le10^{-12},\qquad
+ \max_i\norm{(GT-X)_i}\le 1.155\cdot10^{-7}.
+\]
+Take $A=V^\top T$. As in Lemma~\ref{lem:align}, replace $A$ by an orthogonal $O$ at Frobenius cost at most $10^{-12}$. Since $V$ has unit rows, and row normalization of $X$ costs less than $10^{-12}$ per point,
+\[
+ d_{\max}(V,\widehat X)<1.16\cdot10^{-7}.
+\]
+Since $1/4000-1.16\cdot10^{-7}=0.000249884$, the triangle inequality for $d_{\max}$ extends \eqref{eq:growth} to all configurations in $\RR^{24}$ within this distance of the rational code. The growth on the right is still measured from $U$. The proximity does not imply exact congruence. In fact the maxima differ.
+
+\paragraph{Verification.}
+From the project directory, run \texttt{python fetch\_sources.py} to obtain the source coordinates and the optional comparison data. The supplementary files supply integer weights, generators, the equation center and approximate inverses. From \texttt{submissions/Rigidity} run
+\begin{verbatim}
+python -IBOS verify_root.py
+python -IBO  curvature.py
+python -IBOS check_alignment.py
+\end{verbatim}
+The first two checks are the computational parts of Theorem~\ref{th:main}. They read the coordinates and stress from the adjacent \texttt{Sphere52} directory. The first check uses the standard library. The second uses NumPy for the integer arithmetic and to suggest factors. The optional third check uses the Gram file from \cite{PR} and accepts explicit paths to the coordinates and Gram file, in that order. It checks the alignment and computes the radius conditional on Theorem~\ref{th:main}. The optional \texttt{refine.py} takes an output directory and uses high-precision Newton iteration in \texttt{mpmath} to suggest the data in \texttt{root.json}. No convergence claim for this numerical iteration is used in the proof.
+
+\paragraph{Provenance.}
+A Gemini 4 Neon research session inferred the order-$40$ group from the earlier rational code using the incidence relations between its coordinate classes. A separate Codex analysis matched the published labelings, selected the invariant principal block, constructed the local Gram root and developed the quantitative estimates.
+
+\begin{thebibliography}{99}
+\small
+\bibitem{Canli}
+A. Canli, \emph{Certified local optimality of spherical codes: a census of Cohn's table},
+\href{https://github.com/arhancanli/quantavane-spherical-codes/releases/tag/census-preprint-2026-11}{preprint and data, November 2026},
+\href{https://github.com/arhancanli/quantavane-spherical-codes/blob/a324104fcd047ef2af76fa90205974029bf616d7/certify/paper_v9/v10_verdicts.tsv\#L11739}{verdicts, line 11739}.
+\bibitem{C}
+H. Cohn, \emph{Table of spherical codes}, \href{https://dspace.mit.edu/handle/1721.1/153543}{MIT DSpace, hdl:1721.1/153543}.
+The \href{https://spherical-codes.org/code/24/52}{online entry} and \href{https://spherical-codes.org/coordinates/24/52}{coordinates} were read on 1 January 2027. The archive consulted that day still listed the earlier $1/22$ for this case.
+\bibitem{CJKT}
+H. Cohn, Y. Jiao, A. Kumar and S. Torquato, \href{https://msp.org/gt/2011/15-4/gt-v15-n4-p11-p.pdf}{\emph{Rigidity of spherical codes}}, Geom. Topol. \textbf{15} (2011), 2235--2273.
+\bibitem{HTG}
+M. Holmes-Cerfon, L. Theran and S. J. Gortler, \emph{Almost-rigidity of frameworks}, \href{https://arxiv.org/abs/1908.03802v2}{arXiv:1908.03802v2}, 2020.
+\bibitem{Ma}
+C. Ma et al., \emph{Rigidity and infinitesimal rigidity of spherical codes}, \href{https://arxiv.org/abs/2612.21204v2}{arXiv:2612.21204v2}, 2026.
+\bibitem{PR}
+queelius, \href{https://github.com/beatarxiv/beatarxiv/pull/216}{BeatArXiv pull request 216}, 29 December 2026. \href{https://github.com/beatarxiv/beatarxiv/blob/c16b7217db12605cf99a47e90eb01ac972947a61/papers/spherical-code-angle-d24-n52/submissions/queelius_44381134.json}{Associated rational Gram certificate}.
+\bibitem{V}
+I. Vahteristo, \emph{New spherical codes by tuning an annealing solver}, \href{https://arxiv.org/abs/2610.19988v1}{arXiv:2610.19988v1}, 2026.
+\end{thebibliography}
+\end{document}

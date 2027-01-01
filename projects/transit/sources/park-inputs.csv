@@ -1,0 +1,8 @@
+name,url,bytes,sha256
+stops-2026.parquet,https://performancedata.mbta.com/lamp/gtfs_archive/2026/stops.parquet,1570480,7845c986ef3001186ab682e9356108dbcbf85ff3c541ee23c17d2658bd25b701
+transfers-2026.parquet,https://performancedata.mbta.com/lamp/gtfs_archive/2026/transfers.parquet,1110428,86961fdbc39c868b5e7b5a2c66d457c832dd695d87b3c937a901179af7379423
+pathways-2026.parquet,https://performancedata.mbta.com/lamp/gtfs_archive/2026/pathways.parquet,942143,e962fee4e22bea8307f10055c575dbc60555903ba3cde0d1a03c47547ce73e7b
+trips.parquet,https://performancedata.mbta.com/lamp/gtfs_archive/2026/trips.parquet,19640414,25b5fe8872b633e7253170fa08809b6b5df4faf760dbed68ebdbb5a74ad7bf67
+stop_times.parquet,https://performancedata.mbta.com/lamp/gtfs_archive/2026/stop_times.parquet,99196737,3f19f494e94a94619eb3e94352ce03db0a1129eb738a97e8342a1b1af74fb3a7
+calendar.parquet,https://performancedata.mbta.com/lamp/gtfs_archive/2026/calendar.parquet,1647114,06c571bdd5656ca257baab3b57e3e5baad5b4d5ca9fd6f30fcc09129a1de78d8
+calendar_dates.parquet,https://performancedata.mbta.com/lamp/gtfs_archive/2026/calendar_dates.parquet,207822,67a564b1caa3c835167ede48fc908106a3cc752daf923e799b8edeebc5e78f26

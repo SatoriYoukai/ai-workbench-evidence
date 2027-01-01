@@ -1,0 +1,142 @@
+{
+  "network/breakpoint.json": {
+    "reference_sha256": "a054765e57d6a71487fd52cb5087f1c9afcdc2e9a941818c96a0d5c54f5adf3c",
+    "output_sha256": "a054765e57d6a71487fd52cb5087f1c9afcdc2e9a941818c96a0d5c54f5adf3c",
+    "match": true
+  },
+  "network/platform_day.csv.gz": {
+    "reference_sha256": "1355c630ad278409dc4d5e96a07150046ea1c5fc890e7c73853f27ad68249da0",
+    "output_sha256": "1355c630ad278409dc4d5e96a07150046ea1c5fc890e7c73853f27ad68249da0",
+    "match": true
+  },
+  "network/platform_pairs.csv": {
+    "reference_sha256": "0151a1c77913386cb2f50ab0f934c221f765c537af087ff7383e90d41e475436",
+    "output_sha256": "0151a1c77913386cb2f50ab0f934c221f765c537af087ff7383e90d41e475436",
+    "match": true
+  },
+  "network/raw_coverage.csv": {
+    "reference_sha256": "f09b38d43a5737ba1e8f75b314534769c08c58844b1bf7855bdf3d228bd28be9",
+    "output_sha256": "f09b38d43a5737ba1e8f75b314534769c08c58844b1bf7855bdf3d228bd28be9",
+    "match": true
+  },
+  "network/red_daily.csv": {
+    "reference_sha256": "155e3f78b68f8af55163568b7826d1255a73674fdd454b5cc1160b4a91f2007a",
+    "output_sha256": "155e3f78b68f8af55163568b7826d1255a73674fdd454b5cc1160b4a91f2007a",
+    "match": true
+  },
+  "network/red_groups.csv": {
+    "reference_sha256": "1032b28242e4533fe2ec8350e8e6ef695d629f8715c414486179d8b7ede499f2",
+    "output_sha256": "1032b28242e4533fe2ec8350e8e6ef695d629f8715c414486179d8b7ede499f2",
+    "match": true
+  },
+  "network/summary.json": {
+    "reference_sha256": "03d84a6672d65191fa1a463d49aab16b665fbc506b32bb4ac0cd8df770195519",
+    "output_sha256": "03d84a6672d65191fa1a463d49aab16b665fbc506b32bb4ac0cd8df770195519",
+    "match": true
+  },
+  "network/transition_trips.csv": {
+    "reference_sha256": "a6db131e44e0048e0a2d07791d4ecbbf6a04ee8457db6908e4d375c6fafbd852",
+    "output_sha256": "a6db131e44e0048e0a2d07791d4ecbbf6a04ee8457db6908e4d375c6fafbd852",
+    "match": true
+  },
+  "interval/comparisons.csv": {
+    "reference_sha256": "bd61ae0531cd465adcd369b26051a7eaf894e0bbd0d4daa8dbf41b80ca33faf5",
+    "output_sha256": "bd61ae0531cd465adcd369b26051a7eaf894e0bbd0d4daa8dbf41b80ca33faf5",
+    "match": true
+  },
+  "interval/daily.csv": {
+    "reference_sha256": "e65e156e8aa1deac5f1d1281a5ed48c6cf9735d6a37674c2837b33d01178a249",
+    "output_sha256": "e65e156e8aa1deac5f1d1281a5ed48c6cf9735d6a37674c2837b33d01178a249",
+    "match": true
+  },
+  "interval/imputation.csv": {
+    "reference_sha256": "d244cf137e4f40731557cc5eb0d96a9ad1523fb2bac6892c6a018ef2179eaf8b",
+    "output_sha256": "d244cf137e4f40731557cc5eb0d96a9ad1523fb2bac6892c6a018ef2179eaf8b",
+    "match": true
+  },
+  "interval/imputation_cells.csv": {
+    "reference_sha256": "5f8ae2a6c4b7ced4d957e6711c9f41c5525a4533a16bfe62ef81f785104ca4d3",
+    "output_sha256": "5f8ae2a6c4b7ced4d957e6711c9f41c5525a4533a16bfe62ef81f785104ca4d3",
+    "match": true
+  },
+  "interval/masked_controls.csv": {
+    "reference_sha256": "8c8e2bb247e2a770b4123e1beec5a82874538e5087a790df99cd99a5ec2b00ab",
+    "output_sha256": "8c8e2bb247e2a770b4123e1beec5a82874538e5087a790df99cd99a5ec2b00ab",
+    "match": true
+  },
+  "interval/receiving_trains.csv": {
+    "reference_sha256": "809d557c312d9f8138ff8a11eeeb9993e300518d6140831c06a27ddaaf03a792",
+    "output_sha256": "809d557c312d9f8138ff8a11eeeb9993e300518d6140831c06a27ddaaf03a792",
+    "match": true
+  },
+  "interval/resample.json": {
+    "reference_sha256": "b2f33b9e444d3435b76cce0ebb448460f4aa3fcacb92dd37162ea4a9a02ec802",
+    "output_sha256": "b2f33b9e444d3435b76cce0ebb448460f4aa3fcacb92dd37162ea4a9a02ec802",
+    "match": true
+  },
+  "interval/transfer_bounds.csv.gz": {
+    "reference_sha256": "bb7101343808e6d4e7f8a9ecec04f8521658afc514b80e26e487d506476c60a2",
+    "output_sha256": "bb7101343808e6d4e7f8a9ecec04f8521658afc514b80e26e487d506476c60a2",
+    "match": true
+  },
+  "shared/daily.csv": {
+    "reference_sha256": "4e75e59d5c17d7a73fda67f3267dc33ccb3b1eb8241a8124642dc8c9104206e8",
+    "output_sha256": "4e75e59d5c17d7a73fda67f3267dc33ccb3b1eb8241a8124642dc8c9104206e8",
+    "match": true
+  },
+  "shared/summary.csv": {
+    "reference_sha256": "f13518c5c59f7de872cedb8884f43172f8df68c9b4d2e296a49d077d0ee7c158",
+    "output_sha256": "f13518c5c59f7de872cedb8884f43172f8df68c9b4d2e296a49d077d0ee7c158",
+    "match": true
+  },
+  "shared/timetables.csv.gz": {
+    "reference_sha256": "7b57c6dc4e1861851339d001bdde00e04fd7ed7113586e4a0abdad34e42033cc",
+    "output_sha256": "7b57c6dc4e1861851339d001bdde00e04fd7ed7113586e4a0abdad34e42033cc",
+    "match": true
+  },
+  "monitor/alerts.csv": {
+    "reference_sha256": "ab63cf55af616ac3873215c0ba924179543b91d92cce2de363938290998ac416",
+    "output_sha256": "ab63cf55af616ac3873215c0ba924179543b91d92cce2de363938290998ac416",
+    "match": true
+  },
+  "monitor/monitor.json": {
+    "reference_sha256": "39ebf67b58b9b4dfdab13ea3e0ca36aa408c3d55990757f065ca890078ee3e2b",
+    "output_sha256": "39ebf67b58b9b4dfdab13ea3e0ca36aa408c3d55990757f065ca890078ee3e2b",
+    "match": true
+  },
+  "monitor/pair_days.csv.gz": {
+    "reference_sha256": "fcff8fe5dabf216e59b42768ec7e8173d897d41b1507d9bba8cb56f7ec5119d2",
+    "output_sha256": "fcff8fe5dabf216e59b42768ec7e8173d897d41b1507d9bba8cb56f7ec5119d2",
+    "match": true
+  },
+  "monitor/raw_coverage.csv": {
+    "reference_sha256": "63f061729bc25ec2648e6da2a6ecc30af54f01983ee797e1063cfaa6ae05c06d",
+    "output_sha256": "63f061729bc25ec2648e6da2a6ecc30af54f01983ee797e1063cfaa6ae05c06d",
+    "match": true
+  },
+  "monitor/raw_focus.csv": {
+    "reference_sha256": "a06626817979954aaa4b4a429e249693eef9eb2b774bbdc10aed2a2831c5cb71",
+    "output_sha256": "a06626817979954aaa4b4a429e249693eef9eb2b774bbdc10aed2a2831c5cb71",
+    "match": true
+  },
+  "monitor/raw_station_days.csv.gz": {
+    "reference_sha256": "a749ef596a967b28f967772c21caf3f7e479fd556521417a2ba475cf97f368ae",
+    "output_sha256": "a749ef596a967b28f967772c21caf3f7e479fd556521417a2ba475cf97f368ae",
+    "match": true
+  },
+  "monitor/raw_stations.csv": {
+    "reference_sha256": "821b726513743aaf29094cb653f1efb5df49f3b3474ee6c8f0036b29fef92730",
+    "output_sha256": "821b726513743aaf29094cb653f1efb5df49f3b3474ee6c8f0036b29fef92730",
+    "match": true
+  },
+  "Park-Street.html": {
+    "reference_sha256": "92ead5032bd6316e998eed13b157845dd4575f21d96a2afb69ff9f74a8268bab",
+    "output_sha256": "92ead5032bd6316e998eed13b157845dd4575f21d96a2afb69ff9f74a8268bab",
+    "match": true
+  },
+  "Network-audit.html": {
+    "reference_sha256": "deb5c274e390e7ab5d33f35589d9904e25102adcfa756d49557663686cbe45c4",
+    "output_sha256": "deb5c274e390e7ab5d33f35589d9904e25102adcfa756d49557663686cbe45c4",
+    "match": true
+  }
+}

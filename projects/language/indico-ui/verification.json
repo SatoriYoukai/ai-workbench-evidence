@@ -1,0 +1,438 @@
+{
+  "scope": "Static comparison and independent synthetic examples. No Indico code, network calls or browser interaction.",
+  "wheel": {
+    "project": "indico",
+    "version": "3.3.15",
+    "filename": "indico-3.3.15-py3-none-any.whl",
+    "url": "https://files.pythonhosted.org/packages/f6/d0/bfed6eed7d9b745aa1dde5569006e5e291980c1621e315d3349f139bb0ad/indico-3.3.15-py3-none-any.whl",
+    "sha256": "180e22625aaa7086f3ee111831c10b228e81815c70bf2ee93e191781d31efd8e"
+  },
+  "main": {
+    "repository": "https://github.com/indico/indico",
+    "commit": "0dab0c37edfbc5cbec718749341dedf518483278",
+    "archive_sha256": "fa744f6f879ec8a58d382b0c3a638e22a285a202cf1ac00a59ce15764a829065"
+  },
+  "release_browser_file": {
+    "manifest": "indico/web/static/dist/manifest.json",
+    "entry": "module_events.creation.js",
+    "bundle": "indico/web/static/dist/js/module_events.creation.f7f55a01.bundle.js",
+    "sha256": "67eb37db8d0583b283ad629761b788e1d9d1e315dfe88a34fd20a10d29d69046",
+    "line": 1,
+    "columns_one_based_inclusive": [
+      3920,
+      3972
+    ],
+    "source_map_sha256": "47e390e968275cd7532b02b4fd2666666ae8a66de037a7de7f4f4e3a7b816f4a"
+  },
+  "source_matches": [
+    {
+      "path": "indico/modules/rb/client/js/modules/admin/SettingsPage.jsx",
+      "matching_lines_in_both": [
+        [
+          48,
+          53
+        ],
+        [
+          296,
+          307
+        ]
+      ],
+      "wheel": {
+        "member": "indico/web/static/dist/js/module_rb.cc53bf9e.bundle.js.map",
+        "sourcesContent_index": 171
+      },
+      "wheel_source_sha256": "0207d17da42029cdebf0e1e0aa1219db5b158f321535f2885dbcc70611c09928",
+      "main_source_sha256": "0976e2b5e05ae28c63c8c22b3d3e66bc15c1201501bd304f103a2f226e7a228b"
+    },
+    {
+      "path": "indico/modules/rb/client/js/modules/admin/actions.js",
+      "matching_lines_in_both": [
+        [
+          73,
+          75
+        ]
+      ],
+      "wheel": {
+        "member": "indico/web/static/dist/js/module_rb.cc53bf9e.bundle.js.map",
+        "sourcesContent_index": 10
+      },
+      "wheel_source_sha256": "b606f6220d985fbaa6ff0c50f696dd176a146435b93c6ffe9eb9138095faf5f6",
+      "main_source_sha256": "a503699838d438716300fb441ace97556ccd3b34734444396ddb577e6b9baf39"
+    },
+    {
+      "path": "indico/modules/rb/controllers/backend/admin.py",
+      "matching_lines_in_both": [
+        [
+          61,
+          71
+        ]
+      ],
+      "wheel": {
+        "member": "indico/modules/rb/controllers/backend/admin.py"
+      },
+      "wheel_source_sha256": "2952c20bccaab8545eeca1a618efee5dcb2b994f429efa8a8b22ab123cac07bf",
+      "main_source_sha256": "1a54d8a815fb236bd7514b667db18e6a9ba6be7e611d04b6ffa5b59b4e811aaa"
+    },
+    {
+      "path": "indico/modules/rb/schemas.py",
+      "matching_lines_in_both": [
+        [
+          588,
+          588
+        ]
+      ],
+      "wheel": {
+        "member": "indico/modules/rb/schemas.py"
+      },
+      "wheel_source_sha256": "0f2d24742cad25fcc079a071787c5d64eb46758b4d5689f56716fa97e4506cd2",
+      "main_source_sha256": "2e30e4721ddb0821f990df55543dc2a8470134ee32d4328702451b4188319851"
+    },
+    {
+      "path": "indico/modules/rb/__init__.py",
+      "matching_lines_in_both": [
+        [
+          65,
+          71
+        ]
+      ],
+      "wheel": {
+        "member": "indico/modules/rb/__init__.py"
+      },
+      "wheel_source_sha256": "aa1338a4add70c0de9d107e22419c615658ddcf946e5c6371a59d8498f3d1f68",
+      "main_source_sha256": "ffe05fecafd20e678f2ca9324c8b94e18bd3e815b4ea835b76a1c63324ab2142"
+    },
+    {
+      "path": "indico/core/settings/converters.py",
+      "matching_lines_in_both": [
+        [
+          156,
+          165
+        ]
+      ],
+      "wheel": {
+        "member": "indico/core/settings/converters.py"
+      },
+      "wheel_source_sha256": "23aff516a3d6839895b65d2707052acc917e640f5e1585297415eb5877487395",
+      "main_source_sha256": "6a5e65589ba792653e9dcb6415670cc0c52538a43d12ad75a617cfbb95b8b291"
+    },
+    {
+      "path": "indico/modules/categories/models/categories.py",
+      "matching_lines_in_both": [
+        [
+          123,
+          126
+        ]
+      ],
+      "wheel": {
+        "member": "indico/modules/categories/models/categories.py"
+      },
+      "wheel_source_sha256": "0aded1babdb458290f7680246197d2eeac598064bf8ce366efb2024d568d42bb",
+      "main_source_sha256": "0e5053532121e0bccd2d2d8d684b842f3f9f9415184b4e29503a3352e2c80e18"
+    },
+    {
+      "path": "indico/modules/events/controllers/creation.py",
+      "matching_lines_in_both": [
+        [
+          157,
+          166
+        ]
+      ],
+      "wheel": {
+        "member": "indico/modules/events/controllers/creation.py"
+      },
+      "wheel_source_sha256": "6c60bf51a0f3be2f325aa42f46256b20911707db017930e564a49f0aa668573f",
+      "main_source_sha256": "8fbcc36910c8fa7fe48f4126f99a4c0f24ae404743053b121705989e6e146e86"
+    },
+    {
+      "path": "indico/modules/events/templates/forms/event_creation_form.html",
+      "matching_lines_in_both": [
+        [
+          2,
+          6
+        ],
+        [
+          126,
+          135
+        ]
+      ],
+      "wheel": {
+        "member": "indico/modules/events/templates/forms/event_creation_form.html"
+      },
+      "wheel_source_sha256": "15de77bf9f99b1762195ba1c06348ae1eac49f563a444347026fbe3a8ddb67b4",
+      "main_source_sha256": "15de77bf9f99b1762195ba1c06348ae1eac49f563a444347026fbe3a8ddb67b4"
+    },
+    {
+      "path": "indico/modules/events/forms.py",
+      "matching_lines_in_both": [
+        [
+          94,
+          108
+        ]
+      ],
+      "wheel": {
+        "member": "indico/modules/events/forms.py"
+      },
+      "wheel_source_sha256": "284cd5100e2d732aa3a87fdc8df1dfda5b4f72600207bae4fec64d4fb91ea65a",
+      "main_source_sha256": "ab4d162b284318f59a3e9ce9d291836fa9e73fd24c864276cd7247a090c35276"
+    },
+    {
+      "path": "indico/modules/categories/fields.py",
+      "matching_lines_in_both": [
+        [
+          57,
+          58
+        ]
+      ],
+      "wheel": {
+        "member": "indico/modules/categories/fields.py"
+      },
+      "wheel_source_sha256": "c425d0c5d3d5305d3de06f7e1bea328126f8d100fd26bb57e0e85efb1cdb8486",
+      "main_source_sha256": "f97d4a7314f03a333ded89e07969503e673a43a5c532704c4624c8f45c1441ae"
+    },
+    {
+      "path": "indico/web/templates/forms/category_picker_widget.html",
+      "matching_lines_in_both": [
+        [
+          29,
+          29
+        ]
+      ],
+      "wheel": {
+        "member": "indico/web/templates/forms/category_picker_widget.html"
+      },
+      "wheel_source_sha256": "b94a70e32186e0769e3ac8f8941b68668dd30a14efa61c4bc65d290496f0c31e",
+      "main_source_sha256": "b94a70e32186e0769e3ac8f8941b68668dd30a14efa61c4bc65d290496f0c31e"
+    },
+    {
+      "path": "indico/modules/categories/serialize.py",
+      "matching_lines_in_both": [
+        [
+          107,
+          111
+        ],
+        [
+          139,
+          144
+        ]
+      ],
+      "wheel": {
+        "member": "indico/modules/categories/serialize.py"
+      },
+      "wheel_source_sha256": "9d34b49124d19f13f387265f6bf97f09282f9910815dbab3bdadbcde48ad046f",
+      "main_source_sha256": "24606f7c91f06073cb66f7b61f2d9687adddeb4b3fcb7aa877a6d2184994c01d"
+    },
+    {
+      "path": "indico/web/client/js/jquery/widgets/categorynavigator.js",
+      "matching_lines_in_both": [
+        [
+          657,
+          668
+        ],
+        [
+          683,
+          689
+        ]
+      ],
+      "wheel": {
+        "member": "indico/web/static/dist/js/jquery.bcc28d56.bundle.js.map",
+        "sourcesContent_index": 2
+      },
+      "wheel_source_sha256": "4a468c9ff85c0e4814dffa37002fe0cc10f0621eb7509d73c5c1e37c4022775c",
+      "main_source_sha256": "12329201393f0eea5e3ca1f93874bb55a612dd1ff09e1cb7246cac2fe0581a8d"
+    },
+    {
+      "path": "indico/web/client/js/jquery/widgets/jinja/category_picker_widget.js",
+      "matching_lines_in_both": [
+        [
+          71,
+          81
+        ]
+      ],
+      "wheel": {
+        "member": "indico/web/static/dist/js/jquery.bcc28d56.bundle.js.map",
+        "sourcesContent_index": 50
+      },
+      "wheel_source_sha256": "f851a9b389fabf9adae5e93ff54aee473c9c6effc71af29729025234ab3f11a3",
+      "main_source_sha256": "092f6609d456186868f7f1661d822f11f4ada501c5190d6f48fd822a39cd692e"
+    },
+    {
+      "path": "indico/modules/events/client/js/creation.js",
+      "matching_lines_in_both": [
+        [
+          155,
+          165
+        ],
+        [
+          175,
+          179
+        ],
+        [
+          191,
+          225
+        ],
+        [
+          229,
+          236
+        ],
+        [
+          260,
+          270
+        ],
+        [
+          275,
+          284
+        ],
+        [
+          337,
+          340
+        ]
+      ],
+      "wheel": {
+        "member": "indico/web/static/dist/js/module_events.creation.f7f55a01.bundle.js.map",
+        "sourcesContent_index": 0
+      },
+      "wheel_source_sha256": "e54937ea55d6afbd0084381feb4e3ce5eb97db26dbd8798bda53ac14db112457",
+      "main_source_sha256": "3e08e034d515d4ed1d166fbe24f6da1cbd784a1804eb7099dd6ca838bdc2cadc"
+    },
+    {
+      "path": "indico/modules/rb/controllers/backend/rooms.py",
+      "matching_lines_in_both": [
+        [
+          186,
+          192
+        ]
+      ],
+      "wheel": {
+        "member": "indico/modules/rb/controllers/backend/rooms.py"
+      },
+      "wheel_source_sha256": "4daf328bfa85a9c8615fd73ef3de10b1b3f1d5b6606f2442c490d81dcc41b222",
+      "main_source_sha256": "b7c90951023504480380e104c124a49ecf6b33465e8d54a8c9520e7e15ccc3f7"
+    },
+    {
+      "path": "indico/modules/rb/operations/bookings.py",
+      "matching_lines_in_both": [
+        [
+          303,
+          329
+        ]
+      ],
+      "wheel": {
+        "member": "indico/modules/rb/operations/bookings.py"
+      },
+      "wheel_source_sha256": "b976b534016bc2ba63145d7e9cb71d7958779477ec545893838dfacde3abfee4",
+      "main_source_sha256": "f5d93820b3d34a1a0e4cdfff457ce48f2b106c9b03e24a63ce06e7d108929633"
+    },
+    {
+      "path": "indico/web/templates/forms/location_widget.html",
+      "matching_lines_in_both": [
+        [
+          84,
+          106
+        ]
+      ],
+      "wheel": {
+        "member": "indico/web/templates/forms/location_widget.html"
+      },
+      "wheel_source_sha256": "ddaef427545b4801f57e31cf8e18861820f7a2d54db814dd076cd853b9813c6e",
+      "main_source_sha256": "ddaef427545b4801f57e31cf8e18861820f7a2d54db814dd076cd853b9813c6e"
+    },
+    {
+      "path": "indico/web/views.py",
+      "matching_lines_in_both": [
+        [
+          228,
+          233
+        ]
+      ],
+      "wheel": {
+        "member": "indico/web/views.py"
+      },
+      "wheel_source_sha256": "9fa708b0cea0517d0dd21f779d36d905ff5564674838e8ecefbc6874d8030216",
+      "main_source_sha256": "ff8a82aa0bd925c080fd42cbdfdfb15d3b8bff977fcaeec0a2302b4fdb005e08"
+    }
+  ],
+  "patch": {
+    "filename": "respect-excluded-category-ids.patch",
+    "sha256": "293351ec9af25e3d419520a9a298a27a06d334aaad79958f8dcba204b1a45ef0",
+    "checks": [
+      {
+        "target": "3.3.15 map source",
+        "original_sha256": "e54937ea55d6afbd0084381feb4e3ce5eb97db26dbd8798bda53ac14db112457",
+        "patched_sha256": "d0def250bf96a6c1ae30f799ea5e847afc16f92fae247548e6602756e5774fae",
+        "apply_check": true,
+        "forward_exact": true,
+        "reverse_exact": true
+      },
+      {
+        "target": "main snapshot",
+        "original_sha256": "3e08e034d515d4ed1d166fbe24f6da1cbd784a1804eb7099dd6ca838bdc2cadc",
+        "patched_sha256": "107b44ee662ca38c6ee04409dd2f93b7691dc4f77f63d8e9ec68a18c127b9131",
+        "apply_check": true,
+        "forward_exact": true,
+        "reverse_exact": true
+      }
+    ]
+  },
+  "synthetic_examples": {
+    "file": "examples.mjs",
+    "sha256": "5ce9df49cda7c391ccae375529a6b3b2715d14f4802a21db6e68e9418e49eb21",
+    "results": [
+      {
+        "ids": [
+          17,
+          42
+        ],
+        "selected": 42,
+        "eligible": true,
+        "before": "show",
+        "after": "hide"
+      },
+      {
+        "ids": [
+          17,
+          42
+        ],
+        "selected": 17,
+        "eligible": true,
+        "before": "show",
+        "after": "hide"
+      },
+      {
+        "ids": [
+          17,
+          42
+        ],
+        "selected": 7,
+        "eligible": true,
+        "before": "show",
+        "after": "show"
+      },
+      {
+        "ids": [],
+        "selected": 42,
+        "eligible": true,
+        "before": "show",
+        "after": "show"
+      },
+      {
+        "ids": [
+          0
+        ],
+        "selected": 0,
+        "eligible": true,
+        "before": "show",
+        "after": "hide"
+      },
+      {
+        "ids": [
+          17,
+          42
+        ],
+        "selected": 7,
+        "eligible": false,
+        "before": "hide",
+        "after": "hide"
+      }
+    ]
+  }
+}

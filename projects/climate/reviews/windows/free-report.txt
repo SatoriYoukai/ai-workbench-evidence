@@ -1,0 +1,11 @@
+Days: 1459 stations: 132 brute-force cross-checks: 48
+{'group': 'all', 'tolerance_mm': 0, 'days': 1459, 'stations': 132, 'shifts': '0', 'best_alt_fits': 867, 'best_alt_shifts': '50', 'least_bad_stations': 71}
+{'group': 'all', 'tolerance_mm': 1, 'days': 1459, 'stations': 132, 'shifts': '0', 'best_alt_fits': 895, 'best_alt_shifts': '50', 'least_bad_stations': 71}
+{'group': 'all', 'tolerance_mm': 2, 'days': 1459, 'stations': 132, 'shifts': '0', 'best_alt_fits': 920, 'best_alt_shifts': '50', 'least_bad_stations': 71}
+{'group': 'all', 'tolerance_mm': 5, 'days': 1459, 'stations': 132, 'shifts': '0', 'best_alt_fits': 971, 'best_alt_shifts': '50', 'least_bad_stations': 70}
+{'group': 'all', 'tolerance_mm': 10, 'days': 1459, 'stations': 132, 'shifts': '0', 'best_alt_fits': 1062, 'best_alt_shifts': '1', 'least_bad_stations': 69}
+{'group': 'all', 'tolerance_mm': 20, 'days': 1459, 'stations': 132, 'shifts': '0', 'best_alt_fits': 1223, 'best_alt_shifts': '-1', 'least_bad_stations': 69}
+{'group': 'all', 'tolerance_mm': 50, 'days': 1459, 'stations': 132, 'shifts': '0', 'best_alt_fits': 1408, 'best_alt_shifts': '1', 'least_bad_stations': 23}
+{'group': 'all', 'tolerance_mm': 100, 'days': 1459, 'stations': 132, 'shifts': '0', 'best_alt_fits': 1457, 'best_alt_shifts': '1', 'least_bad_stations': 1}
+{'group': 'all', 'tolerance_mm': 131, 'days': 1459, 'stations': 132, 'shifts': '0', 'best_alt_fits': 1458, 'best_alt_shifts': '-1 1', 'least_bad_stations': 1}
+{'group': 'all', 'tolerance_mm': 132, 'days': 1459, 'stations': 132, 'shifts': '-1 0', 'best_alt_fits': 1459, 'best_alt_shifts': '-1', 'least_bad_stations': 0}

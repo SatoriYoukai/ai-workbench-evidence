@@ -1,0 +1,19 @@
+{
+  "row_count": 140,
+  "column_count": 16,
+  "distinct_keys_independent": 140,
+  "distinct_keys_given": 140,
+  "original_order_matches": true,
+  "keyed_rows_match": true,
+  "json_object_matches": true,
+  "only_independent": [],
+  "only_given": [],
+  "cell_differences": [],
+  "input_sha256": {
+    "alerts.csv": "ab63cf55af616ac3873215c0ba924179543b91d92cce2de363938290998ac416",
+    "monitor.json": "be8811c9dec591be61e77d91e50fc1867f8a41252a0031ed79eaea053ff633a1",
+    "monitor_protocol.md": "569dd13bbdc6f1ca617283fe9ce453fd90de42b7a239bea7a7a530a3f4878054",
+    "manifest.csv": "cbe0a1fc65cc919ddff6cd4b35f036c4f4a3a92a42bd574b9d32bd486f4d8525",
+    "prehistory.csv": "719a184c88f79b3d8c6d81cf1c9c38c0363dc9e7d004158617a85c315f036a75"
+  }
+}

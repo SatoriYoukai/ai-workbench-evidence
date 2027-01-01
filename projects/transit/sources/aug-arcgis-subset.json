@@ -1,0 +1,197 @@
+{
+  "source": "https://www.arcgis.com/sharing/rest/content/items/a6d2a50d28fc43d8a4f86f73085d17b0/data",
+  "entry": "Events_2026/2026-08_HREvents.csv",
+  "time_utc": "2027-01-01T04:05:04.606392+00:00",
+  "compressed_bytes": 18417130,
+  "file_bytes": 121404774,
+  "crc32": "216D5755",
+  "byte_range": [
+    249679110,
+    268096317
+  ],
+  "compressed_block_sha256": "3e251620b9c72ed1d16e33fb6df39fde1edc44d4dc369c4eb91a71ad1f10754d",
+  "last_modified": "Thu, 10 Dec 2026 15:51:24 GMT",
+  "etag": "\"b63b7205782f7edba6a930e34051c921-15\"",
+  "examples": [
+    {
+      "service_date": "2026-08-13",
+      "route_id": "Red",
+      "direction_id": "0",
+      "trip_id": "76734392",
+      "stop_id": "70077",
+      "event_type": "DEP",
+      "event_time": "2026-08-13T13:10:19Z",
+      "event_time_sec": "47419"
+    },
+    {
+      "service_date": "2026-08-13",
+      "route_id": "Red",
+      "direction_id": "0",
+      "trip_id": "76734694",
+      "stop_id": "70079",
+      "event_type": "DEP",
+      "event_time": "2026-08-13T13:07:17Z",
+      "event_time_sec": "47237"
+    },
+    {
+      "service_date": "2026-08-13",
+      "route_id": "Red",
+      "direction_id": "0",
+      "trip_id": "76734386",
+      "stop_id": "70077",
+      "event_type": "DEP",
+      "event_time": "2026-08-13T12:59:12Z",
+      "event_time_sec": "46752"
+    },
+    {
+      "service_date": "2026-08-13",
+      "route_id": "Red",
+      "direction_id": "0",
+      "trip_id": "76734694",
+      "stop_id": "70075",
+      "event_type": "DEP",
+      "event_time": "NA",
+      "event_time_sec": "NA"
+    },
+    {
+      "service_date": "2026-08-13",
+      "route_id": "Red",
+      "direction_id": "0",
+      "trip_id": "76734392",
+      "stop_id": "70075",
+      "event_type": "DEP",
+      "event_time": "NA",
+      "event_time_sec": "NA"
+    },
+    {
+      "service_date": "2026-08-13",
+      "route_id": "Red",
+      "direction_id": "0",
+      "trip_id": "76734392",
+      "stop_id": "70075",
+      "event_type": "ARR",
+      "event_time": "2026-08-13T13:07:58Z",
+      "event_time_sec": "47278"
+    },
+    {
+      "service_date": "2026-08-13",
+      "route_id": "Red",
+      "direction_id": "0",
+      "trip_id": "76734386",
+      "stop_id": "70075",
+      "event_type": "DEP",
+      "event_time": "2026-08-13T12:56:43Z",
+      "event_time_sec": "46603"
+    },
+    {
+      "service_date": "2026-08-13",
+      "route_id": "Red",
+      "direction_id": "0",
+      "trip_id": "76734694",
+      "stop_id": "70077",
+      "event_type": "DEP",
+      "event_time": "2026-08-13T13:05:47Z",
+      "event_time_sec": "47147"
+    },
+    {
+      "service_date": "2026-08-13",
+      "route_id": "Red",
+      "direction_id": "0",
+      "trip_id": "76734386",
+      "stop_id": "70075",
+      "event_type": "ARR",
+      "event_time": "2026-08-13T12:56:26Z",
+      "event_time_sec": "46586"
+    },
+    {
+      "service_date": "2026-08-13",
+      "route_id": "Red",
+      "direction_id": "0",
+      "trip_id": "76734694",
+      "stop_id": "70077",
+      "event_type": "ARR",
+      "event_time": "2026-08-13T13:04:47Z",
+      "event_time_sec": "47087"
+    },
+    {
+      "service_date": "2026-08-13",
+      "route_id": "Red",
+      "direction_id": "0",
+      "trip_id": "76734386",
+      "stop_id": "70079",
+      "event_type": "DEP",
+      "event_time": "2026-08-13T13:00:23Z",
+      "event_time_sec": "46823"
+    },
+    {
+      "service_date": "2026-08-13",
+      "route_id": "Red",
+      "direction_id": "0",
+      "trip_id": "76734694",
+      "stop_id": "70079",
+      "event_type": "ARR",
+      "event_time": "2026-08-13T13:06:11Z",
+      "event_time_sec": "47171"
+    },
+    {
+      "service_date": "2026-08-13",
+      "route_id": "Red",
+      "direction_id": "0",
+      "trip_id": "76734392",
+      "stop_id": "70079",
+      "event_type": "DEP",
+      "event_time": "2026-08-13T13:11:50Z",
+      "event_time_sec": "47510"
+    },
+    {
+      "service_date": "2026-08-13",
+      "route_id": "Red",
+      "direction_id": "0",
+      "trip_id": "76734694",
+      "stop_id": "70075",
+      "event_type": "ARR",
+      "event_time": "2026-08-13T13:03:29Z",
+      "event_time_sec": "47009"
+    },
+    {
+      "service_date": "2026-08-13",
+      "route_id": "Red",
+      "direction_id": "0",
+      "trip_id": "76734386",
+      "stop_id": "70077",
+      "event_type": "ARR",
+      "event_time": "2026-08-13T12:58:23Z",
+      "event_time_sec": "46703"
+    },
+    {
+      "service_date": "2026-08-13",
+      "route_id": "Red",
+      "direction_id": "0",
+      "trip_id": "76734392",
+      "stop_id": "70077",
+      "event_type": "ARR",
+      "event_time": "2026-08-13T13:09:15Z",
+      "event_time_sec": "47355"
+    },
+    {
+      "service_date": "2026-08-13",
+      "route_id": "Red",
+      "direction_id": "0",
+      "trip_id": "76734392",
+      "stop_id": "70079",
+      "event_type": "ARR",
+      "event_time": "2026-08-13T13:10:44Z",
+      "event_time_sec": "47444"
+    },
+    {
+      "service_date": "2026-08-13",
+      "route_id": "Red",
+      "direction_id": "0",
+      "trip_id": "76734386",
+      "stop_id": "70079",
+      "event_type": "ARR",
+      "event_time": "2026-08-13T12:59:36Z",
+      "event_time_sec": "46776"
+    }
+  ]
+}

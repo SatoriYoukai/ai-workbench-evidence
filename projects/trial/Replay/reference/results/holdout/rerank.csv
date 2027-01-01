@@ -1,0 +1,10 @@
+stage,dataset,mode,n,clean_ties,old_ties,winner_changes,positive,negative,equal,mean_pp,mean_absolute_pp,min_pp,max_pp,abs_ge_half,abs_ge_one
+holdout,cifar10,only_adj,64,3,2,16,10,6,48,0.02578125,0.08796875,-0.59,1.03,5,1
+holdout,cifar10,only_zc,64,1,1,9,4,5,55,-0.00109375,0.03953125,-0.59,0.47,1,0
+holdout,cifar10,zc_and_adj,64,0,0,11,5,6,53,-0.0021875,0.0828125,-0.8,1.0,4,1
+holdout,cifar100,only_adj,64,1,1,11,7,4,53,0.09625,0.15,-0.92,1.84,8,4
+holdout,cifar100,only_zc,64,0,0,7,2,5,57,-0.0003125,0.0765625,-0.68,1.32,4,2
+holdout,cifar100,zc_and_adj,64,0,0,11,5,6,53,-0.028125,0.100625,-1.82,1.12,4,2
+holdout,ImageNet16-120,only_adj,64,5,1,23,12,11,41,0.09427083333333333,0.4421875,-1.7666666666666666,2.533333333333333,18,15
+holdout,ImageNet16-120,only_zc,64,8,3,14,5,8,51,-0.0125,0.178125,-2.033333333333333,1.7666666666666666,9,6
+holdout,ImageNet16-120,zc_and_adj,64,4,4,15,9,6,49,0.0625,0.21041666666666667,-1.3666666666666667,2.1666666666666665,10,6

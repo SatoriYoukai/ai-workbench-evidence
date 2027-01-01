@@ -1,0 +1,10 @@
+{
+  "paper": "spherical-code-angle-d24-n52",
+  "metric_name": "maximum cosine (10^-9 ticks, rounded up)",
+  "direction": "minimize",
+  "verified": true,
+  "metric_value": 44381046,
+  "best_verified": 44381134,
+  "beats_record": true,
+  "message": "Valid witness (44381046) strictly beats current best (44381134)."
+}

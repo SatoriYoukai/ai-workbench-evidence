@@ -1,0 +1,55 @@
+{
+  "scope": "Pinned query and conversion functions only. Synthetic graph shells. No training.",
+  "hashes": {
+    "graph.py.txt": "41743f2dffa59b78a19dd5dbe42bfa83708d63da11a3141197a6ed253766b7e0",
+    "query_metrics.py.txt": "374d143f24c58a5be309e62f1c2742a871c20b0938d43f7b16db59e61bf0121b",
+    "conversions.py.txt": "a342698119b3b048c74c04321067abfb56f6868b45f2ca0fef4d50b9f4c860cf",
+    "naslib-8cb5d2b-split.patch": "3e6402e369971424ac19d265801a3b7ba5af6f9725c21a2e1db322c5bf818346",
+    "split_metric.py": "68ad5baa9ecdf8e3f16b65df97ca4465cd779f8997b7679b05b0c3783b9e5f50"
+  },
+  "applied_graph": "a83ae0d41d4ff2f418caca0a81a862cc5c70adcc58ea8cb4f1999ba125d502e9",
+  "synthetic": {
+    "original_indices": {
+      "assertions": 264,
+      "violations": 192,
+      "default_errors": 24
+    },
+    "original_graph": {
+      "assertions": 264,
+      "violations": 192,
+      "default_errors": 24
+    },
+    "patched_indices": {
+      "assertions": 264,
+      "violations": 0,
+      "default_errors": 0
+    },
+    "patched_graph": {
+      "assertions": 264,
+      "violations": 0,
+      "default_errors": 0
+    }
+  },
+  "native_endpoints": {
+    "cifar10": {
+      "VAL_ACCURACY": 15625,
+      "VAL_LOSS": 15625,
+      "TEST_ACCURACY": 15625,
+      "TEST_LOSS": 15625
+    },
+    "cifar100": {
+      "VAL_ACCURACY": 15625,
+      "VAL_LOSS": 15625,
+      "TEST_ACCURACY": 15625,
+      "TEST_LOSS": 15625
+    },
+    "ImageNet16-120": {
+      "VAL_ACCURACY": 15625,
+      "VAL_LOSS": 15625,
+      "TEST_ACCURACY": 15625,
+      "TEST_LOSS": 15625,
+      "VAL_LOSS_nonfinite": 1,
+      "TEST_LOSS_nonfinite": 1
+    }
+  }
+}

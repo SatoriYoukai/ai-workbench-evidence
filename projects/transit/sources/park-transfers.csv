@@ -1,0 +1,3 @@
+from_stop_id,to_stop_id,transfer_type,min_transfer_time,from_trip_id,min_walk_time,to_trip_id,suggested_buffer_time,min_wheelchair_time,wheelchair_transfer,gtfs_active_date,gtfs_end_date
+70200,70075,2,133,,43,,90,122,1,20260101,20271228
+70200,70077,2,322,,232,,90,,2,20260101,20271228

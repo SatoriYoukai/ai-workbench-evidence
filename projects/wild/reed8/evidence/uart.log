@@ -1,0 +1,6 @@
+=== Starting reed_uart suite (CLKS_PER_BIT=104) ===
+PASS [CLKS_PER_BIT=104]: all 10 test groups passed.
+=== Starting reed_uart suite (CLKS_PER_BIT=8) ===
+PASS [CLKS_PER_BIT=8]: all 10 test groups passed.
+=== ALL REED_UART VERIFICATION SUITES PASSED ===
+verification/uart/tb_reed_uart.v:682: $finish called at 1647106000 (1ps)

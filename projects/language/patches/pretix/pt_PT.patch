@@ -1,0 +1,53 @@
+--- a/src/pretix/locale/pt_PT/LC_MESSAGES/django.po
++++ b/src/pretix/locale/pt_PT/LC_MESSAGES/django.po
+@@ -8937,22 +8937,22 @@
+ #: pretix/base/services/checkin.py
+ #, python-brace-format
+ msgid "number of entries since {datetime}"
+-msgstr "número de entradas hoje {datetime}"
++msgstr "número de entradas desde {datetime}"
+ 
+ #: pretix/base/services/checkin.py
+ #, python-brace-format
+ msgid "number of entries before {datetime}"
+-msgstr "número de entradas hoje {datetime}"
++msgstr "número de entradas antes de {datetime}"
+ 
+ #: pretix/base/services/checkin.py
+ #, python-brace-format
+ msgid "number of days with an entry since {datetime}"
+-msgstr "número de entradas hoje {datetime}"
++msgstr "número de dias com entrada desde {datetime}"
+ 
+ #: pretix/base/services/checkin.py
+ #, python-brace-format
+ msgid "number of days with an entry before {datetime}"
+-msgstr "número de entradas hoje {datetime}"
++msgstr "número de dias com entrada antes de {datetime}"
+ 
+ #: pretix/base/services/checkin.py
+ msgid "week day"
+@@ -17481,19 +17481,20 @@
+ msgid ""
+ "Position #{posid} has been checked out at {datetime} for list \"{list}\"."
+ msgstr ""
+-"Posição # {posid} foi verificado em {datetime} para a lista de \"{list}\"."
++"Foi registada a saída da posição #{posid} em {datetime} na lista \"{list}\"."
+ 
+ #: pretix/control/logdisplay.py
+ #, python-brace-format
+ msgid "Position #{posid} has been checked out for list \"{list}\"."
+-msgstr "Posição # {posid} foi verificado para a lista \"{list}\"."
++msgstr "Foi registada a saída da posição #{posid} na lista \"{list}\"."
+ 
+ #: pretix/control/logdisplay.py
+ #, python-brace-format
+ msgid ""
+ "Position #{posid} has been checked in at {datetime} for list \"{list}\"."
+ msgstr ""
+-"Posição # {posid} foi verificado em {datetime} para a lista de \"{list}\"."
++"Foi registada a entrada da posição #{posid} em {datetime} na lista "
++"\"{list}\"."
+ 
+ #: pretix/control/logdisplay.py
+ #, python-brace-format

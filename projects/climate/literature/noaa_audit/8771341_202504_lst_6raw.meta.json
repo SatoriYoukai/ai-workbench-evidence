@@ -1,0 +1,1 @@
+{"utc": "2027-01-01T03:47:37.873239+00:00", "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?begin_date=20250429&datum=MLLW&end_date=20250502&format=json&product=water_level&station=8771341&time_zone=lst&units=metric", "bytes": 71907, "sha256": "32d5d042fb678f17156b15028bb3fc55d60a723cdc8c43d98c618a8e5c00cd66"}

@@ -1,0 +1,24 @@
+id,effect,effect_detail,cause,created_et,modified_et,closed_et,start_et,end_et,routes,stops,directions,raw_rows,header,details,impact
+1040306,OTHER_EFFECT,DELAY,MAINTENANCE,2026-10-21 12:35:26,2026-10-21 12:35:26,,2026-10-31 03:00:00,2026-11-02 03:00:00,Orange,,,1,"Orange Line: Signal maintenance near Community College will take place Saturday, October 31, through Sunday, November 1, to improve reliability. Riders may experience longer than usual wait times during this work.",,Orange Line delay
+1040306,OTHER_EFFECT,NOTICE,MAINTENANCE,2026-10-21 12:35:26,2026-10-21 18:44:00,,2026-10-31 03:00:00,2026-11-02 03:00:00,Orange,,,1,"Orange Line: Signal maintenance near Community College will take place Saturday, October 31, through Sunday, November 1, to improve reliability. Riders may experience longer than usual wait times during this work.",,Orange Line notice
+1040306,OTHER_EFFECT,NOTICE,MAINTENANCE,2026-10-21 12:35:26,2026-11-02 03:00:01,2026-11-02 03:00:01,,,Orange,,,1,"Orange Line: Signal maintenance near Community College will take place Saturday, October 31, through Sunday, November 1, to improve reliability. Riders may experience longer than usual wait times during this work.",,Orange Line notice
+1040920,OTHER_EFFECT,DELAY,TECHNICAL_PROBLEM,2026-10-24 07:19:41,2026-10-24 07:19:40,,2026-10-24 07:19:40,2026-10-24 09:20:01,Red,,,1,Red Line Braintree Branch: Delays of about 10 minutes due to a signal problem at Quincy Adams. Trains may stand by at stations.,,Red Line delay
+1040920,OTHER_EFFECT,DELAY,TECHNICAL_PROBLEM,2026-10-24 07:19:41,2026-10-24 09:55:54,,2026-10-24 07:19:00,2026-10-24 11:56:00,Red,,,1,Red Line Braintree Branch update: Delays of about 10 minutes due to signal maintenance at Quincy Adams. Trains may stand by at stations.,,Red Line delay
+1040920,OTHER_EFFECT,DELAY,TECHNICAL_PROBLEM,2026-10-24 07:19:41,2026-10-24 10:52:32,,2026-10-24 07:19:00,2026-10-26 03:00:00,Red,"70097,70098,70099,70100,70101,70102,70103,70104,70105,place-brntn,place-nqncy,place-qamnl,place-qnctr,place-wlsta","0,1",20,"Red Line Braintree Branch: Signal maintenance near Quincy Adams will take place Saturday, October 24, through Sunday, October 25, to improve reliability. Riders may experience longer than usual wait times during this work.","Affected stations:
+North Quincy
+Wollaston
+Quincy Center
+Quincy Adams
+Braintree",Red Line delay
+1040920,OTHER_EFFECT,DELAY,TECHNICAL_PROBLEM,2026-10-24 07:19:41,2026-10-25 10:37:08,,2026-10-24 07:19:00,2026-10-26 03:00:00,Red,"70097,70098,70099,70100,70101,70102,70103,70104,70105,place-brntn,place-nqncy,place-qamnl,place-qnctr,place-wlsta","0,1",20,"Red Line Braintree Branch: Signal maintenance near Quincy Adams is taking place through end of service today, October 25, to improve reliability. Riders may experience longer than usual wait times during this work.","Affected stations:
+North Quincy
+Wollaston
+Quincy Center
+Quincy Adams
+Braintree",Red Line delay
+1040920,OTHER_EFFECT,DELAY,TECHNICAL_PROBLEM,2026-10-24 07:19:41,2026-10-26 03:00:00,2026-10-26 03:00:00,,,Red,"70097,70098,70099,70100,70101,70102,70103,70104,70105,place-brntn,place-nqncy,place-qamnl,place-qnctr,place-wlsta","0,1",20,"Red Line Braintree Branch: Signal maintenance near Quincy Adams is taking place through end of service today, October 25, to improve reliability. Riders may experience longer than usual wait times during this work.","Affected stations:
+North Quincy
+Wollaston
+Quincy Center
+Quincy Adams
+Braintree",Red Line delay

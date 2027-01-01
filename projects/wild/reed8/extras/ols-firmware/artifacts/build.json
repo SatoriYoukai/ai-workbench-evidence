@@ -1,0 +1,9 @@
+{
+  "alternate_main_sha256": "ec43af92987d172959c8873d1b0fc0c27a94994aafdbcc9e9e9b4d1c8b90874f",
+  "board": "iCEBreaker v1.0e, iCE40UP5K-SG48",
+  "compiler": "riscv-none-elf-gcc (xPack GNU RISC-V Embedded GCC x86_64) 15.2.0",
+  "ebr_bytes": 8192,
+  "firmware_hex_sha256": "99e667ca8850721ecaae236ab588d58d6d4ab6ddd8244d0f06780db6341dcf40",
+  "firmware_image_bytes": 972,
+  "target": "firmware"
+}

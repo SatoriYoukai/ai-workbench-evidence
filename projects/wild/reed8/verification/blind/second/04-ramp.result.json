@@ -1,0 +1,25 @@
+{
+  "id": "ramp",
+  "divisor": 31,
+  "offset": 0,
+  "n": 258,
+  "label": "04-ramp",
+  "expectedHash": "342cd910ce4b77c972c974c33ffb02b23869331a2737a6bd5fe431acc2e78e72",
+  "match": true,
+  "elapsedMs": 557.22,
+  "meta": {
+    "cycles": 419088,
+    "txBytes": 52,
+    "rxBytes": 321,
+    "mismatch": 0,
+    "trigger": 1,
+    "deviceId": "REED8/1 12000000 65536"
+  },
+  "returnType": "Uint8Array",
+  "sameBuffer": false,
+  "gotLength": 258,
+  "diffCount": 0,
+  "firstDifference": null,
+  "gotHash": "342cd910ce4b77c972c974c33ffb02b23869331a2737a6bd5fe431acc2e78e72",
+  "unchanged": true
+}

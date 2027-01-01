@@ -1,0 +1,108 @@
+{
+  "files": 363,
+  "threshold": 20,
+  "empty_files": [
+    "2026-01-09",
+    "2026-01-10",
+    "2026-01-11",
+    "2026-03-20",
+    "2026-04-30",
+    "2026-05-12",
+    "2026-06-24",
+    "2026-06-26",
+    "2026-06-27",
+    "2026-07-16",
+    "2026-09-09"
+  ],
+  "totals": {
+    "2026_H1": {
+      "days": 180,
+      "raw_rows": 7277072,
+      "empty_files": 9,
+      "eligible": 5555040,
+      "missing": 3121
+    },
+    "2026_H2": {
+      "days": 183,
+      "raw_rows": 7456032,
+      "empty_files": 2,
+      "eligible": 5504920,
+      "missing": 34380
+    }
+  },
+  "sensitivity": [
+    {
+      "period": "2026_H1",
+      "min_rows": 10,
+      "days_and_pairs": 44530,
+      "qualified": 40694,
+      "streak": 2,
+      "day95": 0,
+      "both": 0
+    },
+    {
+      "period": "2026_H1",
+      "min_rows": 20,
+      "days_and_pairs": 44530,
+      "qualified": 40429,
+      "streak": 0,
+      "day95": 0,
+      "both": 0
+    },
+    {
+      "period": "2026_H1",
+      "min_rows": 30,
+      "days_and_pairs": 44530,
+      "qualified": 40293,
+      "streak": 0,
+      "day95": 0,
+      "both": 0
+    },
+    {
+      "period": "2026_H1",
+      "min_rows": 50,
+      "days_and_pairs": 44530,
+      "qualified": 40066,
+      "streak": 0,
+      "day95": 0,
+      "both": 0
+    },
+    {
+      "period": "2026_H2",
+      "min_rows": 10,
+      "days_and_pairs": 42451,
+      "qualified": 39386,
+      "streak": 140,
+      "day95": 138,
+      "both": 138
+    },
+    {
+      "period": "2026_H2",
+      "min_rows": 20,
+      "days_and_pairs": 42451,
+      "qualified": 39093,
+      "streak": 140,
+      "day95": 138,
+      "both": 138
+    },
+    {
+      "period": "2026_H2",
+      "min_rows": 30,
+      "days_and_pairs": 42451,
+      "qualified": 38904,
+      "streak": 140,
+      "day95": 138,
+      "both": 138
+    },
+    {
+      "period": "2026_H2",
+      "min_rows": 50,
+      "days_and_pairs": 42451,
+      "qualified": 38577,
+      "streak": 140,
+      "day95": 138,
+      "both": 138
+    }
+  ],
+  "flagged_pair_days": 140
+}

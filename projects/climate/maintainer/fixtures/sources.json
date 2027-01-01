@@ -1,0 +1,122 @@
+{
+  "1630000_2000-01-01_6.json": {
+    "utc": "2027-01-01T04:14:41.070601+00:00",
+    "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?station=1630000&datum=STND&units=metric&time_zone=lst&application=calendar_replay&product=daily_max_min&interval=6&format=json&begin_date=19991230&end_date=20000103",
+    "sha256": "f4e22c72e97490a8f3683aa4799cabf0c2f4a6f96afaf16a9b430c2266435ece",
+    "bytes": 1126
+  },
+  "1630000_2000-01-01_6.csv": {
+    "utc": "2027-01-01T04:14:42.665648+00:00",
+    "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?station=1630000&datum=STND&units=metric&time_zone=lst&application=calendar_replay&product=water_level&format=csv&begin_date=20000101&end_date=20000101",
+    "sha256": "04439722373415edae59258bbf19a984248998d944d1010b195068a0174d9600",
+    "bytes": 9385
+  },
+  "8594900_2004-12-31_6.json": {
+    "utc": "2027-01-01T04:14:44.290974+00:00",
+    "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?station=8594900&datum=STND&units=metric&time_zone=lst&application=calendar_replay&product=daily_max_min&interval=6&format=json&begin_date=20041229&end_date=20050102",
+    "sha256": "4fee97b492e37237df8acd95270c853e28543471dc825348bf7ab695bd26c267",
+    "bytes": 1119
+  },
+  "8594900_2004-12-31_6.csv": {
+    "utc": "2027-01-01T04:14:45.861836+00:00",
+    "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?station=8594900&datum=STND&units=metric&time_zone=lst&application=calendar_replay&product=water_level&format=csv&begin_date=20041231&end_date=20041231",
+    "sha256": "a2bfc0a596328ea2026b39cb4c8bb2aee5bf4824dff57a033c236b9510d017d5",
+    "bytes": 9369
+  },
+  "8594900_2009-12-31_6.json": {
+    "utc": "2027-01-01T04:14:47.449819+00:00",
+    "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?station=8594900&datum=STND&units=metric&time_zone=lst&application=calendar_replay&product=daily_max_min&interval=6&format=json&begin_date=20091229&end_date=20100102",
+    "sha256": "9c42154cb4603c94289ee1fe6aa48f3f0d4212694a2709e44268010031d05e5a",
+    "bytes": 1120
+  },
+  "8594900_2009-12-31_6.csv": {
+    "utc": "2027-01-01T04:14:49.045995+00:00",
+    "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?station=8594900&datum=STND&units=metric&time_zone=lst&application=calendar_replay&product=water_level&format=csv&begin_date=20091231&end_date=20091231",
+    "sha256": "f9c5845d9d2a401ada69d96cb19168bf2fa494a1aef944bd7e5ddacbb26b31b5",
+    "bytes": 9387
+  },
+  "8726520_2014-12-31_6.json": {
+    "utc": "2027-01-01T04:14:50.603054+00:00",
+    "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?station=8726520&datum=STND&units=metric&time_zone=lst&application=calendar_replay&product=daily_max_min&interval=6&format=json&begin_date=20141229&end_date=20150102",
+    "sha256": "dc2a2bdefc134b5674dcf89da670ce6b196d369d0ed67c6806a4e0b3c9437df2",
+    "bytes": 1124
+  },
+  "8726520_2014-12-31_6.csv": {
+    "utc": "2027-01-01T04:14:52.190193+00:00",
+    "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?station=8726520&datum=STND&units=metric&time_zone=lst&application=calendar_replay&product=water_level&format=csv&begin_date=20141231&end_date=20141231",
+    "sha256": "4dd13078d6debcd42d17be5a29d508662fe2c269578bf26983512b838e0e9529",
+    "bytes": 9364
+  },
+  "8575512_2019-12-31_6.json": {
+    "utc": "2027-01-01T04:14:53.744743+00:00",
+    "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?station=8575512&datum=STND&units=metric&time_zone=lst&application=calendar_replay&product=daily_max_min&interval=6&format=json&begin_date=20191229&end_date=20200102",
+    "sha256": "1043c497617838de2a1328c74391066aabd11078d5c4b559f7012c8b26592da7",
+    "bytes": 1117
+  },
+  "8575512_2019-12-31_6.csv": {
+    "utc": "2027-01-01T04:14:55.376587+00:00",
+    "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?station=8575512&datum=STND&units=metric&time_zone=lst&application=calendar_replay&product=water_level&format=csv&begin_date=20191231&end_date=20191231",
+    "sha256": "2b13641fda5baef9af3d709e70aed538434024e0f5ed5cdd5a658d5594dd537a",
+    "bytes": 9402
+  },
+  "8518750_2025-01-31_6.json": {
+    "utc": "2027-01-01T04:14:56.941164+00:00",
+    "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?station=8518750&datum=STND&units=metric&time_zone=lst&application=calendar_replay&product=daily_max_min&interval=6&format=json&begin_date=20250129&end_date=20250202",
+    "sha256": "4a6a9fc51beacfa4a81f5ecbcfa6428a518fbcb970ea31a14bca073200b48360",
+    "bytes": 1120
+  },
+  "8518750_2025-01-31_6.csv": {
+    "utc": "2027-01-01T04:14:58.672598+00:00",
+    "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?station=8518750&datum=STND&units=metric&time_zone=lst&application=calendar_replay&product=water_level&format=csv&begin_date=20250131&end_date=20250131",
+    "sha256": "8ed6c248405293e335e1f6d853c6fcd5cd12887563a4fc80bec9997ce6fae07d",
+    "bytes": 9376
+  },
+  "8518750_2025-01-31_h.json": {
+    "utc": "2027-01-01T04:15:00.246169+00:00",
+    "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?station=8518750&datum=STND&units=metric&time_zone=lst&application=calendar_replay&product=daily_max_min&interval=h&format=json&begin_date=20250129&end_date=20250202",
+    "sha256": "de28c86215caebd7006f8a469403eed10af84e4bca8a1027d88d2548153f0dc2",
+    "bytes": 1225
+  },
+  "8518750_2025-01-31_h.csv": {
+    "utc": "2027-01-01T04:15:01.799704+00:00",
+    "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?station=8518750&datum=STND&units=metric&time_zone=lst&application=calendar_replay&product=hourly_height&format=csv&begin_date=20250131&end_date=20250131",
+    "sha256": "9a8ade0d841ebc9d9508b5db88bce5a73a536a5a4051ae1aa71adf4066603e9b",
+    "bytes": 821
+  },
+  "1630000_2025-04-01_6.json": {
+    "utc": "2027-01-01T04:15:03.409198+00:00",
+    "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?station=1630000&datum=STND&units=metric&time_zone=lst&application=calendar_replay&product=daily_max_min&interval=6&format=json&begin_date=20250330&end_date=20250403",
+    "sha256": "96ae70a4597deae7b8203f345cc04f6cd1637e7e9a0a3acd97e1062eed75ae9a",
+    "bytes": 1127
+  },
+  "1630000_2025-04-01_6.csv": {
+    "utc": "2027-01-01T04:15:04.991734+00:00",
+    "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?station=1630000&datum=STND&units=metric&time_zone=lst&application=calendar_replay&product=water_level&format=csv&begin_date=20250401&end_date=20250401",
+    "sha256": "ddc63fd390e11ec388b8685f29b94b184d23b0e77f8a69429cac9517e3318336",
+    "bytes": 9378
+  },
+  "8594900_2025-10-31_h.json": {
+    "utc": "2027-01-01T04:15:06.639770+00:00",
+    "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?station=8594900&datum=STND&units=metric&time_zone=lst&application=calendar_replay&product=daily_max_min&interval=h&format=json&begin_date=20251029&end_date=20251102",
+    "sha256": "76a0389ef300eb1ce4f0bbbdc793bfdfbb7f475950657453d0370d9e924b14f5",
+    "bytes": 1221
+  },
+  "8594900_2025-10-31_h.csv": {
+    "utc": "2027-01-01T04:15:08.225467+00:00",
+    "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?station=8594900&datum=STND&units=metric&time_zone=lst&application=calendar_replay&product=hourly_height&format=csv&begin_date=20251031&end_date=20251031",
+    "sha256": "f488088d1e0ca1a8cd04d763261b227c9f4639a665136550a0f434906ae8ad40",
+    "bytes": 824
+  },
+  "8594900_2025-10-31_6.json": {
+    "utc": "2027-01-01T04:15:09.810499+00:00",
+    "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?station=8594900&datum=STND&units=metric&time_zone=lst&application=calendar_replay&product=daily_max_min&interval=6&format=json&begin_date=20251029&end_date=20251102",
+    "sha256": "7ffbc9f8bf7d54f484098871bef48c63a8d81d01e7674d330bccda70632dd7a8",
+    "bytes": 1118
+  },
+  "8594900_2025-10-31_6.csv": {
+    "utc": "2027-01-01T04:15:11.404362+00:00",
+    "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?station=8594900&datum=STND&units=metric&time_zone=lst&application=calendar_replay&product=water_level&format=csv&begin_date=20251031&end_date=20251031",
+    "sha256": "a55c3747b098f01e7f20d707428d424ad3ae243a6e06a682df3e27d53370910d",
+    "bytes": 9391
+  }
+}

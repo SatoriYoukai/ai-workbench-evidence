@@ -1,0 +1,284 @@
+--- a/src/pretix/locale/fr/LC_MESSAGES/django.po
++++ b/src/pretix/locale/fr/LC_MESSAGES/django.po
+@@ -4844,7 +4844,7 @@
+ 
+ #: pretix/base/models/event.py
+ msgid "The event slug cannot be changed."
+-msgstr "Les paramètres de l'événement ont été modifiés."
++msgstr "L'identifiant court de l'événement ne peut pas être modifié."
+ 
+ #: pretix/base/models/event.py
+ msgid "This slug has already been used for a different event."
+@@ -5295,8 +5295,9 @@
+ msgstr ""
+ "Ce prix sera utilisé comme valeur par défaut du champ de saisie. "
+ "L'utilisateur peut choisir une valeur inférieure, mais celle-ci ne doit pas "
+-"être inférieure au prix que ce produit aurait sans l'option de prix gratuit. "
+-"Cette valeur sera ignorée si un bon d'achat est utilisé pour réduire le prix."
++"être inférieure au prix que ce produit aurait sans l'option de saisie libre "
++"du prix. Cette valeur sera ignorée si un bon d'achat est utilisé pour "
++"réduire le prix."
+ 
+ #: pretix/base/models/items.py
+ msgid "Whether or not buying this product allows a person to enter your event"
+@@ -5372,14 +5373,15 @@
+ "products are visible while all tickets of the referenced product are "
+ "reserved, but not yet sold."
+ msgstr ""
+-"Si vous sélectionnez un produit ici, celui-ci ne s'affichera que lorsqu'il "
+-"ne sera plus disponible. Cela se produira soit parce que l'autre produit est "
+-"épuisé, soit parce que la période de vente de l'autre produit est terminée. "
+-"Si vous combinez cette option avec celle permettant de masquer les produits "
+-"épuisés, vous pourrez remplacer les produits par des produits plus chers une "
+-"fois que les moins chers seront épuisés. Il peut y avoir une courte période "
+-"pendant laquelle les deux produits sont visibles alors que tous les billets "
+-"du produit référencé sont réservés, mais pas encore vendus."
++"Si vous sélectionnez un produit ici, le produit que vous configurez ne "
++"s'affichera que lorsque le produit sélectionné sera indisponible. Cela se "
++"produira soit parce que l'autre produit est épuisé, soit parce que la "
++"période de vente de l'autre produit n'a pas encore commencé ou est déjà "
++"terminée. Si vous combinez cette option avec celle permettant de masquer "
++"les produits épuisés, vous pourrez remplacer les produits par des produits "
++"plus chers une fois que les moins chers seront épuisés. Il peut y avoir une "
++"courte période pendant laquelle les deux produits sont visibles alors que "
++"tous les billets du produit référencé sont réservés, mais pas encore vendus."
+ 
+ #: pretix/base/models/items.py
+ msgid ""
+@@ -5548,13 +5550,13 @@
+ "change the settings here later, existing tickets will not be affected by the "
+ "change but keep their current validity."
+ msgstr ""
+-"Lors de la mise en place d'un événement périodique ou d'une série "
+-"d'événements avec des diférents créneaux horaires, il n'est généralement pas "
+-"nécessaire de modifier cette valeur. Le paramètre par défaut signifie que la "
+-"durée de validité des billets ne sera pas déterminée par le produit, mais "
+-"par la configuration de l'événement et l'enregistrement. N'utilisez les "
+-"autres options que si vous en avez besoin pour réaliser, par exemple, la "
+-"réservation d'un billet d'une durée d'un an avec une date de début "
++"Lors de la mise en place d'un événement classique ou d'une série "
++"d'événements avec différents créneaux horaires, il n'est généralement pas "
++"nécessaire de modifier cette valeur. Le paramètre par défaut signifie que "
++"la durée de validité des billets ne sera pas déterminée par le produit, "
++"mais par la configuration de l'événement et de l'enregistrement. N'utilisez "
++"les autres options que si vous en avez besoin pour réaliser, par exemple, "
++"la réservation d'un billet d'une durée d'un an avec une date de début "
+ "dynamique. Notez que la validité sera stockée avec le billet, donc si vous "
+ "changez les paramètres ici plus tard, les billets existants ne seront pas "
+ "affectés par le changement mais garderont leur validité actuelle."
+@@ -7450,7 +7452,7 @@
+ #: pretix/base/notifications.py
+ #, python-brace-format
+ msgid "Order {order.code} has been reactivated."
+-msgstr "La commande {order.code} a été annulée."
++msgstr "La commande {order.code} a été réactivée."
+ 
+ #: pretix/base/notifications.py
+ #, python-brace-format
+@@ -8803,7 +8805,7 @@
+ "dans un panier. Cela peut signifier que quelqu’un d’autre utilise ce bon en "
+ "ce moment, ou que vous avez essayé de l’utiliser auparavant, mais que vous "
+ "n’avez pas terminé le processus de paiement. Vous pouvez essayer de "
+-"l’utiliser à nouveau dans %d compte-rendu."
++"l’utiliser à nouveau dans %d minutes."
+ 
+ #: pretix/base/services/cart.py
+ #, python-format
+@@ -10643,11 +10645,12 @@
+ "methods. Please note that for technical reasons, the actual time frame might "
+ "be a few minutes longer before the order is marked as expired."
+ msgstr ""
+-"Le nombre de minutes après avoir passé une commande que l’utilisateur doit "
+-"payer pour conserver sa réservation. Ne l’utilisez que si vous proposez "
+-"exclusivement des méthodes de paiement en temps réel. Veuillez noter que "
+-"pour des raisons techniques, le délai réel peut être de quelques minutes "
+-"avant que la commande ne soit marquée comme expirée."
++"Le nombre de minutes dont l’utilisateur dispose, une fois la commande "
++"passée, pour la régler et conserver sa réservation. Ne l’utilisez que si "
++"vous proposez exclusivement des méthodes de paiement en temps réel. "
++"Veuillez noter que pour des raisons techniques, quelques minutes "
++"supplémentaires peuvent s’écouler avant que la commande ne soit marquée "
++"comme expirée."
+ 
+ #: pretix/base/settings.py
+ msgid "Last date of payments"
+@@ -11268,12 +11271,13 @@
+ "failed scans will not be counted, and the user will not see the different "
+ "check-in lists."
+ msgstr ""
+-"Lorsque cette option est activée, vos clients pourront voir combien de fois "
+-"ils ont participé à l’événement. Cela n’est généralement pas nécessaire, "
+-"mais peut être utile en combinaison avec des billets utilisables un nombre "
+-"spécifique de fois, afin que les clients puissent voir combien de fois ils "
+-"ont déjà été utilisés. Les sorties ou les échecs d’analyse ne seront pas "
+-"comptés et l’utilisateur ne verra pas les différentes listes d’archivage."
++"Lorsque cette option est activée, vos clients pourront voir combien "
++"d’entrées ont été enregistrées pour leur billet. Cela n’est généralement "
++"pas nécessaire, mais peut être utile en combinaison avec des billets "
++"utilisables un nombre spécifique de fois, afin que les clients puissent "
++"voir combien de fois ils ont déjà été utilisés. Les sorties et les échecs "
++"de scan ne seront pas comptés et l’utilisateur ne verra pas les différentes "
++"listes d’enregistrement."
+ 
+ #: pretix/base/settings.py
+ msgid "Allow users to download tickets"
+@@ -12259,8 +12263,8 @@
+ "This email will be sent out this many days before the order expires. If the "
+ "value is 0, the mail will never be sent."
+ msgstr ""
+-"Cet email vous sera envoyé quelques jours avant l'expiration de la commande. "
+-"Si la valeur est 0, le mail ne sera jamais envoyé."
++"Indiquez combien de jours avant l'expiration de la commande cet email sera "
++"envoyé. Si la valeur est 0, le mail ne sera jamais envoyé."
+ 
+ #: pretix/base/settings.py
+ #, python-brace-format
+@@ -14774,8 +14778,9 @@
+ "The order placed and paid emails will only be send to orders from these "
+ "sales channels. The online shop must be enabled."
+ msgstr ""
+-"La commande passée et les e-mails payés ne seront envoyés qu’aux commandes "
+-"de ces canaux de vente. La boutique en ligne doit être activée."
++"Les e-mails de confirmation de commande et de paiement ne seront envoyés "
++"que pour les commandes passées via ces canaux de vente. La boutique en "
++"ligne doit être sélectionnée."
+ 
+ #: pretix/control/forms/event.py
+ msgid ""
+@@ -14943,8 +14948,8 @@
+ "This will only be sent out for non-free orders. Free orders will receive the "
+ "free order template from below instead."
+ msgstr ""
+-"Cela ne sera envoyé que pour les commandes non libres. Les commandes "
+-"gratuites recevront le modèle de commande gratuit d’en bas à la place."
++"Cela ne sera envoyé que pour les commandes non gratuites. Les commandes "
++"gratuites recevront à la place le modèle de commande gratuite ci-dessous."
+ 
+ #: pretix/control/forms/event.py
+ msgid "Subject for approved free order"
+@@ -14960,7 +14965,7 @@
+ "non-free order template from above instead."
+ msgstr ""
+ "Cela ne sera envoyé que pour les commandes gratuites. Les commandes non "
+-"libres recevront le modèle de commande non libre d’en haut à la place."
++"gratuites recevront à la place le modèle de commande non gratuite ci-dessus."
+ 
+ #: pretix/control/forms/event.py
+ msgid "Subject for denied order"
+@@ -16707,13 +16712,13 @@
+ "manual refund to-do list. Do not check if you want to refund some of the "
+ "orders by offsetting with different orders or issuing gift cards."
+ msgstr ""
+-"Des remboursements manuels seront créés qui seront répertoriés dans la liste "
+-"des tâches de remboursement manuel. Lorsqu’il est combiné avec le "
+-"remboursement automatique de manière fonctionnelle, seuls les paiements avec "
+-"un mode de paiement ne prenant pas en charge les remboursements automatiques "
+-"figureront sur votre liste de tâches de remboursement manuel. Ne vérifiez "
+-"pas si vous souhaitez rembourser certaines commandes en compensant avec "
+-"différentes commandes ou en émettant des cartes-cadeaux."
++"Des remboursements manuels seront créés et répertoriés dans la liste des "
++"tâches de remboursement manuel. Si vous activez également le remboursement "
++"automatique, seuls les paiements avec un mode de paiement ne prenant pas en "
++"charge les remboursements automatiques figureront sur votre liste de tâches "
++"de remboursement manuel. Ne cochez pas cette case si vous souhaitez "
++"rembourser certaines commandes par compensation avec d’autres commandes ou "
++"en émettant des cartes-cadeaux."
+ 
+ #: pretix/control/forms/orders.py
+ msgid ""
+@@ -19632,10 +19637,11 @@
+ "to make sure they do not show up in your reports and statistics and block "
+ "people from actually buying tickets."
+ msgstr ""
+-"Votre événement contient <strong>Commandes en mode test</strong> même si "
+-"<strong>Le mode test a été désactivé</strong>. Vous devez supprimer ces "
+-"commandes pour vous assurer qu’elles n’apparaissent pas dans vos rapports et "
+-"statistiques et empêcher les gens d’acheter des billets."
++"Votre événement contient des <strong>commandes en mode test</strong> même "
++"si <strong>le mode test a été désactivé</strong>. Vous devriez supprimer "
++"ces commandes pour vous assurer qu’elles n’apparaissent pas dans vos "
++"rapports et statistiques et qu’elles n’empêchent pas les gens d’acheter des "
++"billets."
+ 
+ #: pretix/control/templates/pretixcontrol/base.html
+ msgid "Show all test mode orders"
+@@ -21831,11 +21837,11 @@
+ "in the navigation. Don't worry, you can change everything you input here."
+ msgstr ""
+ "Si vous souhaitez utiliser des fonctionnalités plus avancées comme des "
+-"produits non admissibles, des variantes de produits, des quotas "
+-"personnalisés, des produits complémentaires ou si vous souhaitez modifier "
+-"vos types de billets plus en détail, vous pouvez le faire plus tard dans la "
+-"section \"Produits\" de la navigation. Ne vous inquiétez pas, vous pouvez "
+-"changer tout ce que vous entrez ici."
++"produits qui ne sont pas des billets d'entrée, des variantes de produits, "
++"des quotas personnalisés, des produits complémentaires ou si vous souhaitez "
++"modifier vos types de billets plus en détail, vous pouvez le faire plus "
++"tard dans la section \"Produits\" de la navigation. Ne vous inquiétez pas, "
++"vous pouvez changer tout ce que vous entrez ici."
+ 
+ #: pretix/control/templates/pretixcontrol/event/quick_setup.html
+ msgid ""
+@@ -22397,11 +22403,11 @@
+ "choose to use a random value."
+ msgstr ""
+ "C'est l'adresse à laquelle les utilisateurs peuvent acheter vos billets. "
+-"Doit être court, ne contenir que des lettres minuscules et des chiffres, et "
+-"doit être unique parmi vos événements. Nous recommandons une sorte "
+-"d'abréviation ou une date avec moins de 10 caractères qui peuvent être "
+-"facilement mémorisés, mais vous pouvez également choisir d'utiliser une "
+-"valeur aléatoire."
++"Elle doit être courte, ne contenir que des lettres minuscules, des "
++"chiffres, des points et des tirets, et être unique parmi vos événements. "
++"Nous recommandons une sorte d'abréviation ou une date avec moins de 10 "
++"caractères qui peuvent être facilement mémorisés, mais vous pouvez "
++"également choisir d'utiliser une valeur aléatoire."
+ 
+ #: pretix/control/templates/pretixcontrol/events/create_basics.html
+ msgid ""
+@@ -22497,8 +22503,8 @@
+ "Please note that you will only be able to delete your event until the first "
+ "order has been created."
+ msgstr ""
+-"Veuillez noter que vous ne pourrez supprimer votre événement que lorsque la "
+-"première commande aura été créée."
++"Veuillez noter que vous ne pourrez supprimer votre événement qu'avant la "
++"création de la première commande."
+ 
+ #: pretix/control/templates/pretixcontrol/events/index.html
+ msgid ""
+@@ -25073,7 +25079,7 @@
+ "orders or pending refunds that you need to take care of manually."
+ msgstr ""
+ "Vous pouvez utiliser cette page pour annuler et rembourser toutes les "
+-"commandes en même temps au cas où vous auriez besoin d’appeler votre "
++"commandes en même temps au cas où vous auriez besoin d’annuler votre "
+ "événement. Cela désactivera également tous les produits afin qu’aucune "
+ "nouvelle commande ne puisse être créée. Assurez-vous de vérifier par la "
+ "suite les commandes payées en trop ou les remboursements en attente dont "
+@@ -27042,9 +27048,9 @@
+ "Webhooks scheduled to be retried in less than %(minutes)s minutes may not be "
+ "listed here and can no longer be stopped or expedited."
+ msgstr ""
+-"Webhooks programmés pour être réessayés dans moins de %(minutes)s Les procès-"
+-"verbaux ne peuvent pas être répertoriés ici et ne peuvent plus être arrêtés "
+-"ou accélérés."
++"Les nouvelles tentatives d’envoi de webhooks programmées avec un délai "
++"inférieur à %(minutes)s minutes peuvent ne pas être répertoriées ici et ne "
++"peuvent plus être annulées ni avancées."
+ 
+ #: pretix/control/templates/pretixcontrol/organizers/webhook_logs.html
+ msgid "This webhook was retried since it previously failed."
+@@ -32990,9 +32996,9 @@
+ "being sorted into spam folders. We recommend only using PDFs of no more than "
+ "2 MB in size."
+ msgstr ""
+-"L’envoi d’une pièce jointe augmente les chances que votre e-mail n’arrive "
+-"pas ou ne soit pas trié dans des dossiers de spam. Nous vous recommandons de "
+-"n’utiliser que des fichiers PDF d’une taille maximale de 2 Mo."
++"L’envoi d’une pièce jointe augmente le risque que votre e-mail n’arrive pas "
++"ou qu’il soit classé comme spam. Nous vous recommandons de n’utiliser que "
++"des fichiers PDF d’une taille maximale de 2 Mo."
+ 
+ #: pretix/plugins/sendmail/forms.py
+ msgctxt "sendmail_form"

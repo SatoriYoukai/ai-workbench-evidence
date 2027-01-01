@@ -1,0 +1,12 @@
+1459 station days at 132 stations with at least one mismatch
+Smallest maximum error among all nonzero shifts (mm): 132 at -6 minutes, e.g. 8410140:2025-02-28
+{'tolerance_mm': 0, 'least_incompatible_days': 683, 'alternative_minutes_days': '6', 'least_incompatible_stations': 129, 'alternative_minutes_stations': '6'}
+{'tolerance_mm': 1, 'least_incompatible_days': 653, 'alternative_minutes_days': '6', 'least_incompatible_stations': 129, 'alternative_minutes_stations': '6'}
+{'tolerance_mm': 2, 'least_incompatible_days': 621, 'alternative_minutes_days': '6', 'least_incompatible_stations': 128, 'alternative_minutes_stations': '6'}
+{'tolerance_mm': 5, 'least_incompatible_days': 526, 'alternative_minutes_days': '6', 'least_incompatible_stations': 123, 'alternative_minutes_stations': '-6'}
+{'tolerance_mm': 10, 'least_incompatible_days': 398, 'alternative_minutes_days': '-6 6', 'least_incompatible_stations': 104, 'alternative_minutes_stations': '-6'}
+{'tolerance_mm': 20, 'least_incompatible_days': 236, 'alternative_minutes_days': '-6', 'least_incompatible_stations': 70, 'alternative_minutes_stations': '-6'}
+{'tolerance_mm': 50, 'least_incompatible_days': 51, 'alternative_minutes_days': '6', 'least_incompatible_stations': 23, 'alternative_minutes_stations': '6'}
+{'tolerance_mm': 100, 'least_incompatible_days': 2, 'alternative_minutes_days': '6', 'least_incompatible_stations': 1, 'alternative_minutes_stations': '6'}
+{'tolerance_mm': 200, 'least_incompatible_days': 0, 'alternative_minutes_days': '-6 6', 'least_incompatible_stations': 0, 'alternative_minutes_stations': '-6 6'}
+{'tolerance_mm': 500, 'least_incompatible_days': 0, 'alternative_minutes_days': '-24 -18 -12 -6 6 12 18', 'least_incompatible_stations': 0, 'alternative_minutes_stations': '-24 -18 -12 -6 6 12 18'}

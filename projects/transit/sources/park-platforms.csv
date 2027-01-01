@@ -1,0 +1,16 @@
+stop_id,stop_name,stop_desc,level_id,location_type,gtfs_active_date,gtfs_end_date
+70072,Kendall/MIT,Kendall/MIT - Red Line - Alewife,level_-1_platform,0,20260101,20271228
+70074,Charles/MGH,Charles/MGH - Red Line - Alewife,level_1_platform,0,20260101,20271228
+70075,Park Street,Park Street - Red Line - Ashmont/Braintree,level_-2_red_platform,0,20260101,20260222
+70075,Park Street,Park Street - Red Line - Ashmont/Braintree,level_-2_red_platform,0,20260223,20261125
+70075,Park Street,Park Street - Red Line - Ashmont/Braintree,level_-2_red_platform,0,20261126,20271228
+70076,Park Street,Park Street - Red Line - Alewife,level_-2_red_platform,0,20260101,20260222
+70076,Park Street,Park Street - Red Line - Alewife,level_-2_red_platform,0,20260223,20261125
+70076,Park Street,Park Street - Red Line - Alewife,level_-2_red_platform,0,20261126,20271228
+70077,Downtown Crossing,Downtown Crossing - Red Line - Ashmont/Braintree,level_-2_red_platform,0,20260101,20260921
+70077,Downtown Crossing,Downtown Crossing - Red Line - Ashmont/Braintree,level_-2_red_platform,0,20260922,20271228
+70079,South Station,South Station - Red Line - Ashmont/Braintree,level_-3_red_platform,0,20260101,20261125
+70079,South Station,South Station - Red Line - Ashmont/Braintree,level_-3_red_platform,0,20261126,20271228
+70200,Park Street,Park Street - Green Line - Government Center & North,level_-1_green_platform,0,20260101,20260222
+70200,Park Street,Park Street - Green Line - Government Center & North,level_-1_green_platform,0,20260223,20261125
+70200,Park Street,Park Street - Green Line - Government Center & North,level_-1_green_platform,0,20261126,20271228

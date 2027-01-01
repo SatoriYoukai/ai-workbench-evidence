@@ -1,0 +1,731 @@
+date,quarter,from_stop_id,to_stop_id,walk_s,buffer_s,transfer_s,wheelchair,label_from_green,signed_stairs,walking_segments_m,path
+20260101,1,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20260101,1,70200,70077,232,90,322,2,"Downtown Crossing | Orange Line - All trains, Red Line - All trains",-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20260102,1,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20260102,1,70200,70077,232,90,322,2,"Downtown Crossing | Orange Line - All trains, Red Line - All trains",-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20260103,1,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20260103,1,70200,70077,232,90,322,2,"Downtown Crossing | Orange Line - All trains, Red Line - All trains",-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20260104,1,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20260104,1,70200,70077,232,90,322,2,"Downtown Crossing | Orange Line - All trains, Red Line - All trains",-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20260105,1,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20260105,1,70200,70077,232,90,322,2,"Downtown Crossing | Orange Line - All trains, Red Line - All trains",-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20260106,1,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20260106,1,70200,70077,232,90,322,2,"Downtown Crossing | Orange Line - All trains, Red Line - All trains",-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20260107,1,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20260107,1,70200,70077,232,90,322,2,"Downtown Crossing | Orange Line - All trains, Red Line - All trains",-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20260108,1,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20260108,1,70200,70077,232,90,322,2,"Downtown Crossing | Orange Line - All trains, Red Line - All trains",-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20260109,1,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20260109,1,70200,70077,232,90,322,2,"Downtown Crossing | Orange Line - All trains, Red Line - All trains",-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20260110,1,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20260110,1,70200,70077,232,90,322,2,"Downtown Crossing | Orange Line - All trains, Red Line - All trains",-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20260111,1,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20260111,1,70200,70077,232,90,322,2,"Downtown Crossing | Orange Line - All trains, Red Line - All trains",-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20260112,1,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20260112,1,70200,70077,232,90,322,2,"Downtown Crossing | Orange Line - All trains, Red Line - All trains",-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20260113,1,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20260113,1,70200,70077,232,90,322,2,"Downtown Crossing | Orange Line - All trains, Red Line - All trains",-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20260114,1,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20260114,1,70200,70077,232,90,322,2,"Downtown Crossing | Orange Line - All trains, Red Line - All trains",-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20260115,1,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20260115,1,70200,70077,232,90,322,2,"Downtown Crossing | Orange Line - All trains, Red Line - All trains",-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20260116,1,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20260116,1,70200,70077,232,90,322,2,"Downtown Crossing | Orange Line - All trains, Red Line - All trains",-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20260117,1,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20260117,1,70200,70077,232,90,322,2,"Downtown Crossing | Orange Line - All trains, Red Line - All trains",-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20260118,1,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20260118,1,70200,70077,232,90,322,2,"Downtown Crossing | Orange Line - All trains, Red Line - All trains",-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20260119,1,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20260119,1,70200,70077,232,90,322,2,"Downtown Crossing | Orange Line - All trains, Red Line - All trains",-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20260120,1,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20260120,1,70200,70077,232,90,322,2,"Downtown Crossing | Orange Line - All trains, Red Line - All trains",-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20260121,1,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20260121,1,70200,70077,232,90,322,2,"Downtown Crossing | Orange Line - All trains, Red Line - All trains",-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20260122,1,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20260122,1,70200,70077,232,90,322,2,"Downtown Crossing | Orange Line - All trains, Red Line - All trains",-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20260123,1,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20260123,1,70200,70077,232,90,322,2,"Downtown Crossing | Orange Line - All trains, Red Line - All trains",-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20260124,1,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20260124,1,70200,70077,232,90,322,2,"Downtown Crossing | Orange Line - All trains, Red Line - All trains",-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20260125,1,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20260125,1,70200,70077,232,90,322,2,"Downtown Crossing | Orange Line - All trains, Red Line - All trains",-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20260126,1,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20260126,1,70200,70077,232,90,322,2,"Downtown Crossing | Orange Line - All trains, Red Line - All trains",-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20260127,1,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20260127,1,70200,70077,232,90,322,2,"Downtown Crossing | Orange Line - All trains, Red Line - All trains",-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20260128,1,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20260128,1,70200,70077,232,90,322,2,"Downtown Crossing | Orange Line - All trains, Red Line - All trains",-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20260129,1,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20260129,1,70200,70077,232,90,322,2,"Downtown Crossing | Orange Line - All trains, Red Line - All trains",-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20260130,1,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20260130,1,70200,70077,232,90,322,2,"Downtown Crossing | Orange Line - All trains, Red Line - All trains",-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20260131,1,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20260131,1,70200,70077,232,90,322,2,"Downtown Crossing | Orange Line - All trains, Red Line - All trains",-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20260201,1,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20260201,1,70200,70077,232,90,322,2,"Downtown Crossing | Orange Line - All trains, Red Line - All trains",-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20260202,1,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20260202,1,70200,70077,232,90,322,2,"Downtown Crossing | Orange Line - All trains, Red Line - All trains",-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20260203,1,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20260203,1,70200,70077,232,90,322,2,"Downtown Crossing | Orange Line - All trains, Red Line - All trains",-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20260204,1,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20260204,1,70200,70077,232,90,322,2,"Downtown Crossing | Orange Line - All trains, Red Line - All trains",-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20260205,1,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20260205,1,70200,70077,232,90,322,2,"Downtown Crossing | Orange Line - All trains, Red Line - All trains",-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20260206,1,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20260206,1,70200,70077,232,90,322,2,"Downtown Crossing | Orange Line - All trains, Red Line - All trains",-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20260207,1,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20260207,1,70200,70077,232,90,322,2,"Downtown Crossing | Orange Line - All trains, Red Line - All trains",-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20260208,1,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20260208,1,70200,70077,232,90,322,2,"Downtown Crossing | Orange Line - All trains, Red Line - All trains",-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20260209,1,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20260209,1,70200,70077,232,90,322,2,"Downtown Crossing | Orange Line - All trains, Red Line - All trains",-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20260210,1,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20260210,1,70200,70077,232,90,322,2,"Downtown Crossing | Orange Line - All trains, Red Line - All trains",-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20260211,1,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20260211,1,70200,70077,232,90,322,2,"Downtown Crossing | Orange Line - All trains, Red Line - All trains",-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20260212,1,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20260212,1,70200,70077,232,90,322,2,"Downtown Crossing | Orange Line - All trains, Red Line - All trains",-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20260213,1,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20260213,1,70200,70077,232,90,322,2,"Downtown Crossing | Orange Line - All trains, Red Line - All trains",-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20260214,1,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20260214,1,70200,70077,232,90,322,2,"Downtown Crossing | Orange Line - All trains, Red Line - All trains",-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20260215,1,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20260215,1,70200,70077,232,90,322,2,"Downtown Crossing | Orange Line - All trains, Red Line - All trains",-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20260216,1,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20260216,1,70200,70077,232,90,322,2,"Downtown Crossing | Orange Line - All trains, Red Line - All trains",-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20260217,1,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20260217,1,70200,70077,232,90,322,2,"Downtown Crossing | Orange Line - All trains, Red Line - All trains",-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20260218,1,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20260218,1,70200,70077,232,90,322,2,"Downtown Crossing | Orange Line - All trains, Red Line - All trains",-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20260219,1,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20260219,1,70200,70077,232,90,322,2,"Downtown Crossing | Orange Line - All trains, Red Line - All trains",-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20260220,1,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20260220,1,70200,70077,232,90,322,2,"Downtown Crossing | Orange Line - All trains, Red Line - All trains",-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20260221,1,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20260221,1,70200,70077,232,90,322,2,"Downtown Crossing | Orange Line - All trains, Red Line - All trains",-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20260222,1,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20260222,1,70200,70077,232,90,322,2,"Downtown Crossing | Orange Line - All trains, Red Line - All trains",-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20260223,1,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20260223,1,70200,70077,232,90,322,2,"Downtown Crossing | Orange Line - All trains, Red Line - All trains",-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20260224,1,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20260224,1,70200,70077,232,90,322,2,"Downtown Crossing | Orange Line - All trains, Red Line - All trains",-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20260225,1,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20260225,1,70200,70077,232,90,322,2,"Downtown Crossing | Orange Line - All trains, Red Line - All trains",-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20260226,1,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20260226,1,70200,70077,232,90,322,2,"Downtown Crossing | Orange Line - All trains, Red Line - All trains",-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20260227,1,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20260227,1,70200,70077,232,90,322,2,"Downtown Crossing | Orange Line - All trains, Red Line - All trains",-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20260228,1,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20260228,1,70200,70077,232,90,322,2,"Downtown Crossing | Orange Line - All trains, Red Line - All trains",-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20260301,1,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20260301,1,70200,70077,232,90,322,2,"Downtown Crossing | Orange Line - All trains, Red Line - All trains",-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20260302,1,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20260302,1,70200,70077,232,90,322,2,"Downtown Crossing | Orange Line - All trains, Red Line - All trains",-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20260303,1,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20260303,1,70200,70077,232,90,322,2,"Downtown Crossing | Orange Line - All trains, Red Line - All trains",-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20260304,1,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20260304,1,70200,70077,232,90,322,2,"Downtown Crossing | Orange Line - All trains, Red Line - All trains",-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20260305,1,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20260305,1,70200,70077,232,90,322,2,"Downtown Crossing | Orange Line - All trains, Red Line - All trains",-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20260306,1,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20260306,1,70200,70077,232,90,322,2,"Downtown Crossing | Orange Line - All trains, Red Line - All trains",-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20260307,1,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20260307,1,70200,70077,232,90,322,2,"Downtown Crossing | Orange Line - All trains, Red Line - All trains",-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20260308,1,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20260308,1,70200,70077,232,90,322,2,"Downtown Crossing | Orange Line - All trains, Red Line - All trains",-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20260309,1,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20260309,1,70200,70077,232,90,322,2,"Downtown Crossing | Orange Line - All trains, Red Line - All trains",-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20260310,1,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20260310,1,70200,70077,232,90,322,2,"Downtown Crossing | Orange Line - All trains, Red Line - All trains",-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20260311,1,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20260311,1,70200,70077,232,90,322,2,"Downtown Crossing | Orange Line - All trains, Red Line - All trains",-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20260312,1,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20260312,1,70200,70077,232,90,322,2,"Downtown Crossing | Orange Line - All trains, Red Line - All trains",-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20260313,1,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20260313,1,70200,70077,232,90,322,2,"Downtown Crossing | Orange Line - All trains, Red Line - All trains",-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20260314,1,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20260314,1,70200,70077,232,90,322,2,"Downtown Crossing | Orange Line - All trains, Red Line - All trains",-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20260315,1,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20260315,1,70200,70077,232,90,322,2,"Downtown Crossing | Orange Line - All trains, Red Line - All trains",-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20260316,1,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20260316,1,70200,70077,232,90,322,2,"Downtown Crossing | Orange Line - All trains, Red Line - All trains",-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20260317,1,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20260317,1,70200,70077,232,90,322,2,"Downtown Crossing | Orange Line - All trains, Red Line - All trains",-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20260318,1,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20260318,1,70200,70077,232,90,322,2,"Downtown Crossing | Orange Line - All trains, Red Line - All trains",-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20260319,1,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20260319,1,70200,70077,232,90,322,2,"Downtown Crossing | Orange Line - All trains, Red Line - All trains",-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20260320,1,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20260320,1,70200,70077,232,90,322,2,"Downtown Crossing | Orange Line - All trains, Red Line - All trains",-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20260321,1,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20260321,1,70200,70077,232,90,322,2,"Downtown Crossing | Orange Line - All trains, Red Line - All trains",-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20260322,1,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20260322,1,70200,70077,232,90,322,2,"Downtown Crossing | Orange Line - All trains, Red Line - All trains",-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20260323,1,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20260323,1,70200,70077,232,90,322,2,"Downtown Crossing | Orange Line - All trains, Red Line - All trains",-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20260324,1,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20260324,1,70200,70077,232,90,322,2,"Downtown Crossing | Orange Line - All trains, Red Line - All trains",-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20260325,1,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20260325,1,70200,70077,232,90,322,2,"Downtown Crossing | Orange Line - All trains, Red Line - All trains",-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20260326,1,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20260326,1,70200,70077,232,90,322,2,"Downtown Crossing | Orange Line - All trains, Red Line - All trains",-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20260327,1,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20260327,1,70200,70077,232,90,322,2,"Downtown Crossing | Orange Line - All trains, Red Line - All trains",-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20260328,1,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20260328,1,70200,70077,232,90,322,2,"Downtown Crossing | Orange Line - All trains, Red Line - All trains",-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20260329,1,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20260329,1,70200,70077,232,90,322,2,"Downtown Crossing | Orange Line - All trains, Red Line - All trains",-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20260330,1,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20260330,1,70200,70077,232,90,322,2,"Downtown Crossing | Orange Line - All trains, Red Line - All trains",-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20260331,1,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20260331,1,70200,70077,232,90,322,2,"Downtown Crossing | Orange Line - All trains, Red Line - All trains",-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20260401,2,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20260401,2,70200,70077,232,90,322,2,"Downtown Crossing | Orange Line - All trains, Red Line - All trains",-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20260402,2,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20260402,2,70200,70077,232,90,322,2,"Downtown Crossing | Orange Line - All trains, Red Line - All trains",-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20260403,2,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20260403,2,70200,70077,232,90,322,2,"Downtown Crossing | Orange Line - All trains, Red Line - All trains",-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20260404,2,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20260404,2,70200,70077,232,90,322,2,"Downtown Crossing | Orange Line - All trains, Red Line - All trains",-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20260405,2,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20260405,2,70200,70077,232,90,322,2,"Downtown Crossing | Orange Line - All trains, Red Line - All trains",-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20260406,2,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20260406,2,70200,70077,232,90,322,2,"Downtown Crossing | Orange Line - All trains, Red Line - All trains",-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20260407,2,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20260407,2,70200,70077,232,90,322,2,"Downtown Crossing | Orange Line - All trains, Red Line - All trains",-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20260408,2,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20260408,2,70200,70077,232,90,322,2,"Downtown Crossing | Orange Line - All trains, Red Line - All trains",-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20260409,2,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20260409,2,70200,70077,232,90,322,2,"Downtown Crossing | Orange Line - All trains, Red Line - All trains",-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20260410,2,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20260410,2,70200,70077,232,90,322,2,"Downtown Crossing | Orange Line - All trains, Red Line - All trains",-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20260411,2,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20260411,2,70200,70077,232,90,322,2,"Downtown Crossing | Orange Line - All trains, Red Line - All trains",-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20260412,2,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20260412,2,70200,70077,232,90,322,2,"Downtown Crossing | Orange Line - All trains, Red Line - All trains",-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20260413,2,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20260413,2,70200,70077,232,90,322,2,"Downtown Crossing | Orange Line - All trains, Red Line - All trains",-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20260414,2,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20260414,2,70200,70077,232,90,322,2,"Downtown Crossing | Orange Line - All trains, Red Line - All trains",-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20260415,2,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20260415,2,70200,70077,232,90,322,2,"Downtown Crossing | Orange Line - All trains, Red Line - All trains",-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20260416,2,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20260416,2,70200,70077,232,90,322,2,"Downtown Crossing | Orange Line - All trains, Red Line - All trains",-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20260417,2,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20260417,2,70200,70077,232,90,322,2,"Downtown Crossing | Orange Line - All trains, Red Line - All trains",-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20260418,2,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20260418,2,70200,70077,232,90,322,2,"Downtown Crossing | Orange Line - All trains, Red Line - All trains",-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20260419,2,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20260419,2,70200,70077,232,90,322,2,"Downtown Crossing | Orange Line - All trains, Red Line - All trains",-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20260420,2,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20260420,2,70200,70077,232,90,322,2,"Downtown Crossing | Orange Line - All trains, Red Line - All trains",-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20260421,2,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20260421,2,70200,70077,232,90,322,2,"Downtown Crossing | Orange Line - All trains, Red Line - All trains",-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20260422,2,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20260422,2,70200,70077,232,90,322,2,"Downtown Crossing | Orange Line - All trains, Red Line - All trains",-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20260423,2,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20260423,2,70200,70077,232,90,322,2,"Downtown Crossing | Orange Line - All trains, Red Line - All trains",-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20260424,2,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20260424,2,70200,70077,232,90,322,2,"Downtown Crossing | Orange Line - All trains, Red Line - All trains",-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20260425,2,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20260425,2,70200,70077,232,90,322,2,"Downtown Crossing | Orange Line - All trains, Red Line - All trains",-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20260426,2,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20260426,2,70200,70077,232,90,322,2,"Downtown Crossing | Orange Line - All trains, Red Line - All trains",-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20260427,2,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20260427,2,70200,70077,232,90,322,2,"Downtown Crossing | Orange Line - All trains, Red Line - All trains",-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20260428,2,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20260428,2,70200,70077,232,90,322,2,"Downtown Crossing | Orange Line - All trains, Red Line - All trains",-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20260429,2,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20260429,2,70200,70077,232,90,322,2,"Downtown Crossing | Orange Line - All trains, Red Line - All trains",-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20260430,2,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20260430,2,70200,70077,232,90,322,2,"Downtown Crossing | Orange Line - All trains, Red Line - All trains",-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20260501,2,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20260501,2,70200,70077,232,90,322,2,"Downtown Crossing | Orange Line - All trains, Red Line - All trains",-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20260502,2,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20260502,2,70200,70077,232,90,322,2,"Downtown Crossing | Orange Line - All trains, Red Line - All trains",-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20260503,2,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20260503,2,70200,70077,232,90,322,2,"Downtown Crossing | Orange Line - All trains, Red Line - All trains",-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20260504,2,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20260504,2,70200,70077,232,90,322,2,"Downtown Crossing | Orange Line - All trains, Red Line - All trains",-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20260505,2,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20260505,2,70200,70077,232,90,322,2,"Downtown Crossing | Orange Line - All trains, Red Line - All trains",-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20260506,2,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20260506,2,70200,70077,232,90,322,2,"Downtown Crossing | Orange Line - All trains, Red Line - All trains",-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20260507,2,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20260507,2,70200,70077,232,90,322,2,"Downtown Crossing | Orange Line - All trains, Red Line - All trains",-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20260508,2,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20260508,2,70200,70077,232,90,322,2,"Downtown Crossing | Orange Line - All trains, Red Line - All trains",-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20260509,2,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20260509,2,70200,70077,232,90,322,2,"Downtown Crossing | Orange Line - All trains, Red Line - All trains",-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20260510,2,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20260510,2,70200,70077,232,90,322,2,"Downtown Crossing | Orange Line - All trains, Red Line - All trains",-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20260511,2,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20260511,2,70200,70077,232,90,322,2,"Downtown Crossing | Orange Line - All trains, Red Line - All trains",-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20260512,2,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20260512,2,70200,70077,232,90,322,2,"Downtown Crossing | Orange Line - All trains, Red Line - All trains",-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20260513,2,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20260513,2,70200,70077,232,90,322,2,"Downtown Crossing | Orange Line - All trains, Red Line - All trains",-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20260514,2,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20260514,2,70200,70077,232,90,322,2,"Downtown Crossing | Orange Line - All trains, Red Line - All trains",-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20260515,2,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20260515,2,70200,70077,232,90,322,2,"Downtown Crossing | Orange Line - All trains, Red Line - All trains",-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20260516,2,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20260516,2,70200,70077,232,90,322,2,"Downtown Crossing | Orange Line - All trains, Red Line - All trains",-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20260517,2,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20260517,2,70200,70077,232,90,322,2,"Downtown Crossing | Orange Line - All trains, Red Line - All trains",-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20260518,2,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20260518,2,70200,70077,232,90,322,2,"Downtown Crossing | Orange Line - All trains, Red Line - All trains",-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20260519,2,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20260519,2,70200,70077,232,90,322,2,"Downtown Crossing | Orange Line - All trains, Red Line - All trains",-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20260520,2,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20260520,2,70200,70077,232,90,322,2,"Downtown Crossing | Orange Line - All trains, Red Line - All trains",-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20260521,2,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20260521,2,70200,70077,232,90,322,2,"Downtown Crossing | Orange Line - All trains, Red Line - All trains",-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20260522,2,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20260522,2,70200,70077,232,90,322,2,"Downtown Crossing | Orange Line - All trains, Red Line - All trains",-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20260523,2,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20260523,2,70200,70077,232,90,322,2,"Downtown Crossing | Orange Line - All trains, Red Line - All trains",-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20260524,2,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20260524,2,70200,70077,232,90,322,2,"Downtown Crossing | Orange Line - All trains, Red Line - All trains",-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20260525,2,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20260525,2,70200,70077,232,90,322,2,"Downtown Crossing | Orange Line - All trains, Red Line - All trains",-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20260526,2,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20260526,2,70200,70077,232,90,322,2,"Downtown Crossing | Orange Line - All trains, Red Line - All trains",-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20260527,2,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20260527,2,70200,70077,232,90,322,2,"Downtown Crossing | Orange Line - All trains, Red Line - All trains",-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20260528,2,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20260528,2,70200,70077,232,90,322,2,"Downtown Crossing | Orange Line - All trains, Red Line - All trains",-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20260529,2,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20260529,2,70200,70077,232,90,322,2,"Downtown Crossing | Orange Line - All trains, Red Line - All trains",-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20260530,2,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20260530,2,70200,70077,232,90,322,2,"Downtown Crossing | Orange Line - All trains, Red Line - All trains",-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20260531,2,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20260531,2,70200,70077,232,90,322,2,"Downtown Crossing | Orange Line - All trains, Red Line - All trains",-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20260601,2,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20260601,2,70200,70077,232,90,322,2,"Downtown Crossing | Orange Line - All trains, Red Line - All trains",-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20260602,2,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20260602,2,70200,70077,232,90,322,2,"Downtown Crossing | Orange Line - All trains, Red Line - All trains",-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20260603,2,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20260603,2,70200,70077,232,90,322,2,"Downtown Crossing | Orange Line - All trains, Red Line - All trains",-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20260604,2,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20260604,2,70200,70077,232,90,322,2,"Downtown Crossing | Orange Line - All trains, Red Line - All trains",-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20260605,2,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20260605,2,70200,70077,232,90,322,2,"Downtown Crossing | Orange Line - All trains, Red Line - All trains",-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20260606,2,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20260606,2,70200,70077,232,90,322,2,Winter St Concourse | Transfer to Orange Line | Transfer to Red Line,-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20260607,2,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20260607,2,70200,70077,232,90,322,2,Winter St Concourse | Transfer to Orange Line | Transfer to Red Line,-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20260608,2,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20260608,2,70200,70077,232,90,322,2,Winter St Concourse | Transfer to Orange Line | Transfer to Red Line,-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20260609,2,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20260609,2,70200,70077,232,90,322,2,Winter St Concourse | Transfer to Orange Line | Transfer to Red Line,-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20260610,2,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20260610,2,70200,70077,232,90,322,2,Winter St Concourse | Transfer to Orange Line | Transfer to Red Line,-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20260611,2,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20260611,2,70200,70077,232,90,322,2,Winter St Concourse | Transfer to Orange Line | Transfer to Red Line,-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20260612,2,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20260612,2,70200,70077,232,90,322,2,Winter St Concourse | Transfer to Orange Line | Transfer to Red Line,-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20260613,2,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20260613,2,70200,70077,232,90,322,2,Winter St Concourse | Transfer to Orange Line | Transfer to Red Line,-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20260614,2,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20260614,2,70200,70077,232,90,322,2,Winter St Concourse | Transfer to Orange Line | Transfer to Red Line,-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20260615,2,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20260615,2,70200,70077,232,90,322,2,Winter St Concourse | Transfer to Orange Line | Transfer to Red Line,-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20260616,2,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20260616,2,70200,70077,232,90,322,2,Winter St Concourse | Transfer to Orange Line | Transfer to Red Line,-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20260617,2,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20260617,2,70200,70077,232,90,322,2,Winter St Concourse | Transfer to Orange Line | Transfer to Red Line,-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20260618,2,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20260618,2,70200,70077,232,90,322,2,Winter St Concourse | Transfer to Orange Line | Transfer to Red Line,-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20260619,2,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20260619,2,70200,70077,232,90,322,2,Winter St Concourse | Transfer to Orange Line | Transfer to Red Line,-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20260620,2,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20260620,2,70200,70077,232,90,322,2,Winter St Concourse | Transfer to Orange Line | Transfer to Red Line,-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20260621,2,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20260621,2,70200,70077,232,90,322,2,Winter St Concourse | Transfer to Orange Line | Transfer to Red Line,-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20260622,2,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20260622,2,70200,70077,232,90,322,2,Winter St Concourse | Transfer to Orange Line | Transfer to Red Line,-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20260623,2,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20260623,2,70200,70077,232,90,322,2,Winter St Concourse | Transfer to Orange Line | Transfer to Red Line,-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20260624,2,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20260624,2,70200,70077,232,90,322,2,Winter St Concourse | Transfer to Orange Line | Transfer to Red Line,-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20260625,2,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20260625,2,70200,70077,232,90,322,2,Winter St Concourse | Transfer to Orange Line | Transfer to Red Line,-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20260626,2,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20260626,2,70200,70077,232,90,322,2,Winter St Concourse | Transfer to Orange Line | Transfer to Red Line,-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20260627,2,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20260627,2,70200,70077,232,90,322,2,Winter St Concourse | Transfer to Orange Line | Transfer to Red Line,-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20260628,2,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20260628,2,70200,70077,232,90,322,2,Winter St Concourse | Transfer to Orange Line | Transfer to Red Line,-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20260629,2,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20260629,2,70200,70077,232,90,322,2,Winter St Concourse | Transfer to Orange Line | Transfer to Red Line,-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20260630,2,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20260630,2,70200,70077,232,90,322,2,Winter St Concourse | Transfer to Orange Line | Transfer to Red Line,-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20260701,3,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20260701,3,70200,70077,232,90,322,2,Winter St Concourse | Transfer to Orange Line | Transfer to Red Line,-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20260702,3,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20260702,3,70200,70077,232,90,322,2,Winter St Concourse | Transfer to Orange Line | Transfer to Red Line,-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20260703,3,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20260703,3,70200,70077,232,90,322,2,Winter St Concourse | Transfer to Orange Line | Transfer to Red Line,-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20260704,3,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20260704,3,70200,70077,232,90,322,2,Winter St Concourse | Transfer to Orange Line | Transfer to Red Line,-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20260705,3,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20260705,3,70200,70077,232,90,322,2,Winter St Concourse | Transfer to Orange Line | Transfer to Red Line,-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20260706,3,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20260706,3,70200,70077,232,90,322,2,Winter St Concourse | Transfer to Orange Line | Transfer to Red Line,-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20260707,3,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20260707,3,70200,70077,232,90,322,2,Winter St Concourse | Transfer to Orange Line | Transfer to Red Line,-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20260708,3,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20260708,3,70200,70077,232,90,322,2,Winter St Concourse | Transfer to Orange Line | Transfer to Red Line,-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20260709,3,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20260709,3,70200,70077,232,90,322,2,Winter St Concourse | Transfer to Orange Line | Transfer to Red Line,-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20260710,3,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20260710,3,70200,70077,232,90,322,2,Winter St Concourse | Transfer to Orange Line | Transfer to Red Line,-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20260711,3,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20260711,3,70200,70077,232,90,322,2,Winter St Concourse | Transfer to Orange Line | Transfer to Red Line,-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20260712,3,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20260712,3,70200,70077,232,90,322,2,Winter St Concourse | Transfer to Orange Line | Transfer to Red Line,-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20260713,3,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20260713,3,70200,70077,232,90,322,2,Winter St Concourse | Transfer to Orange Line | Transfer to Red Line,-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20260714,3,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20260714,3,70200,70077,232,90,322,2,Winter St Concourse | Transfer to Orange Line | Transfer to Red Line,-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20260715,3,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20260715,3,70200,70077,232,90,322,2,Winter St Concourse | Transfer to Orange Line | Transfer to Red Line,-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20260716,3,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20260716,3,70200,70077,232,90,322,2,Winter St Concourse | Transfer to Orange Line | Transfer to Red Line,-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20260717,3,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20260717,3,70200,70077,232,90,322,2,Winter St Concourse | Transfer to Orange Line | Transfer to Red Line,-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20260718,3,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20260718,3,70200,70077,232,90,322,2,Winter St Concourse | Transfer to Orange Line | Transfer to Red Line,-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20260719,3,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20260719,3,70200,70077,232,90,322,2,Winter St Concourse | Transfer to Orange Line | Transfer to Red Line,-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20260720,3,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20260720,3,70200,70077,232,90,322,2,Winter St Concourse | Transfer to Orange Line | Transfer to Red Line,-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20260721,3,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20260721,3,70200,70077,232,90,322,2,Winter St Concourse | Transfer to Orange Line | Transfer to Red Line,-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20260722,3,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20260722,3,70200,70077,232,90,322,2,Winter St Concourse | Transfer to Orange Line | Transfer to Red Line,-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20260723,3,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20260723,3,70200,70077,232,90,322,2,Winter St Concourse | Transfer to Orange Line | Transfer to Red Line,-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20260724,3,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20260724,3,70200,70077,232,90,322,2,Winter St Concourse | Transfer to Orange Line | Transfer to Red Line,-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20260725,3,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20260725,3,70200,70077,232,90,322,2,Winter St Concourse | Transfer to Orange Line | Transfer to Red Line,-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20260726,3,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20260726,3,70200,70077,232,90,322,2,Winter St Concourse | Transfer to Orange Line | Transfer to Red Line,-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20260727,3,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20260727,3,70200,70077,232,90,322,2,Winter St Concourse | Transfer to Orange Line | Transfer to Red Line,-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20260728,3,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20260728,3,70200,70077,232,90,322,2,Winter St Concourse | Transfer to Orange Line | Transfer to Red Line,-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20260729,3,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20260729,3,70200,70077,232,90,322,2,Winter St Concourse | Transfer to Orange Line | Transfer to Red Line,-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20260730,3,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20260730,3,70200,70077,232,90,322,2,Winter St Concourse | Transfer to Orange Line | Transfer to Red Line,-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20260731,3,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20260731,3,70200,70077,232,90,322,2,Winter St Concourse | Transfer to Orange Line | Transfer to Red Line,-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20260801,3,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20260801,3,70200,70077,232,90,322,2,Winter St Concourse | Transfer to Orange Line | Transfer to Red Line,-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20260802,3,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20260802,3,70200,70077,232,90,322,2,Winter St Concourse | Transfer to Orange Line | Transfer to Red Line,-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20260803,3,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20260803,3,70200,70077,232,90,322,2,Winter St Concourse | Transfer to Orange Line | Transfer to Red Line,-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20260804,3,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20260804,3,70200,70077,232,90,322,2,Winter St Concourse | Transfer to Orange Line | Transfer to Red Line,-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20260805,3,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20260805,3,70200,70077,232,90,322,2,Winter St Concourse | Transfer to Orange Line | Transfer to Red Line,-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20260806,3,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20260806,3,70200,70077,232,90,322,2,Winter St Concourse | Transfer to Orange Line | Transfer to Red Line,-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20260807,3,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20260807,3,70200,70077,232,90,322,2,Winter St Concourse | Transfer to Orange Line | Transfer to Red Line,-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20260808,3,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20260808,3,70200,70077,232,90,322,2,Winter St Concourse | Transfer to Orange Line | Transfer to Red Line,-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20260809,3,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20260809,3,70200,70077,232,90,322,2,Winter St Concourse | Transfer to Orange Line | Transfer to Red Line,-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20260810,3,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20260810,3,70200,70077,232,90,322,2,Winter St Concourse | Transfer to Orange Line | Transfer to Red Line,-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20260811,3,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20260811,3,70200,70077,232,90,322,2,Winter St Concourse | Transfer to Orange Line | Transfer to Red Line,-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20260812,3,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20260812,3,70200,70077,232,90,322,2,Winter St Concourse | Transfer to Orange Line | Transfer to Red Line,-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20260813,3,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20260813,3,70200,70077,232,90,322,2,Winter St Concourse | Transfer to Orange Line | Transfer to Red Line,-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20260814,3,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20260814,3,70200,70077,232,90,322,2,Winter St Concourse | Transfer to Orange Line | Transfer to Red Line,-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20260815,3,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20260815,3,70200,70077,232,90,322,2,Winter St Concourse | Transfer to Orange Line | Transfer to Red Line,-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20260816,3,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20260816,3,70200,70077,232,90,322,2,Winter St Concourse | Transfer to Orange Line | Transfer to Red Line,-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20260817,3,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20260817,3,70200,70077,232,90,322,2,Winter St Concourse | Transfer to Orange Line | Transfer to Red Line,-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20260818,3,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20260818,3,70200,70077,232,90,322,2,Winter St Concourse | Transfer to Orange Line | Transfer to Red Line,-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20260819,3,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20260819,3,70200,70077,232,90,322,2,Winter St Concourse | Transfer to Orange Line | Transfer to Red Line,-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20260820,3,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20260820,3,70200,70077,232,90,322,2,Winter St Concourse | Transfer to Orange Line | Transfer to Red Line,-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20260821,3,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20260821,3,70200,70077,232,90,322,2,Winter St Concourse | Transfer to Orange Line | Transfer to Red Line,-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20260822,3,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20260822,3,70200,70077,232,90,322,2,Winter St Concourse | Transfer to Orange Line | Transfer to Red Line,-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20260823,3,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20260823,3,70200,70077,232,90,322,2,Winter St Concourse | Transfer to Orange Line | Transfer to Red Line,-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20260824,3,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20260824,3,70200,70077,232,90,322,2,Winter St Concourse | Transfer to Orange Line | Transfer to Red Line,-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20260825,3,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20260825,3,70200,70077,232,90,322,2,Winter St Concourse | Transfer to Orange Line | Transfer to Red Line,-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20260826,3,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20260826,3,70200,70077,232,90,322,2,Winter St Concourse | Transfer to Orange Line | Transfer to Red Line,-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20260827,3,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20260827,3,70200,70077,232,90,322,2,Winter St Concourse | Transfer to Orange Line | Transfer to Red Line,-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20260828,3,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20260828,3,70200,70077,232,90,322,2,Winter St Concourse | Transfer to Orange Line | Transfer to Red Line,-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20260829,3,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20260829,3,70200,70077,232,90,322,2,Winter St Concourse | Transfer to Orange Line | Transfer to Red Line,-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20260830,3,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20260830,3,70200,70077,232,90,322,2,Winter St Concourse | Transfer to Orange Line | Transfer to Red Line,-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20260831,3,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20260831,3,70200,70077,232,90,322,2,Winter St Concourse | Transfer to Orange Line | Transfer to Red Line,-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20260901,3,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20260901,3,70200,70077,232,90,322,2,Winter St Concourse | Transfer to Orange Line | Transfer to Red Line,-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20260902,3,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20260902,3,70200,70077,232,90,322,2,Winter St Concourse | Transfer to Orange Line | Transfer to Red Line,-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20260903,3,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20260903,3,70200,70077,232,90,322,2,Winter St Concourse | Transfer to Orange Line | Transfer to Red Line,-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20260904,3,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20260904,3,70200,70077,232,90,322,2,Winter St Concourse | Transfer to Orange Line | Transfer to Red Line,-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20260905,3,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20260905,3,70200,70077,232,90,322,2,Winter St Concourse | Transfer to Orange Line | Transfer to Red Line,-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20260906,3,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20260906,3,70200,70077,232,90,322,2,Winter St Concourse | Transfer to Orange Line | Transfer to Red Line,-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20260907,3,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20260907,3,70200,70077,232,90,322,2,Winter St Concourse | Transfer to Orange Line | Transfer to Red Line,-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20260908,3,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20260908,3,70200,70077,232,90,322,2,Winter St Concourse | Transfer to Orange Line | Transfer to Red Line,-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20260909,3,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20260909,3,70200,70077,232,90,322,2,Winter St Concourse | Transfer to Orange Line | Transfer to Red Line,-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20260910,3,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20260910,3,70200,70077,232,90,322,2,Winter St Concourse | Transfer to Orange Line | Transfer to Red Line,-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20260911,3,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20260911,3,70200,70077,232,90,322,2,Winter St Concourse | Transfer to Orange Line | Transfer to Red Line,-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20260912,3,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20260912,3,70200,70077,232,90,322,2,Winter St Concourse | Transfer to Orange Line | Transfer to Red Line,-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20260913,3,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20260913,3,70200,70077,232,90,322,2,Winter St Concourse | Transfer to Orange Line | Transfer to Red Line,-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20260914,3,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20260914,3,70200,70077,232,90,322,2,Winter St Concourse | Transfer to Orange Line | Transfer to Red Line,-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20260915,3,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20260915,3,70200,70077,232,90,322,2,Winter St Concourse | Transfer to Orange Line | Transfer to Red Line,-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20260916,3,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20260916,3,70200,70077,232,90,322,2,Winter St Concourse | Transfer to Orange Line | Transfer to Red Line,-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20260917,3,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20260917,3,70200,70077,232,90,322,2,Winter St Concourse | Transfer to Orange Line | Transfer to Red Line,-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20260918,3,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20260918,3,70200,70077,232,90,322,2,Winter St Concourse | Transfer to Orange Line | Transfer to Red Line,-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20260919,3,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20260919,3,70200,70077,232,90,322,2,Winter St Concourse | Transfer to Orange Line | Transfer to Red Line,-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20260920,3,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20260920,3,70200,70077,232,90,322,2,Winter St Concourse | Transfer to Orange Line | Transfer to Red Line,-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20260921,3,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20260921,3,70200,70077,232,90,322,2,Winter St Concourse | Transfer to Orange Line | Transfer to Red Line,-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20260922,3,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20260922,3,70200,70077,232,90,322,2,"Winter St Concourse | Transfer to Orange Line, Red Line",-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20260923,3,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20260923,3,70200,70077,232,90,322,2,"Winter St Concourse | Transfer to Orange Line, Red Line",-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20260924,3,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20260924,3,70200,70077,232,90,322,2,"Winter St Concourse | Transfer to Orange Line, Red Line",-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20260925,3,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20260925,3,70200,70077,232,90,322,2,"Winter St Concourse | Transfer to Orange Line, Red Line",-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20260926,3,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20260926,3,70200,70077,232,90,322,2,"Winter St Concourse | Transfer to Orange Line, Red Line",-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20260927,3,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20260927,3,70200,70077,232,90,322,2,"Winter St Concourse | Transfer to Orange Line, Red Line",-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20260928,3,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20260928,3,70200,70077,232,90,322,2,"Winter St Concourse | Transfer to Orange Line, Red Line",-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20260929,3,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20260929,3,70200,70077,232,90,322,2,"Winter St Concourse | Transfer to Orange Line, Red Line",-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20260930,3,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20260930,3,70200,70077,232,90,322,2,"Winter St Concourse | Transfer to Orange Line, Red Line",-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20261001,4,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20261001,4,70200,70077,232,90,322,2,"Winter St Concourse | Transfer to Orange Line, Red Line",-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20261002,4,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20261002,4,70200,70077,232,90,322,2,"Winter St Concourse | Transfer to Orange Line, Red Line",-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20261003,4,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20261003,4,70200,70077,232,90,322,2,"Winter St Concourse | Transfer to Orange Line, Red Line",-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20261004,4,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20261004,4,70200,70077,232,90,322,2,"Winter St Concourse | Transfer to Orange Line, Red Line",-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20261005,4,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20261005,4,70200,70077,232,90,322,2,"Winter St Concourse | Transfer to Orange Line, Red Line",-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20261006,4,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20261006,4,70200,70077,232,90,322,2,"Winter St Concourse | Transfer to Orange Line, Red Line",-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20261007,4,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20261007,4,70200,70077,232,90,322,2,"Winter St Concourse | Transfer to Orange Line, Red Line",-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20261008,4,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20261008,4,70200,70077,232,90,322,2,"Winter St Concourse | Transfer to Orange Line, Red Line",-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20261009,4,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20261009,4,70200,70077,232,90,322,2,"Winter St Concourse | Transfer to Orange Line, Red Line",-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20261010,4,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20261010,4,70200,70077,232,90,322,2,"Winter St Concourse | Transfer to Orange Line, Red Line",-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20261011,4,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20261011,4,70200,70077,232,90,322,2,"Winter St Concourse | Transfer to Orange Line, Red Line",-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20261012,4,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20261012,4,70200,70077,232,90,322,2,"Winter St Concourse | Transfer to Orange Line, Red Line",-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20261013,4,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20261013,4,70200,70077,232,90,322,2,"Winter St Concourse | Transfer to Orange Line, Red Line",-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20261014,4,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20261014,4,70200,70077,232,90,322,2,"Winter St Concourse | Transfer to Orange Line, Red Line",-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20261015,4,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20261015,4,70200,70077,232,90,322,2,"Winter St Concourse | Transfer to Orange Line, Red Line",-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20261016,4,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20261016,4,70200,70077,232,90,322,2,"Winter St Concourse | Transfer to Orange Line, Red Line",-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20261017,4,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20261017,4,70200,70077,232,90,322,2,"Winter St Concourse | Transfer to Orange Line, Red Line",-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20261018,4,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20261018,4,70200,70077,232,90,322,2,"Winter St Concourse | Transfer to Orange Line, Red Line",-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20261019,4,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20261019,4,70200,70077,232,90,322,2,"Winter St Concourse | Transfer to Orange Line, Red Line",-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20261020,4,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20261020,4,70200,70077,232,90,322,2,"Winter St Concourse | Transfer to Orange Line, Red Line",-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20261021,4,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20261021,4,70200,70077,232,90,322,2,"Winter St Concourse | Transfer to Orange Line, Red Line",-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20261022,4,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20261022,4,70200,70077,232,90,322,2,"Winter St Concourse | Transfer to Orange Line, Red Line",-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20261023,4,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20261023,4,70200,70077,232,90,322,2,"Winter St Concourse | Transfer to Orange Line, Red Line",-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20261024,4,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20261024,4,70200,70077,232,90,322,2,"Winter St Concourse | Transfer to Orange Line, Red Line",-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20261025,4,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20261025,4,70200,70077,232,90,322,2,"Winter St Concourse | Transfer to Orange Line, Red Line",-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20261026,4,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20261026,4,70200,70077,232,90,322,2,"Winter St Concourse | Transfer to Orange Line, Red Line",-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20261027,4,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20261027,4,70200,70077,232,90,322,2,"Winter St Concourse | Transfer to Orange Line, Red Line",-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20261028,4,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20261028,4,70200,70077,232,90,322,2,"Winter St Concourse | Transfer to Orange Line, Red Line",-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20261029,4,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20261029,4,70200,70077,232,90,322,2,"Winter St Concourse | Transfer to Orange Line, Red Line",-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20261030,4,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20261030,4,70200,70077,232,90,322,2,"Winter St Concourse | Transfer to Orange Line, Red Line",-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20261031,4,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20261031,4,70200,70077,232,90,322,2,"Winter St Concourse | Transfer to Orange Line, Red Line",-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20261101,4,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20261101,4,70200,70077,232,90,322,2,"Winter St Concourse | Transfer to Orange Line, Red Line",-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20261102,4,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20261102,4,70200,70077,232,90,322,2,"Winter St Concourse | Transfer to Orange Line, Red Line",-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20261103,4,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20261103,4,70200,70077,232,90,322,2,"Winter St Concourse | Transfer to Orange Line, Red Line",-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20261104,4,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20261104,4,70200,70077,232,90,322,2,"Winter St Concourse | Transfer to Orange Line, Red Line",-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20261105,4,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20261105,4,70200,70077,232,90,322,2,"Winter St Concourse | Transfer to Orange Line, Red Line",-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20261106,4,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20261106,4,70200,70077,232,90,322,2,"Winter St Concourse | Transfer to Orange Line, Red Line",-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20261107,4,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20261107,4,70200,70077,232,90,322,2,"Winter St Concourse | Transfer to Orange Line, Red Line",-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20261108,4,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20261108,4,70200,70077,232,90,322,2,"Winter St Concourse | Transfer to Orange Line, Red Line",-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20261109,4,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20261109,4,70200,70077,232,90,322,2,"Winter St Concourse | Transfer to Orange Line, Red Line",-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20261110,4,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20261110,4,70200,70077,232,90,322,2,"Winter St Concourse | Transfer to Orange Line, Red Line",-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20261111,4,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20261111,4,70200,70077,232,90,322,2,"Winter St Concourse | Transfer to Orange Line, Red Line",-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20261112,4,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20261112,4,70200,70077,232,90,322,2,"Winter St Concourse | Transfer to Orange Line, Red Line",-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20261113,4,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20261113,4,70200,70077,232,90,322,2,"Winter St Concourse | Transfer to Orange Line, Red Line",-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20261114,4,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20261114,4,70200,70077,232,90,322,2,"Winter St Concourse | Transfer to Orange Line, Red Line",-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20261115,4,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20261115,4,70200,70077,232,90,322,2,"Winter St Concourse | Transfer to Orange Line, Red Line",-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20261116,4,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20261116,4,70200,70077,232,90,322,2,"Winter St Concourse | Transfer to Orange Line, Red Line",-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20261117,4,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20261117,4,70200,70077,232,90,322,2,"Winter St Concourse | Transfer to Orange Line, Red Line",-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20261118,4,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20261118,4,70200,70077,232,90,322,2,"Winter St Concourse | Transfer to Orange Line, Red Line",-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20261119,4,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20261119,4,70200,70077,232,90,322,2,"Winter St Concourse | Transfer to Orange Line, Red Line",-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20261120,4,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20261120,4,70200,70077,232,90,322,2,"Winter St Concourse | Transfer to Orange Line, Red Line",-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20261121,4,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20261121,4,70200,70077,232,90,322,2,"Winter St Concourse | Transfer to Orange Line, Red Line",-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20261122,4,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20261122,4,70200,70077,232,90,322,2,"Winter St Concourse | Transfer to Orange Line, Red Line",-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20261123,4,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20261123,4,70200,70077,232,90,322,2,"Winter St Concourse | Transfer to Orange Line, Red Line",-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20261124,4,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20261124,4,70200,70077,232,90,322,2,"Winter St Concourse | Transfer to Orange Line, Red Line",-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20261125,4,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20261125,4,70200,70077,232,90,322,2,"Winter St Concourse | Transfer to Orange Line, Red Line",-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20261126,4,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20261126,4,70200,70077,232,90,322,2,"Winter St Concourse | Transfer to Orange Line, Red Line",-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20261127,4,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20261127,4,70200,70077,232,90,322,2,"Winter St Concourse | Transfer to Orange Line, Red Line",-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20261128,4,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20261128,4,70200,70077,232,90,322,2,"Winter St Concourse | Transfer to Orange Line, Red Line",-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20261129,4,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20261129,4,70200,70077,232,90,322,2,"Winter St Concourse | Transfer to Orange Line, Red Line",-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20261130,4,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20261130,4,70200,70077,232,90,322,2,"Winter St Concourse | Transfer to Orange Line, Red Line",-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20261201,4,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20261201,4,70200,70077,232,90,322,2,"Winter St Concourse | Transfer to Orange Line, Red Line",-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20261202,4,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20261202,4,70200,70077,232,90,322,2,"Winter St Concourse | Transfer to Orange Line, Red Line",-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20261203,4,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20261203,4,70200,70077,232,90,322,2,"Winter St Concourse | Transfer to Orange Line, Red Line",-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20261204,4,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20261204,4,70200,70077,232,90,322,2,"Winter St Concourse | Transfer to Orange Line, Red Line",-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20261205,4,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20261205,4,70200,70077,232,90,322,2,"Winter St Concourse | Transfer to Orange Line, Red Line",-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20261206,4,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20261206,4,70200,70077,232,90,322,2,"Winter St Concourse | Transfer to Orange Line, Red Line",-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20261207,4,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20261207,4,70200,70077,232,90,322,2,"Winter St Concourse | Transfer to Orange Line, Red Line",-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20261208,4,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20261208,4,70200,70077,232,90,322,2,"Winter St Concourse | Transfer to Orange Line, Red Line",-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20261209,4,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20261209,4,70200,70077,232,90,322,2,"Winter St Concourse | Transfer to Orange Line, Red Line",-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20261210,4,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20261210,4,70200,70077,232,90,322,2,"Winter St Concourse | Transfer to Orange Line, Red Line",-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20261211,4,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20261211,4,70200,70077,232,90,322,2,"Winter St Concourse | Transfer to Orange Line, Red Line",-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20261212,4,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20261212,4,70200,70077,232,90,322,2,"Winter St Concourse | Transfer to Orange Line, Red Line",-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20261213,4,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20261213,4,70200,70077,232,90,322,2,"Winter St Concourse | Transfer to Orange Line, Red Line",-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20261214,4,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20261214,4,70200,70077,232,90,322,2,"Winter St Concourse | Transfer to Orange Line, Red Line",-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20261215,4,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20261215,4,70200,70077,232,90,322,2,"Winter St Concourse | Transfer to Orange Line, Red Line",-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20261216,4,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20261216,4,70200,70077,232,90,322,2,"Winter St Concourse | Transfer to Orange Line, Red Line",-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20261217,4,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20261217,4,70200,70077,232,90,322,2,"Winter St Concourse | Transfer to Orange Line, Red Line",-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20261218,4,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20261218,4,70200,70077,232,90,322,2,"Winter St Concourse | Transfer to Orange Line, Red Line",-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20261219,4,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20261219,4,70200,70077,232,90,322,2,"Winter St Concourse | Transfer to Orange Line, Red Line",-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20261220,4,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20261220,4,70200,70077,232,90,322,2,"Winter St Concourse | Transfer to Orange Line, Red Line",-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20261221,4,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20261221,4,70200,70077,232,90,322,2,"Winter St Concourse | Transfer to Orange Line, Red Line",-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20261222,4,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20261222,4,70200,70077,232,90,322,2,"Winter St Concourse | Transfer to Orange Line, Red Line",-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20261223,4,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20261223,4,70200,70077,232,90,322,2,"Winter St Concourse | Transfer to Orange Line, Red Line",-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20261224,4,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20261224,4,70200,70077,232,90,322,2,"Winter St Concourse | Transfer to Orange Line, Red Line",-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20261225,4,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20261225,4,70200,70077,232,90,322,2,"Winter St Concourse | Transfer to Orange Line, Red Line",-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20261226,4,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20261226,4,70200,70077,232,90,322,2,"Winter St Concourse | Transfer to Orange Line, Red Line",-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20261227,4,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20261227,4,70200,70077,232,90,322,2,"Winter St Concourse | Transfer to Orange Line, Red Line",-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20261228,4,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20261228,4,70200,70077,232,90,322,2,"Winter St Concourse | Transfer to Orange Line, Red Line",-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20261229,4,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20261229,4,70200,70077,232,90,322,2,"Winter St Concourse | Transfer to Orange Line, Red Line",-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20261230,4,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20261230,4,70200,70077,232,90,322,2,"Winter St Concourse | Transfer to Orange Line, Red Line",-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177
+20261231,4,70200,70075,43,90,133,1,Stairs | Red Line - All trains,-22,56.2356,pktrm-109>pktrm-085>pktrm-019
+20261231,4,70200,70077,232,90,322,2,"Winter St Concourse | Transfer to Orange Line, Red Line",-34,307.32984,pktrm-101>dwnxg-385>dwnxg-018>dwnxg-354>dwnxg-177

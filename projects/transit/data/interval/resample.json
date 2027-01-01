@@ -1,0 +1,41 @@
+{
+  "prior": {
+    "days": 35,
+    "draws": 5000,
+    "seed": 20270101,
+    "lower_endpoint_range_s": [
+      -330.431,
+      -72.3114
+    ],
+    "upper_endpoint_range_s": [
+      -330.0867,
+      -72.2104
+    ]
+  },
+  "after_dev": {
+    "days": 47,
+    "draws": 5000,
+    "seed": 20270101,
+    "lower_endpoint_range_s": [
+      21.7473,
+      28.7863
+    ],
+    "upper_endpoint_range_s": [
+      122.5941,
+      128.0845
+    ]
+  },
+  "after_holdout": {
+    "days": 62,
+    "draws": 5000,
+    "seed": 20270101,
+    "lower_endpoint_range_s": [
+      19.6471,
+      29.0833
+    ],
+    "upper_endpoint_range_s": [
+      120.4874,
+      125.3081
+    ]
+  }
+}

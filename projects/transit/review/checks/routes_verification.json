@@ -1,0 +1,21 @@
+{
+  "primary_rows": 53825,
+  "independent_rows": 53825,
+  "fields": [
+    "service_date",
+    "feeder_line",
+    "feeder_trip",
+    "t",
+    "park_interval_lo",
+    "park_interval_hi",
+    "dt_interval_lo",
+    "dt_interval_hi",
+    "north_interval_lo",
+    "north_interval_hi"
+  ],
+  "compared_endpoints": 322950,
+  "disagreements": {
+    "main_only": 0,
+    "independent_only": 0
+  }
+}

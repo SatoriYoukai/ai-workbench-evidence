@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:,">
+<title>波士顿红线的发车记录缺口 · Park Street</title>
+<style>
+:root{--paper:#f7f6f1;--ink:#162e36;--dim:#50646a;--line:#d6dbd8;--white:#fffefa;--red:#ac372f;--redlight:#f7e5e0;--green:#166348;--blue:#165a72;--navy:#173b48;--gold:#915b12;--tab:ui-monospace,"Cascadia Mono",Consolas,monospace}
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);margin:0;font-family:system-ui,-apple-system,"Segoe UI","Microsoft YaHei",sans-serif;line-height:1.58;font-size:16px}
+main,header,footer{width:min(1120px,92%);margin:auto}
+a{color:var(--blue);text-underline-offset:3px}a:hover{color:var(--red)}
+header{display:flex;align-items:center;justify-content:space-between;padding:20px 0;border-bottom:1px solid var(--ink);gap:15px}
+.wordmark{display:flex;gap:12px;align-items:center;color:var(--ink);font-size:15px;font-weight:720;letter-spacing:.02em}
+.icon{display:inline-flex;position:relative;align-items:center;gap:15px}
+.icon:before{content:"";background:var(--red);height:4px;position:absolute;left:1px;right:1px;z-index:-1}
+.icon i{width:14px;height:14px;border:3px solid var(--red);background:var(--paper);border-radius:50%}
+nav{display:flex;gap:24px;font-size:14px}nav a{color:var(--dim);text-decoration:none}
+section{scroll-margin-top:15px}
+#gap{padding:32px 0 29px}
+.hero{display:grid;grid-template-columns:1.2fr 1fr;gap:30px;align-items:end}
+.kicker{margin:0 0 8px;color:var(--red);font-weight:700;font-size:13px;letter-spacing:.09em}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(30px,3.2vw,45px);line-height:1.28;letter-spacing:-.03em}h2{font-size:clamp(23px,2.4vw,31px);line-height:1.3;letter-spacing:-.025em}h3{font-size:18px}
+.lead{color:var(--dim);font-size:15px;line-height:1.72}
+.chart{background:var(--white);border:1px solid var(--line);border-radius:10px;margin-top:25px;padding:20px 24px 16px}
+.charttop{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:15px}
+.charttop h3{font-size:16px}
+.legend{display:flex;gap:15px;font-size:12px;color:var(--dim)}
+.legend span,.key{display:inline-flex;gap:6px;align-items:center}
+.swatch{width:11px;height:11px;border-radius:2px;display:inline-block}
+.axis,.stripe{display:grid;grid-template-columns:196px 1fr 144px;gap:16px;align-items:center}
+.stripe{margin:8px 0}
+.direction{font-size:13px;font-weight:620;white-space:nowrap}
+.months{display:grid;grid-template-columns:31fr 31fr 30fr 31fr 30fr 30fr;color:var(--dim);font-size:11px}
+.strip{height:24px;display:flex;gap:0;position:relative;overflow:hidden;border-radius:3px;cursor:crosshair}
+.strip i{min-width:0;flex:1;border-right:1px solid #ffffff68}
+.strip i:hover{outline:2px solid var(--ink);outline-offset:-2px}
+.rate{text-align:right;font-family:var(--tab);font-size:14px;white-space:nowrap}
+.note{font-size:13px;color:var(--dim);line-height:1.6}
+#charttip{margin-top:12px;border-top:1px solid var(--line);padding-top:10px;min-height:32px}
+.divider{border-top:1px solid var(--ink);padding-top:25px}
+.intro{display:flex;align-items:end;justify-content:space-between;gap:22px;margin-bottom:18px}
+.intro p{max-width:540px}
+.linebadge{display:inline-block;min-width:22px;font:700 13px/22px var(--tab);color:white;text-align:center;background:var(--green);border-radius:50%}
+.demo{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:13px}
+.demo>span{font-size:13px;color:var(--dim);padding-right:4px}
+button,input,select{font:inherit;color:var(--ink);border:1px solid #c1cdcc;border-radius:6px;background:var(--white);padding:7px 10px;min-width:0;max-width:100%}
+button{cursor:pointer;font-size:14px;transition:background .15s}
+button:disabled{cursor:default;opacity:.44}
+button:not(:disabled):hover{border-color:var(--blue);background:#e8f0ef}
+button.active,button.active:hover{background:var(--navy);border-color:var(--navy);color:white}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #187791;outline-offset:3px}
+.panel{border-radius:12px;border:1px solid var(--line);overflow:hidden;background:var(--white)}
+.form{display:grid;grid-template-columns:1.15fr .85fr .8fr 1.9fr auto;gap:14px;align-items:end;padding:18px 22px;background:#eaf0ef;border-bottom:1px solid #d4ddda}
+label,.label{display:flex;flex-direction:column;gap:5px;font-size:12px;color:var(--dim);font-weight:600}
+label input,label select{height:39px;font-size:14px;font-weight:450;width:100%}
+.steps{display:flex;gap:5px}.steps button{height:39px;font-size:16px}
+#empty{padding:30px}
+.config{display:flex;flex-wrap:wrap;gap:14px;align-items:center;padding:12px 22px;border-bottom:1px solid var(--line);font-size:14px}
+.config .group{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.config button{font-size:13px}
+.config label{flex-direction:row;align-items:center;font-size:13px;gap:5px}
+.config input{width:68px;font:14px var(--tab);padding:5px;height:33px}
+.config .small{font-size:12px;color:var(--dim)}
+#reset{margin-left:auto}
+#event{padding:18px 22px 20px}
+.start{display:flex;gap:9px;align-items:center;flex-wrap:wrap;font-size:14px}
+.start strong{font-family:var(--tab);font-size:18px;color:var(--green)}
+#verdict{margin-top:10px;font-weight:730;font-size:clamp(18px,2vw,24px);line-height:1.45}
+.columns{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:16px}
+.case{padding:17px 18px 13px;border:1px solid #cad3d2;border-radius:8px}
+.case h3{display:flex;align-items:center;gap:8px;font-size:16px;line-height:1.35}
+.tag{font:700 13px/23px var(--tab);background:var(--navy);color:white;display:inline-block;text-align:center;width:23px;border-radius:5px;flex-shrink:0}
+.case .metric{font:700 clamp(20px,2.25vw,29px)/1.25 var(--tab);letter-spacing:-.04em;margin:8px 0 4px;overflow-wrap:anywhere}
+.case .caption{font-size:12px;color:var(--dim);margin-top:12px}
+.journey{margin:14px 0 7px;padding:0;list-style:none}
+.journey li{position:relative;font-size:13px;display:flex;flex-wrap:wrap;align-items:baseline;gap:5px 10px;padding:0 0 12px 21px;overflow-wrap:anywhere}
+.journey li:last-child{padding-bottom:0}
+.journey li:before{content:"";position:absolute;left:0;top:5px;width:7px;height:7px;border-radius:50%;background:white;border:2px solid var(--red);z-index:1}
+.journey li:first-child:before{border-color:var(--green)}
+.journey li:not(:last-child):after{content:"";position:absolute;left:4px;top:10px;bottom:-6px;border-left:3px solid var(--red)}
+.journey li:first-child:after{border-left:2px dashed #73928b}
+.mono{font-family:var(--tab);font-variant-numeric:tabular-nums}
+.explain{margin-top:15px;padding-left:12px;border-left:3px solid var(--gold);color:#684615;font-size:14px}
+details{border-top:1px solid var(--line)}
+summary{cursor:pointer;padding:14px 22px;font-size:14px;font-weight:650}
+.detail{padding:0 22px 18px}
+.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;font-size:13px;white-space:nowrap}
+th,td{text-align:left;border-bottom:1px solid var(--line);padding:8px 10px 8px 0}
+td{font-family:var(--tab)}th{font-size:12px;color:var(--dim);font-weight:550}
+.tablewrap+.note{margin-top:12px}
+#impact{margin-top:36px}
+.findings{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin:20px 0}
+.finding{border-top:2px solid var(--navy);padding:13px 0 6px}
+.finding strong{font:700 33px/1.25 var(--tab);letter-spacing:-.025em}
+.finding p{font-size:14px;line-height:1.7;color:var(--dim);margin-top:7px}
+footer{border-top:1px solid var(--ink);padding:20px 0 36px;margin-top:30px;display:flex;gap:20px;justify-content:space-between;align-items:flex-start}
+footer p{max-width:700px}footer a{white-space:nowrap}
+@media(max-width:950px){
+.hero{grid-template-columns:1fr;gap:12px}.form{grid-template-columns:1fr 1fr 1fr}.form label:nth-child(4){grid-column:1/3}
+.intro{align-items:start;flex-direction:column;gap:9px}.intro p{max-width:none}
+.axis,.stripe{grid-template-columns:178px 1fr 110px;gap:10px}.rate{font-size:13px}
+}
+@media(max-width:710px){
+main,header,footer{width:92%}header{padding:13px 0}nav{gap:12px}nav a:first-child{display:none}
+h1{font-size:30px}.hero{gap:11px}#gap{padding:23px 0 26px}
+.wordmark{font-size:13px;gap:7px}.icon{gap:9px}.icon i{width:11px;height:11px}
+.chart{padding:14px;margin-top:19px}.axis,.stripe{grid-template-columns:1fr auto;gap:3px}.axis .months{grid-column:1/-1}.axis>span{display:none}
+.stripe .strip{grid-row:2;grid-column:1/-1;height:19px}.stripe{margin-top:8px}.direction{font-size:12px}
+.form{padding:13px;grid-template-columns:1fr 1fr;gap:9px}
+.form label:nth-child(3){grid-column:1/2}.form label:nth-child(4){grid-column:1/-1;grid-row:3}.steps{grid-row:2;grid-column:2/3}
+.steps button{flex:1}.config{padding:12px;gap:10px}.config .group{gap:4px}.config label{font-size:12px}
+#reset{margin-left:0}#event{padding:14px}.columns,.findings{grid-template-columns:1fr;gap:12px}.case{padding:14px}.case .metric{font-size:24px}
+summary{padding:12px 14px}.detail{padding:0 14px 14px}.demo>span{width:100%}.demo button{font-size:12px;padding:6px 8px}.lead{font-size:14px}
+.findings{gap:15px}.finding strong{font-size:28px}footer{flex-direction:column}
+}
+</style>
+</head>
+<body>
+<header>
+<div class="wordmark"><span class="icon" aria-hidden="true"><i></i><i></i></span>波士顿地铁档案核验</div>
+<nav aria-label="页内导航"><a href="#gap">记录缺口</a><a href="#lookup">查换乘</a><a href="#impact">检验结果</a></nav>
+</header>
+<main>
+<section id="gap">
+<div class="hero">
+<div><p class="kicker">PARK STREET　→　DOWNTOWN CROSSING</p>
+<h1>两站都有到站记录，<br>中间的发车时间却断了</h1></div>
+<p class="lead">从 2026 年 8 月 13 日 13:03 到达 Park Street 的一班南行红线起，直到 12 月 30 日服务日，档案中连续 <b>28,230</b> 段合格记录缺少推算发车时间所需的移动时间戳。丢掉这些记录，会让本站换乘看起来无车可乘。</p>
+</div>
+<div class="chart">
+<div class="charttop"><h3>每天有多少站间记录缺少移动时间戳？</h3>
+<div class="legend"><span><i class="swatch" style="background:#c7ded7"></i>接近 0%</span><span><i class="swatch" style="background:#ae362d"></i>100%</span><span><i class="swatch" style="background:#dddcd5"></i>无合格记录</span></div></div>
+<div class="axis"><span></span><div class="months"><span>7 月</span><span>8 月</span><span>9 月</span><span>10 月</span><span>11 月</span><span>12 月</span></div><span class="note" style="text-align:right">半年缺失率</span></div>
+<div class="stripe"><div class="direction">南行　Park St → Downtown</div><div id="south" class="strip" role="img" aria-label="红线南行每日移动时间缺失率，8月13日突然升高"></div><div id="srate" class="rate"></div></div>
+<div class="stripe"><div class="direction">北行　Downtown → Park St</div><div id="north" class="strip" role="img" aria-label="反方向同期缺失率较低"></div><div id="nrate" class="rate"></div></div>
+<p class="note" id="charttip"></p>
+<details><summary>查断点前后两班列车</summary>
+<div class="detail note">8 月 13 日，红线 76734386 于 12:56:26 到达 Park Street，下一站记录的移动时间为 12:56:43，到站时间为 12:58:23。下一班 76734694 同样有两站的到站时间，分别为 13:03:29 与 13:04:47，移动时间为空。<br><br>计数要求同日、同线、同方向、同车次的相邻行站序相差 10，两个到站时间相差 1 至 600 秒。这天有 123 段缺失。8 月 14 日至样本末尾，南行 28,107 段全部缺失，反向只有 227 / 28,225 段缺失。<br><a href="https://performancedata.mbta.com/lamp/subway-on-time-performance-v1/2026-08-13-subway-on-time-performance-v1.parquet">下载 8 月 13 日原始 Parquet 日表</a></div></details>
+</div>
+</section>
+<section id="lookup" class="divider">
+<div class="intro"><div><p class="kicker">01　/　历史回放</p><h2>在 Park Street 下车，怎么换红线？</h2></div>
+<p class="lead">从东行绿线到达后，可以在本站换乘，也可以沿地下通道步行到下一站再上车。两条路都到 South Station。试着改变换乘用时，看看还能确定什么。</p></div>
+<div class="demo"><span>查看实例</span><button data-case="park">本站换乘更早</button><button data-case="equal">抵达时间相同</button><button data-case="uncertain">更早或同时</button><button data-case="walk">步行更早</button><button data-case="flip">排序可能翻转</button></div>
+<div class="panel">
+<div class="form">
+<label>波士顿日期<input type="date" id="date" min="2026-07-01" max="2026-12-30"></label>
+<label>接近的到站时间<input type="time" id="clock" value="07:00"></label>
+<label>绿线支线<select id="line"><option value="">全部</option><option>B</option><option>C</option><option>D</option><option>E</option></select></label>
+<label>选择一趟到站列车<select id="train"></select></label>
+<div class="steps"><button id="prev" aria-label="上一趟">←</button><button id="next" aria-label="下一趟">→</button></div>
+</div>
+<div class="config">
+<div class="group"><button data-mode="interval" class="active">保留时间范围</button><button data-mode="platform">假设前车先离站</button><button data-mode="recorded">仅用已记时班次</button></div>
+<label>本站<input id="twP" type="number" min="0" max="1200" step="1" value="133">秒</label>
+<label>地下通道<input id="twD" type="number" min="0" max="1200" step="1" value="322">秒</label>
+<button id="reset">恢复默认</button>
+</div>
+<p id="empty" class="lead" hidden></p>
+<div id="event" aria-live="polite">
+<div id="start" class="start"></div>
+<p id="verdict"></p>
+<div class="columns"><div class="case" id="park"></div><div class="case" id="walk"></div></div>
+<p id="reason" class="explain"></p>
+</div>
+<details id="proof"><summary>核对这次换乘涉及的红线车次和时刻</summary>
+<div class="detail"><div class="tablewrap"><table><thead><tr><th>上车站</th><th>红线车次</th><th>到达上车站</th><th>下一站的移动时间</th><th>到达下一站</th><th>发车时间范围</th><th>到达 South Station</th></tr></thead><tbody id="evidence"></tbody></table></div><p id="source" class="note"></p></div></details>
+<details><summary>怎么算？为什么会有两个候选车次？</summary>
+<div class="detail note">以绿线到站时刻加换乘用时作为抵达红线站台的时刻。若列车下一站的移动时间戳在两站的到站时刻之间，就用它代表发车时间。若缺失或顺序异常，就把两站间的整段时间保留为候选范围。对每列可能最先开走的车，查同车到达 South Station 的时刻。表中范围的两个端点分别代表最早和最晚的可能结果，区间内并非每一秒都有车。30 分钟内查不到的结果按 30 分钟封顶，不能据此推断停运。<br><br>默认换乘用时取自 2026 年 MBTA GTFS。本站为步行 43 秒加缓冲 90 秒，地下通道为步行 232 秒加缓冲 90 秒。通道换乘在该表中标为轮椅不可达。这里只考虑时间戳齐全且站序正确的到站链，未测量人流、关门时刻、电梯状态和个人步速。绿线可能存在误标的非载客列车，到站时间也可能使用预测值。</div></details>
+</div>
+</section>
+<section id="impact" class="divider">
+<div class="intro"><div><p class="kicker">02　/　后期复核</p><h2>缺失时间并不总会改变换乘结果</h2></div><p class="lead">2026 年 10 月 15 日至 12 月 30 日的 77 天里，有 62 天出现了符合条件的绿线到站记录。以下按 23,303 条记录等权计算，采用默认换乘用时。记录数量不能换算成乘客人数。</p></div>
+<div class="findings">
+<div class="finding"><strong>0</strong><p>如果要求每趟红线列车都有发车代理时间，本站方案在这一时期的 23,303 个场景中全部失去候选列车。</p></div>
+<div class="finding"><strong>16,127</strong><p>保留时间范围后，这些场景在本站换乘都指向唯一的目的站到达时刻。另有 7,105 次可确定在 30 分钟内到达，但具体时刻有多种可能。</p></div>
+<div class="finding"><strong>9</strong><p>按默认换乘用时，9 个场景里两条路线都有可能先到。若要求缺少发车记录的前车在后车进站前离开，这样的场景仅剩 1 个。</p></div>
+</div>
+<p class="note">余下 71 条本站记录中，16 条可能在 30 分钟内到达，也可能超时。55 条在所有情形下均达到计时上限。</p>
+<details><summary>两条路线如何比较？</summary>
+<div class="detail note">比较的是按 30 分钟封顶的旅程用时。本站用时严格较短的有 2,245 条，步行较短的有 48 条，13,860 条的到达时刻确定相同。另有 6,519 条是本站较短或打平，570 条是步行较短或打平，52 条是两条路径都达到上限，9 条两种排序都有可能。打平可能源于计时上限，不能一概推断同时抵达。<br><br>把本站换乘时间加长 30 秒、步行换乘缩短 30 秒，平均用时差的范围就会跨过零。部分车次号有冲突，缺少整趟列车记录时更无法排除其他结果。页面仅供历史核查，原始文件链接需要联网。</div></details>
+<details><summary>为什么不直接填一个最可能的发车时间？</summary>
+<div class="detail note">用 1 至 6 月记录估计按时段、周末与站间时长分组的停站中位数。再对 7 月 1 日至 8 月 12 日有参考值的 11,006 条换乘记录，暂时隐藏移动时刻。用上述中位数回填会判错 341 个目的站到达时刻，其中 167 个相差至少 5 分钟。保留两站间完整范围，仍有 8,108 个时刻可以确定，其余 2,898 个不强行给出单一答案。测试中的包含关系由模型保证，不能证明断点后的真实发车时间。</div></details>
+</section>
+</main>
+<footer><p class="note">Data provided by the Massachusetts Department of Transportation (MassDOT), via MBTA LAMP and GTFS. Independent historical analysis. No agency endorsement or guarantee.<br>仅供核查历史数据，不能用于实时导航。时间均为波士顿当地时间。</p>
+<div class="note"><a href="https://performancedata.mbta.com/" target="_blank" rel="noreferrer">官方数据</a>　<a href="https://github.com/mbta/lamp/blob/main/Data_Dictionary.md" target="_blank" rel="noreferrer">字段定义</a>　<a href="#gap">回到顶部 ↑</a></div></footer>
+<script type="application/json" id="payload">/*__DATA__*/</script>
+<script>/*__SOLVER__*/</script>
+<script>/*__UI__*/</script>
+</body>
+</html>
+

@@ -1,0 +1,736 @@
+[
+  {
+    "stage": "gate",
+    "dataset": "cifar10",
+    "mode": "only_adj",
+    "contrast": "full",
+    "n": 64,
+    "offset": 0,
+    "low_pp": 91.11109375,
+    "high_pp": 91.11109375,
+    "largest_component": 0,
+    "states": 1,
+    "low_order": [],
+    "high_order": [],
+    "lo": 583111,
+    "hi": 583111
+  },
+  {
+    "stage": "gate",
+    "dataset": "cifar10",
+    "mode": "only_adj",
+    "contrast": "published_minus_full",
+    "n": 64,
+    "offset": 584180,
+    "low_pp": 0.16703125,
+    "high_pp": 0.16703125,
+    "largest_component": 0,
+    "states": 1,
+    "low_order": [],
+    "high_order": [],
+    "lo": -583111,
+    "hi": -583111
+  },
+  {
+    "stage": "gate",
+    "dataset": "cifar10",
+    "mode": "only_adj",
+    "contrast": "reselect_minus_full",
+    "n": 64,
+    "offset": 0,
+    "low_pp": 0.0015625,
+    "high_pp": 0.0015625,
+    "largest_component": 0,
+    "states": 1,
+    "low_order": [],
+    "high_order": [],
+    "lo": 10,
+    "hi": 10
+  },
+  {
+    "stage": "gate",
+    "dataset": "cifar10",
+    "mode": "only_zc",
+    "contrast": "full",
+    "n": 64,
+    "offset": 0,
+    "low_pp": 91.06265625,
+    "high_pp": 91.065625,
+    "largest_component": 2,
+    "states": 1,
+    "low_order": [
+      13005,
+      5319
+    ],
+    "high_order": [
+      5319,
+      13005
+    ],
+    "lo": 582801,
+    "hi": 582820
+  },
+  {
+    "stage": "gate",
+    "dataset": "cifar10",
+    "mode": "only_zc",
+    "contrast": "published_minus_full",
+    "n": 64,
+    "offset": 584147,
+    "low_pp": 0.20734375,
+    "high_pp": 0.2103125,
+    "largest_component": 2,
+    "states": 1,
+    "low_order": [
+      5319,
+      13005
+    ],
+    "high_order": [
+      13005,
+      5319
+    ],
+    "lo": -582820,
+    "hi": -582801
+  },
+  {
+    "stage": "gate",
+    "dataset": "cifar10",
+    "mode": "only_zc",
+    "contrast": "reselect_minus_full",
+    "n": 64,
+    "offset": 0,
+    "low_pp": 0.02890625,
+    "high_pp": 0.031875,
+    "largest_component": 2,
+    "states": 1,
+    "low_order": [
+      5319,
+      13005
+    ],
+    "high_order": [
+      13005,
+      5319
+    ],
+    "lo": 185,
+    "hi": 204
+  },
+  {
+    "stage": "gate",
+    "dataset": "cifar10",
+    "mode": "zc_and_adj",
+    "contrast": "full",
+    "n": 64,
+    "offset": 0,
+    "low_pp": 91.091875,
+    "high_pp": 91.091875,
+    "largest_component": 0,
+    "states": 1,
+    "low_order": [],
+    "high_order": [],
+    "lo": 582988,
+    "hi": 582988
+  },
+  {
+    "stage": "gate",
+    "dataset": "cifar10",
+    "mode": "zc_and_adj",
+    "contrast": "published_minus_full",
+    "n": 64,
+    "offset": 583955,
+    "low_pp": 0.15109375,
+    "high_pp": 0.15109375,
+    "largest_component": 0,
+    "states": 1,
+    "low_order": [],
+    "high_order": [],
+    "lo": -582988,
+    "hi": -582988
+  },
+  {
+    "stage": "gate",
+    "dataset": "cifar10",
+    "mode": "zc_and_adj",
+    "contrast": "reselect_minus_full",
+    "n": 64,
+    "offset": 0,
+    "low_pp": -0.021875000000000002,
+    "high_pp": -0.01890625,
+    "largest_component": 2,
+    "states": 1,
+    "low_order": [
+      13005,
+      5319
+    ],
+    "high_order": [
+      5319,
+      13005
+    ],
+    "lo": -140,
+    "hi": -121
+  },
+  {
+    "stage": "gate",
+    "dataset": "cifar10",
+    "mode": "only_zc",
+    "contrast": "over_adj",
+    "n": 64,
+    "offset": 0,
+    "low_pp": -0.0484375,
+    "high_pp": -0.04546875,
+    "largest_component": 2,
+    "states": 1,
+    "low_order": [
+      13005,
+      5319
+    ],
+    "high_order": [
+      5319,
+      13005
+    ],
+    "lo": -310,
+    "hi": -291
+  },
+  {
+    "stage": "gate",
+    "dataset": "cifar10",
+    "mode": "only_zc",
+    "contrast": "change_over_adj",
+    "n": 64,
+    "offset": 33,
+    "low_pp": -0.04328125,
+    "high_pp": -0.0403125,
+    "largest_component": 2,
+    "states": 1,
+    "low_order": [
+      13005,
+      5319
+    ],
+    "high_order": [
+      5319,
+      13005
+    ],
+    "lo": -310,
+    "hi": -291
+  },
+  {
+    "stage": "gate",
+    "dataset": "cifar10",
+    "mode": "zc_and_adj",
+    "contrast": "over_adj",
+    "n": 64,
+    "offset": 0,
+    "low_pp": -0.01921875,
+    "high_pp": -0.01921875,
+    "largest_component": 0,
+    "states": 1,
+    "low_order": [],
+    "high_order": [],
+    "lo": -123,
+    "hi": -123
+  },
+  {
+    "stage": "gate",
+    "dataset": "cifar10",
+    "mode": "zc_and_adj",
+    "contrast": "change_over_adj",
+    "n": 64,
+    "offset": 225,
+    "low_pp": 0.0159375,
+    "high_pp": 0.0159375,
+    "largest_component": 0,
+    "states": 1,
+    "low_order": [],
+    "high_order": [],
+    "lo": -123,
+    "hi": -123
+  },
+  {
+    "stage": "gate",
+    "dataset": "cifar100",
+    "mode": "only_adj",
+    "contrast": "full",
+    "n": 64,
+    "offset": 0,
+    "low_pp": 72.3384375,
+    "high_pp": 72.3384375,
+    "largest_component": 0,
+    "states": 1,
+    "low_order": [],
+    "high_order": [],
+    "lo": 231483,
+    "hi": 231483
+  },
+  {
+    "stage": "gate",
+    "dataset": "cifar100",
+    "mode": "only_adj",
+    "contrast": "published_minus_full",
+    "n": 64,
+    "offset": 232812,
+    "low_pp": 0.41531250000000003,
+    "high_pp": 0.41531250000000003,
+    "largest_component": 0,
+    "states": 1,
+    "low_order": [],
+    "high_order": [],
+    "lo": -231483,
+    "hi": -231483
+  },
+  {
+    "stage": "gate",
+    "dataset": "cifar100",
+    "mode": "only_adj",
+    "contrast": "reselect_minus_full",
+    "n": 64,
+    "offset": 0,
+    "low_pp": -0.008125,
+    "high_pp": -0.008125,
+    "largest_component": 0,
+    "states": 1,
+    "low_order": [],
+    "high_order": [],
+    "lo": -26,
+    "hi": -26
+  },
+  {
+    "stage": "gate",
+    "dataset": "cifar100",
+    "mode": "only_zc",
+    "contrast": "full",
+    "n": 64,
+    "offset": 0,
+    "low_pp": 72.4121875,
+    "high_pp": 72.4121875,
+    "largest_component": 0,
+    "states": 1,
+    "low_order": [],
+    "high_order": [],
+    "lo": 231719,
+    "hi": 231719
+  },
+  {
+    "stage": "gate",
+    "dataset": "cifar100",
+    "mode": "only_zc",
+    "contrast": "published_minus_full",
+    "n": 64,
+    "offset": 233250,
+    "low_pp": 0.4784375,
+    "high_pp": 0.4784375,
+    "largest_component": 0,
+    "states": 1,
+    "low_order": [],
+    "high_order": [],
+    "lo": -231719,
+    "hi": -231719
+  },
+  {
+    "stage": "gate",
+    "dataset": "cifar100",
+    "mode": "only_zc",
+    "contrast": "reselect_minus_full",
+    "n": 64,
+    "offset": 0,
+    "low_pp": 0.0075,
+    "high_pp": 0.0075,
+    "largest_component": 0,
+    "states": 1,
+    "low_order": [],
+    "high_order": [],
+    "lo": 24,
+    "hi": 24
+  },
+  {
+    "stage": "gate",
+    "dataset": "cifar100",
+    "mode": "zc_and_adj",
+    "contrast": "full",
+    "n": 64,
+    "offset": 0,
+    "low_pp": 72.3390625,
+    "high_pp": 72.3390625,
+    "largest_component": 0,
+    "states": 1,
+    "low_order": [],
+    "high_order": [],
+    "lo": 231485,
+    "hi": 231485
+  },
+  {
+    "stage": "gate",
+    "dataset": "cifar100",
+    "mode": "zc_and_adj",
+    "contrast": "published_minus_full",
+    "n": 64,
+    "offset": 233096,
+    "low_pp": 0.5034375,
+    "high_pp": 0.5034375,
+    "largest_component": 0,
+    "states": 1,
+    "low_order": [],
+    "high_order": [],
+    "lo": -231485,
+    "hi": -231485
+  },
+  {
+    "stage": "gate",
+    "dataset": "cifar100",
+    "mode": "zc_and_adj",
+    "contrast": "reselect_minus_full",
+    "n": 64,
+    "offset": 0,
+    "low_pp": 0.0484375,
+    "high_pp": 0.0484375,
+    "largest_component": 0,
+    "states": 1,
+    "low_order": [],
+    "high_order": [],
+    "lo": 155,
+    "hi": 155
+  },
+  {
+    "stage": "gate",
+    "dataset": "cifar100",
+    "mode": "only_zc",
+    "contrast": "over_adj",
+    "n": 64,
+    "offset": 0,
+    "low_pp": 0.07375,
+    "high_pp": 0.07375,
+    "largest_component": 0,
+    "states": 1,
+    "low_order": [],
+    "high_order": [],
+    "lo": 236,
+    "hi": 236
+  },
+  {
+    "stage": "gate",
+    "dataset": "cifar100",
+    "mode": "only_zc",
+    "contrast": "change_over_adj",
+    "n": 64,
+    "offset": -438,
+    "low_pp": -0.063125,
+    "high_pp": -0.063125,
+    "largest_component": 0,
+    "states": 1,
+    "low_order": [],
+    "high_order": [],
+    "lo": 236,
+    "hi": 236
+  },
+  {
+    "stage": "gate",
+    "dataset": "cifar100",
+    "mode": "zc_and_adj",
+    "contrast": "over_adj",
+    "n": 64,
+    "offset": 0,
+    "low_pp": 0.000625,
+    "high_pp": 0.000625,
+    "largest_component": 0,
+    "states": 1,
+    "low_order": [],
+    "high_order": [],
+    "lo": 2,
+    "hi": 2
+  },
+  {
+    "stage": "gate",
+    "dataset": "cifar100",
+    "mode": "zc_and_adj",
+    "contrast": "change_over_adj",
+    "n": 64,
+    "offset": -284,
+    "low_pp": -0.088125,
+    "high_pp": -0.088125,
+    "largest_component": 0,
+    "states": 1,
+    "low_order": [],
+    "high_order": [],
+    "lo": 2,
+    "hi": 2
+  },
+  {
+    "stage": "gate",
+    "dataset": "ImageNet16-120",
+    "mode": "only_adj",
+    "contrast": "full",
+    "n": 64,
+    "offset": 0,
+    "low_pp": 45.9625,
+    "high_pp": 45.96510416666666,
+    "largest_component": 2,
+    "states": 1,
+    "low_order": [
+      14366,
+      10063
+    ],
+    "high_order": [
+      10063,
+      14366
+    ],
+    "lo": 88248,
+    "hi": 88253
+  },
+  {
+    "stage": "gate",
+    "dataset": "ImageNet16-120",
+    "mode": "only_adj",
+    "contrast": "published_minus_full",
+    "n": 64,
+    "offset": 89855,
+    "low_pp": 0.834375,
+    "high_pp": 0.8369791666666666,
+    "largest_component": 2,
+    "states": 1,
+    "low_order": [
+      10063,
+      14366
+    ],
+    "high_order": [
+      14366,
+      10063
+    ],
+    "lo": -88253,
+    "hi": -88248
+  },
+  {
+    "stage": "gate",
+    "dataset": "ImageNet16-120",
+    "mode": "only_adj",
+    "contrast": "reselect_minus_full",
+    "n": 64,
+    "offset": 0,
+    "low_pp": 0.0171875,
+    "high_pp": 0.0484375,
+    "largest_component": 2,
+    "states": 1,
+    "low_order": [
+      1734,
+      463
+    ],
+    "high_order": [
+      463,
+      1734
+    ],
+    "lo": 33,
+    "hi": 93
+  },
+  {
+    "stage": "gate",
+    "dataset": "ImageNet16-120",
+    "mode": "only_zc",
+    "contrast": "full",
+    "n": 64,
+    "offset": 0,
+    "low_pp": 46.06041666666667,
+    "high_pp": 46.06302083333333,
+    "largest_component": 2,
+    "states": 1,
+    "low_order": [
+      14366,
+      10063
+    ],
+    "high_order": [
+      10063,
+      14366
+    ],
+    "lo": 88436,
+    "hi": 88441
+  },
+  {
+    "stage": "gate",
+    "dataset": "ImageNet16-120",
+    "mode": "only_zc",
+    "contrast": "published_minus_full",
+    "n": 64,
+    "offset": 90013,
+    "low_pp": 0.81875,
+    "high_pp": 0.8213541666666666,
+    "largest_component": 2,
+    "states": 1,
+    "low_order": [
+      10063,
+      14366
+    ],
+    "high_order": [
+      14366,
+      10063
+    ],
+    "lo": -88441,
+    "hi": -88436
+  },
+  {
+    "stage": "gate",
+    "dataset": "ImageNet16-120",
+    "mode": "only_zc",
+    "contrast": "reselect_minus_full",
+    "n": 64,
+    "offset": 0,
+    "low_pp": -0.0328125,
+    "high_pp": -0.030208333333333334,
+    "largest_component": 2,
+    "states": 1,
+    "low_order": [
+      10063,
+      14366
+    ],
+    "high_order": [
+      14366,
+      10063
+    ],
+    "lo": -63,
+    "hi": -58
+  },
+  {
+    "stage": "gate",
+    "dataset": "ImageNet16-120",
+    "mode": "zc_and_adj",
+    "contrast": "full",
+    "n": 64,
+    "offset": 0,
+    "low_pp": 45.96041666666667,
+    "high_pp": 45.99427083333333,
+    "largest_component": 2,
+    "states": 1,
+    "low_order": [
+      1734,
+      14366,
+      10063,
+      463
+    ],
+    "high_order": [
+      463,
+      10063,
+      14366,
+      1734
+    ],
+    "lo": 88244,
+    "hi": 88309
+  },
+  {
+    "stage": "gate",
+    "dataset": "ImageNet16-120",
+    "mode": "zc_and_adj",
+    "contrast": "published_minus_full",
+    "n": 64,
+    "offset": 89974,
+    "low_pp": 0.8671875,
+    "high_pp": 0.9010416666666666,
+    "largest_component": 2,
+    "states": 1,
+    "low_order": [
+      463,
+      10063,
+      14366,
+      1734
+    ],
+    "high_order": [
+      1734,
+      14366,
+      10063,
+      463
+    ],
+    "lo": -88309,
+    "hi": -88244
+  },
+  {
+    "stage": "gate",
+    "dataset": "ImageNet16-120",
+    "mode": "zc_and_adj",
+    "contrast": "reselect_minus_full",
+    "n": 64,
+    "offset": 0,
+    "low_pp": -0.019270833333333334,
+    "high_pp": 0.011979166666666666,
+    "largest_component": 2,
+    "states": 1,
+    "low_order": [
+      463,
+      1734
+    ],
+    "high_order": [
+      1734,
+      463
+    ],
+    "lo": -37,
+    "hi": 23
+  },
+  {
+    "stage": "gate",
+    "dataset": "ImageNet16-120",
+    "mode": "only_zc",
+    "contrast": "over_adj",
+    "n": 64,
+    "offset": 0,
+    "low_pp": 0.09791666666666667,
+    "high_pp": 0.09791666666666667,
+    "largest_component": 0,
+    "states": 1,
+    "low_order": [],
+    "high_order": [],
+    "lo": 188,
+    "hi": 188
+  },
+  {
+    "stage": "gate",
+    "dataset": "ImageNet16-120",
+    "mode": "only_zc",
+    "contrast": "change_over_adj",
+    "n": 64,
+    "offset": -158,
+    "low_pp": 0.015625,
+    "high_pp": 0.015625,
+    "largest_component": 0,
+    "states": 1,
+    "low_order": [],
+    "high_order": [],
+    "lo": 188,
+    "hi": 188
+  },
+  {
+    "stage": "gate",
+    "dataset": "ImageNet16-120",
+    "mode": "zc_and_adj",
+    "contrast": "over_adj",
+    "n": 64,
+    "offset": 0,
+    "low_pp": -0.0020833333333333333,
+    "high_pp": 0.029166666666666667,
+    "largest_component": 2,
+    "states": 1,
+    "low_order": [
+      1734,
+      463
+    ],
+    "high_order": [
+      463,
+      1734
+    ],
+    "lo": -4,
+    "hi": 56
+  },
+  {
+    "stage": "gate",
+    "dataset": "ImageNet16-120",
+    "mode": "zc_and_adj",
+    "contrast": "change_over_adj",
+    "n": 64,
+    "offset": -119,
+    "low_pp": -0.0640625,
+    "high_pp": -0.0328125,
+    "largest_component": 2,
+    "states": 1,
+    "low_order": [
+      1734,
+      463
+    ],
+    "high_order": [
+      463,
+      1734
+    ],
+    "lo": -4,
+    "hi": 56
+  }
+]

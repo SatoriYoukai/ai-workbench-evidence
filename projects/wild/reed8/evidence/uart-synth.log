@@ -1,0 +1,24 @@
+
+=== reed_uart ===
+
+        +----------Local Count, excluding submodules.
+        | 
+      147 wires
+      311 wire bits
+      147 public wires
+      311 public wire bits
+       12 ports
+       26 port bits
+      205 cells
+       24   SB_CARRY
+        9   SB_DFF
+       44   SB_DFFESR
+       10   SB_DFFESS
+        3   SB_DFFSR
+        2   SB_DFFSS
+      112   SB_LUT4
+        1   SB_RAM40_4K
+
+End of script. Logfile hash: 2ab95a7124
+Yosys 0.72+162 (git sha1 4d3a41fae, Release, GNU /usr/bin/x86_64-w64-mingw32-g++ 15.2.1)
+Time spent: 1% 29x opt_expr (0 sec), 1% 26x opt_clean (0 sec), ...

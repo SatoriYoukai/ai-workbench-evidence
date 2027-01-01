@@ -1,0 +1,11 @@
+--- a/weblate/locale/cs/LC_MESSAGES/django.po
++++ b/weblate/locale/cs/LC_MESSAGES/django.po
+@@ -488,7 +488,7 @@
+ #. Translators: Audit log entry
+ #, python-brace-format
+ msgid "Configured sign in using {method} ({name})."
+-msgstr "Přihlášení prostřednictvím {method} ({name})."
++msgstr "Nastaveno přihlašování prostřednictvím {method} ({name})."
+ 
+ #. Translators: Audit log entry
+ #, python-brace-format

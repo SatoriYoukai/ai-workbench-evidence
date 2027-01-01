@@ -1,0 +1,9 @@
+d,dr,export_keys,lamp_in_window_keys,export_middle_stopped,export_middle_move,pb_complete,lamp_complete,shared_complete,only_pb_complete,only_lamp_complete,shared_nonrev_prefix,all_stop_times_equal,lamp_seq_tens,a_exact,b_exact,c_exact,mid_pb_any,mid_pb_between,mid_lamp_any,mid_lamp_between,mid_both_absent,mid_exact_any,mid_after_or_equal,mid_pb_outside,mid_first_minus_lamp_s_min,mid_first_minus_lamp_s_p50,mid_first_minus_lamp_s_p90,mid_first_minus_lamp_s_p95,mid_first_minus_lamp_s_max,last_pb_any,last_pb_between,last_lamp_any,last_lamp_between,last_both_absent,last_exact_any,last_after_or_equal,last_pb_outside,last_first_minus_lamp_s_min,last_first_minus_lamp_s_p50,last_first_minus_lamp_s_p90,last_first_minus_lamp_s_p95,last_first_minus_lamp_s_max
+2026-12-02,0,189,189,188,0,187,187,187,0,0,3,187,187,187,187,187,0,0,0,0,187,0,0,0,,,,,,187,187,187,187,0,148,187,0,0,0.0,12.0,13.0,14
+2026-12-02,1,189,189,187,187,185,185,185,0,0,1,184,185,184,185,185,185,185,185,185,0,150,185,0,0,0.0,11.0,11.0,14,185,185,185,185,0,149,185,0,0,0.0,12.0,12.0,13
+2026-12-16,0,203,203,200,0,198,200,198,0,2,2,197,198,198,197,198,0,0,0,0,198,0,0,0,,,,,,198,198,198,198,0,160,198,1,0,0.0,12.0,12.0,14
+2026-12-16,1,202,202,200,201,198,199,198,0,1,1,197,198,197,198,198,198,198,198,198,0,148,198,0,0,0.0,11.0,12.0,14,198,198,198,198,0,162,198,0,0,0.0,12.0,12.0,13
+2026-12-30,0,177,177,177,0,175,175,175,0,0,8,172,175,175,172,175,0,0,0,0,175,0,0,0,,,,,,175,175,175,175,0,144,175,1,0,0.0,12.0,12.0,222
+2026-12-30,1,178,178,176,178,175,175,175,0,0,4,174,175,175,175,174,175,175,175,175,0,138,175,0,0,0.0,11.0,11.0,14,175,175,175,175,0,137,175,0,0,0.0,12.0,12.0,14
+three_days,0,569,569,565,0,560,562,560,0,2,13,556,560,560,556,560,0,0,0,0,560,0,0,0,,,,,,560,560,560,560,0,452,560,2,0,0.0,12.0,12.0,222
+three_days,1,569,569,563,566,558,559,558,0,1,6,555,558,556,558,557,558,558,558,558,0,436,558,0,0,0.0,11.0,11.0,14,558,558,558,558,0,448,558,0,0,0.0,12.0,12.0,14

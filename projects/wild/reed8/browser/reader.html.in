@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Reed 8 · 从八根线读出消息</title>
+<style>
+:root{--bg:#081116;--ink:#e7f1ef;--quiet:#9eb3b8;--line:#243740;--sea:#76ebc6;--gold:#ffc866;--pink:#f3a1ad;--ice:#82baff;--plate:#0e1a21;--mono:ui-monospace,Consolas,"Liberation Mono",monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.7 system-ui,"Microsoft YaHei",sans-serif}
+button,select,input{font:inherit;color:inherit}
+button,select{cursor:pointer}
+button{border:0;background:transparent;padding:0}
+button,select,a{touch-action:manipulation}
+button:disabled{cursor:default;opacity:.52}
+button:hover:not(:disabled){color:var(--sea)}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
+a{color:var(--sea);text-decoration:none}
+a:hover{text-decoration:underline}
+p,h1,h2,h3{margin:0}
+[hidden]{display:none!important}
+.shell{width:min(1170px,calc(100% - 84px));margin:auto}
+.top{display:flex;align-items:center;justify-content:space-between;gap:24px;height:78px;border-bottom:1px solid var(--line)}
+.brand{font:700 18px var(--mono);letter-spacing:.13em;display:flex;align-items:center;gap:14px}
+.brand svg{width:43px;height:31px}
+.brand b{color:var(--sea)}
+.brand small{display:none}
+nav{display:flex;align-items:center;gap:31px;height:100%}
+nav button{color:var(--quiet);font-size:14px;font-weight:520;height:100%;border-bottom:2px solid transparent;white-space:nowrap}
+nav button[aria-current]{color:var(--sea);border-bottom-color:var(--sea)}
+.intro{padding:37px 0 31px;display:flex;justify-content:space-between;align-items:flex-end;gap:26px}
+h1{font-size:clamp(30px,3.1vw,46px);letter-spacing:-.04em;line-height:1.32;font-weight:740}
+.intro p{color:var(--quiet);margin-top:9px;line-height:1.75}
+.stamp{font:12px/1.75 var(--mono);color:var(--quiet);text-align:right;white-space:nowrap}
+.stamp b{color:var(--sea);font-weight:500}
+.cases{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px}
+.cases button{border:1px solid var(--line);display:flex;align-items:center;gap:15px;text-align:left;background:#0d181e;min-height:85px;padding:12px 19px;border-radius:8px}
+.cases button[aria-pressed=true]{border-color:#5ebea4;background:#112a2b;box-shadow:0 0 0 1px #5ebea4 inset}
+.cases svg{width:46px;height:46px;fill:none;stroke-width:1.45;stroke:var(--quiet);stroke-linejoin:round;stroke-linecap:round;flex-shrink:0}
+.cases button[aria-pressed=true] svg{stroke:var(--sea)}
+.cases b{display:block;font-size:17px;font-weight:570}
+.cases small{font:12px var(--mono);color:var(--quiet);letter-spacing:.04em}
+.cases button[aria-pressed=true] small{color:var(--sea)}
+.board{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(320px,1fr);border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--plate)}
+.scope{min-width:0}
+.scopehead{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:20px 24px 14px}
+.kicker{font:12px/1.6 var(--mono);color:var(--quiet);letter-spacing:.06em;text-transform:uppercase}
+#signal-title{font-size:21px;font-weight:610;margin-top:4px;line-height:1.45}
+#source-label{font-size:12px;color:var(--sea);text-align:right;white-space:nowrap}
+#preview{border-top:1px solid var(--line);margin-top:14px;padding-top:13px}
+#input-result{font:500 clamp(18px,1.6vw,23px)/1.5 var(--mono);color:#d3e7ec;letter-spacing:-.02em;margin-top:5px;overflow-wrap:anywhere}
+#input-seq{padding-bottom:9px}
+#mobile-play{display:none}
+#source-label.changed{color:var(--gold)}
+.plot{position:relative;margin:3px 16px 0;background:#091419;border:1px solid #26383c;border-radius:7px;overflow:hidden}
+#scope-svg{display:block;width:100%;height:230px}
+#plot-label{font:12px/1.55 var(--mono);padding:10px 14px;border-top:1px solid #253841;color:var(--quiet);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+#plot-label b{font-weight:500;color:var(--gold)}
+#detail{padding:17px 24px 12px;font-size:14px;color:#b6c7cb;line-height:1.75;min-height:70px}
+.editrow{display:flex;gap:11px;align-items:center;flex-wrap:wrap;padding:4px 24px 22px}
+.editrow button,.secondary,select,.download{background:#12232b;border:1px solid #36505d;padding:7px 13px;border-radius:5px;font-size:14px;line-height:1.45}
+.editrow button[aria-pressed=true]{border-color:var(--gold);color:var(--gold)}
+.editrow label{font-size:14px;color:#c0d4db}
+select{padding:6px 9px}
+#changed{font-size:13px;color:var(--gold)}
+.readout{border-left:1px solid var(--line);padding:23px 25px 21px;display:flex;flex-direction:column;min-width:0}
+.tagline{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#input-seq{font:15px/1.45 var(--mono);margin-top:9px;white-space:pre-wrap;word-break:break-word;color:#cbdcde}
+.chip{font:500 30px/1 var(--mono);letter-spacing:-.04em;color:var(--ink)}
+.bits{display:flex;align-items:center;gap:19px;margin:15px 0 12px}
+.bitfield{display:grid;grid-template-columns:repeat(8,1fr);flex:1;gap:4px}
+.bitfield span{font:16px/1 var(--mono);display:flex;align-items:center;justify-content:center;min-height:32px;background:#192c35;border:1px solid #253b45;border-radius:3px}
+.bitfield .on{color:var(--gold);border-color:#956e35;background:#3b301f}
+#explain{font-size:14px;color:#c7d8da;min-height:53px}
+#rate-note{font-size:12.5px;color:var(--quiet);margin-top:8px;line-height:1.65}
+#controls{margin-top:auto;padding-top:19px}
+#mode-line{display:flex;align-items:center;gap:8px;margin-bottom:11px;color:#c0d1d6;font-size:14px}
+input[type=checkbox]{accent-color:var(--sea);width:15px;height:15px;margin:0}
+.go{font-size:16px;font-weight:680;border-radius:6px;background:var(--sea);color:#08231e;padding:12px 14px;width:100%;text-align:center;box-shadow:0 4px 24px #0d665333}
+.go:hover:not(:disabled){color:#001f16;background:#a0f6da}
+.go:disabled{opacity:.7}
+#progress{height:3px;background:#20343c;margin:10px 0 3px;overflow:hidden}
+#progress span{display:block;width:0%;height:100%;background:var(--sea)}
+#run-state{font:12px/1.5 var(--mono);color:var(--quiet);min-height:21px;text-align:center}
+#run-state.error{color:var(--pink)}
+#result{margin-top:15px;border:1px solid #326654;background:#0c211f;border-radius:8px;padding:22px 24px;display:grid;grid-template-columns:1.4fr 1.6fr auto;gap:20px;align-items:center}
+#result .value{font:600 21px/1.5 var(--mono);letter-spacing:-.03em;color:var(--sea);overflow-wrap:anywhere}
+#result .kicker{color:#95cdbb}
+#live-meta{font:13px/1.95 var(--mono);color:#c1e1d7;white-space:pre-line}
+#result .download{border-color:#346c58;background:#102e29;color:var(--sea);margin:4px;display:block}
+#result.failed{background:#2b1a20;border-color:#b76570}
+#result.failed .value{color:var(--pink)}
+.pathline{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;margin:30px 0 23px;position:relative}
+.pathline section{position:relative}
+.pathline section:not(:last-child):after{content:"→";position:absolute;top:0;right:-8px;color:#55717b}
+.pathline span{font:12px var(--mono);margin-right:9px;color:var(--sea)}
+.pathline h3{font-size:15px;font-weight:620}
+.pathline p{font-size:13px;color:var(--quiet);margin:6px 10px 0 0}
+.sourceline,footer{font-size:13px;color:var(--quiet)}
+.sourceline{padding:18px 0 10px;border-top:1px solid var(--line)}
+.sourceline a{margin-left:7px}
+footer{margin:auto;padding:18px 0 32px;display:flex;justify-content:space-between;gap:20px}
+footer button{color:var(--sea)}
+iframe{display:block;width:100%;height:calc(100dvh - 78px);border:0}
+.record{max-width:950px;margin:35px auto}
+.record h2{font-size:22px;margin:30px 0 10px}
+.record p{color:#c3d3d8;max-width:82ch;margin:8px 0 14px}
+.record a{text-decoration:underline;text-underline-offset:3px}
+.record table{border-collapse:collapse;width:100%;font-size:14px}
+.record th,.record td{border-top:1px solid var(--line);padding:13px 15px;text-align:left;vertical-align:top}
+.record th{width:27%;color:var(--sea);font-weight:550}
+.record td{color:#c8d9dc}
+.record pre{white-space:pre-wrap;word-break:break-word;font:12px/1.65 var(--mono);color:var(--quiet)}
+.record summary{cursor:pointer;color:var(--sea);padding:8px 0}
+.record details{border-top:1px solid var(--line);margin-top:12px}
+.record .buttons{display:flex;gap:10px;flex-wrap:wrap}
+@media(min-width:761px) and (max-height:820px){
+ .top{height:58px}
+ iframe{height:calc(100dvh - 58px)}
+ .intro{padding:16px 0}
+ h1{font-size:32px}
+ .intro p{margin-top:4px}
+ .cases button{min-height:68px;padding-top:8px;padding-bottom:8px}
+ .scopehead{padding:13px 20px 10px}
+ #scope-svg{height:175px}
+ #detail{padding:10px 20px 8px;min-height:57px}
+ .editrow{padding:4px 20px 15px}
+ .readout{padding:15px 20px 14px}
+ .bits{margin:9px 0}
+ #explain{min-height:initial}
+ #preview{margin-top:9px;padding-top:8px}
+ #controls{padding-top:10px}
+ #plot-label{padding:8px 12px}
+}
+@media(max-width:1000px){
+ .shell{width:calc(100% - 42px)}
+ .board{grid-template-columns:1.2fr minmax(315px,1fr)}
+ .stamp{display:none}
+ .brand small{display:block;color:var(--quiet);font:12px system-ui;letter-spacing:0}
+ .cases button{gap:10px;padding:10px 13px}
+ .cases svg{width:34px;height:34px}
+ .readout{padding:19px}
+ .cases b{font-size:16px}
+ .pathline{gap:20px}
+ #result{grid-template-columns:1fr 1.15fr}
+ #result .download{display:inline}
+}
+@media(max-width:760px){
+ .shell{width:calc(100% - 30px)}
+ .board{grid-template-columns:1fr}
+ .readout{border-left:0;border-top:1px solid var(--line);padding:17px}
+ .top{height:auto;gap:0;display:block;padding-top:14px}
+ .brand{font-size:15px;gap:10px;width:100%}
+ .brand small{margin-left:auto}
+ .brand svg{height:22px;width:34px}
+ nav{gap:12px;justify-content:space-between;margin-top:8px;height:43px}
+ nav button{font-size:13.5px}
+ .intro{padding:22px 0 17px}
+ .intro p{font-size:14px;line-height:1.65;margin-top:6px}
+ .cases{gap:6px;margin-bottom:11px}
+ .cases button{padding:10px 5px;min-height:68px;display:block;text-align:center;line-height:1.25}
+ .cases svg{display:none}
+ .cases b{font-size:15px;margin-bottom:4px}
+ .cases small{font-size:11px;letter-spacing:0}
+ .scopehead{padding:14px 16px 11px;display:block;position:relative}
+ #source-label{position:absolute;top:15px;right:16px}
+ #mobile-play{position:fixed;display:block;z-index:9;width:calc(100% - 32px);left:16px;bottom:max(14px,env(safe-area-inset-bottom));box-shadow:0 0 0 5px #081116b0,0 5px 28px 14px #081116ac}
+ #mobile-play:disabled{opacity:1}
+ #signal-title{font-size:17px}
+ .plot{margin:0 8px}
+ #scope-svg{height:176px}
+ #detail{padding:13px 16px 11px;font-size:13px;min-height:auto}
+ .editrow{padding:0 16px 15px}
+ #input-seq{font-size:14px}
+ #explain{min-height:auto}
+ #controls{padding-top:15px}
+ #result{grid-template-columns:1fr;padding:17px;gap:11px}
+ .pathline{grid-template-columns:1fr 1fr;margin:24px 0}
+ .pathline section:nth-child(even):after{display:none}
+ .pathline p{margin-right:0}
+ footer{display:block}
+ iframe{height:calc(100dvh - 88px)}
+ .record{margin:22px auto}
+ .record td,.record th{padding:10px 6px}
+ .record h1{font-size:28px}
+ .record h2{font-size:19px}
+}
+@media(max-width:390px){
+ .shell{width:calc(100% - 22px)}
+ h1{font-size:27px}
+ .cases small{font-size:10.5px}
+ .bits{gap:11px}
+ .bitfield{gap:3px}
+ .chip{font-size:26px}
+ #plot-label{font-size:11px;padding:7px}
+ .pathline{gap:13px}
+}
+</style>
+</head>
+<body>
+<header class="shell top">
+<button class="brand" data-view="home" aria-label="Reed 8 首页"><svg viewBox="0 0 44 32" aria-hidden="true"><path d="M1 25H8V6H16V25H24V6H32V25H43" fill="none" stroke="#75e9c7" stroke-width="3"/><circle cx="32" cy="6" r="3.5" fill="#ffc866"/></svg><span>REED <b>8</b></span><small>数字仿真 · 尚未上板</small></button>
+<nav aria-label="工作区"><button data-view="home" aria-current="page">信号实验</button><button data-view="lab">波形分析</button><button data-view="map">芯片布局</button><button data-view="proof">验证记录</button></nav>
+</header>
+<main id="home" class="shell">
+<div class="intro">
+<div><h1>从八根线上，能读出什么？</h1>
+<p>挑一段实录，试着改一个信号。让浏览器里的处理器重新采集，再从串口读回结果。</p></div>
+<div class="stamp"><b>iCEBreaker · iCE40UP5K</b><br>数字仿真 · 尚未上板</div>
+</div>
+<div class="cases" role="group" aria-label="选择录制波形">
+<button data-case="rtc" aria-pressed="true">
+<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="18"/><path d="M24 6v4M24 38v4M6 24h4M38 24h4M24 15v9l-8 5"/><circle cx="24" cy="24" r="2"/></svg>
+<span><b>实时时钟</b><small>I²C · DS1307</small></span></button>
+<button data-case="lcd" aria-pressed="false">
+<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="3" y="10" width="42" height="27" rx="2"/><rect x="8" y="15" width="32" height="17" rx="1"/><path d="M12 19v9m6 0v-9m-6 4h6m4 5h5M11 37v4m5-4v4m5-4v4m5-4v4m5-4v4m5-4v4"/></svg>
+<span><b>液晶屏</b><small>4 位 · HD44780</small></span></button>
+<button data-case="spi" aria-pressed="false">
+<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 24V5m-4 4 4-4 4 4M24 24l18 10m-2-6 2 6-6 1M24 24 6 34m2-6-2 6 6 1M10 13l28 16M38 13 10 29" stroke-dasharray="0"/><path d="M24 24v18" stroke-dasharray="3 3"/><circle cx="24" cy="24" r="3" fill="#0e1a21"/></svg>
+<span><b>加速度计</b><small>SPI · ADXL345</small></span></button>
+</div>
+<div class="board">
+<section class="scope">
+<div class="scopehead"><div><div class="kicker" id="plot-tag">INPUT · 01</div><h2 id="signal-title">文件名写着 32 kHz，方波打开了吗？</h2></div><div id="source-label">原录制</div></div>
+<div class="plot"><svg id="scope-svg" aria-label="所选区间的数字波形" role="img"></svg><div id="plot-label"><span id="range"></span><b id="plot-highlight"></b></div></div>
+<p id="detail"></p>
+<div class="editrow">
+<button id="edit" aria-pressed="false">打开方波开关</button>
+<label id="character" hidden>把首字母换成 <select id="letter" aria-label="首个写入字母"></select></label>
+<button id="restore" hidden>还原</button>
+<span id="changed" aria-live="polite"></span>
+</div>
+</section>
+<section class="readout">
+<div class="tagline"><span class="kicker">输入解码</span><span class="kicker" id="byte-label"></span></div>
+<div class="bits"><span class="chip" id="byte"></span><div class="bitfield" id="bits"></div></div>
+<div class="kicker" id="seq-label"></div>
+<div id="input-seq"></div>
+<p id="explain"></p>
+<div id="preview"><div class="kicker" id="preview-label"></div><div id="input-result"></div></div>
+<div id="controls">
+<label id="mode-line" hidden><input id="full" type="checkbox"><span id="full-title"></span></label>
+<button class="go" id="play">运行电路并回读</button>
+<div id="progress"><span></span></div>
+<div id="run-state" role="status" aria-live="polite"></div>
+<p id="rate-note"></p>
+</div>
+</section></div>
+<section id="result" aria-live="polite" hidden>
+<div><div class="kicker" id="live-tag">串口回读</div><div id="live-result" class="value"></div></div>
+<div id="live-meta"></div><div><button class="download" id="open-replay">在波形台检查本次回读 →</button>
+<button class="download" id="save-raw">保存回读数据</button>
+<button class="download" id="save-report">保存本次记录</button></div>
+</section>
+<button id="mobile-play" class="go" hidden>运行电路并回读</button>
+<div class="pathline" aria-label="仿真过程">
+<section><h3><span>01</span>执行固件</h3><p>自研的 RV32I 处理器从片内存储器启动，执行编译好的 C 程序。</p></section>
+<section><h3><span>02</span>送入波形</h3><p>每个采样点用一个字节表示，最低位对应第零根探针。第一个变化用于对齐触发。</p></section>
+<section><h3><span>03</span>保留触发窗口</h3><p>两个片内 RAM 组成环形缓冲区，留住触发之前和之后的信号。</p></section>
+<section><h3><span>04</span>独立读回</h3><p>浏览器逐位接收串口输出，校验帧后重新解码，并与送入的样本逐字节对比。</p></section>
+</div>
+<div class="sourceline"><span id="source"></span><a target="_blank" rel="noopener noreferrer" id="record-link">录制来源 ↗</a> <a target="_blank" rel="noopener noreferrer" id="device-link">芯片手册 ↗</a></div>
+<footer><span>本地运行 · 数字电路仿真 · 未上板 · 外部链接仅供查阅</span><button data-view="lab">用自己的二进制波形试试 →</button></footer>
+</main>
+<iframe id="lab" title="离线波形分析仪" hidden></iframe>
+<iframe id="map" title="芯片布局与时序" hidden></iframe>
+<main class="shell record" id="proof" hidden>
+<h1>怎样知道回来的数据经过了电路？</h1>
+<p>网页用 WebAssembly 执行从 Verilog 生成的双态模型。程序只能驱动复位、串口和探针，在外部管脚读串口输出和错误指示灯。完整工程还保留了下列独立检查。这里的数字来自保存的验证记录，与上页每次新跑的结果分开。</p>
+<table><tbody>
+<tr><th>外部输入</th><td>两轮独立盲测各 12 次，共用一份事先封存的输入计划。每轮累计 136,016 个采样点，逐字节差异为零。另按协议解出了液晶屏的 68 次锁存和三笔 SPI 交换。</td></tr>
+<tr><th>固件从哪来</th><td>将 104,090 字节的 FPGA 配置文件解包，按网表中 16 块存储器的实际引脚重排初始化数据。还原出的 2,048 个 32 位字与固件镜像一致。改动存储内容或读取模式的三个反例均被检出。</td></tr>
+<tr><th>处理器</th><td>用自定义裸机环境运行 riscv-tests 的 43 个 rv32ui 上游单元测试，全部通过。另与 Unicorn 逐指令比对，两种等待配置各 140,231 次指令提交。这些是工程测试，未取得架构认证。</td></tr>
+<tr><th>采集器</th><td>114 个仿真工况，206,264 次有效端口读数均能追溯到原始输入。三次满容量窗口分别读遍所有 65,536 个位置。另用 Yosys 对控制逻辑和同步 RAM 抽象模型作归纳检查。</td></tr>
+<tr><th>同一份设计</th><td>Icarus 分别运行设计源码和综合后网表，后者直接从片内存储器初始化值启动。两次均经过 1,869,675 个时钟，26 组请求和回应逐帧一致，涵盖错误帧、恢复、取消和重复读取。</td></tr>
+<tr><th>官方工具复验</th><td>Python 主机程序连接模型 UART，再把回读的 1,000 个字节交给 sigrok-cli。I²C 解析出的 115 条注释和对应采样位置与原始 .sr 会话一致。</td></tr>
+<tr><th>换一套驱动</th><td>使用独立的 SUMP 固件，经本地虚拟串口把原版 sigrok-cli 的 OLS 驱动接到电路模型。给信号前增加 16 点低电平后，自由采集保留了它们。等待 D2 高电平的采集跳过了它们，115 条注释均相差 16 点。网页上的三组实验和主位流使用 Reed 8 自有协议。</td></tr>
+<tr><th>时序</th><td>目标 iCEBreaker v1.0e，12 MHz 单时钟。nextpnr 的同步路径估算为 47.429 ns，给 83.333 ns 周期留下约 35.90 ns。布线后用到 2,356 / 5,280 个逻辑单元。<button data-view="map" style="color:var(--sea)">查具体位置 →</button></td></tr>
+</tbody></table>
+<h2>一段录制还暴露出两个解码问题</h2>
+<p>这段时钟总线读出的小时是 0x68，表示十二小时制的下午八点。原版 DS1307 解码器在汇总时丢掉了下午标记。它还把启用位和频率选择位混用，在简写中显示错误档位。工程内附两个独立补丁和一份回归样本，已用上游 pdtest 交叉检查。尚未提交给上游。</p>
+<div class="buttons"><button class="secondary" id="open-rtc">将原始时钟录制载入波形台</button><button class="secondary" data-view="map">查看布局布线</button><button class="secondary" id="proof-download">保存验证摘要</button></div>
+<p>载入后会切换当前波形。上次导入的文件仍可在波形台恢复。</p>
+<h2>验证止于哪里</h2>
+<p>本项目由个人组织 AI 团队完成。设计、编程、交叉测试和返修由多个 AI 工作席分工执行。独立测试指分开准备输入、实现判定或复核文件的 AI 测试，尚未经过独立工程师审定。</p>
+<p>录制来自其他仪器。没有给实体板上电或烧写，没有测量电平、亚稳态、通道偏差或实机最高频率。双态仿真不表示未知电平。对照输入由回放程序提供，重复采集的一致性不代表物理测量精度。文件可断网使用，任何导入的波形都留在本机。</p>
+<details><summary>查看构建摘要和文件指纹</summary><pre id="proof-meta"></pre></details>
+<details><summary>查看第三方组件和数据来源</summary><pre id="notice">__NOTICES__</pre></details>
+<footer><button data-view="home">← 返回信号实验</button></footer>
+</main>
+<noscript>需要启用 JavaScript 和 WebAssembly 才能运行离线仿真。</noscript>
+<script>
+const resources=__EMBEDDED__;
+</script>
+<script>__I2C__</script>
+<script>__CASES__</script>
+<script>__RTL__</script>
+<script>__APP__</script>
+</body></html>

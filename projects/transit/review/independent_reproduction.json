@@ -1,0 +1,10 @@
+{
+  "checks/routes_verification.json": true,
+  "validity/joint_summary.json": true,
+  "validity/allowance_summary.json": true,
+  "validity/shared_crosscheck.json": true,
+  "validity/cohort_checks.json": true,
+  "monitor_audit/comparison.json": true,
+  "fieldaudit/focus_windows.csv": true,
+  "fieldaudit/network_screen.csv": true
+}

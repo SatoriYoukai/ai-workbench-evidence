@@ -1,0 +1,25 @@
+{
+  "id": "reverse",
+  "divisor": 257,
+  "offset": 7,
+  "n": 4097,
+  "label": "06-reverse",
+  "expectedHash": "74db2bbc5f5b444e13285c1885373f29f058b14a6a930a84d8c23c6801155336",
+  "match": true,
+  "elapsedMs": 9372.92,
+  "meta": {
+    "cycles": 5606551,
+    "txBytes": 52,
+    "rxBytes": 4160,
+    "mismatch": 0,
+    "trigger": 1,
+    "deviceId": "REED8/1 12000000 65536"
+  },
+  "returnType": "Uint8Array",
+  "sameBuffer": false,
+  "gotLength": 4097,
+  "diffCount": 0,
+  "firstDifference": null,
+  "gotHash": "74db2bbc5f5b444e13285c1885373f29f058b14a6a930a84d8c23c6801155336",
+  "unchanged": true
+}

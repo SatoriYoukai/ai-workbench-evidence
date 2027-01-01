@@ -1,0 +1,7 @@
+file_status,stop_id,daily,tableau,tableau_true,tableau_false,both,same_vehicle,same_sequence,same_arrival_nullsafe,same_move_nullsafe,same_dwell_nullsafe,all_same,daily_only,tableau_only_true,tableau_only_false,daily_and_false
+has_red_south,70075,35309,35395,35309,86,35309,35309,35309,35309,35309,35309,35309,0,0,86,0
+has_red_south,70077,36470,36502,36470,32,36470,36470,36470,36470,36470,36470,36470,0,0,32,0
+has_red_south,70079,36537,36580,36537,43,36537,36537,36537,36537,36537,36537,36537,0,0,43,0
+zero_rows,70075,0,443,443,0,0,0,0,0,0,0,0,0,443,0,0
+zero_rows,70077,0,442,442,0,0,0,0,0,0,0,0,0,442,0,0
+zero_rows,70079,0,443,443,0,0,0,0,0,0,0,0,0,443,0,0

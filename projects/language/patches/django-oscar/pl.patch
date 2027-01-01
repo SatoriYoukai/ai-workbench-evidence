@@ -1,0 +1,11 @@
+--- a/src/oscar/locale/pl/LC_MESSAGES/django.po
++++ b/src/oscar/locale/pl/LC_MESSAGES/django.po
+@@ -2969,7 +2969,7 @@
+ #: apps/dashboard/orders/forms.py:48
+ #, python-format
+ msgid "Orders placed since %s"
+-msgstr "Zamówienia złożone do %s"
++msgstr "Zamówienia złożone od %s"
+ 
+ #: apps/dashboard/orders/forms.py:51
+ #, python-format

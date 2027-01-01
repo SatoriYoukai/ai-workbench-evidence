@@ -1,0 +1,1050 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reed 8 · 逻辑分析仪</title>
+<style>
+:root {
+    --bg-chassis: #0a0d12;
+    --bg-bay: #10151e;
+    --bg-panel: #151c28;
+    --bg-elev: #1b2434;
+    --bg-hover: #222d40;
+    --border: #253145;
+    --border-strong: #374863;
+    --text: #e7eef8;
+    --text-dim: #a8b7cc;
+    --text-muted: #7b8ca6;
+
+    --c-scl: #f5b83d;
+    --c-sda: #38d9f5;
+    --c-aux: #637994;
+    --c-ok: #34d399;
+    --c-addr: #60a5fa;
+    --c-data: #c4b5fd;
+    --c-err: #fb7185;
+    --c-cur-a: #fbbf24;
+    --c-cur-b: #f472b6;
+    --c-accent: #38bdf8;
+
+    --font-sans: "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Source Han Sans SC", "Microsoft YaHei", system-ui, -apple-system, sans-serif;
+    --font-mono: "JetBrains Mono", "SF Mono", "Cascadia Code", "Fira Code", ui-monospace, Menlo, Consolas, monospace;
+    --radius: 6px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg-chassis);
+    color: var(--text);
+    font-family: var(--font-sans);
+    font-size: 14.5px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+}
+
+a { color: var(--c-accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+button, input, select {
+    font-family: inherit;
+    font-size: 13.5px;
+    color: var(--text);
+}
+
+button:focus-visible, input:focus-visible, select:focus-visible, a:focus-visible, [tabindex]:focus-visible {
+    outline: 2px solid var(--c-accent);
+    outline-offset: 2px;
+}
+
+.mono {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+}
+
+/* Chassis Shell */
+.shell {
+    max-width: 1420px;
+    margin: 0 auto;
+    padding: 12px 16px 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+/* Top Instrument Header */
+.topbar {
+    background: var(--bg-bay);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 12px 16px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px 14px;
+}
+
+.brand {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    min-width: 0;
+}
+
+.brand-row {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.brand h1 {
+    margin: 0;
+    font-size: 17px;
+    font-weight: 650;
+    letter-spacing: 0.02em;
+    color: var(--text);
+}
+
+.brand-tag {
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    padding: 1px 6px;
+    border-radius: 3px;
+    background: var(--bg-elev);
+    border: 1px solid var(--border-strong);
+    color: var(--text-dim);
+}
+
+.trace-meta {
+    font-size: 12.5px;
+    color: var(--text-dim);
+    word-break: break-word;
+}
+
+.controls-group {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+}
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--bg-elev);
+    border: 1px solid var(--border-strong);
+    border-radius: 4px;
+    padding: 6px 11px;
+    cursor: pointer;
+    font-weight: 500;
+    white-space: nowrap;
+    color: var(--text);
+    text-decoration: none;
+    transition: background 0.12s, border-color 0.12s, color 0.12s;
+}
+.btn:hover:not(:disabled) {
+    background: var(--bg-hover);
+    border-color: #4d6285;
+    text-decoration: none;
+}
+.btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+.btn-primary {
+    background: #38bdf8;
+    border-color: #7dd3fc;
+    color: #041524;
+    font-weight: 700;
+    padding: 8px 16px;
+    font-size: 14px;
+    box-shadow: 0 1px 0 rgba(255, 255, 255, 0.25) inset;
+}
+.btn-primary:hover:not(:disabled) {
+    background: #7dd3fc;
+    border-color: #bae6fd;
+    color: #020c15;
+}
+.btn-amber {
+    background: #33260f;
+    border-color: #8f651d;
+    color: #fde68a;
+}
+.btn-amber:hover:not(:disabled) {
+    background: #473514;
+    border-color: var(--c-scl);
+}
+.btn-sm {
+    padding: 4px 9px;
+    font-size: 12.5px;
+}
+.btn-active {
+    background: #1c314a;
+    border-color: var(--c-accent);
+    color: #e0f2fe;
+}
+
+.field-inline {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--bg-panel);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 4px 8px;
+    font-size: 12.5px;
+    color: var(--text-dim);
+}
+.field-inline select, .field-inline input {
+    background: var(--bg-bay);
+    border: 1px solid var(--border-strong);
+    border-radius: 3px;
+    padding: 3px 6px;
+    font-size: 12.5px;
+}
+.field-inline input[type="number"],
+.field-inline input[type="text"] {
+    width: 82px;
+}
+
+/* Optional RTL Replay Panel (hidden gracefully when rtl.js is absent) */
+.rtl-panel {
+    background: linear-gradient(180deg, #131d2c 0%, #101621 100%);
+    border: 1px solid #2c4a6e;
+    border-radius: var(--radius);
+    padding: 13px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+.rtl-panel[hidden] { display: none !important; }
+
+.rtl-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+.rtl-title-block {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    flex: 1 1 380px;
+    min-width: 0;
+}
+.rtl-title {
+    font-size: 14.5px;
+    font-weight: 650;
+    color: #e0f2fe;
+}
+.rtl-sub {
+    font-size: 13px;
+    color: var(--text-dim);
+}
+.rtl-rate-note {
+    font-size: 12.5px;
+    color: var(--text-dim);
+    background: var(--bg-bay);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 5px 9px;
+}
+.rtl-rate-note.mismatch {
+    border-color: #8f651d;
+    background: #221a0d;
+    color: #fde68a;
+}
+.rtl-disclosure {
+    font-size: 12.5px;
+    color: var(--text-muted);
+    margin: 0;
+}
+.rtl-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+}
+.rtl-progress-wrap {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+.rtl-progress-wrap[hidden] { display: none; }
+.progress-track {
+    flex: 1 1 200px;
+    height: 8px;
+    background: var(--bg-chassis);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+}
+.progress-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #0284c7, #38bdf8);
+    transition: width 0.08s linear;
+}
+.rtl-stage {
+    font-size: 12.5px;
+    color: var(--text-dim);
+    min-width: 180px;
+}
+.rtl-results {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+    gap: 8px;
+    padding-top: 8px;
+    border-top: 1px solid var(--border);
+}
+.rtl-results[hidden] { display: none; }
+.rtl-stat {
+    background: var(--bg-bay);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 7px 10px;
+}
+.rtl-stat-label {
+    font-size: 11.5px;
+    color: var(--text-muted);
+}
+.rtl-stat-val {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text);
+    word-break: break-word;
+}
+.rtl-stat-val.ok { color: var(--c-ok); }
+.rtl-stat-val.err { color: var(--c-err); }
+.rtl-error {
+    background: #2b131b;
+    border: 1px solid #7f1d38;
+    color: #fecdd3;
+    border-radius: 4px;
+    padding: 8px 10px;
+    font-size: 13px;
+}
+.rtl-error[hidden] { display: none; }
+
+/* Primary Waveform Instrument Bay */
+.scope-bay {
+    background: var(--bg-bay);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+.scope-bay.drag-over {
+    border-color: var(--c-accent);
+    box-shadow: inset 0 0 0 1px var(--c-accent);
+}
+
+.readout-bar {
+    background: var(--bg-panel);
+    border-bottom: 1px solid var(--border);
+    padding: 8px 12px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 16px;
+}
+
+.cursor-readouts {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 14px;
+    font-size: 12.5px;
+}
+.readout-item {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 5px;
+}
+.dot {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    vertical-align: middle;
+}
+.dot-a { background: var(--c-cur-a); }
+.dot-b { background: var(--c-cur-b); }
+
+.bit-pills {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 3px;
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+}
+.bit-pill {
+    padding: 1px 4px;
+    border-radius: 2px;
+    border: 1px solid var(--border);
+    background: var(--bg-chassis);
+    color: var(--text-muted);
+}
+.bit-pill.hi {
+    color: var(--text);
+    border-color: var(--border-strong);
+    background: var(--bg-elev);
+}
+.bit-pill.d0.hi { color: var(--c-scl); border-color: #6b521c; }
+.bit-pill.d1.hi { color: var(--c-sda); border-color: #195d6e; }
+
+.scope-toolbar {
+    background: #121824;
+    border-bottom: 1px solid var(--border);
+    padding: 7px 12px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+}
+.toolbar-grp {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 5px;
+}
+
+.canvas-wrap {
+    position: relative;
+    width: 100%;
+    background: #0c1017;
+    cursor: crosshair;
+    user-select: none;
+    touch-action: none;
+}
+.canvas-wrap.panning { cursor: grabbing; }
+#wave-canvas {
+    display: block;
+    width: 100%;
+    height: 400px;
+}
+
+.scope-statusbar {
+    background: var(--bg-panel);
+    border-top: 1px solid var(--border);
+    padding: 6px 12px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 6px 12px;
+    font-size: 12px;
+    color: var(--text-dim);
+}
+
+/* Inspection Deck */
+.deck {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(320px, 0.95fr);
+    gap: 12px;
+    align-items: start;
+}
+
+.panel {
+    background: var(--bg-bay);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+}
+.panel-head {
+    background: var(--bg-panel);
+    border-bottom: 1px solid var(--border);
+    padding: 10px 14px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+.panel-head h2 {
+    margin: 0;
+    font-size: 14.5px;
+    font-weight: 600;
+}
+.panel-body {
+    padding: 13px 14px;
+}
+
+/* Transaction pills */
+.tx-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding: 8px 14px;
+    border-bottom: 1px solid var(--border);
+    background: #121823;
+}
+.tx-bar:empty { display: none; }
+
+/* Selected Byte Bit Strip */
+.byte-detail {
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--border);
+    background: #131a26;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+.byte-detail-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 13px;
+}
+.bit-grid {
+    display: grid;
+    grid-template-columns: repeat(9, minmax(0, 1fr));
+    gap: 4px;
+}
+.bit-cell {
+    background: var(--bg-bay);
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    padding: 4px 2px;
+    text-align: center;
+    font-family: var(--font-mono);
+}
+.bit-cell .b-name { font-size: 10.5px; color: var(--text-muted); }
+.bit-cell .b-val { font-size: 14px; font-weight: 650; }
+.bit-cell .b-smp { font-size: 10px; color: var(--text-muted); }
+.bit-cell.is-1 .b-val { color: var(--c-sda); }
+.bit-cell.is-0 .b-val { color: var(--text-dim); }
+.bit-cell.is-ack { border-color: #1f5c45; }
+.bit-cell.is-ack .b-val { color: var(--c-ok); }
+.bit-cell.is-nack { border-color: #7f2338; background: #221118; }
+.bit-cell.is-nack .b-val { color: var(--c-err); }
+.bit-cell.highlight-bit {
+    border-color: var(--c-scl);
+    background: #271e0d;
+}
+
+/* Decoded Table */
+.table-scroll {
+    max-height: 430px;
+    overflow: auto;
+    -webkit-overflow-scrolling: touch;
+}
+table.dec-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+table.dec-table th {
+    position: sticky;
+    top: 0;
+    background: var(--bg-panel);
+    color: var(--text-dim);
+    font-weight: 600;
+    text-align: left;
+    padding: 7px 9px;
+    border-bottom: 1px solid var(--border-strong);
+    white-space: nowrap;
+    z-index: 1;
+}
+table.dec-table td {
+    padding: 7px 9px;
+    border-bottom: 1px solid #1b2332;
+    white-space: nowrap;
+}
+table.dec-table tbody tr {
+    cursor: pointer;
+    transition: background 0.08s;
+}
+table.dec-table tbody tr:hover {
+    background: var(--bg-hover);
+}
+table.dec-table tbody tr.selected {
+    background: #262112;
+    box-shadow: inset 3px 0 0 var(--c-scl);
+}
+.badge {
+    display: inline-block;
+    padding: 1px 6px;
+    border-radius: 3px;
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    font-weight: 600;
+}
+.badge-addr { background: #142742; color: var(--c-addr); border: 1px solid #264978; }
+.badge-data { background: #201c36; color: var(--c-data); border: 1px solid #3f366e; }
+.badge-ack  { background: #112e24; color: var(--c-ok);   border: 1px solid #1e5943; }
+.badge-nack { background: #36131d; color: var(--c-err);  border: 1px solid #752236; }
+
+/* Case Study & DS1307 Inspector */
+.stack-col {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.study-card {
+    border-color: #4c3b1a;
+}
+.study-card .panel-head {
+    background: linear-gradient(90deg, #211a0e 0%, #161c27 100%);
+    border-bottom-color: #403217;
+}
+.study-lead {
+    margin: 0 0 11px;
+    font-size: 13.5px;
+    color: var(--text);
+}
+.finding-box {
+    background: var(--bg-panel);
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    padding: 11px 12px;
+    margin-bottom: 10px;
+}
+.finding-box:last-child { margin-bottom: 0; }
+.finding-title {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    margin-bottom: 7px;
+    font-weight: 600;
+    font-size: 13.5px;
+}
+.finding-text {
+    margin: 0 0 8px;
+    font-size: 13px;
+    color: var(--text-dim);
+}
+.reg-bits {
+    display: grid;
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    gap: 3px;
+    margin: 8px 0;
+}
+.reg-bit {
+    background: var(--bg-chassis);
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    padding: 4px 2px;
+    text-align: center;
+    font-family: var(--font-mono);
+}
+.reg-bit .rb-lbl { font-size: 10px; color: var(--text-muted); display: block; }
+.reg-bit .rb-val { font-size: 13.5px; font-weight: 700; display: block; }
+.reg-bit.key-off { border-color: #7f2338; background: #261219; }
+.reg-bit.key-off .rb-val { color: var(--c-err); }
+.reg-bit.key-on { border-color: #1e5943; background: #10261e; }
+.reg-bit.key-on .rb-val { color: var(--c-ok); }
+.reg-bit.key-cfg { border-color: #7c5c1c; background: #261e0e; }
+.reg-bit.key-cfg .rb-val { color: var(--c-scl); }
+.reg-bit.key-hi { border-color: #1c5a70; background: #10232d; }
+.reg-bit.key-hi .rb-val { color: var(--c-sda); }
+
+.caveat {
+    margin: 8px 0 0;
+    padding: 8px 10px;
+    background: #121721;
+    border-left: 2px solid var(--border-strong);
+    font-size: 12.5px;
+    color: var(--text-dim);
+}
+
+.reg-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+.reg-table th, .reg-table td {
+    padding: 6px 8px;
+    border-bottom: 1px solid #1b2332;
+    text-align: left;
+}
+.reg-table th { color: var(--text-muted); font-weight: 500; }
+.reg-table tbody tr { cursor: pointer; }
+.reg-table tbody tr:hover { background: var(--bg-hover); }
+
+/* Footer */
+.footer {
+    background: var(--bg-bay);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 13px 16px;
+    font-size: 13px;
+    color: var(--text-dim);
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 14px 20px;
+}
+.footer h3 {
+    margin: 0 0 6px;
+    font-size: 13.5px;
+    color: var(--text);
+    font-weight: 600;
+}
+.footer p, .footer ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+.footer li { margin-bottom: 4px; }
+kbd {
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    background: var(--bg-elev);
+    border: 1px solid var(--border-strong);
+    border-radius: 3px;
+    padding: 0 4px;
+    color: var(--text);
+}
+
+@media (max-width: 980px) {
+    .deck { grid-template-columns: 1fr; }
+    #wave-canvas { height: 370px; }
+}
+@media (max-width: 600px) {
+    html, body { font-size: 15px; line-height: 1.65; }
+    .shell { padding: 8px 10px 22px; gap: 10px; }
+    .topbar { padding: 11px 12px; }
+    .brand h1 { font-size: 17px; }
+    .trace-meta { font-size: 13px; }
+    .controls-group { width: 100%; gap: 6px; }
+    .btn { min-height: 36px; padding: 6px 10px; font-size: 13.5px; }
+    .btn-sm { min-height: 32px; padding: 5px 8px; font-size: 13px; }
+    .btn-primary { width: 100%; min-height: 42px; font-size: 15px; }
+    .rtl-actions { width: 100%; }
+    .rtl-sub, .rtl-rate-note, .rtl-disclosure, .finding-text, .caveat, .footer { font-size: 13.5px; }
+    .cursor-readouts { font-size: 13px; gap: 6px 10px; }
+    .scope-statusbar { font-size: 12.5px; }
+    #wave-canvas { height: 390px; }
+    .bit-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+    .reg-bits { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; }
+    .reg-bit .rb-lbl { font-size: 11px; }
+    .reg-bit .rb-val { font-size: 14px; }
+}
+[hidden]{display:none!important}
+#trace-note{font-size:13px;color:#bdd1e7;line-height:1.65;margin:0 0 13px}
+#rate-custom{width:22ch;max-width:100%}
+label[for="rate-select"]{flex-wrap:wrap}
+#event-deck{padding:18px;margin-top:18px;line-height:1.65}
+#event-deck h2{font-size:17px;margin:0 0 5px}
+#event-deck p{color:#b2c2d7;margin:0 0 10px}
+#event-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:6px}
+#event-list button{text-align:left;white-space:normal;display:block;line-height:1.5}
+#event-list button[aria-pressed=true]{background:#123b38;border-color:#51d2b5;color:#84ebe1}
+</style>
+</head>
+<body>
+<div class="shell">
+
+    <header class="topbar">
+        <div class="brand">
+            <div class="brand-row">
+                <h1>Reed 8 · 逻辑分析仪</h1>
+                <span class="brand-tag">离线检视</span>
+            </div>
+            <div class="trace-meta mono" id="trace-meta">加载中…</div>
+        </div>
+        <div class="controls-group">
+            <a class="btn" href="placement.html">查看芯片布局</a>
+            <input type="file" id="file-input" accept=".bin,.raw,application/octet-stream" hidden>
+            <button type="button" class="btn" id="btn-import" title="导入本地原始 8 通道 .bin 文件（也可直接拖放至波形区）">导入 .bin</button>
+            <label class="field-inline" for="rate-select">
+                <span>采样率</span>
+                <select id="rate-select" aria-label="预设采样率">
+                    <option value="100000">100 kHz</option>
+                    <option value="250000">250 kHz</option>
+                    <option value="500000" selected>500 kHz</option>
+                    <option value="1000000">1 MHz</option>
+                    <option value="2000000">2 MHz</option>
+                    <option value="4000000">4 MHz</option>
+                    <option value="6000000">6 MHz</option>
+                    <option value="12000000">12 MHz</option>
+                    <option value="custom">自定义 Hz</option>
+                </select>
+                <input type="number" id="rate-custom" class="mono" min="1" max="1000000000000" step="any" value="500000" aria-label="自定义采样率（Hz）" hidden>
+            </label>
+            <button type="button" class="btn" id="btn-reset-shipped">内置样本</button>
+            <button type="button" class="btn" id="btn-restore-import" hidden>恢复上次导入</button>
+            <button type="button" class="btn" id="btn-export-csv" title="导出解码出的 I²C 字节与位置">导出 I²C CSV</button>
+            <button type="button" class="btn" id="btn-export-raw" title="按当前波形逐点保存八线原始字节">保存波形 .bin</button>
+        </div>
+    </header>
+    <p id="trace-note"></p>
+
+    <!-- Optional Browser WebAssembly RTL Replay Panel (shown ONLY if globalThis.Reed8RTL.replay exists) -->
+    <section class="rtl-panel" id="rtl-panel" aria-label="浏览器离线硬件仿真回放" hidden>
+        <div class="rtl-header">
+            <div class="rtl-title-block">
+                <div class="rtl-title">浏览器硬件逻辑仿真回放（RV32I 处理器 + 采样引擎 + UART 串口协议）</div>
+                <div class="rtl-sub" id="rtl-sub">把当前波形喂给离线编译的 Reed 8 硬件逻辑模型，由软核固件通过串口协议重新采回并与原数据逐字节核对（执行完成后才显示仿真结果）。</div>
+                <div class="rtl-rate-note mono" id="rtl-rate-note">仿真采样率为 12 MHz ÷ 24 = 500.00 kHz（与当前设定标尺一致）</div>
+            </div>
+            <div class="rtl-actions">
+                <label class="field-inline" for="rtl-divisor">
+                    <span>12 MHz 分频</span>
+                    <input type="text" inputmode="numeric" id="rtl-divisor" class="mono" value="24" aria-label="12 MHz 捕获时钟整数分频（1 至 65536）">
+                </label>
+                <button type="button" class="btn btn-primary" id="btn-rtl-run">运行硬件仿真回放</button>
+                <button type="button" class="btn btn-sm" id="btn-rtl-toggle-view" hidden>切换查看回放数据</button>
+                <button type="button" class="btn btn-sm" id="btn-rtl-jump-trig" hidden>定位触发点</button>
+                <button type="button" class="btn btn-sm" id="btn-save-uart" hidden>保存回读 .bin</button>
+            </div>
+        </div>
+        <p class="rtl-disclosure">
+            仿真说明：捕获采用首次电平变化对齐；若输入样本全程为恒定电平，会在原始数据前额外生成一个引导跳变沿以触发采样。本功能运行于离线 RTL 软件模型，未经过物理 FPGA 开发板测试，亦不测量真实芯片的物理时间。
+        </p>
+        <div class="rtl-progress-wrap" id="rtl-progress-wrap" aria-live="polite" hidden>
+            <div class="progress-track"><div class="progress-fill" id="rtl-progress-fill"></div></div>
+            <div class="rtl-stage mono" id="rtl-stage-text">准备中…</div>
+        </div>
+        <div class="rtl-error" id="rtl-error" role="alert" hidden></div>
+        <div class="rtl-results" id="rtl-results" hidden>
+            <div class="rtl-stat">
+                <div class="rtl-stat-label">回放逐字节核对</div>
+                <div class="rtl-stat-val" id="rtl-res-match">—</div>
+            </div>
+            <div class="rtl-stat">
+                <div class="rtl-stat-label">模型仿真时钟周期</div>
+                <div class="rtl-stat-val" id="rtl-res-cycles">—</div>
+            </div>
+            <div class="rtl-stat">
+                <div class="rtl-stat-label">串口协议帧字节（TX / RX）</div>
+                <div class="rtl-stat-val" id="rtl-res-uart">—</div>
+            </div>
+            <div class="rtl-stat">
+                <div class="rtl-stat-label">触发对齐位置（采样索引）</div>
+                <div class="rtl-stat-val" id="rtl-res-trigger">—</div>
+            </div>
+            <div class="rtl-stat">
+                <div class="rtl-stat-label">固件应答标识</div>
+                <div class="rtl-stat-val" id="rtl-res-id">—</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Primary Signal Inspection Scope -->
+    <main class="scope-bay" id="scope-bay" aria-label="八通道逻辑波形检视区">
+        <div class="readout-bar">
+            <div class="cursor-readouts mono" aria-live="polite">
+                <span class="readout-item"><span class="dot dot-a"></span><strong>A:</strong> <span id="readout-a">—</span></span>
+                <span class="readout-item"><span class="dot dot-b"></span><strong>B:</strong> <span id="readout-b">—</span></span>
+                <span class="readout-item"><strong>Δt:</strong> <span id="readout-delta">—</span></span>
+            </div>
+            <div class="cursor-readouts">
+                <span class="readout-item mono" id="readout-hover">悬停波形以检视采样</span>
+                <div class="bit-pills" id="bit-pills" aria-label="当前采样通道电平">
+                    <span class="bit-pill d0">D0:1</span>
+                    <span class="bit-pill d1">D1:1</span>
+                    <span class="bit-pill">D2:1</span>
+                    <span class="bit-pill">D3:1</span>
+                    <span class="bit-pill">D4:1</span>
+                    <span class="bit-pill">D5:1</span>
+                    <span class="bit-pill">D6:1</span>
+                    <span class="bit-pill">D7:1</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="scope-toolbar" role="toolbar" aria-label="波形导航与缩放控制">
+            <div class="toolbar-grp">
+                <button type="button" class="btn btn-sm" id="btn-zoom-in" title="放大（快捷键 +）">放大 +</button>
+                <button type="button" class="btn btn-sm" id="btn-zoom-out" title="缩小（快捷键 -）">缩小 −</button>
+                <button type="button" class="btn btn-sm" id="btn-pan-left" title="左移（快捷键 ←）">←</button>
+                <button type="button" class="btn btn-sm" id="btn-pan-right" title="右移（快捷键 →）">→</button>
+                <button type="button" class="btn btn-sm" id="btn-fit-active" title="缩放到 I²C 活动区间">聚焦 I²C</button>
+                <button type="button" class="btn btn-sm" id="btn-reset-view" title="重置全景视图（快捷键 0）">全景</button>
+            </div>
+            <div class="toolbar-grp">
+                <button type="button" class="btn btn-sm" id="btn-prev-tx" title="上一笔 I²C 事务">上一事务</button>
+                <button type="button" class="btn btn-sm" id="btn-next-tx" title="下一笔 I²C 事务">下一事务</button>
+                <button type="button" class="btn btn-sm" id="btn-prev-byte" title="上一个解码字节（快捷键 [）">上一字节</button>
+                <button type="button" class="btn btn-sm" id="btn-next-byte" title="下一个解码字节（快捷键 ]）">下一字节</button>
+            </div>
+            <div class="toolbar-grp">
+                <button type="button" class="btn btn-sm btn-active" id="btn-cursor-a" title="单击波形放置游标 A">置游标 A</button>
+                <button type="button" class="btn btn-sm" id="btn-cursor-b" title="单击波形放置游标 B（或按住 Shift 单击）">置游标 B</button>
+                <button type="button" class="btn btn-sm" id="btn-toggle-aux" title="展开或紧凑显示高 6 通道 D2–D7">D2–D7 紧凑</button>
+            </div>
+        </div>
+
+        <div class="canvas-wrap" id="canvas-wrap" tabindex="0" aria-label="波形画布，支持滚轮缩放、拖拽平移、单击放置游标">
+            <canvas id="wave-canvas"></canvas>
+        </div>
+
+        <div class="scope-statusbar mono">
+            <span id="view-range-text">视野：—</span>
+            <span>滚轮缩放 · 拖拽平移 · 单击置游标（Shift 置 B）</span>
+        </div>
+    </main>
+
+    <!-- Inspection Deck: Decoded Protocol Table + DS1307 Case Study / Live Register Inspector -->
+    <section class="panel" id="event-deck" hidden>
+        <h2 id="event-title"></h2>
+        <p id="event-notes"></p>
+        <div id="event-list"></div>
+    </section>
+    <div class="deck" id="i2c-deck">
+        <section class="panel" aria-label="I²C 算法解码结果">
+            <div class="panel-head">
+                <h2>I²C 协议解码（实时基于采样计算）</h2>
+                <span class="mono" style="font-size:12.5px; color:var(--text-dim)" id="decode-summary">—</span>
+            </div>
+            <div class="tx-bar" id="tx-bar" aria-label="按事务快速跳转"></div>
+            <div class="byte-detail" id="byte-detail" hidden>
+                <div class="byte-detail-head">
+                    <span id="byte-detail-title" class="mono"></span>
+                    <button type="button" class="btn btn-sm" id="btn-zoom-selected">放大到该字节</button>
+                </div>
+                <div class="bit-grid" id="byte-bit-grid"></div>
+            </div>
+            <div class="table-scroll">
+                <table class="dec-table">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>事务</th>
+                            <th>类型</th>
+                            <th>数值</th>
+                            <th>二进制 (MSB→LSB)</th>
+                            <th>应答</th>
+                            <th>采样区间</th>
+                            <th>起始时刻</th>
+                        </tr>
+                    </thead>
+                    <tbody id="decode-tbody"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <aside class="stack-col" aria-label="专题检视与寄存器剖析">
+            <!-- Shipped Trace Case Study (dynamically hidden if loaded data differs!) -->
+            <section class="panel study-card" id="case-study-card" hidden>
+                <div class="panel-head">
+                    <h2>内置样本专题：DS1307 控制寄存器与小时字段核对</h2>
+                    <span class="brand-tag">examples/rtc.bin</span>
+                </div>
+                <div class="panel-body">
+                    <p class="study-lead">
+                        本采集源自上游 sigrok 公开 500 kHz 样本，文件名包含 <code class="mono">sqw32khz</code>。
+                        直接对采样执行 I²C 解码后，可见主机向 <code class="mono">0x68</code> 写入寄存器起始地址 <code class="mono">0x00</code>，
+                        随后发起重复起始（<code class="mono">Sr</code>）并连续读回 8 个字节：
+                        <code class="mono" id="study-octets">41 39 68 06 02 02 19 03</code>。
+                    </p>
+
+                    <div class="finding-box">
+                        <div class="finding-title">
+                            <span>1. 末字节控制寄存器 <code class="mono">0x03</code>：已选 32.768 kHz 挡位，但输出未使能</span>
+                            <button type="button" class="btn btn-amber btn-sm" id="btn-inspect-ctrl">查看 0x03（含 NACK）</button>
+                        </div>
+                        <p class="finding-text">
+                            按 DS1307 数据手册第 9 页定义，控制寄存器（地址 <code class="mono">0x07</code>）中
+                            <strong>速率选择位 <code class="mono">RS1:RS0 = 11</code></strong> 仅设定了 32.768 kHz 的分频挡位，
+                            而决定方波是否输出的开关是 <strong><code class="mono">bit 4 (SQWE)</code></strong>。
+                            此处读回的 <code class="mono">0x03</code>（<code class="mono">00000011</code>）中 <code class="mono">SQWE = 0</code>，
+                            说明就本次 I²C 总线上观测到的寄存器内容而言，32.768 kHz 方波输出处于<strong>关闭</strong>状态。
+                        </p>
+                        <div class="reg-bits" id="study-ctrl-bits" aria-label="控制寄存器 0x03 位分布"></div>
+                        <p class="caveat">
+                            说明：此处区分“配置速率挡位”与“输出使能位”仅依据总线读回的寄存器字节，并非声称直接观测过 DS1307 独立的物理 SQW/OUT 引脚，也不代表 sigrok 解码有误。
+                        </p>
+                    </div>
+
+                    <div class="finding-box">
+                        <div class="finding-title">
+                            <span>2. 小时字节 <code class="mono">0x68</code>（与从机地址同值）：12 小时制 8 PM → 20:39:41</span>
+                            <button type="button" class="btn btn-sm" id="btn-inspect-hour">查看小时字节 0x68</button>
+                        </div>
+                        <p class="finding-text">
+                            寄存器 <code class="mono">0x02</code>（小时）读回值恰为 <code class="mono">0x68</code>（与 7 位 I²C 从机地址数值相同，易在粗看十六进制转储时混淆）。
+                            按位拆解 <code class="mono">01101000</code>：<code class="mono">bit 6 = 1</code> 表示 12 小时制，
+                            <code class="mono">bit 5 = 1</code> 表示 PM（下午/晚间），低位 BCD 为 <code class="mono">8</code>，即 <strong>8 PM</strong>；
+                            结合秒 <code class="mono">0x41</code>（41 秒）与分 <code class="mono">0x39</code>（39 分），该帧寄存器记录时刻为
+                            <strong class="mono">20:39:41</strong>（不据此推断当前真实时间）。
+                        </p>
+                        <div class="reg-bits" id="study-hour-bits" aria-label="小时寄存器 0x68 位分布"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Live Data-Driven DS1307 Register Inspector (works for any decoded 0x68 readout) -->
+            <section class="panel" id="ds1307-live-card" hidden>
+                <div class="panel-head">
+                    <h2>DS1307 寄存器实时解析（0x68）</h2>
+                    <span class="mono" style="font-size:12.5px; color:var(--text-dim)" id="ds1307-live-time">—</span>
+                </div>
+                <div class="panel-body" style="padding:0;">
+                    <table class="reg-table">
+                        <thead>
+                            <tr>
+                                <th>寄存器</th>
+                                <th>数值</th>
+                                <th>位域解析（点击定位波形）</th>
+                            </tr>
+                        </thead>
+                        <tbody id="ds1307-reg-tbody"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Empty / Non-I2C Guidance -->
+            <section class="panel" id="empty-decode-card" hidden>
+                <div class="panel-head"><h2>通道概览</h2></div>
+                <div class="panel-body">
+                    <p style="margin:0; font-size:13px; color:var(--text-dim)">
+                        当前采样在 D0（SCL）与 D1（SDA）上未检测到完整或部分 I²C 事务。您仍可使用上方波形画布、游标 A/B 与时间差测量工具检视全部 8 个数字通道。
+                    </p>
+                </div>
+            </section>
+        </aside>
+    </div>
+
+    <footer class="footer">
+        <div>
+            <h3>内置时钟录制与技术参考</h3>
+            <ul>
+                <li>时钟样本共 1,000 字节，500 kHz，D0=SCL，D1=SDA，D2–D7 恒高。工程包中的文件名为 <code class="mono">examples/rtc.bin</code>。</li>
+                <li>DS1307 数据手册（第 9 页控制与时间寄存器）：<a href="https://www.analog.com/media/en/technical-documentation/data-sheets/DS1307.pdf#page=9" target="_blank" rel="noopener noreferrer">Analog Devices DS1307.pdf#page=9</a></li>
+                <li>上游公开采集仓库：<a href="https://github.com/sigrokproject/sigrok-dumps/tree/0ad13477abc959d37fc9a5acbd23901c371c9c76/i2c/rtc_dallas_ds1307" target="_blank" rel="noopener noreferrer">sigrok-dumps / rtc_dallas_ds1307</a></li>
+            </ul>
+        </div>
+        <div>
+            <h3>验证范围与边界声明</h3>
+            <p>
+                此页可离线使用。波形来自录制、编辑或导入的数据，以及本地运行数字电路仿真所得的回读。
+                <strong>尚未经过物理 FPGA 开发板测试，亦不涉及真实芯片耗时测量或对 DS1307 独立 SQW 引脚的直接观测</strong>。
+            </p>
+        </div>
+        <div>
+            <h3>快捷键与本地导入</h3>
+            <ul>
+                <li><kbd>+</kbd> / <kbd>-</kbd> 缩放 · <kbd>←</kbd> / <kbd>→</kbd> 平移 · <kbd>0</kbd> 全景 · <kbd>[</kbd> / <kbd>]</kbd> 切换字节</li>
+                <li>导入 .bin 或拖入波形区，每字节一个八位样点，最低位为 D0。文件不含采样率，用菜单设定时间标尺。限 1 至 65,536 点。仅在当前页面中保留最后一次导入。</li>
+            </ul>
+        </div>
+    </footer>
+
+</div>
+
+<script src="trace_data.js"></script>
+<script src="i2c_decoder.js"></script>
+<script src="rtl.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

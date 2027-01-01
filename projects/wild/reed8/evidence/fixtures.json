@@ -1,0 +1,23 @@
+{
+  "annotation_count": 115,
+  "annotation_differences": 0,
+  "decoder_checked": true,
+  "input_sha256": "bd0ee369a1c8f134b8505fd928700088ee4e3034bb09226bf1e67d81eb438db5",
+  "rtc_read_hex": [
+    "41",
+    "39",
+    "68",
+    "06",
+    "02",
+    "02",
+    "19",
+    "03"
+  ],
+  "sample_hz": 500000,
+  "samples": 1000,
+  "signal_sha256": "844982c9250f1f9ae65a6d75beeb358448054f28ead486e1265c9e245b1a8b5e",
+  "uart_checked": true,
+  "uart_differences": 0,
+  "uart_sha256": "844982c9250f1f9ae65a6d75beeb358448054f28ead486e1265c9e245b1a8b5e",
+  "verified_pins": 14
+}

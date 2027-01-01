@@ -1,0 +1,20 @@
+{
+  "checked_alerts_all_thresholds": 1881,
+  "daily_only_at_20": 0,
+  "streaks_at_20": 301,
+  "middle_first_runs_at_20": 10,
+  "middle_first_run_rows": 1130,
+  "raw_rows_at_any_candidate": 99273,
+  "retention_reasons_for_candidate_rows": {
+    "absent_c": 21931,
+    "absent_a": 46673,
+    "kept": 26838,
+    "outside_1200": 127,
+    "no_move": 3334,
+    "missing_neighbor_arrival": 227,
+    "move_outside": 133,
+    "duplicate_b": 7,
+    "duplicate_c": 1,
+    "duplicate_a": 2
+  }
+}

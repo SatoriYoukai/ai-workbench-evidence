@@ -1,0 +1,53 @@
+{
+  "calendar_days": 183,
+  "raw_rows": 7456032,
+  "zero_row_days": [
+    20260716,
+    20260909
+  ],
+  "platform_pairs": 459,
+  "counts": {
+    "n_seq10": 5547103,
+    "no_pair_stamp": 11393,
+    "nonpositive": 3109,
+    "over600": 27681,
+    "eligible": 5504920,
+    "missing": 34380,
+    "invalid": 5295,
+    "timed": 5465245,
+    "null_dwell": 146865,
+    "missing_both": 34319,
+    "dwell_identity": 5355064,
+    "same_vehicle": 5504920,
+    "same_vehicle_missing": 34380,
+    "short": 4818872,
+    "short_missing": 33107,
+    "all_positive": 5532601,
+    "all_positive_missing": 34705,
+    "seconds_sum": 718794946
+  },
+  "all": {
+    "screened_pairs": 242,
+    "flagged_pairs": 0,
+    "screened_n": 5496455,
+    "screened_missing": 34277,
+    "flagged_n": 0,
+    "flagged_missing": 0
+  },
+  "dev": {
+    "screened_pairs": 241,
+    "flagged_pairs": 0,
+    "screened_n": 3143143,
+    "screened_missing": 16264,
+    "flagged_n": 0,
+    "flagged_missing": 0
+  },
+  "holdout": {
+    "screened_pairs": 236,
+    "flagged_pairs": 1,
+    "screened_n": 2337802,
+    "screened_missing": 18010,
+    "flagged_n": 15614,
+    "flagged_missing": 15614
+  }
+}

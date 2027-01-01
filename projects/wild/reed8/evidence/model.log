@@ -1,0 +1,1348 @@
+
+ /----------------------------------------------------------------------------\
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |  Copyright (C) 2012 - 2026  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |  Distributed under an ISC-like license, type "license" to see terms        |
+ \----------------------------------------------------------------------------/
+ Yosys 0.72+162 (git sha1 4d3a41fae, Release, GNU /usr/bin/x86_64-w64-mingw32-g++ 15.2.1)
+
+-- Executing script file `model.ys' --
+
+1. Executing Verilog-2005 frontend: reed_capture.v
+Parsing SystemVerilog input from `reed_capture.v' to AST representation.
+Generating RTLIL representation for module `\reed_capture'.
+Generating RTLIL representation for module `\reed_spram_bank'.
+Successfully finished Verilog frontend.
+
+2. Executing Verilog-2005 frontend: reed_cpu.v
+Parsing SystemVerilog input from `reed_cpu.v' to AST representation.
+Generating RTLIL representation for module `\reed_cpu'.
+Successfully finished Verilog frontend.
+
+3. Executing Verilog-2005 frontend: reed_top.v
+Parsing SystemVerilog input from `reed_top.v' to AST representation.
+Generating RTLIL representation for module `\reed_top'.
+Successfully finished Verilog frontend.
+
+4. Executing Verilog-2005 frontend: reed_uart.v
+Parsing SystemVerilog input from `reed_uart.v' to AST representation.
+Generating RTLIL representation for module `\reed_uart'.
+Successfully finished Verilog frontend.
+
+5. Executing Verilog-2005 frontend: spram.v
+Parsing SystemVerilog input from `spram.v' to AST representation.
+Generating RTLIL representation for module `\SB_SPRAM256KA'.
+Successfully finished Verilog frontend.
+
+6. Executing HIERARCHY pass (managing design hierarchy).
+
+6.1. Analyzing design hierarchy..
+Top module:  \reed_top
+Used module:     \reed_uart
+Used module:     \reed_capture
+Used module:         \reed_spram_bank
+Used module:             \SB_SPRAM256KA
+Used module:     \reed_cpu
+Parameter \CLKS_PER_BIT = 104
+
+6.2. Executing AST frontend in derive mode using pre-parsed AST for module `\reed_uart'.
+Parameter \CLKS_PER_BIT = 104
+Generating RTLIL representation for module `$paramod\reed_uart\CLKS_PER_BIT=s32'00000000000000000000000001101000'.
+
+6.3. Analyzing design hierarchy..
+Top module:  \reed_top
+Used module:     $paramod\reed_uart\CLKS_PER_BIT=s32'00000000000000000000000001101000
+Used module:     \reed_capture
+Used module:         \reed_spram_bank
+Used module:             \SB_SPRAM256KA
+Used module:     \reed_cpu
+
+6.4. Analyzing design hierarchy..
+Top module:  \reed_top
+Used module:     $paramod\reed_uart\CLKS_PER_BIT=s32'00000000000000000000000001101000
+Used module:     \reed_capture
+Used module:         \reed_spram_bank
+Used module:             \SB_SPRAM256KA
+Used module:     \reed_cpu
+Removing unused module `\reed_uart'.
+Removed 1 unused modules.
+
+7. Executing PROC pass (convert processes to netlists).
+
+7.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Removing empty process `reed_top.$reed_top.v:229$proc$287'.
+Cleaned up 0 empty switches.
+
+7.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 6 switch rules as full_case in process $spram.v:12$proc$360 in module SB_SPRAM256KA.
+Marked 3 switch rules as full_case in process $reed_uart.v:111$proc$467 in module $paramod\reed_uart\CLKS_PER_BIT=s32'00000000000000000000000001101000.
+Marked 7 switch rules as full_case in process $reed_uart.v:71$proc$445 in module $paramod\reed_uart\CLKS_PER_BIT=s32'00000000000000000000000001101000.
+Marked 1 switch rules as full_case in process $reed_uart.v:46$proc$437 in module $paramod\reed_uart\CLKS_PER_BIT=s32'00000000000000000000000001101000.
+Marked 3 switch rules as full_case in process $reed_uart.v:25$proc$426 in module $paramod\reed_uart\CLKS_PER_BIT=s32'00000000000000000000000001101000.
+Marked 17 switch rules as full_case in process $reed_top.v:246$proc$278 in module reed_top.
+Marked 4 switch rules as full_case in process $reed_top.v:233$proc$252 in module reed_top.
+Marked 3 switch rules as full_case in process $reed_top.v:202$proc$238 in module reed_top.
+Marked 1 switch rules as full_case in process $reed_top.v:143$proc$186 in module reed_top.
+Marked 28 switch rules as full_case in process $reed_cpu.v:446$proc$147 in module reed_cpu.
+Marked 2 switch rules as full_case in process $reed_cpu.v:427$proc$145 in module reed_cpu.
+Marked 3 switch rules as full_case in process $reed_cpu.v:400$proc$144 in module reed_cpu.
+Marked 1 switch rules as full_case in process $reed_cpu.v:380$proc$139 in module reed_cpu.
+Marked 1 switch rules as full_case in process $reed_cpu.v:359$proc$133 in module reed_cpu.
+Marked 1 switch rules as full_case in process $reed_cpu.v:330$proc$112 in module reed_cpu.
+Marked 1 switch rules as full_case in process $reed_cpu.v:316$proc$108 in module reed_cpu.
+Marked 4 switch rules as full_case in process $reed_cpu.v:285$proc$96 in module reed_cpu.
+Marked 18 switch rules as full_case in process $reed_cpu.v:157$proc$77 in module reed_cpu.
+Marked 1 switch rules as full_case in process $reed_cpu.v:128$proc$67 in module reed_cpu.
+Marked 1 switch rules as full_case in process $reed_capture.v:216$proc$43 in module reed_capture.
+Marked 7 switch rules as full_case in process $reed_capture.v:105$proc$24 in module reed_capture.
+Marked 1 switch rules as full_case in process $reed_capture.v:64$proc$1 in module reed_capture.
+Removed a total of 0 dead cases.
+
+7.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 16 redundant assignments.
+Promoted 62 assignments to connections.
+
+7.4. Executing PROC_INIT pass (extract init attributes).
+Found init rule in `\reed_top.$reed_top.v:25$proc$286'.
+  Set init value: \rst_n_q = 1'0
+Found init rule in `\reed_top.$reed_top.v:24$proc$285'.
+  Set init value: \btn_sync = 2'00
+Found init rule in `\reed_top.$reed_top.v:23$proc$284'.
+  Set init value: \por_cnt = 5'00000
+
+7.5. Executing PROC_ARST pass (detect async resets in processes).
+
+7.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~133 debug messages>
+
+7.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\SB_SPRAM256KA.$spram.v:12$proc$360'.
+Creating decoders for process `$paramod\reed_uart\CLKS_PER_BIT=s32'00000000000000000000000001101000.$reed_uart.v:111$proc$467'.
+Creating decoders for process `$paramod\reed_uart\CLKS_PER_BIT=s32'00000000000000000000000001101000.$reed_uart.v:71$proc$445'.
+Creating decoders for process `$paramod\reed_uart\CLKS_PER_BIT=s32'00000000000000000000000001101000.$reed_uart.v:46$proc$437'.
+Creating decoders for process `$paramod\reed_uart\CLKS_PER_BIT=s32'00000000000000000000000001101000.$reed_uart.v:25$proc$426'.
+Creating decoders for process `\reed_top.$reed_top.v:25$proc$286'.
+Creating decoders for process `\reed_top.$reed_top.v:24$proc$285'.
+Creating decoders for process `\reed_top.$reed_top.v:23$proc$284'.
+Creating decoders for process `\reed_top.$reed_top.v:246$proc$278'.
+Creating decoders for process `\reed_top.$reed_top.v:233$proc$252'.
+Creating decoders for process `\reed_top.$reed_top.v:202$proc$238'.
+Creating decoders for process `\reed_top.$reed_top.v:143$proc$186'.
+Creating decoders for process `\reed_top.$reed_top.v:28$proc$176'.
+Creating decoders for process `\reed_cpu.$reed_cpu.v:446$proc$147'.
+Creating decoders for process `\reed_cpu.$reed_cpu.v:427$proc$145'.
+Creating decoders for process `\reed_cpu.$reed_cpu.v:400$proc$144'.
+Creating decoders for process `\reed_cpu.$reed_cpu.v:380$proc$139'.
+Creating decoders for process `\reed_cpu.$reed_cpu.v:359$proc$133'.
+Creating decoders for process `\reed_cpu.$reed_cpu.v:330$proc$112'.
+Creating decoders for process `\reed_cpu.$reed_cpu.v:316$proc$108'.
+Creating decoders for process `\reed_cpu.$reed_cpu.v:285$proc$96'.
+Creating decoders for process `\reed_cpu.$reed_cpu.v:157$proc$77'.
+Creating decoders for process `\reed_cpu.$reed_cpu.v:128$proc$67'.
+Creating decoders for process `\reed_capture.$reed_capture.v:216$proc$43'.
+Creating decoders for process `\reed_capture.$reed_capture.v:105$proc$24'.
+Creating decoders for process `\reed_capture.$reed_capture.v:64$proc$1'.
+<suppressed ~224 debug messages>
+
+7.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+No latch inferred for signal `\reed_cpu.\load_split_word' from process `\reed_cpu.$reed_cpu.v:427$proc$145'.
+No latch inferred for signal `\reed_cpu.\load_split_res' from process `\reed_cpu.$reed_cpu.v:427$proc$145'.
+No latch inferred for signal `\reed_cpu.\load_byte' from process `\reed_cpu.$reed_cpu.v:400$proc$144'.
+No latch inferred for signal `\reed_cpu.\load_half_single' from process `\reed_cpu.$reed_cpu.v:400$proc$144'.
+No latch inferred for signal `\reed_cpu.\load_single_res' from process `\reed_cpu.$reed_cpu.v:400$proc$144'.
+No latch inferred for signal `\reed_cpu.\st_b1_raw' from process `\reed_cpu.$reed_cpu.v:380$proc$139'.
+No latch inferred for signal `\reed_cpu.\st_b0_raw' from process `\reed_cpu.$reed_cpu.v:359$proc$133'.
+No latch inferred for signal `\reed_cpu.\alu_comb' from process `\reed_cpu.$reed_cpu.v:330$proc$112'.
+No latch inferred for signal `\reed_cpu.\br_taken' from process `\reed_cpu.$reed_cpu.v:316$proc$108'.
+No latch inferred for signal `\reed_cpu.\add_a' from process `\reed_cpu.$reed_cpu.v:285$proc$96'.
+No latch inferred for signal `\reed_cpu.\add_b' from process `\reed_cpu.$reed_cpu.v:285$proc$96'.
+No latch inferred for signal `\reed_cpu.\dec_illegal' from process `\reed_cpu.$reed_cpu.v:157$proc$77'.
+No latch inferred for signal `\reed_cpu.\dec_ecall' from process `\reed_cpu.$reed_cpu.v:157$proc$77'.
+No latch inferred for signal `\reed_cpu.\dec_ebreak' from process `\reed_cpu.$reed_cpu.v:157$proc$77'.
+No latch inferred for signal `\reed_cpu.\dec_fence' from process `\reed_cpu.$reed_cpu.v:157$proc$77'.
+No latch inferred for signal `\reed_cpu.\dec_is_lui' from process `\reed_cpu.$reed_cpu.v:157$proc$77'.
+No latch inferred for signal `\reed_cpu.\dec_is_auipc' from process `\reed_cpu.$reed_cpu.v:157$proc$77'.
+No latch inferred for signal `\reed_cpu.\dec_is_jal' from process `\reed_cpu.$reed_cpu.v:157$proc$77'.
+No latch inferred for signal `\reed_cpu.\dec_is_jalr' from process `\reed_cpu.$reed_cpu.v:157$proc$77'.
+No latch inferred for signal `\reed_cpu.\dec_is_branch' from process `\reed_cpu.$reed_cpu.v:157$proc$77'.
+No latch inferred for signal `\reed_cpu.\dec_is_load' from process `\reed_cpu.$reed_cpu.v:157$proc$77'.
+No latch inferred for signal `\reed_cpu.\dec_is_store' from process `\reed_cpu.$reed_cpu.v:157$proc$77'.
+No latch inferred for signal `\reed_cpu.\dec_is_imm' from process `\reed_cpu.$reed_cpu.v:157$proc$77'.
+No latch inferred for signal `\reed_cpu.\dec_is_reg' from process `\reed_cpu.$reed_cpu.v:157$proc$77'.
+No latch inferred for signal `\reed_cpu.\dec_is_shift' from process `\reed_cpu.$reed_cpu.v:157$proc$77'.
+No latch inferred for signal `\reed_cpu.\dec_shift_left' from process `\reed_cpu.$reed_cpu.v:157$proc$77'.
+No latch inferred for signal `\reed_cpu.\dec_shift_arith' from process `\reed_cpu.$reed_cpu.v:157$proc$77'.
+
+7.9. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `\SB_SPRAM256KA.\DATAOUT' using process `\SB_SPRAM256KA.$spram.v:12$proc$360'.
+  created $dff cell `$procdff$3603' with positive edge clock.
+Creating register for signal `\SB_SPRAM256KA.$memwr$\mem$spram.v:17$356_ADDR' using process `\SB_SPRAM256KA.$spram.v:12$proc$360'.
+  created $dff cell `$procdff$3604' with positive edge clock.
+Creating register for signal `\SB_SPRAM256KA.$memwr$\mem$spram.v:17$356_DATA' using process `\SB_SPRAM256KA.$spram.v:12$proc$360'.
+  created $dff cell `$procdff$3605' with positive edge clock.
+Creating register for signal `\SB_SPRAM256KA.$memwr$\mem$spram.v:17$356_EN' using process `\SB_SPRAM256KA.$spram.v:12$proc$360'.
+  created $dff cell `$procdff$3606' with positive edge clock.
+Creating register for signal `\SB_SPRAM256KA.$memwr$\mem$spram.v:18$357_ADDR' using process `\SB_SPRAM256KA.$spram.v:12$proc$360'.
+  created $dff cell `$procdff$3607' with positive edge clock.
+Creating register for signal `\SB_SPRAM256KA.$memwr$\mem$spram.v:18$357_DATA' using process `\SB_SPRAM256KA.$spram.v:12$proc$360'.
+  created $dff cell `$procdff$3608' with positive edge clock.
+Creating register for signal `\SB_SPRAM256KA.$memwr$\mem$spram.v:18$357_EN' using process `\SB_SPRAM256KA.$spram.v:12$proc$360'.
+  created $dff cell `$procdff$3609' with positive edge clock.
+Creating register for signal `\SB_SPRAM256KA.$memwr$\mem$spram.v:19$358_ADDR' using process `\SB_SPRAM256KA.$spram.v:12$proc$360'.
+  created $dff cell `$procdff$3610' with positive edge clock.
+Creating register for signal `\SB_SPRAM256KA.$memwr$\mem$spram.v:19$358_DATA' using process `\SB_SPRAM256KA.$spram.v:12$proc$360'.
+  created $dff cell `$procdff$3611' with positive edge clock.
+Creating register for signal `\SB_SPRAM256KA.$memwr$\mem$spram.v:19$358_EN' using process `\SB_SPRAM256KA.$spram.v:12$proc$360'.
+  created $dff cell `$procdff$3612' with positive edge clock.
+Creating register for signal `\SB_SPRAM256KA.$memwr$\mem$spram.v:20$359_ADDR' using process `\SB_SPRAM256KA.$spram.v:12$proc$360'.
+  created $dff cell `$procdff$3613' with positive edge clock.
+Creating register for signal `\SB_SPRAM256KA.$memwr$\mem$spram.v:20$359_DATA' using process `\SB_SPRAM256KA.$spram.v:12$proc$360'.
+  created $dff cell `$procdff$3614' with positive edge clock.
+Creating register for signal `\SB_SPRAM256KA.$memwr$\mem$spram.v:20$359_EN' using process `\SB_SPRAM256KA.$spram.v:12$proc$360'.
+  created $dff cell `$procdff$3615' with positive edge clock.
+Creating register for signal `$paramod\reed_uart\CLKS_PER_BIT=s32'00000000000000000000000001101000.\rd' using process `$paramod\reed_uart\CLKS_PER_BIT=s32'00000000000000000000000001101000.$reed_uart.v:111$proc$467'.
+  created $dff cell `$procdff$3616' with positive edge clock.
+Creating register for signal `$paramod\reed_uart\CLKS_PER_BIT=s32'00000000000000000000000001101000.\rx_error' using process `$paramod\reed_uart\CLKS_PER_BIT=s32'00000000000000000000000001101000.$reed_uart.v:111$proc$467'.
+  created $dff cell `$procdff$3617' with positive edge clock.
+Creating register for signal `$paramod\reed_uart\CLKS_PER_BIT=s32'00000000000000000000000001101000.\wr' using process `$paramod\reed_uart\CLKS_PER_BIT=s32'00000000000000000000000001101000.$reed_uart.v:111$proc$467'.
+  created $dff cell `$procdff$3618' with positive edge clock.
+Creating register for signal `$paramod\reed_uart\CLKS_PER_BIT=s32'00000000000000000000000001101000.\count' using process `$paramod\reed_uart\CLKS_PER_BIT=s32'00000000000000000000000001101000.$reed_uart.v:111$proc$467'.
+  created $dff cell `$procdff$3619' with positive edge clock.
+Creating register for signal `$paramod\reed_uart\CLKS_PER_BIT=s32'00000000000000000000000001101000.$memwr$\fifo$reed_uart.v:121$416_ADDR' using process `$paramod\reed_uart\CLKS_PER_BIT=s32'00000000000000000000000001101000.$reed_uart.v:111$proc$467'.
+  created $dff cell `$procdff$3620' with positive edge clock.
+Creating register for signal `$paramod\reed_uart\CLKS_PER_BIT=s32'00000000000000000000000001101000.$memwr$\fifo$reed_uart.v:121$416_DATA' using process `$paramod\reed_uart\CLKS_PER_BIT=s32'00000000000000000000000001101000.$reed_uart.v:111$proc$467'.
+  created $dff cell `$procdff$3621' with positive edge clock.
+Creating register for signal `$paramod\reed_uart\CLKS_PER_BIT=s32'00000000000000000000000001101000.$memwr$\fifo$reed_uart.v:121$416_EN' using process `$paramod\reed_uart\CLKS_PER_BIT=s32'00000000000000000000000001101000.$reed_uart.v:111$proc$467'.
+  created $dff cell `$procdff$3622' with positive edge clock.
+Creating register for signal `$paramod\reed_uart\CLKS_PER_BIT=s32'00000000000000000000000001101000.\receiving' using process `$paramod\reed_uart\CLKS_PER_BIT=s32'00000000000000000000000001101000.$reed_uart.v:71$proc$445'.
+  created $dff cell `$procdff$3623' with positive edge clock.
+Creating register for signal `$paramod\reed_uart\CLKS_PER_BIT=s32'00000000000000000000000001101000.\wait_high' using process `$paramod\reed_uart\CLKS_PER_BIT=s32'00000000000000000000000001101000.$reed_uart.v:71$proc$445'.
+  created $dff cell `$procdff$3624' with positive edge clock.
+Creating register for signal `$paramod\reed_uart\CLKS_PER_BIT=s32'00000000000000000000000001101000.\rx_bit' using process `$paramod\reed_uart\CLKS_PER_BIT=s32'00000000000000000000000001101000.$reed_uart.v:71$proc$445'.
+  created $dff cell `$procdff$3625' with positive edge clock.
+Creating register for signal `$paramod\reed_uart\CLKS_PER_BIT=s32'00000000000000000000000001101000.\rx_timer' using process `$paramod\reed_uart\CLKS_PER_BIT=s32'00000000000000000000000001101000.$reed_uart.v:71$proc$445'.
+  created $dff cell `$procdff$3626' with positive edge clock.
+Creating register for signal `$paramod\reed_uart\CLKS_PER_BIT=s32'00000000000000000000000001101000.\shift' using process `$paramod\reed_uart\CLKS_PER_BIT=s32'00000000000000000000000001101000.$reed_uart.v:71$proc$445'.
+  created $dff cell `$procdff$3627' with positive edge clock.
+Creating register for signal `$paramod\reed_uart\CLKS_PER_BIT=s32'00000000000000000000000001101000.\rx_meta' using process `$paramod\reed_uart\CLKS_PER_BIT=s32'00000000000000000000000001101000.$reed_uart.v:46$proc$437'.
+  created $dff cell `$procdff$3628' with positive edge clock.
+Creating register for signal `$paramod\reed_uart\CLKS_PER_BIT=s32'00000000000000000000000001101000.\rx_line' using process `$paramod\reed_uart\CLKS_PER_BIT=s32'00000000000000000000000001101000.$reed_uart.v:46$proc$437'.
+  created $dff cell `$procdff$3629' with positive edge clock.
+Creating register for signal `$paramod\reed_uart\CLKS_PER_BIT=s32'00000000000000000000000001101000.\older' using process `$paramod\reed_uart\CLKS_PER_BIT=s32'00000000000000000000000001101000.$reed_uart.v:46$proc$437'.
+  created $dff cell `$procdff$3630' with positive edge clock.
+Creating register for signal `$paramod\reed_uart\CLKS_PER_BIT=s32'00000000000000000000000001101000.\previous' using process `$paramod\reed_uart\CLKS_PER_BIT=s32'00000000000000000000000001101000.$reed_uart.v:46$proc$437'.
+  created $dff cell `$procdff$3631' with positive edge clock.
+Creating register for signal `$paramod\reed_uart\CLKS_PER_BIT=s32'00000000000000000000000001101000.\tx_frame' using process `$paramod\reed_uart\CLKS_PER_BIT=s32'00000000000000000000000001101000.$reed_uart.v:25$proc$426'.
+  created $dff cell `$procdff$3632' with positive edge clock.
+Creating register for signal `$paramod\reed_uart\CLKS_PER_BIT=s32'00000000000000000000000001101000.\tx_left' using process `$paramod\reed_uart\CLKS_PER_BIT=s32'00000000000000000000000001101000.$reed_uart.v:25$proc$426'.
+  created $dff cell `$procdff$3633' with positive edge clock.
+Creating register for signal `$paramod\reed_uart\CLKS_PER_BIT=s32'00000000000000000000000001101000.\tx_timer' using process `$paramod\reed_uart\CLKS_PER_BIT=s32'00000000000000000000000001101000.$reed_uart.v:25$proc$426'.
+  created $dff cell `$procdff$3634' with positive edge clock.
+Creating register for signal `\reed_top.\uart_tx_valid_q' using process `\reed_top.$reed_top.v:246$proc$278'.
+  created $dff cell `$procdff$3635' with positive edge clock.
+Creating register for signal `\reed_top.\uart_tx_data_q' using process `\reed_top.$reed_top.v:246$proc$278'.
+  created $dff cell `$procdff$3636' with positive edge clock.
+Creating register for signal `\reed_top.\uart_rx_pop_q' using process `\reed_top.$reed_top.v:246$proc$278'.
+  created $dff cell `$procdff$3637' with positive edge clock.
+Creating register for signal `\reed_top.\uart_clear_error_q' using process `\reed_top.$reed_top.v:246$proc$278'.
+  created $dff cell `$procdff$3638' with positive edge clock.
+Creating register for signal `\reed_top.\cap_arm_q' using process `\reed_top.$reed_top.v:246$proc$278'.
+  created $dff cell `$procdff$3639' with positive edge clock.
+Creating register for signal `\reed_top.\cap_abort_q' using process `\reed_top.$reed_top.v:246$proc$278'.
+  created $dff cell `$procdff$3640' with positive edge clock.
+Creating register for signal `\reed_top.\cap_edge_mode' using process `\reed_top.$reed_top.v:246$proc$278'.
+  created $dff cell `$procdff$3641' with positive edge clock.
+Creating register for signal `\reed_top.\cap_mask' using process `\reed_top.$reed_top.v:246$proc$278'.
+  created $dff cell `$procdff$3642' with positive edge clock.
+Creating register for signal `\reed_top.\cap_value' using process `\reed_top.$reed_top.v:246$proc$278'.
+  created $dff cell `$procdff$3643' with positive edge clock.
+Creating register for signal `\reed_top.\cap_div_m1' using process `\reed_top.$reed_top.v:246$proc$278'.
+  created $dff cell `$procdff$3644' with positive edge clock.
+Creating register for signal `\reed_top.\cap_count_m1' using process `\reed_top.$reed_top.v:246$proc$278'.
+  created $dff cell `$procdff$3645' with positive edge clock.
+Creating register for signal `\reed_top.\cap_pre' using process `\reed_top.$reed_top.v:246$proc$278'.
+  created $dff cell `$procdff$3646' with positive edge clock.
+Creating register for signal `\reed_top.\cap_rd_index' using process `\reed_top.$reed_top.v:246$proc$278'.
+  created $dff cell `$procdff$3647' with positive edge clock.
+Creating register for signal `\reed_top.\bus_state' using process `\reed_top.$reed_top.v:246$proc$278'.
+  created $dff cell `$procdff$3648' with positive edge clock.
+Creating register for signal `\reed_top.\bus_ready' using process `\reed_top.$reed_top.v:246$proc$278'.
+  created $dff cell `$procdff$3649' with positive edge clock.
+Creating register for signal `\reed_top.\bus_err' using process `\reed_top.$reed_top.v:246$proc$278'.
+  created $dff cell `$procdff$3650' with positive edge clock.
+Creating register for signal `\reed_top.\bus_rdata_from_ram' using process `\reed_top.$reed_top.v:246$proc$278'.
+  created $dff cell `$procdff$3651' with positive edge clock.
+Creating register for signal `\reed_top.\mmio_rdata' using process `\reed_top.$reed_top.v:246$proc$278'.
+  created $dff cell `$procdff$3652' with positive edge clock.
+Creating register for signal `\reed_top.\ram_rdata' using process `\reed_top.$reed_top.v:233$proc$252'.
+  created $dff cell `$procdff$3653' with positive edge clock.
+Creating register for signal `\reed_top.$memwr$\ram$reed_top.v:237$172_ADDR' using process `\reed_top.$reed_top.v:233$proc$252'.
+  created $dff cell `$procdff$3654' with positive edge clock.
+Creating register for signal `\reed_top.$memwr$\ram$reed_top.v:237$172_DATA' using process `\reed_top.$reed_top.v:233$proc$252'.
+  created $dff cell `$procdff$3655' with positive edge clock.
+Creating register for signal `\reed_top.$memwr$\ram$reed_top.v:237$172_EN' using process `\reed_top.$reed_top.v:233$proc$252'.
+  created $dff cell `$procdff$3656' with positive edge clock.
+Creating register for signal `\reed_top.$memwr$\ram$reed_top.v:238$173_ADDR' using process `\reed_top.$reed_top.v:233$proc$252'.
+  created $dff cell `$procdff$3657' with positive edge clock.
+Creating register for signal `\reed_top.$memwr$\ram$reed_top.v:238$173_DATA' using process `\reed_top.$reed_top.v:233$proc$252'.
+  created $dff cell `$procdff$3658' with positive edge clock.
+Creating register for signal `\reed_top.$memwr$\ram$reed_top.v:238$173_EN' using process `\reed_top.$reed_top.v:233$proc$252'.
+  created $dff cell `$procdff$3659' with positive edge clock.
+Creating register for signal `\reed_top.$memwr$\ram$reed_top.v:239$174_ADDR' using process `\reed_top.$reed_top.v:233$proc$252'.
+  created $dff cell `$procdff$3660' with positive edge clock.
+Creating register for signal `\reed_top.$memwr$\ram$reed_top.v:239$174_DATA' using process `\reed_top.$reed_top.v:233$proc$252'.
+  created $dff cell `$procdff$3661' with positive edge clock.
+Creating register for signal `\reed_top.$memwr$\ram$reed_top.v:239$174_EN' using process `\reed_top.$reed_top.v:233$proc$252'.
+  created $dff cell `$procdff$3662' with positive edge clock.
+Creating register for signal `\reed_top.$memwr$\ram$reed_top.v:240$175_ADDR' using process `\reed_top.$reed_top.v:233$proc$252'.
+  created $dff cell `$procdff$3663' with positive edge clock.
+Creating register for signal `\reed_top.$memwr$\ram$reed_top.v:240$175_DATA' using process `\reed_top.$reed_top.v:233$proc$252'.
+  created $dff cell `$procdff$3664' with positive edge clock.
+Creating register for signal `\reed_top.$memwr$\ram$reed_top.v:240$175_EN' using process `\reed_top.$reed_top.v:233$proc$252'.
+  created $dff cell `$procdff$3665' with positive edge clock.
+Creating register for signal `\reed_top.\cap_rd_wait' using process `\reed_top.$reed_top.v:202$proc$238'.
+  created $dff cell `$procdff$3666' with positive edge clock.
+Creating register for signal `\reed_top.\cap_done_d' using process `\reed_top.$reed_top.v:202$proc$238'.
+  created $dff cell `$procdff$3667' with positive edge clock.
+Creating register for signal `\reed_top.\cycle_cnt' using process `\reed_top.$reed_top.v:143$proc$186'.
+  created $dff cell `$procdff$3668' with positive edge clock.
+Creating register for signal `\reed_top.\por_cnt' using process `\reed_top.$reed_top.v:28$proc$176'.
+  created $dff cell `$procdff$3669' with positive edge clock.
+Creating register for signal `\reed_top.\btn_sync' using process `\reed_top.$reed_top.v:28$proc$176'.
+  created $dff cell `$procdff$3670' with positive edge clock.
+Creating register for signal `\reed_top.\rst_n_q' using process `\reed_top.$reed_top.v:28$proc$176'.
+  created $dff cell `$procdff$3671' with positive edge clock.
+Creating register for signal `\reed_cpu.\mem_addr' using process `\reed_cpu.$reed_cpu.v:446$proc$147'.
+  created $dff cell `$procdff$3672' with positive edge clock.
+Creating register for signal `\reed_cpu.\mem_wdata' using process `\reed_cpu.$reed_cpu.v:446$proc$147'.
+  created $dff cell `$procdff$3673' with positive edge clock.
+Creating register for signal `\reed_cpu.\mem_valid' using process `\reed_cpu.$reed_cpu.v:446$proc$147'.
+  created $dff cell `$procdff$3674' with positive edge clock.
+Creating register for signal `\reed_cpu.\mem_instr' using process `\reed_cpu.$reed_cpu.v:446$proc$147'.
+  created $dff cell `$procdff$3675' with positive edge clock.
+Creating register for signal `\reed_cpu.\mem_wstrb' using process `\reed_cpu.$reed_cpu.v:446$proc$147'.
+  created $dff cell `$procdff$3676' with positive edge clock.
+Creating register for signal `\reed_cpu.\trap' using process `\reed_cpu.$reed_cpu.v:446$proc$147'.
+  created $dff cell `$procdff$3677' with positive edge clock.
+Creating register for signal `\reed_cpu.\trap_cause' using process `\reed_cpu.$reed_cpu.v:446$proc$147'.
+  created $dff cell `$procdff$3678' with positive edge clock.
+Creating register for signal `\reed_cpu.\trace_valid' using process `\reed_cpu.$reed_cpu.v:446$proc$147'.
+  created $dff cell `$procdff$3679' with positive edge clock.
+Creating register for signal `\reed_cpu.\trace_pc' using process `\reed_cpu.$reed_cpu.v:446$proc$147'.
+  created $dff cell `$procdff$3680' with positive edge clock.
+Creating register for signal `\reed_cpu.\trace_insn' using process `\reed_cpu.$reed_cpu.v:446$proc$147'.
+  created $dff cell `$procdff$3681' with positive edge clock.
+Creating register for signal `\reed_cpu.\trace_next_pc' using process `\reed_cpu.$reed_cpu.v:446$proc$147'.
+  created $dff cell `$procdff$3682' with positive edge clock.
+Creating register for signal `\reed_cpu.\trace_rd_data' using process `\reed_cpu.$reed_cpu.v:446$proc$147'.
+  created $dff cell `$procdff$3683' with positive edge clock.
+Creating register for signal `\reed_cpu.\trace_rd' using process `\reed_cpu.$reed_cpu.v:446$proc$147'.
+  created $dff cell `$procdff$3684' with positive edge clock.
+Creating register for signal `\reed_cpu.\state' using process `\reed_cpu.$reed_cpu.v:446$proc$147'.
+  created $dff cell `$procdff$3685' with positive edge clock.
+Creating register for signal `\reed_cpu.\init_idx' using process `\reed_cpu.$reed_cpu.v:446$proc$147'.
+  created $dff cell `$procdff$3686' with positive edge clock.
+Creating register for signal `\reed_cpu.\pc' using process `\reed_cpu.$reed_cpu.v:446$proc$147'.
+  created $dff cell `$procdff$3687' with positive edge clock.
+Creating register for signal `\reed_cpu.\insn' using process `\reed_cpu.$reed_cpu.v:446$proc$147'.
+  created $dff cell `$procdff$3688' with positive edge clock.
+Creating register for signal `\reed_cpu.\rs1_val' using process `\reed_cpu.$reed_cpu.v:446$proc$147'.
+  created $dff cell `$procdff$3689' with positive edge clock.
+Creating register for signal `\reed_cpu.\alu_res' using process `\reed_cpu.$reed_cpu.v:446$proc$147'.
+  created $dff cell `$procdff$3690' with positive edge clock.
+Creating register for signal `\reed_cpu.\next_pc_reg' using process `\reed_cpu.$reed_cpu.v:446$proc$147'.
+  created $dff cell `$procdff$3691' with positive edge clock.
+Creating register for signal `\reed_cpu.\lsu_addr' using process `\reed_cpu.$reed_cpu.v:446$proc$147'.
+  created $dff cell `$procdff$3692' with positive edge clock.
+Creating register for signal `\reed_cpu.\store_data' using process `\reed_cpu.$reed_cpu.v:446$proc$147'.
+  created $dff cell `$procdff$3693' with positive edge clock.
+Creating register for signal `\reed_cpu.\shift_cnt' using process `\reed_cpu.$reed_cpu.v:446$proc$147'.
+  created $dff cell `$procdff$3694' with positive edge clock.
+Creating register for signal `\reed_cpu.\shift_left' using process `\reed_cpu.$reed_cpu.v:446$proc$147'.
+  created $dff cell `$procdff$3695' with positive edge clock.
+Creating register for signal `\reed_cpu.\shift_arith' using process `\reed_cpu.$reed_cpu.v:446$proc$147'.
+  created $dff cell `$procdff$3696' with positive edge clock.
+Creating register for signal `\reed_cpu.\lsu_need_hi' using process `\reed_cpu.$reed_cpu.v:446$proc$147'.
+  created $dff cell `$procdff$3697' with positive edge clock.
+Creating register for signal `\reed_cpu.\lsu_beat' using process `\reed_cpu.$reed_cpu.v:446$proc$147'.
+  created $dff cell `$procdff$3698' with positive edge clock.
+Creating register for signal `\reed_cpu.\wb_en' using process `\reed_cpu.$reed_cpu.v:446$proc$147'.
+  created $dff cell `$procdff$3699' with positive edge clock.
+Creating register for signal `\reed_cpu.\rf_rdata' using process `\reed_cpu.$reed_cpu.v:128$proc$67'.
+  created $dff cell `$procdff$3700' with positive edge clock.
+Creating register for signal `\reed_cpu.$memwr$\regs$reed_cpu.v:130$46_ADDR' using process `\reed_cpu.$reed_cpu.v:128$proc$67'.
+  created $dff cell `$procdff$3701' with positive edge clock.
+Creating register for signal `\reed_cpu.$memwr$\regs$reed_cpu.v:130$46_DATA' using process `\reed_cpu.$reed_cpu.v:128$proc$67'.
+  created $dff cell `$procdff$3702' with positive edge clock.
+Creating register for signal `\reed_cpu.$memwr$\regs$reed_cpu.v:130$46_EN' using process `\reed_cpu.$reed_cpu.v:128$proc$67'.
+  created $dff cell `$procdff$3703' with positive edge clock.
+Creating register for signal `\reed_capture.\rd_bank_q' using process `\reed_capture.$reed_capture.v:216$proc$43'.
+  created $dff cell `$procdff$3704' with positive edge clock.
+Creating register for signal `\reed_capture.\rd_byte_q' using process `\reed_capture.$reed_capture.v:216$proc$43'.
+  created $dff cell `$procdff$3705' with positive edge clock.
+Creating register for signal `\reed_capture.\busy' using process `\reed_capture.$reed_capture.v:105$proc$24'.
+  created $dff cell `$procdff$3706' with positive edge clock.
+Creating register for signal `\reed_capture.\triggered' using process `\reed_capture.$reed_capture.v:105$proc$24'.
+  created $dff cell `$procdff$3707' with positive edge clock.
+Creating register for signal `\reed_capture.\done' using process `\reed_capture.$reed_capture.v:105$proc$24'.
+  created $dff cell `$procdff$3708' with positive edge clock.
+Creating register for signal `\reed_capture.\cfg_div_m1' using process `\reed_capture.$reed_capture.v:105$proc$24'.
+  created $dff cell `$procdff$3709' with positive edge clock.
+Creating register for signal `\reed_capture.\cfg_pre' using process `\reed_capture.$reed_capture.v:105$proc$24'.
+  created $dff cell `$procdff$3710' with positive edge clock.
+Creating register for signal `\reed_capture.\cfg_mask' using process `\reed_capture.$reed_capture.v:105$proc$24'.
+  created $dff cell `$procdff$3711' with positive edge clock.
+Creating register for signal `\reed_capture.\cfg_value' using process `\reed_capture.$reed_capture.v:105$proc$24'.
+  created $dff cell `$procdff$3712' with positive edge clock.
+Creating register for signal `\reed_capture.\cfg_edge' using process `\reed_capture.$reed_capture.v:105$proc$24'.
+  created $dff cell `$procdff$3713' with positive edge clock.
+Creating register for signal `\reed_capture.\div_cnt' using process `\reed_capture.$reed_capture.v:105$proc$24'.
+  created $dff cell `$procdff$3714' with positive edge clock.
+Creating register for signal `\reed_capture.\pre_rem' using process `\reed_capture.$reed_capture.v:105$proc$24'.
+  created $dff cell `$procdff$3715' with positive edge clock.
+Creating register for signal `\reed_capture.\post_rem' using process `\reed_capture.$reed_capture.v:105$proc$24'.
+  created $dff cell `$procdff$3716' with positive edge clock.
+Creating register for signal `\reed_capture.\wr_ptr' using process `\reed_capture.$reed_capture.v:105$proc$24'.
+  created $dff cell `$procdff$3717' with positive edge clock.
+Creating register for signal `\reed_capture.\start_addr' using process `\reed_capture.$reed_capture.v:105$proc$24'.
+  created $dff cell `$procdff$3718' with positive edge clock.
+Creating register for signal `\reed_capture.\have_prev' using process `\reed_capture.$reed_capture.v:105$proc$24'.
+  created $dff cell `$procdff$3719' with positive edge clock.
+Creating register for signal `\reed_capture.\prev_match' using process `\reed_capture.$reed_capture.v:105$proc$24'.
+  created $dff cell `$procdff$3720' with positive edge clock.
+Creating register for signal `\reed_capture.\probe_sync1' using process `\reed_capture.$reed_capture.v:64$proc$1'.
+  created $dff cell `$procdff$3721' with positive edge clock.
+Creating register for signal `\reed_capture.\probe_sync2' using process `\reed_capture.$reed_capture.v:64$proc$1'.
+  created $dff cell `$procdff$3722' with positive edge clock.
+
+7.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+7.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 6 empty switches in `\SB_SPRAM256KA.$spram.v:12$proc$360'.
+Removing empty process `SB_SPRAM256KA.$spram.v:12$proc$360'.
+Found and cleaned up 6 empty switches in `$paramod\reed_uart\CLKS_PER_BIT=s32'00000000000000000000000001101000.$reed_uart.v:111$proc$467'.
+Removing empty process `$paramod\reed_uart\CLKS_PER_BIT=s32'00000000000000000000000001101000.$reed_uart.v:111$proc$467'.
+Found and cleaned up 9 empty switches in `$paramod\reed_uart\CLKS_PER_BIT=s32'00000000000000000000000001101000.$reed_uart.v:71$proc$445'.
+Removing empty process `$paramod\reed_uart\CLKS_PER_BIT=s32'00000000000000000000000001101000.$reed_uart.v:71$proc$445'.
+Found and cleaned up 1 empty switch in `$paramod\reed_uart\CLKS_PER_BIT=s32'00000000000000000000000001101000.$reed_uart.v:46$proc$437'.
+Removing empty process `$paramod\reed_uart\CLKS_PER_BIT=s32'00000000000000000000000001101000.$reed_uart.v:46$proc$437'.
+Found and cleaned up 4 empty switches in `$paramod\reed_uart\CLKS_PER_BIT=s32'00000000000000000000000001101000.$reed_uart.v:25$proc$426'.
+Removing empty process `$paramod\reed_uart\CLKS_PER_BIT=s32'00000000000000000000000001101000.$reed_uart.v:25$proc$426'.
+Removing empty process `reed_top.$reed_top.v:25$proc$286'.
+Removing empty process `reed_top.$reed_top.v:24$proc$285'.
+Removing empty process `reed_top.$reed_top.v:23$proc$284'.
+Found and cleaned up 20 empty switches in `\reed_top.$reed_top.v:246$proc$278'.
+Removing empty process `reed_top.$reed_top.v:246$proc$278'.
+Found and cleaned up 5 empty switches in `\reed_top.$reed_top.v:233$proc$252'.
+Removing empty process `reed_top.$reed_top.v:233$proc$252'.
+Found and cleaned up 4 empty switches in `\reed_top.$reed_top.v:202$proc$238'.
+Removing empty process `reed_top.$reed_top.v:202$proc$238'.
+Found and cleaned up 1 empty switch in `\reed_top.$reed_top.v:143$proc$186'.
+Removing empty process `reed_top.$reed_top.v:143$proc$186'.
+Found and cleaned up 1 empty switch in `\reed_top.$reed_top.v:28$proc$176'.
+Removing empty process `reed_top.$reed_top.v:28$proc$176'.
+Found and cleaned up 31 empty switches in `\reed_cpu.$reed_cpu.v:446$proc$147'.
+Removing empty process `reed_cpu.$reed_cpu.v:446$proc$147'.
+Found and cleaned up 2 empty switches in `\reed_cpu.$reed_cpu.v:427$proc$145'.
+Removing empty process `reed_cpu.$reed_cpu.v:427$proc$145'.
+Found and cleaned up 3 empty switches in `\reed_cpu.$reed_cpu.v:400$proc$144'.
+Removing empty process `reed_cpu.$reed_cpu.v:400$proc$144'.
+Found and cleaned up 1 empty switch in `\reed_cpu.$reed_cpu.v:380$proc$139'.
+Removing empty process `reed_cpu.$reed_cpu.v:380$proc$139'.
+Found and cleaned up 1 empty switch in `\reed_cpu.$reed_cpu.v:359$proc$133'.
+Removing empty process `reed_cpu.$reed_cpu.v:359$proc$133'.
+Found and cleaned up 1 empty switch in `\reed_cpu.$reed_cpu.v:330$proc$112'.
+Removing empty process `reed_cpu.$reed_cpu.v:330$proc$112'.
+Found and cleaned up 1 empty switch in `\reed_cpu.$reed_cpu.v:316$proc$108'.
+Removing empty process `reed_cpu.$reed_cpu.v:316$proc$108'.
+Found and cleaned up 4 empty switches in `\reed_cpu.$reed_cpu.v:285$proc$96'.
+Removing empty process `reed_cpu.$reed_cpu.v:285$proc$96'.
+Found and cleaned up 18 empty switches in `\reed_cpu.$reed_cpu.v:157$proc$77'.
+Removing empty process `reed_cpu.$reed_cpu.v:157$proc$77'.
+Found and cleaned up 2 empty switches in `\reed_cpu.$reed_cpu.v:128$proc$67'.
+Removing empty process `reed_cpu.$reed_cpu.v:128$proc$67'.
+Found and cleaned up 1 empty switch in `\reed_capture.$reed_capture.v:216$proc$43'.
+Removing empty process `reed_capture.$reed_capture.v:216$proc$43'.
+Found and cleaned up 10 empty switches in `\reed_capture.$reed_capture.v:105$proc$24'.
+Removing empty process `reed_capture.$reed_capture.v:105$proc$24'.
+Found and cleaned up 1 empty switch in `\reed_capture.$reed_capture.v:64$proc$1'.
+Removing empty process `reed_capture.$reed_capture.v:64$proc$1'.
+Cleaned up 133 empty switches.
+
+7.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module SB_SPRAM256KA.
+<suppressed ~25 debug messages>
+Optimizing module $paramod\reed_uart\CLKS_PER_BIT=s32'00000000000000000000000001101000.
+<suppressed ~20 debug messages>
+Optimizing module reed_top.
+<suppressed ~50 debug messages>
+Optimizing module reed_cpu.
+<suppressed ~35 debug messages>
+Optimizing module reed_spram_bank.
+Optimizing module reed_capture.
+<suppressed ~12 debug messages>
+
+8. Executing FLATTEN pass (flatten design).
+Deleting now unused module SB_SPRAM256KA.
+Deleting now unused module $paramod\reed_uart\CLKS_PER_BIT=s32'00000000000000000000000001101000.
+Deleting now unused module reed_cpu.
+Deleting now unused module reed_spram_bank.
+Deleting now unused module reed_capture.
+<suppressed ~6 debug messages>
+
+9. Executing OPT pass (performing simple optimizations).
+
+9.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module reed_top.
+<suppressed ~157 debug messages>
+
+9.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\reed_top'.
+Computing hashes of 1629 cells of `\reed_top'.
+Finding duplicate cells in `\reed_top'.
+Computing hashes of 1367 cells of `\reed_top'.
+Finding duplicate cells in `\reed_top'.
+Computing hashes of 1361 cells of `\reed_top'.
+Finding duplicate cells in `\reed_top'.
+Computing hashes of 1360 cells of `\reed_top'.
+Finding duplicate cells in `\reed_top'.
+<suppressed ~807 debug messages>
+Removed a total of 269 cells.
+
+9.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \reed_top..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+      Replacing known input bits on port B of cell $flatten\uart.$procmux$852: \uart.receiving -> 1'1
+      Replacing known input bits on port A of cell $flatten\uart.$procmux$846: \uart.receiving -> 1'1
+      Replacing known input bits on port B of cell $flatten\uart.$procmux$861: \uart.receiving -> 1'0
+      Replacing known input bits on port B of cell $flatten\uart.$procmux$858: \uart.receiving -> 1'0
+      Replacing known input bits on port A of cell $flatten\cpu.$procmux$2005: { $flatten\cpu.$reed_cpu.v:303$add$99_Y [31:1] 1'0 } -> { $flatten\cpu.$reed_cpu.v:303$add$99_Y [31:2] 2'00 }
+      Replacing known input bits on port A of cell $flatten\cpu.$procmux$2012: $flatten\cpu.$reed_cpu.v:303$add$99_Y -> { $flatten\cpu.$reed_cpu.v:303$add$99_Y [31:2] 1'0 $flatten\cpu.$reed_cpu.v:303$add$99_Y [0] }
+      Replacing known input bits on port B of cell $flatten\capture.$procmux$3554: \capture.triggered -> 1'1
+      Replacing known input bits on port B of cell $flatten\capture.$procmux$3552: \capture.triggered -> 1'0
+      Replacing known input bits on port A of cell $flatten\capture.$procmux$3549: \capture.triggered -> 1'0
+      Replacing known input bits on port A of cell $flatten\capture.$procmux$3586: \capture.busy -> 1'0
+      Replacing known input bits on port B of cell $flatten\capture.$procmux$3584: \capture.busy -> 1'1
+      Replacing known input bits on port A of cell $flatten\capture.$procmux$3571: \capture.busy -> 1'1
+      Replacing known input bits on port B of cell $flatten\capture.$procmux$3579: \capture.busy -> 1'1
+      Replacing known input bits on port A of cell $flatten\capture.$procmux$3576: \capture.busy -> 1'1
+      Replacing known input bits on port A of cell $flatten\capture.$procmux$3574: \capture.busy -> 1'1
+  Analyzing evaluation results.
+    dead port 2/2 on $mux $flatten\uart.$procmux$722.
+    dead port 2/2 on $mux $flatten\uart.$procmux$716.
+    dead port 2/2 on $mux $flatten\capture.\u_bank1.\u_spram.$procmux$489.
+    dead port 2/2 on $mux $flatten\capture.\u_bank1.\u_spram.$procmux$498.
+    dead port 2/2 on $mux $flatten\capture.\u_bank1.\u_spram.$procmux$507.
+    dead port 2/2 on $mux $flatten\capture.\u_bank1.\u_spram.$procmux$516.
+    dead port 2/2 on $mux $flatten\capture.\u_bank1.\u_spram.$procmux$525.
+    dead port 2/2 on $mux $flatten\capture.\u_bank1.\u_spram.$procmux$534.
+    dead port 2/2 on $mux $flatten\capture.\u_bank1.\u_spram.$procmux$543.
+    dead port 2/2 on $mux $flatten\capture.\u_bank1.\u_spram.$procmux$552.
+    dead port 2/2 on $mux $flatten\capture.\u_bank1.\u_spram.$procmux$561.
+    dead port 2/2 on $mux $flatten\capture.\u_bank1.\u_spram.$procmux$570.
+    dead port 2/2 on $mux $flatten\capture.\u_bank1.\u_spram.$procmux$579.
+    dead port 2/2 on $mux $flatten\capture.\u_bank1.\u_spram.$procmux$588.
+    dead port 1/2 on $mux $flatten\cpu.$procmux$2645.
+    dead port 1/2 on $mux $flatten\cpu.$procmux$2648.
+    dead port 1/2 on $mux $flatten\cpu.$procmux$2651.
+    dead port 1/2 on $mux $flatten\cpu.$procmux$2656.
+    dead port 1/2 on $mux $flatten\cpu.$procmux$2659.
+    dead port 1/2 on $mux $flatten\cpu.$procmux$2662.
+    dead port 1/2 on $mux $flatten\cpu.$procmux$2668.
+    dead port 1/2 on $mux $flatten\cpu.$procmux$2671.
+    dead port 1/2 on $mux $flatten\cpu.$procmux$2677.
+    dead port 1/2 on $mux $flatten\cpu.$procmux$2680.
+    dead port 1/2 on $mux $flatten\cpu.$procmux$2686.
+    dead port 1/2 on $mux $flatten\cpu.$procmux$2692.
+    dead port 1/2 on $mux $flatten\cpu.$procmux$2705.
+    dead port 2/2 on $mux $flatten\cpu.$procmux$2707.
+    dead port 1/2 on $mux $flatten\cpu.$procmux$2714.
+    dead port 2/2 on $mux $flatten\cpu.$procmux$2716.
+    dead port 2/2 on $mux $flatten\cpu.$procmux$2722.
+    dead port 2/2 on $mux $flatten\cpu.$procmux$2728.
+    dead port 2/2 on $mux $flatten\cpu.$procmux$2734.
+    dead port 2/2 on $mux $flatten\cpu.$procmux$2741.
+    dead port 2/2 on $mux $flatten\cpu.$procmux$2748.
+    dead port 1/2 on $mux $flatten\cpu.$procmux$2758.
+    dead port 2/2 on $mux $flatten\cpu.$procmux$2760.
+    dead port 1/2 on $mux $flatten\cpu.$procmux$2763.
+    dead port 2/2 on $mux $flatten\cpu.$procmux$2765.
+    dead port 1/2 on $mux $flatten\cpu.$procmux$2775.
+    dead port 2/2 on $mux $flatten\cpu.$procmux$2777.
+    dead port 1/2 on $mux $flatten\cpu.$procmux$2780.
+    dead port 2/2 on $mux $flatten\cpu.$procmux$2782.
+    dead port 1/2 on $mux $flatten\cpu.$procmux$2792.
+    dead port 2/2 on $mux $flatten\cpu.$procmux$2794.
+    dead port 1/2 on $mux $flatten\cpu.$procmux$2797.
+    dead port 2/2 on $mux $flatten\cpu.$procmux$2799.
+    dead port 2/2 on $mux $flatten\cpu.$procmux$2808.
+    dead port 1/2 on $mux $flatten\cpu.$procmux$2811.
+    dead port 2/2 on $mux $flatten\cpu.$procmux$2813.
+    dead port 2/2 on $mux $flatten\cpu.$procmux$2822.
+    dead port 1/2 on $mux $flatten\cpu.$procmux$2825.
+    dead port 2/2 on $mux $flatten\cpu.$procmux$2827.
+    dead port 2/2 on $mux $flatten\cpu.$procmux$2836.
+    dead port 1/2 on $mux $flatten\cpu.$procmux$2839.
+    dead port 2/2 on $mux $flatten\cpu.$procmux$2841.
+    dead port 1/2 on $mux $flatten\cpu.$procmux$2850.
+    dead port 2/2 on $mux $flatten\cpu.$procmux$2852.
+    dead port 1/2 on $mux $flatten\cpu.$procmux$2861.
+    dead port 2/2 on $mux $flatten\cpu.$procmux$2863.
+    dead port 1/2 on $mux $flatten\cpu.$procmux$2872.
+    dead port 2/2 on $mux $flatten\cpu.$procmux$2874.
+    dead port 1/2 on $mux $flatten\cpu.$procmux$2883.
+    dead port 2/2 on $mux $flatten\cpu.$procmux$2885.
+    dead port 2/2 on $mux $flatten\cpu.$procmux$2887.
+    dead port 1/2 on $mux $flatten\cpu.$procmux$2897.
+    dead port 2/2 on $mux $flatten\cpu.$procmux$2899.
+    dead port 2/2 on $mux $flatten\cpu.$procmux$2901.
+    dead port 2/2 on $mux $flatten\cpu.$procmux$2910.
+    dead port 2/2 on $mux $flatten\cpu.$procmux$2912.
+    dead port 2/2 on $mux $flatten\cpu.$procmux$2921.
+    dead port 2/2 on $mux $flatten\cpu.$procmux$2923.
+    dead port 2/2 on $mux $flatten\cpu.$procmux$2932.
+    dead port 2/2 on $mux $flatten\cpu.$procmux$2934.
+    dead port 2/2 on $mux $flatten\cpu.$procmux$2942.
+    dead port 2/2 on $mux $flatten\cpu.$procmux$2950.
+    dead port 2/2 on $mux $flatten\cpu.$procmux$2958.
+    dead port 2/2 on $mux $flatten\cpu.$procmux$2966.
+    dead port 1/2 on $mux $flatten\cpu.$procmux$2977.
+    dead port 2/2 on $mux $flatten\cpu.$procmux$2979.
+    dead port 2/2 on $mux $flatten\cpu.$procmux$2981.
+    dead port 1/2 on $mux $flatten\cpu.$procmux$2992.
+    dead port 2/2 on $mux $flatten\cpu.$procmux$2994.
+    dead port 2/2 on $mux $flatten\cpu.$procmux$2996.
+    dead port 1/2 on $mux $flatten\cpu.$procmux$3007.
+    dead port 2/2 on $mux $flatten\cpu.$procmux$3009.
+    dead port 2/2 on $mux $flatten\cpu.$procmux$3011.
+    dead port 2/2 on $mux $flatten\cpu.$procmux$3021.
+    dead port 2/2 on $mux $flatten\cpu.$procmux$3023.
+    dead port 2/2 on $mux $flatten\cpu.$procmux$3033.
+    dead port 2/2 on $mux $flatten\cpu.$procmux$3035.
+    dead port 2/2 on $mux $flatten\cpu.$procmux$3045.
+    dead port 2/2 on $mux $flatten\cpu.$procmux$3047.
+    dead port 2/2 on $mux $flatten\cpu.$procmux$3058.
+    dead port 2/2 on $mux $flatten\cpu.$procmux$3060.
+    dead port 2/2 on $mux $flatten\cpu.$procmux$3071.
+    dead port 2/2 on $mux $flatten\cpu.$procmux$3073.
+    dead port 2/2 on $mux $flatten\cpu.$procmux$3084.
+    dead port 2/2 on $mux $flatten\cpu.$procmux$3086.
+    dead port 2/2 on $mux $flatten\cpu.$procmux$3096.
+    dead port 2/2 on $mux $flatten\cpu.$procmux$3106.
+    dead port 2/2 on $mux $flatten\cpu.$procmux$3116.
+    dead port 2/2 on $mux $flatten\cpu.$procmux$3125.
+    dead port 2/2 on $mux $flatten\cpu.$procmux$3135.
+    dead port 2/2 on $mux $flatten\cpu.$procmux$3145.
+    dead port 2/2 on $mux $flatten\cpu.$procmux$3156.
+    dead port 2/2 on $mux $flatten\cpu.$procmux$3167.
+    dead port 2/2 on $mux $flatten\cpu.$procmux$3179.
+    dead port 2/2 on $mux $flatten\cpu.$procmux$3191.
+    dead port 2/2 on $mux $flatten\cpu.$procmux$3204.
+    dead port 2/2 on $mux $flatten\cpu.$procmux$3217.
+    dead port 2/2 on $mux $flatten\capture.\u_bank0.\u_spram.$procmux$489.
+    dead port 2/2 on $mux $flatten\capture.\u_bank0.\u_spram.$procmux$498.
+    dead port 2/2 on $mux $flatten\capture.\u_bank0.\u_spram.$procmux$507.
+    dead port 2/2 on $mux $flatten\capture.\u_bank0.\u_spram.$procmux$516.
+    dead port 2/2 on $mux $flatten\capture.\u_bank0.\u_spram.$procmux$525.
+    dead port 2/2 on $mux $flatten\capture.\u_bank0.\u_spram.$procmux$534.
+    dead port 2/2 on $mux $flatten\capture.\u_bank0.\u_spram.$procmux$543.
+    dead port 2/2 on $mux $flatten\capture.\u_bank0.\u_spram.$procmux$552.
+    dead port 2/2 on $mux $flatten\capture.\u_bank0.\u_spram.$procmux$561.
+    dead port 2/2 on $mux $flatten\capture.\u_bank0.\u_spram.$procmux$570.
+    dead port 2/2 on $mux $flatten\capture.\u_bank0.\u_spram.$procmux$579.
+    dead port 2/2 on $mux $flatten\uart.$procmux$710.
+    dead port 2/2 on $mux $flatten\capture.\u_bank0.\u_spram.$procmux$588.
+Removed 124 multiplexer ports.
+<suppressed ~1201 debug messages>
+
+9.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \reed_top.
+    New ctrl vector for $pmux cell $flatten\cpu.$procmux$2295: { $auto$opt_reduce.cc:138:opt_pmux$3740 $flatten\cpu.$procmux$1724_CMP $flatten\cpu.$procmux$1733_CMP $flatten\cpu.$procmux$1751_CMP $flatten\cpu.$reed_cpu.v:123$eq$57_Y $flatten\cpu.$procmux$2130_CMP }
+    New ctrl vector for $pmux cell $flatten\cpu.$procmux$2369: { $auto$opt_reduce.cc:138:opt_pmux$3742 $flatten\cpu.$procmux$1724_CMP $flatten\cpu.$procmux$1733_CMP $flatten\cpu.$procmux$1751_CMP $flatten\cpu.$reed_cpu.v:123$eq$57_Y $flatten\cpu.$procmux$2130_CMP }
+    New ctrl vector for $pmux cell $flatten\cpu.$procmux$2444: { $auto$opt_reduce.cc:138:opt_pmux$3744 $flatten\cpu.$procmux$2168_CMP $flatten\cpu.$procmux$1724_CMP $flatten\cpu.$procmux$1751_CMP }
+    New ctrl vector for $pmux cell $flatten\cpu.$procmux$2480: { $auto$opt_reduce.cc:138:opt_pmux$3746 $flatten\cpu.$procmux$1751_CMP $flatten\cpu.$procmux$2130_CMP $flatten\cpu.$procmux$2251_CMP }
+    New ctrl vector for $pmux cell $flatten\cpu.$procmux$2510: { $auto$opt_reduce.cc:138:opt_pmux$3750 $auto$opt_reduce.cc:138:opt_pmux$3748 $flatten\cpu.$procmux$1724_CMP $flatten\cpu.$procmux$1733_CMP $flatten\cpu.$procmux$1751_CMP $flatten\cpu.$procmux$2130_CMP }
+    New ctrl vector for $pmux cell $flatten\cpu.$procmux$2626: { $flatten\cpu.$procmux$2627_CMP $flatten\cpu.$procmux$2628_CMP $flatten\cpu.$procmux$2603_CMP $auto$opt_reduce.cc:138:opt_pmux$3752 $flatten\cpu.$reed_cpu.v:186$eq$78_Y }
+    New ctrl vector for $pmux cell $flatten\cpu.$procmux$2634: { $auto$opt_reduce.cc:138:opt_pmux$3756 $auto$opt_reduce.cc:138:opt_pmux$3754 $flatten\cpu.$reed_cpu.v:239$eq$86_Y $flatten\cpu.$reed_cpu.v:186$eq$78_Y }
+    Consolidated identical input bits for $mux cell $flatten\uart.$procmux$707:
+      Old ports: A=8'00000000, B=8'11111111, Y=$flatten\uart.$procmux$707_Y
+      New ports: A=1'0, B=1'1, Y=$flatten\uart.$procmux$707_Y [0]
+      New connections: $flatten\uart.$procmux$707_Y [7:1] = { $flatten\uart.$procmux$707_Y [0] $flatten\uart.$procmux$707_Y [0] $flatten\uart.$procmux$707_Y [0] $flatten\uart.$procmux$707_Y [0] $flatten\uart.$procmux$707_Y [0] $flatten\uart.$procmux$707_Y [0] $flatten\uart.$procmux$707_Y [0] }
+    Consolidated identical input bits for $mux cell $flatten\capture.\u_bank1.\u_spram.$procmux$486:
+      Old ports: A=16'0000000000000000, B=16'1111000000000000, Y=$flatten\capture.\u_bank1.\u_spram.$procmux$486_Y
+      New ports: A=1'0, B=1'1, Y=$flatten\capture.\u_bank1.\u_spram.$procmux$486_Y [12]
+      New connections: { $flatten\capture.\u_bank1.\u_spram.$procmux$486_Y [15:13] $flatten\capture.\u_bank1.\u_spram.$procmux$486_Y [11:0] } = { $flatten\capture.\u_bank1.\u_spram.$procmux$486_Y [12] $flatten\capture.\u_bank1.\u_spram.$procmux$486_Y [12] $flatten\capture.\u_bank1.\u_spram.$procmux$486_Y [12] 12'000000000000 }
+    Consolidated identical input bits for $mux cell $flatten\capture.\u_bank1.\u_spram.$procmux$513:
+      Old ports: A=16'0000000000000000, B=16'0000111100000000, Y=$flatten\capture.\u_bank1.\u_spram.$procmux$513_Y
+      New ports: A=1'0, B=1'1, Y=$flatten\capture.\u_bank1.\u_spram.$procmux$513_Y [8]
+      New connections: { $flatten\capture.\u_bank1.\u_spram.$procmux$513_Y [15:9] $flatten\capture.\u_bank1.\u_spram.$procmux$513_Y [7:0] } = { 4'0000 $flatten\capture.\u_bank1.\u_spram.$procmux$513_Y [8] $flatten\capture.\u_bank1.\u_spram.$procmux$513_Y [8] $flatten\capture.\u_bank1.\u_spram.$procmux$513_Y [8] 8'00000000 }
+    Consolidated identical input bits for $mux cell $flatten\capture.\u_bank1.\u_spram.$procmux$540:
+      Old ports: A=16'0000000000000000, B=16'0000000011110000, Y=$flatten\capture.\u_bank1.\u_spram.$procmux$540_Y
+      New ports: A=1'0, B=1'1, Y=$flatten\capture.\u_bank1.\u_spram.$procmux$540_Y [4]
+      New connections: { $flatten\capture.\u_bank1.\u_spram.$procmux$540_Y [15:5] $flatten\capture.\u_bank1.\u_spram.$procmux$540_Y [3:0] } = { 8'00000000 $flatten\capture.\u_bank1.\u_spram.$procmux$540_Y [4] $flatten\capture.\u_bank1.\u_spram.$procmux$540_Y [4] $flatten\capture.\u_bank1.\u_spram.$procmux$540_Y [4] 4'0000 }
+    Consolidated identical input bits for $mux cell $flatten\capture.\u_bank1.\u_spram.$procmux$567:
+      Old ports: A=16'0000000000000000, B=16'0000000000001111, Y=$flatten\capture.\u_bank1.\u_spram.$procmux$567_Y
+      New ports: A=1'0, B=1'1, Y=$flatten\capture.\u_bank1.\u_spram.$procmux$567_Y [0]
+      New connections: $flatten\capture.\u_bank1.\u_spram.$procmux$567_Y [15:1] = { 12'000000000000 $flatten\capture.\u_bank1.\u_spram.$procmux$567_Y [0] $flatten\capture.\u_bank1.\u_spram.$procmux$567_Y [0] $flatten\capture.\u_bank1.\u_spram.$procmux$567_Y [0] }
+    Consolidated identical input bits for $mux cell $flatten\capture.\u_bank0.\u_spram.$procmux$486:
+      Old ports: A=16'0000000000000000, B=16'1111000000000000, Y=$flatten\capture.\u_bank0.\u_spram.$procmux$486_Y
+      New ports: A=1'0, B=1'1, Y=$flatten\capture.\u_bank0.\u_spram.$procmux$486_Y [12]
+      New connections: { $flatten\capture.\u_bank0.\u_spram.$procmux$486_Y [15:13] $flatten\capture.\u_bank0.\u_spram.$procmux$486_Y [11:0] } = { $flatten\capture.\u_bank0.\u_spram.$procmux$486_Y [12] $flatten\capture.\u_bank0.\u_spram.$procmux$486_Y [12] $flatten\capture.\u_bank0.\u_spram.$procmux$486_Y [12] 12'000000000000 }
+    New ctrl vector for $pmux cell $flatten\cpu.$procmux$3329: { $flatten\cpu.$procmux$2708_CMP $flatten\cpu.$procmux$2742_CMP $flatten\cpu.$procmux$2766_CMP $flatten\cpu.$procmux$2982_CMP $flatten\cpu.$procmux$3136_CMP $flatten\cpu.$procmux$3157_CMP $flatten\cpu.$procmux$3180_CMP $flatten\cpu.$procmux$3205_CMP $auto$opt_reduce.cc:138:opt_pmux$3758 }
+    Consolidated identical input bits for $mux cell $flatten\capture.\u_bank0.\u_spram.$procmux$513:
+      Old ports: A=16'0000000000000000, B=16'0000111100000000, Y=$flatten\capture.\u_bank0.\u_spram.$procmux$513_Y
+      New ports: A=1'0, B=1'1, Y=$flatten\capture.\u_bank0.\u_spram.$procmux$513_Y [8]
+      New connections: { $flatten\capture.\u_bank0.\u_spram.$procmux$513_Y [15:9] $flatten\capture.\u_bank0.\u_spram.$procmux$513_Y [7:0] } = { 4'0000 $flatten\capture.\u_bank0.\u_spram.$procmux$513_Y [8] $flatten\capture.\u_bank0.\u_spram.$procmux$513_Y [8] $flatten\capture.\u_bank0.\u_spram.$procmux$513_Y [8] 8'00000000 }
+    Consolidated identical input bits for $mux cell $flatten\cpu.$procmux$3342:
+      Old ports: A=0, B=32'11111111111111111111111111111111, Y=$flatten\cpu.$procmux$3342_Y
+      New ports: A=1'0, B=1'1, Y=$flatten\cpu.$procmux$3342_Y [0]
+      New connections: $flatten\cpu.$procmux$3342_Y [31:1] = { $flatten\cpu.$procmux$3342_Y [0] $flatten\cpu.$procmux$3342_Y [0] $flatten\cpu.$procmux$3342_Y [0] $flatten\cpu.$procmux$3342_Y [0] $flatten\cpu.$procmux$3342_Y [0] $flatten\cpu.$procmux$3342_Y [0] $flatten\cpu.$procmux$3342_Y [0] $flatten\cpu.$procmux$3342_Y [0] $flatten\cpu.$procmux$3342_Y [0] $flatten\cpu.$procmux$3342_Y [0] $flatten\cpu.$procmux$3342_Y [0] $flatten\cpu.$procmux$3342_Y [0] $flatten\cpu.$procmux$3342_Y [0] $flatten\cpu.$procmux$3342_Y [0] $flatten\cpu.$procmux$3342_Y [0] $flatten\cpu.$procmux$3342_Y [0] $flatten\cpu.$procmux$3342_Y [0] $flatten\cpu.$procmux$3342_Y [0] $flatten\cpu.$procmux$3342_Y [0] $flatten\cpu.$procmux$3342_Y [0] $flatten\cpu.$procmux$3342_Y [0] $flatten\cpu.$procmux$3342_Y [0] $flatten\cpu.$procmux$3342_Y [0] $flatten\cpu.$procmux$3342_Y [0] $flatten\cpu.$procmux$3342_Y [0] $flatten\cpu.$procmux$3342_Y [0] $flatten\cpu.$procmux$3342_Y [0] $flatten\cpu.$procmux$3342_Y [0] $flatten\cpu.$procmux$3342_Y [0] $flatten\cpu.$procmux$3342_Y [0] $flatten\cpu.$procmux$3342_Y [0] }
+    Consolidated identical input bits for $mux cell $procmux$1675:
+      Old ports: A=0, B=255, Y=$procmux$1675_Y
+      New ports: A=1'0, B=1'1, Y=$procmux$1675_Y [0]
+      New connections: $procmux$1675_Y [31:1] = { 24'000000000000000000000000 $procmux$1675_Y [0] $procmux$1675_Y [0] $procmux$1675_Y [0] $procmux$1675_Y [0] $procmux$1675_Y [0] $procmux$1675_Y [0] $procmux$1675_Y [0] }
+    Consolidated identical input bits for $mux cell $procmux$1666:
+      Old ports: A=0, B=65280, Y=$procmux$1666_Y
+      New ports: A=1'0, B=1'1, Y=$procmux$1666_Y [8]
+      New connections: { $procmux$1666_Y [31:9] $procmux$1666_Y [7:0] } = { 16'0000000000000000 $procmux$1666_Y [8] $procmux$1666_Y [8] $procmux$1666_Y [8] $procmux$1666_Y [8] $procmux$1666_Y [8] $procmux$1666_Y [8] $procmux$1666_Y [8] 8'00000000 }
+    Consolidated identical input bits for $mux cell $procmux$1657:
+      Old ports: A=0, B=16711680, Y=$procmux$1657_Y
+      New ports: A=1'0, B=1'1, Y=$procmux$1657_Y [16]
+      New connections: { $procmux$1657_Y [31:17] $procmux$1657_Y [15:0] } = { 8'00000000 $procmux$1657_Y [16] $procmux$1657_Y [16] $procmux$1657_Y [16] $procmux$1657_Y [16] $procmux$1657_Y [16] $procmux$1657_Y [16] $procmux$1657_Y [16] 16'0000000000000000 }
+    Consolidated identical input bits for $mux cell $procmux$1648:
+      Old ports: A=0, B=32'11111111000000000000000000000000, Y=$procmux$1648_Y
+      New ports: A=1'0, B=1'1, Y=$procmux$1648_Y [24]
+      New connections: { $procmux$1648_Y [31:25] $procmux$1648_Y [23:0] } = { $procmux$1648_Y [24] $procmux$1648_Y [24] $procmux$1648_Y [24] $procmux$1648_Y [24] $procmux$1648_Y [24] $procmux$1648_Y [24] $procmux$1648_Y [24] 24'000000000000000000000000 }
+    Consolidated identical input bits for $mux cell $flatten\capture.\u_bank0.\u_spram.$procmux$540:
+      Old ports: A=16'0000000000000000, B=16'0000000011110000, Y=$flatten\capture.\u_bank0.\u_spram.$procmux$540_Y
+      New ports: A=1'0, B=1'1, Y=$flatten\capture.\u_bank0.\u_spram.$procmux$540_Y [4]
+      New connections: { $flatten\capture.\u_bank0.\u_spram.$procmux$540_Y [15:5] $flatten\capture.\u_bank0.\u_spram.$procmux$540_Y [3:0] } = { 8'00000000 $flatten\capture.\u_bank0.\u_spram.$procmux$540_Y [4] $flatten\capture.\u_bank0.\u_spram.$procmux$540_Y [4] $flatten\capture.\u_bank0.\u_spram.$procmux$540_Y [4] 4'0000 }
+    Consolidated identical input bits for $mux cell $flatten\capture.\u_bank0.\u_spram.$procmux$567:
+      Old ports: A=16'0000000000000000, B=16'0000000000001111, Y=$flatten\capture.\u_bank0.\u_spram.$procmux$567_Y
+      New ports: A=1'0, B=1'1, Y=$flatten\capture.\u_bank0.\u_spram.$procmux$567_Y [0]
+      New connections: $flatten\capture.\u_bank0.\u_spram.$procmux$567_Y [15:1] = { 12'000000000000 $flatten\capture.\u_bank0.\u_spram.$procmux$567_Y [0] $flatten\capture.\u_bank0.\u_spram.$procmux$567_Y [0] $flatten\capture.\u_bank0.\u_spram.$procmux$567_Y [0] }
+  Optimizing cells in module \reed_top.
+    Consolidated identical input bits for $mux cell $flatten\capture.\u_bank0.\u_spram.$procmux$648:
+      Old ports: A=16'0000000000000000, B=$flatten\capture.\u_bank0.\u_spram.$3$memwr$\mem$spram.v:17$356_EN[15:0]$406, Y=$flatten\capture.\u_bank0.\u_spram.$procmux$648_Y
+      New ports: A=1'0, B=$flatten\capture.\u_bank0.\u_spram.$procmux$567_Y [0], Y=$flatten\capture.\u_bank0.\u_spram.$procmux$648_Y [0]
+      New connections: $flatten\capture.\u_bank0.\u_spram.$procmux$648_Y [15:1] = { 12'000000000000 $flatten\capture.\u_bank0.\u_spram.$procmux$648_Y [0] $flatten\capture.\u_bank0.\u_spram.$procmux$648_Y [0] $flatten\capture.\u_bank0.\u_spram.$procmux$648_Y [0] }
+    Consolidated identical input bits for $mux cell $flatten\capture.\u_bank1.\u_spram.$procmux$594:
+      Old ports: A=16'0000000000000000, B=$flatten\capture.\u_bank1.\u_spram.$3$memwr$\mem$spram.v:20$359_EN[15:0]$415, Y=$flatten\capture.\u_bank1.\u_spram.$procmux$594_Y
+      New ports: A=1'0, B=$flatten\capture.\u_bank1.\u_spram.$procmux$486_Y [12], Y=$flatten\capture.\u_bank1.\u_spram.$procmux$594_Y [12]
+      New connections: { $flatten\capture.\u_bank1.\u_spram.$procmux$594_Y [15:13] $flatten\capture.\u_bank1.\u_spram.$procmux$594_Y [11:0] } = { $flatten\capture.\u_bank1.\u_spram.$procmux$594_Y [12] $flatten\capture.\u_bank1.\u_spram.$procmux$594_Y [12] $flatten\capture.\u_bank1.\u_spram.$procmux$594_Y [12] 12'000000000000 }
+    Consolidated identical input bits for $mux cell $flatten\capture.\u_bank1.\u_spram.$procmux$612:
+      Old ports: A=16'0000000000000000, B=$flatten\capture.\u_bank1.\u_spram.$3$memwr$\mem$spram.v:19$358_EN[15:0]$412, Y=$flatten\capture.\u_bank1.\u_spram.$procmux$612_Y
+      New ports: A=1'0, B=$flatten\capture.\u_bank1.\u_spram.$procmux$513_Y [8], Y=$flatten\capture.\u_bank1.\u_spram.$procmux$612_Y [8]
+      New connections: { $flatten\capture.\u_bank1.\u_spram.$procmux$612_Y [15:9] $flatten\capture.\u_bank1.\u_spram.$procmux$612_Y [7:0] } = { 4'0000 $flatten\capture.\u_bank1.\u_spram.$procmux$612_Y [8] $flatten\capture.\u_bank1.\u_spram.$procmux$612_Y [8] $flatten\capture.\u_bank1.\u_spram.$procmux$612_Y [8] 8'00000000 }
+    Consolidated identical input bits for $mux cell $flatten\capture.\u_bank1.\u_spram.$procmux$630:
+      Old ports: A=16'0000000000000000, B=$flatten\capture.\u_bank1.\u_spram.$3$memwr$\mem$spram.v:18$357_EN[15:0]$409, Y=$flatten\capture.\u_bank1.\u_spram.$procmux$630_Y
+      New ports: A=1'0, B=$flatten\capture.\u_bank1.\u_spram.$procmux$540_Y [4], Y=$flatten\capture.\u_bank1.\u_spram.$procmux$630_Y [4]
+      New connections: { $flatten\capture.\u_bank1.\u_spram.$procmux$630_Y [15:5] $flatten\capture.\u_bank1.\u_spram.$procmux$630_Y [3:0] } = { 8'00000000 $flatten\capture.\u_bank1.\u_spram.$procmux$630_Y [4] $flatten\capture.\u_bank1.\u_spram.$procmux$630_Y [4] $flatten\capture.\u_bank1.\u_spram.$procmux$630_Y [4] 4'0000 }
+    Consolidated identical input bits for $mux cell $flatten\capture.\u_bank1.\u_spram.$procmux$648:
+      Old ports: A=16'0000000000000000, B=$flatten\capture.\u_bank1.\u_spram.$3$memwr$\mem$spram.v:17$356_EN[15:0]$406, Y=$flatten\capture.\u_bank1.\u_spram.$procmux$648_Y
+      New ports: A=1'0, B=$flatten\capture.\u_bank1.\u_spram.$procmux$567_Y [0], Y=$flatten\capture.\u_bank1.\u_spram.$procmux$648_Y [0]
+      New connections: $flatten\capture.\u_bank1.\u_spram.$procmux$648_Y [15:1] = { 12'000000000000 $flatten\capture.\u_bank1.\u_spram.$procmux$648_Y [0] $flatten\capture.\u_bank1.\u_spram.$procmux$648_Y [0] $flatten\capture.\u_bank1.\u_spram.$procmux$648_Y [0] }
+    Consolidated identical input bits for $mux cell $flatten\uart.$procmux$732:
+      Old ports: A=8'00000000, B=$flatten\uart.$2$memwr$\fifo$reed_uart.v:121$416_EN[7:0]$479, Y=$flatten\uart.$procmux$732_Y
+      New ports: A=1'0, B=$flatten\uart.$procmux$707_Y [0], Y=$flatten\uart.$procmux$732_Y [0]
+      New connections: $flatten\uart.$procmux$732_Y [7:1] = { $flatten\uart.$procmux$732_Y [0] $flatten\uart.$procmux$732_Y [0] $flatten\uart.$procmux$732_Y [0] $flatten\uart.$procmux$732_Y [0] $flatten\uart.$procmux$732_Y [0] $flatten\uart.$procmux$732_Y [0] $flatten\uart.$procmux$732_Y [0] }
+    Consolidated identical input bits for $mux cell $flatten\capture.\u_bank0.\u_spram.$procmux$594:
+      Old ports: A=16'0000000000000000, B=$flatten\capture.\u_bank0.\u_spram.$3$memwr$\mem$spram.v:20$359_EN[15:0]$415, Y=$flatten\capture.\u_bank0.\u_spram.$procmux$594_Y
+      New ports: A=1'0, B=$flatten\capture.\u_bank0.\u_spram.$procmux$486_Y [12], Y=$flatten\capture.\u_bank0.\u_spram.$procmux$594_Y [12]
+      New connections: { $flatten\capture.\u_bank0.\u_spram.$procmux$594_Y [15:13] $flatten\capture.\u_bank0.\u_spram.$procmux$594_Y [11:0] } = { $flatten\capture.\u_bank0.\u_spram.$procmux$594_Y [12] $flatten\capture.\u_bank0.\u_spram.$procmux$594_Y [12] $flatten\capture.\u_bank0.\u_spram.$procmux$594_Y [12] 12'000000000000 }
+    Consolidated identical input bits for $mux cell $flatten\capture.\u_bank0.\u_spram.$procmux$630:
+      Old ports: A=16'0000000000000000, B=$flatten\capture.\u_bank0.\u_spram.$3$memwr$\mem$spram.v:18$357_EN[15:0]$409, Y=$flatten\capture.\u_bank0.\u_spram.$procmux$630_Y
+      New ports: A=1'0, B=$flatten\capture.\u_bank0.\u_spram.$procmux$540_Y [4], Y=$flatten\capture.\u_bank0.\u_spram.$procmux$630_Y [4]
+      New connections: { $flatten\capture.\u_bank0.\u_spram.$procmux$630_Y [15:5] $flatten\capture.\u_bank0.\u_spram.$procmux$630_Y [3:0] } = { 8'00000000 $flatten\capture.\u_bank0.\u_spram.$procmux$630_Y [4] $flatten\capture.\u_bank0.\u_spram.$procmux$630_Y [4] $flatten\capture.\u_bank0.\u_spram.$procmux$630_Y [4] 4'0000 }
+    Consolidated identical input bits for $mux cell $flatten\capture.\u_bank0.\u_spram.$procmux$612:
+      Old ports: A=16'0000000000000000, B=$flatten\capture.\u_bank0.\u_spram.$3$memwr$\mem$spram.v:19$358_EN[15:0]$412, Y=$flatten\capture.\u_bank0.\u_spram.$procmux$612_Y
+      New ports: A=1'0, B=$flatten\capture.\u_bank0.\u_spram.$procmux$513_Y [8], Y=$flatten\capture.\u_bank0.\u_spram.$procmux$612_Y [8]
+      New connections: { $flatten\capture.\u_bank0.\u_spram.$procmux$612_Y [15:9] $flatten\capture.\u_bank0.\u_spram.$procmux$612_Y [7:0] } = { 4'0000 $flatten\capture.\u_bank0.\u_spram.$procmux$612_Y [8] $flatten\capture.\u_bank0.\u_spram.$procmux$612_Y [8] $flatten\capture.\u_bank0.\u_spram.$procmux$612_Y [8] 8'00000000 }
+  Optimizing cells in module \reed_top.
+Performed a total of 33 changes.
+
+9.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\reed_top'.
+Computing hashes of 1244 cells of `\reed_top'.
+Finding duplicate cells in `\reed_top'.
+Computing hashes of 1214 cells of `\reed_top'.
+Finding duplicate cells in `\reed_top'.
+Computing hashes of 1208 cells of `\reed_top'.
+Finding duplicate cells in `\reed_top'.
+Computing hashes of 1204 cells of `\reed_top'.
+Finding duplicate cells in `\reed_top'.
+<suppressed ~120 debug messages>
+Removed a total of 40 cells.
+
+9.6. Executing OPT_DFF pass (perform DFF optimizations).
+Adding SRST signal on $procdff$3635 ($dff) from module reed_top (D = $procmux$1621_Y, Q = \uart_tx_valid_q, rval = 1'0).
+Adding EN signal on $auto$ff.cc:338:slice$3759 ($sdff) from module reed_top (D = $procmux$1621_Y, Q = \uart_tx_valid_q).
+Adding SRST signal on $procdff$3636 ($dff) from module reed_top (D = $procmux$1615_Y, Q = \uart_tx_data_q, rval = 8'00000000).
+Adding EN signal on $auto$ff.cc:338:slice$3779 ($sdff) from module reed_top (D = \mem_wdata [7:0], Q = \uart_tx_data_q).
+Adding SRST signal on $procdff$3637 ($dff) from module reed_top (D = \uart_rx_valid, Q = \uart_rx_pop_q, rval = 1'0).
+Adding SRST signal on $procdff$3638 ($dff) from module reed_top (D = $procmux$1009_Y, Q = \uart_clear_error_q, rval = 1'0).
+Adding SRST signal on $procdff$3639 ($dff) from module reed_top (D = $reed_top.v:348$eq$280_Y, Q = \cap_arm_q, rval = 1'0).
+Adding SRST signal on $procdff$3640 ($dff) from module reed_top (D = $reed_top.v:349$eq$281_Y, Q = \cap_abort_q, rval = 1'0).
+Adding SRST signal on $procdff$3641 ($dff) from module reed_top (D = $procmux$1590_Y, Q = \cap_edge_mode, rval = 1'0).
+Adding EN signal on $auto$ff.cc:338:slice$3833 ($sdff) from module reed_top (D = \mem_wdata [16], Q = \cap_edge_mode).
+Adding SRST signal on $procdff$3642 ($dff) from module reed_top (D = $procmux$1547_Y, Q = \cap_mask, rval = 8'00000000).
+Adding EN signal on $auto$ff.cc:338:slice$3857 ($sdff) from module reed_top (D = \mem_wdata [7:0], Q = \cap_mask).
+Adding SRST signal on $procdff$3643 ($dff) from module reed_top (D = $procmux$1504_Y, Q = \cap_value, rval = 8'00000000).
+Adding EN signal on $auto$ff.cc:338:slice$3881 ($sdff) from module reed_top (D = \mem_wdata [15:8], Q = \cap_value).
+Adding SRST signal on $procdff$3644 ($dff) from module reed_top (D = $procmux$1461_Y, Q = \cap_div_m1, rval = 16'0000000000000000).
+Adding EN signal on $auto$ff.cc:338:slice$3905 ($sdff) from module reed_top (D = \mem_wdata [15:0], Q = \cap_div_m1).
+Adding SRST signal on $procdff$3645 ($dff) from module reed_top (D = $procmux$1427_Y, Q = \cap_count_m1, rval = 16'0000000000000000).
+Adding EN signal on $auto$ff.cc:338:slice$3923 ($sdff) from module reed_top (D = \mem_wdata [15:0], Q = \cap_count_m1).
+Adding SRST signal on $procdff$3646 ($dff) from module reed_top (D = $procmux$1390_Y, Q = \cap_pre, rval = 16'0000000000000000).
+Adding EN signal on $auto$ff.cc:338:slice$3943 ($sdff) from module reed_top (D = \mem_wdata [15:0], Q = \cap_pre).
+Adding SRST signal on $procdff$3647 ($dff) from module reed_top (D = $procmux$1350_Y, Q = \cap_rd_index, rval = 16'0000000000000000).
+Adding EN signal on $auto$ff.cc:338:slice$3965 ($sdff) from module reed_top (D = \mem_wdata [15:0], Q = \cap_rd_index).
+Adding SRST signal on $procdff$3648 ($dff) from module reed_top (D = $procmux$1248_Y, Q = \bus_state, rval = 2'00).
+Adding EN signal on $auto$ff.cc:338:slice$3995 ($sdff) from module reed_top (D = $procmux$1248_Y, Q = \bus_state).
+Adding SRST signal on $procdff$3649 ($dff) from module reed_top (D = $procmux$1189_Y, Q = \bus_ready, rval = 1'0).
+Adding EN signal on $auto$ff.cc:338:slice$4005 ($sdff) from module reed_top (D = $procmux$1189_Y, Q = \bus_ready).
+Adding SRST signal on $procdff$3650 ($dff) from module reed_top (D = $procmux$1131_Y, Q = \bus_err, rval = 1'0).
+Adding EN signal on $auto$ff.cc:338:slice$4009 ($sdff) from module reed_top (D = $procmux$1131_Y, Q = \bus_err).
+Adding SRST signal on $procdff$3651 ($dff) from module reed_top (D = $procmux$1116_Y, Q = \bus_rdata_from_ram, rval = 1'0).
+Adding EN signal on $auto$ff.cc:338:slice$4013 ($sdff) from module reed_top (D = $procmux$1116_Y, Q = \bus_rdata_from_ram).
+Adding SRST signal on $procdff$3652 ($dff) from module reed_top (D = $procmux$1059_Y, Q = \mmio_rdata, rval = 0).
+Adding EN signal on $auto$ff.cc:338:slice$4017 ($sdff) from module reed_top (D = $procmux$1059_Y, Q = \mmio_rdata).
+Adding EN signal on $procdff$3653 ($dff) from module reed_top (D = $reed_top.v:235$memrd$265$\ram_DATA, Q = \ram_rdata).
+Adding SRST signal on $procdff$3666 ($dff) from module reed_top (D = $procmux$1691_Y, Q = \cap_rd_wait, rval = 2'10).
+Adding EN signal on $auto$ff.cc:338:slice$4034 ($sdff) from module reed_top (D = $procmux$1691_Y, Q = \cap_rd_wait).
+Adding SRST signal on $procdff$3667 ($dff) from module reed_top (D = \cap_done, Q = \cap_done_d, rval = 1'0).
+Adding SRST signal on $procdff$3668 ($dff) from module reed_top (D = $reed_top.v:147$add$187_Y, Q = \cycle_cnt, rval = 0).
+Adding EN signal on $procdff$3669 ($dff) from module reed_top (D = $reed_top.v:31$add$179_Y, Q = \por_cnt).
+Adding EN signal on $flatten\cpu.$procdff$3700 ($dff) from module reed_top (D = $flatten\cpu.$reed_cpu.v:132$memrd$74$\regs_DATA, Q = \cpu.rf_rdata).
+Adding SRST signal on $flatten\cpu.$procdff$3699 ($dff) from module reed_top (D = $flatten\cpu.$procmux$1723_Y, Q = \cpu.wb_en, rval = 1'0).
+Adding EN signal on $auto$ff.cc:338:slice$4046 ($sdff) from module reed_top (D = $flatten\cpu.$procmux$1723_Y, Q = \cpu.wb_en).
+Adding SRST signal on $flatten\cpu.$procdff$3698 ($dff) from module reed_top (D = $flatten\cpu.$procmux$1792_Y, Q = \cpu.lsu_beat, rval = 1'0).
+Adding EN signal on $auto$ff.cc:338:slice$4076 ($sdff) from module reed_top (D = $flatten\cpu.$procmux$1792_Y, Q = \cpu.lsu_beat).
+Adding SRST signal on $flatten\cpu.$procdff$3697 ($dff) from module reed_top (D = $flatten\cpu.$procmux$1838_Y, Q = \cpu.lsu_need_hi, rval = 1'0).
+Adding EN signal on $auto$ff.cc:338:slice$4090 ($sdff) from module reed_top (D = $flatten\cpu.$reed_cpu.v:351$logic_or$129_Y, Q = \cpu.lsu_need_hi).
+Adding SRST signal on $flatten\cpu.$procdff$3696 ($dff) from module reed_top (D = $flatten\cpu.$procmux$1862_Y, Q = \cpu.shift_arith, rval = 1'0).
+Adding EN signal on $auto$ff.cc:338:slice$4100 ($sdff) from module reed_top (D = \cpu.dec_shift_arith, Q = \cpu.shift_arith).
+Adding SRST signal on $flatten\cpu.$procdff$3695 ($dff) from module reed_top (D = $flatten\cpu.$procmux$1886_Y, Q = \cpu.shift_left, rval = 1'0).
+Adding EN signal on $auto$ff.cc:338:slice$4110 ($sdff) from module reed_top (D = \cpu.dec_shift_left, Q = \cpu.shift_left).
+Adding SRST signal on $flatten\cpu.$procdff$3694 ($dff) from module reed_top (D = $flatten\cpu.$procmux$1900_Y, Q = \cpu.shift_cnt, rval = 5'00000).
+Adding EN signal on $auto$ff.cc:338:slice$4120 ($sdff) from module reed_top (D = $flatten\cpu.$procmux$1900_Y, Q = \cpu.shift_cnt).
+Adding SRST signal on $flatten\cpu.$procdff$3693 ($dff) from module reed_top (D = $flatten\cpu.$procmux$1940_Y, Q = \cpu.store_data, rval = 0).
+Adding EN signal on $auto$ff.cc:338:slice$4136 ($sdff) from module reed_top (D = $flatten\cpu.$reed_cpu.v:135$ternary$76_Y, Q = \cpu.store_data).
+Adding SRST signal on $flatten\cpu.$procdff$3692 ($dff) from module reed_top (D = $flatten\cpu.$procmux$1964_Y, Q = \cpu.lsu_addr, rval = 0).
+Adding EN signal on $auto$ff.cc:338:slice$4146 ($sdff) from module reed_top (D = $flatten\cpu.$reed_cpu.v:303$add$99_Y, Q = \cpu.lsu_addr).
+Adding SRST signal on $flatten\cpu.$procdff$3691 ($dff) from module reed_top (D = $flatten\cpu.$procmux$1981_Y, Q = \cpu.next_pc_reg, rval = 0).
+Adding EN signal on $auto$ff.cc:338:slice$4156 ($sdff) from module reed_top (D = $flatten\cpu.$procmux$1981_Y, Q = \cpu.next_pc_reg).
+Adding SRST signal on $flatten\cpu.$procdff$3690 ($dff) from module reed_top (D = $flatten\cpu.$procmux$2051_Y, Q = \cpu.alu_res, rval = 0).
+Adding EN signal on $auto$ff.cc:338:slice$4178 ($sdff) from module reed_top (D = $flatten\cpu.$procmux$2051_Y [30:0], Q = \cpu.alu_res [30:0]).
+Adding EN signal on $auto$ff.cc:338:slice$4178 ($sdff) from module reed_top (D = $flatten\cpu.$procmux$2051_Y [31], Q = \cpu.alu_res [31]).
+Adding SRST signal on $flatten\cpu.$procdff$3689 ($dff) from module reed_top (D = $flatten\cpu.$procmux$2109_Y, Q = \cpu.rs1_val, rval = 0).
+Adding EN signal on $auto$ff.cc:338:slice$4227 ($sdff) from module reed_top (D = $flatten\cpu.$reed_cpu.v:562$ternary$151_Y, Q = \cpu.rs1_val).
+Adding SRST signal on $flatten\cpu.$procdff$3688 ($dff) from module reed_top (D = $flatten\cpu.$procmux$2129_Y, Q = \cpu.insn, rval = 0).
+Adding EN signal on $auto$ff.cc:338:slice$4229 ($sdff) from module reed_top (D = \cpu.mem_rdata, Q = \cpu.insn).
+Adding SRST signal on $flatten\cpu.$procdff$3687 ($dff) from module reed_top (D = $flatten\cpu.$procmux$2136_Y, Q = \cpu.pc, rval = 0).
+Adding EN signal on $auto$ff.cc:338:slice$4235 ($sdff) from module reed_top (D = \cpu.next_pc_reg, Q = \cpu.pc).
+Adding SRST signal on $flatten\cpu.$procdff$3686 ($dff) from module reed_top (D = $flatten\cpu.$procmux$2156_Y, Q = \cpu.init_idx, rval = 5'00000).
+Adding EN signal on $auto$ff.cc:338:slice$4237 ($sdff) from module reed_top (D = $flatten\cpu.$reed_cpu.v:486$add$149_Y, Q = \cpu.init_idx).
+Adding SRST signal on $flatten\cpu.$procdff$3685 ($dff) from module reed_top (D = $flatten\cpu.$procmux$2162_Y, Q = \cpu.state, rval = 4'0000).
+Adding EN signal on $auto$ff.cc:338:slice$4243 ($sdff) from module reed_top (D = $flatten\cpu.$procmux$2162_Y, Q = \cpu.state).
+Adding SRST signal on $flatten\cpu.$procdff$3684 ($dff) from module reed_top (D = $flatten\cpu.$procmux$2261_Y, Q = \cpu.trace_rd, rval = 5'00000).
+Adding EN signal on $auto$ff.cc:338:slice$4255 ($sdff) from module reed_top (D = $flatten\cpu.$reed_cpu.v:712$ternary$168_Y, Q = \cpu.trace_rd).
+Adding SRST signal on $flatten\cpu.$procdff$3683 ($dff) from module reed_top (D = $flatten\cpu.$procmux$2268_Y, Q = \cpu.trace_rd_data, rval = 0).
+Adding EN signal on $auto$ff.cc:338:slice$4257 ($sdff) from module reed_top (D = $flatten\cpu.$reed_cpu.v:713$ternary$171_Y, Q = \cpu.trace_rd_data).
+Adding SRST signal on $flatten\cpu.$procdff$3682 ($dff) from module reed_top (D = $flatten\cpu.$procmux$2275_Y, Q = \cpu.trace_next_pc, rval = 0).
+Adding EN signal on $auto$ff.cc:338:slice$4259 ($sdff) from module reed_top (D = \cpu.next_pc_reg, Q = \cpu.trace_next_pc).
+Adding SRST signal on $flatten\cpu.$procdff$3681 ($dff) from module reed_top (D = $flatten\cpu.$procmux$2282_Y, Q = \cpu.trace_insn, rval = 0).
+Adding EN signal on $auto$ff.cc:338:slice$4261 ($sdff) from module reed_top (D = \cpu.insn, Q = \cpu.trace_insn).
+Adding SRST signal on $flatten\cpu.$procdff$3680 ($dff) from module reed_top (D = $flatten\cpu.$procmux$2289_Y, Q = \cpu.trace_pc, rval = 0).
+Adding EN signal on $auto$ff.cc:338:slice$4263 ($sdff) from module reed_top (D = \cpu.pc, Q = \cpu.trace_pc).
+Adding SRST signal on $flatten\cpu.$procdff$3679 ($dff) from module reed_top (D = $flatten\cpu.$procmux$1706_Y, Q = \cpu.trace_valid, rval = 1'0).
+Adding SRST signal on $flatten\cpu.$procdff$3678 ($dff) from module reed_top (D = $flatten\cpu.$procmux$2295_Y, Q = \cpu.trap_cause, rval = 4'0000).
+Adding EN signal on $auto$ff.cc:338:slice$4266 ($sdff) from module reed_top (D = $flatten\cpu.$procmux$2295_Y, Q = \cpu.trap_cause).
+Adding SRST signal on $flatten\cpu.$procdff$3677 ($dff) from module reed_top (D = $flatten\cpu.$procmux$2369_Y, Q = \cpu.trap, rval = 1'0).
+Adding EN signal on $auto$ff.cc:338:slice$4298 ($sdff) from module reed_top (D = $flatten\cpu.$procmux$2369_Y, Q = \cpu.trap).
+Adding SRST signal on $flatten\cpu.$procdff$3676 ($dff) from module reed_top (D = $flatten\cpu.$procmux$2444_Y, Q = \cpu.mem_wstrb, rval = 4'0000).
+Adding EN signal on $auto$ff.cc:338:slice$4318 ($sdff) from module reed_top (D = $flatten\cpu.$procmux$2444_Y, Q = \cpu.mem_wstrb).
+Adding SRST signal on $flatten\cpu.$procdff$3675 ($dff) from module reed_top (D = $flatten\cpu.$procmux$2480_Y, Q = \cpu.mem_instr, rval = 1'0).
+Adding EN signal on $auto$ff.cc:338:slice$4334 ($sdff) from module reed_top (D = $flatten\cpu.$procmux$2480_Y, Q = \cpu.mem_instr).
+Adding SRST signal on $flatten\cpu.$procdff$3674 ($dff) from module reed_top (D = $flatten\cpu.$procmux$2510_Y, Q = \cpu.mem_valid, rval = 1'0).
+Adding EN signal on $auto$ff.cc:338:slice$4350 ($sdff) from module reed_top (D = $flatten\cpu.$procmux$2510_Y, Q = \cpu.mem_valid).
+Adding SRST signal on $flatten\cpu.$procdff$3673 ($dff) from module reed_top (D = $flatten\cpu.$procmux$2549_Y, Q = \cpu.mem_wdata, rval = 0).
+Adding EN signal on $auto$ff.cc:338:slice$4364 ($sdff) from module reed_top (D = $flatten\cpu.$procmux$2549_Y, Q = \cpu.mem_wdata).
+Adding SRST signal on $flatten\cpu.$procdff$3672 ($dff) from module reed_top (D = $flatten\cpu.$procmux$2574_Y, Q = \cpu.mem_addr, rval = 0).
+Adding EN signal on $auto$ff.cc:338:slice$4378 ($sdff) from module reed_top (D = $flatten\cpu.$procmux$2574_Y, Q = \cpu.mem_addr).
+Adding SRST signal on $flatten\capture.$procdff$3722 ($dff) from module reed_top (D = \capture.probe_sync1, Q = \capture.probe_sync2, rval = 8'00000000).
+Adding SRST signal on $flatten\capture.$procdff$3721 ($dff) from module reed_top (D = \capture.probes, Q = \capture.probe_sync1, rval = 8'00000000).
+Adding SRST signal on $flatten\capture.$procdff$3720 ($dff) from module reed_top (D = $flatten\capture.$procmux$3367_Y, Q = \capture.prev_match, rval = 1'0).
+Adding EN signal on $auto$ff.cc:338:slice$4394 ($sdff) from module reed_top (D = $flatten\capture.$procmux$3364_Y, Q = \capture.prev_match).
+Adding SRST signal on $flatten\capture.$procdff$3719 ($dff) from module reed_top (D = $flatten\capture.$procmux$3381_Y, Q = \capture.have_prev, rval = 1'0).
+Adding EN signal on $auto$ff.cc:338:slice$4404 ($sdff) from module reed_top (D = $flatten\capture.$procmux$3378_Y, Q = \capture.have_prev).
+Adding SRST signal on $flatten\capture.$procdff$3718 ($dff) from module reed_top (D = $flatten\capture.$procmux$3403_Y, Q = \capture.start_addr, rval = 16'0000000000000000).
+Adding EN signal on $auto$ff.cc:338:slice$4414 ($sdff) from module reed_top (D = $flatten\capture.$reed_capture.v:154$sub$35_Y, Q = \capture.start_addr).
+Adding SRST signal on $flatten\capture.$procdff$3717 ($dff) from module reed_top (D = $flatten\capture.$procmux$3417_Y, Q = \capture.wr_ptr, rval = 16'0000000000000000).
+Adding EN signal on $auto$ff.cc:338:slice$4428 ($sdff) from module reed_top (D = $flatten\capture.$procmux$3414_Y, Q = \capture.wr_ptr).
+Adding SRST signal on $flatten\capture.$procdff$3716 ($dff) from module reed_top (D = $flatten\capture.$procmux$3437_Y, Q = \capture.post_rem, rval = 16'0000000000000000).
+Adding EN signal on $auto$ff.cc:338:slice$4438 ($sdff) from module reed_top (D = $flatten\capture.$procmux$3434_Y, Q = \capture.post_rem).
+Adding SRST signal on $flatten\capture.$procdff$3715 ($dff) from module reed_top (D = $flatten\capture.$procmux$3457_Y, Q = \capture.pre_rem, rval = 16'0000000000000000).
+Adding EN signal on $auto$ff.cc:338:slice$4450 ($sdff) from module reed_top (D = $flatten\capture.$procmux$3454_Y, Q = \capture.pre_rem).
+Adding SRST signal on $flatten\capture.$procdff$3714 ($dff) from module reed_top (D = $flatten\capture.$procmux$3471_Y, Q = \capture.div_cnt, rval = 16'0000000000000000).
+Adding EN signal on $auto$ff.cc:338:slice$4464 ($sdff) from module reed_top (D = $flatten\capture.$procmux$3468_Y, Q = \capture.div_cnt).
+Adding SRST signal on $flatten\capture.$procdff$3713 ($dff) from module reed_top (D = $flatten\capture.$procmux$3480_Y, Q = \capture.cfg_edge, rval = 1'0).
+Adding EN signal on $auto$ff.cc:338:slice$4472 ($sdff) from module reed_top (D = \capture.edge_mode, Q = \capture.cfg_edge).
+Adding SRST signal on $flatten\capture.$procdff$3712 ($dff) from module reed_top (D = $flatten\capture.$procmux$3489_Y, Q = \capture.cfg_value, rval = 8'00000000).
+Adding EN signal on $auto$ff.cc:338:slice$4478 ($sdff) from module reed_top (D = \capture.value, Q = \capture.cfg_value).
+Adding SRST signal on $flatten\capture.$procdff$3711 ($dff) from module reed_top (D = $flatten\capture.$procmux$3498_Y, Q = \capture.cfg_mask, rval = 8'00000000).
+Adding EN signal on $auto$ff.cc:338:slice$4484 ($sdff) from module reed_top (D = \capture.mask, Q = \capture.cfg_mask).
+Adding SRST signal on $flatten\capture.$procdff$3710 ($dff) from module reed_top (D = $flatten\capture.$procmux$3507_Y, Q = \capture.cfg_pre, rval = 16'0000000000000000).
+Adding EN signal on $auto$ff.cc:338:slice$4490 ($sdff) from module reed_top (D = \capture.pre, Q = \capture.cfg_pre).
+Adding SRST signal on $flatten\capture.$procdff$3709 ($dff) from module reed_top (D = $flatten\capture.$procmux$3516_Y, Q = \capture.cfg_div_m1, rval = 16'0000000000000000).
+Adding EN signal on $auto$ff.cc:338:slice$4496 ($sdff) from module reed_top (D = \capture.div_m1, Q = \capture.cfg_div_m1).
+Adding SRST signal on $flatten\capture.$procdff$3708 ($dff) from module reed_top (D = $flatten\capture.$procmux$3537_Y, Q = \capture.done, rval = 1'0).
+Adding EN signal on $auto$ff.cc:338:slice$4502 ($sdff) from module reed_top (D = $flatten\capture.$procmux$3532_Y, Q = \capture.done).
+Adding SRST signal on $flatten\capture.$procdff$3707 ($dff) from module reed_top (D = $flatten\capture.$procmux$3559_Y, Q = \capture.triggered, rval = 1'0).
+Adding EN signal on $auto$ff.cc:338:slice$4520 ($sdff) from module reed_top (D = $flatten\capture.$procmux$3554_Y, Q = \capture.triggered).
+Adding SRST signal on $flatten\capture.$procdff$3706 ($dff) from module reed_top (D = $flatten\capture.$procmux$3589_Y, Q = \capture.busy, rval = 1'0).
+Adding SRST signal on $flatten\capture.$procdff$3705 ($dff) from module reed_top (D = $flatten\capture.$reed_capture.v:175$add$37_Y [0], Q = \capture.rd_byte_q, rval = 1'0).
+Adding SRST signal on $flatten\capture.$procdff$3704 ($dff) from module reed_top (D = $flatten\capture.$reed_capture.v:175$add$37_Y [15], Q = \capture.rd_bank_q, rval = 1'0).
+Adding SRST signal on $flatten\uart.$procdff$3634 ($dff) from module reed_top (D = { $flatten\uart.$procmux$886_Y [6:5] $flatten\uart.$procmux$886_Y [2:0] }, Q = { \uart.tx_timer [6:5] \uart.tx_timer [2:0] }, rval = 5'00000).
+Adding SRST signal on $flatten\uart.$procdff$3634 ($dff) from module reed_top (D = $flatten\uart.$procmux$883_Y [4:3], Q = \uart.tx_timer [4:3], rval = 2'00).
+Adding EN signal on $auto$ff.cc:338:slice$4538 ($sdff) from module reed_top (D = $flatten\uart.$procmux$881_Y [4:3], Q = \uart.tx_timer [4:3]).
+Adding EN signal on $auto$ff.cc:338:slice$4537 ($sdff) from module reed_top (D = { $flatten\uart.$procmux$886_Y [6:5] $flatten\uart.$procmux$886_Y [2:0] }, Q = { \uart.tx_timer [6:5] \uart.tx_timer [2:0] }).
+Adding SRST signal on $flatten\uart.$procdff$3633 ($dff) from module reed_top (D = { $flatten\uart.$procmux$897_Y [3] $flatten\uart.$procmux$897_Y [1] }, Q = { \uart.tx_left [3] \uart.tx_left [1] }, rval = 2'00).
+Adding SRST signal on $flatten\uart.$procdff$3633 ($dff) from module reed_top (D = { $flatten\uart.$procmux$894_Y [2] $flatten\uart.$procmux$894_Y [0] }, Q = { \uart.tx_left [2] \uart.tx_left [0] }, rval = 2'00).
+Adding EN signal on $auto$ff.cc:338:slice$4548 ($sdff) from module reed_top (D = { $flatten\uart.$reed_uart.v:36$sub$430_Y [2] $flatten\uart.$reed_uart.v:36$sub$430_Y [0] }, Q = { \uart.tx_left [2] \uart.tx_left [0] }).
+Adding EN signal on $auto$ff.cc:338:slice$4547 ($sdff) from module reed_top (D = { $flatten\uart.$procmux$897_Y [3] $flatten\uart.$procmux$897_Y [1] }, Q = { \uart.tx_left [3] \uart.tx_left [1] }).
+Adding SRST signal on $flatten\uart.$procdff$3632 ($dff) from module reed_top (D = $flatten\uart.$procmux$908_Y [8:0], Q = \uart.tx_frame [8:0], rval = 9'111111111).
+Adding SRST signal on $flatten\uart.$procdff$3632 ($dff) from module reed_top (D = $flatten\uart.$procmux$905_Y [9], Q = \uart.tx_frame [9], rval = 1'1).
+Adding EN signal on $auto$ff.cc:338:slice$4564 ($sdff) from module reed_top (D = 1'1, Q = \uart.tx_frame [9]).
+Adding EN signal on $auto$ff.cc:338:slice$4563 ($sdff) from module reed_top (D = $flatten\uart.$procmux$908_Y [8:0], Q = \uart.tx_frame [8:0]).
+Adding SRST signal on $flatten\uart.$procdff$3631 ($dff) from module reed_top (D = \uart.rx_line, Q = \uart.previous, rval = 1'1).
+Adding SRST signal on $flatten\uart.$procdff$3630 ($dff) from module reed_top (D = \uart.previous, Q = \uart.older, rval = 1'1).
+Adding SRST signal on $flatten\uart.$procdff$3629 ($dff) from module reed_top (D = \uart.rx_meta, Q = \uart.rx_line, rval = 1'0).
+Adding SRST signal on $flatten\uart.$procdff$3628 ($dff) from module reed_top (D = \uart.rx, Q = \uart.rx_meta, rval = 1'0).
+Adding SRST signal on $flatten\uart.$procdff$3627 ($dff) from module reed_top (D = $flatten\uart.$procmux$773_Y, Q = \uart.shift, rval = 8'00000000).
+Adding EN signal on $auto$ff.cc:338:slice$4583 ($sdff) from module reed_top (D = { $flatten\uart.$reed_uart.v:45$or$436_Y \uart.shift [7:1] }, Q = \uart.shift).
+Adding SRST signal on $flatten\uart.$procdff$3626 ($dff) from module reed_top (D = $flatten\uart.$procmux$796_Y, Q = \uart.rx_timer, rval = 7'0000000).
+Adding EN signal on $auto$ff.cc:338:slice$4595 ($sdff) from module reed_top (D = $flatten\uart.$procmux$796_Y, Q = \uart.rx_timer).
+Adding SRST signal on $flatten\uart.$procdff$3625 ($dff) from module reed_top (D = $flatten\uart.$procmux$819_Y, Q = \uart.rx_bit, rval = 4'0000).
+Adding EN signal on $auto$ff.cc:338:slice$4609 ($sdff) from module reed_top (D = $flatten\uart.$procmux$819_Y, Q = \uart.rx_bit).
+Adding SRST signal on $flatten\uart.$procdff$3624 ($dff) from module reed_top (D = $flatten\uart.$procmux$840_Y, Q = \uart.wait_high, rval = 1'1).
+Adding EN signal on $auto$ff.cc:338:slice$4625 ($sdff) from module reed_top (D = $flatten\uart.$procmux$840_Y, Q = \uart.wait_high).
+Adding SRST signal on $flatten\uart.$procdff$3623 ($dff) from module reed_top (D = $flatten\uart.$procmux$863_Y, Q = \uart.receiving, rval = 1'0).
+Adding SRST signal on $flatten\uart.$procdff$3619 ($dff) from module reed_top (D = $flatten\uart.$procmux$725_Y, Q = \uart.count, rval = 5'00000).
+Adding EN signal on $auto$ff.cc:338:slice$4640 ($sdff) from module reed_top (D = $flatten\uart.$procmux$725_Y, Q = \uart.count).
+Adding SRST signal on $flatten\uart.$procdff$3618 ($dff) from module reed_top (D = $flatten\uart.$procmux$741_Y, Q = \uart.wr, rval = 4'0000).
+Adding EN signal on $auto$ff.cc:338:slice$4644 ($sdff) from module reed_top (D = $flatten\uart.$reed_uart.v:122$add$480_Y, Q = \uart.wr).
+Adding SRST signal on $flatten\uart.$procdff$3617 ($dff) from module reed_top (D = $flatten\uart.$procmux$748_Y, Q = \uart.rx_error, rval = 1'0).
+Adding EN signal on $auto$ff.cc:338:slice$4646 ($sdff) from module reed_top (D = $flatten\uart.$procmux$748_Y, Q = \uart.rx_error).
+Adding SRST signal on $flatten\uart.$procdff$3616 ($dff) from module reed_top (D = $flatten\uart.$procmux$753_Y, Q = \uart.rd, rval = 4'0000).
+Adding EN signal on $auto$ff.cc:338:slice$4650 ($sdff) from module reed_top (D = $flatten\uart.$reed_uart.v:124$add$481_Y, Q = \uart.rd).
+Setting constant 1-bit at position 0 on $auto$ff.cc:338:slice$4569 ($sdffe) from module reed_top.
+Setting constant 0-bit at position 4 on $flatten\capture.\u_bank1.\u_spram.$procdff$3606 ($dff) from module reed_top.
+Setting constant 0-bit at position 5 on $flatten\capture.\u_bank1.\u_spram.$procdff$3606 ($dff) from module reed_top.
+Setting constant 0-bit at position 6 on $flatten\capture.\u_bank1.\u_spram.$procdff$3606 ($dff) from module reed_top.
+Setting constant 0-bit at position 7 on $flatten\capture.\u_bank1.\u_spram.$procdff$3606 ($dff) from module reed_top.
+Setting constant 0-bit at position 8 on $flatten\capture.\u_bank1.\u_spram.$procdff$3606 ($dff) from module reed_top.
+Setting constant 0-bit at position 9 on $flatten\capture.\u_bank1.\u_spram.$procdff$3606 ($dff) from module reed_top.
+Setting constant 0-bit at position 10 on $flatten\capture.\u_bank1.\u_spram.$procdff$3606 ($dff) from module reed_top.
+Setting constant 0-bit at position 11 on $flatten\capture.\u_bank1.\u_spram.$procdff$3606 ($dff) from module reed_top.
+Setting constant 0-bit at position 12 on $flatten\capture.\u_bank1.\u_spram.$procdff$3606 ($dff) from module reed_top.
+Setting constant 0-bit at position 13 on $flatten\capture.\u_bank1.\u_spram.$procdff$3606 ($dff) from module reed_top.
+Setting constant 0-bit at position 14 on $flatten\capture.\u_bank1.\u_spram.$procdff$3606 ($dff) from module reed_top.
+Setting constant 0-bit at position 15 on $flatten\capture.\u_bank1.\u_spram.$procdff$3606 ($dff) from module reed_top.
+Setting constant 0-bit at position 0 on $flatten\capture.\u_bank1.\u_spram.$procdff$3609 ($dff) from module reed_top.
+Setting constant 0-bit at position 1 on $flatten\capture.\u_bank1.\u_spram.$procdff$3609 ($dff) from module reed_top.
+Setting constant 0-bit at position 2 on $flatten\capture.\u_bank1.\u_spram.$procdff$3609 ($dff) from module reed_top.
+Setting constant 0-bit at position 3 on $flatten\capture.\u_bank1.\u_spram.$procdff$3609 ($dff) from module reed_top.
+Setting constant 0-bit at position 8 on $flatten\capture.\u_bank1.\u_spram.$procdff$3609 ($dff) from module reed_top.
+Setting constant 0-bit at position 9 on $flatten\capture.\u_bank1.\u_spram.$procdff$3609 ($dff) from module reed_top.
+Setting constant 0-bit at position 10 on $flatten\capture.\u_bank1.\u_spram.$procdff$3609 ($dff) from module reed_top.
+Setting constant 0-bit at position 11 on $flatten\capture.\u_bank1.\u_spram.$procdff$3609 ($dff) from module reed_top.
+Setting constant 0-bit at position 12 on $flatten\capture.\u_bank1.\u_spram.$procdff$3609 ($dff) from module reed_top.
+Setting constant 0-bit at position 13 on $flatten\capture.\u_bank1.\u_spram.$procdff$3609 ($dff) from module reed_top.
+Setting constant 0-bit at position 14 on $flatten\capture.\u_bank1.\u_spram.$procdff$3609 ($dff) from module reed_top.
+Setting constant 0-bit at position 15 on $flatten\capture.\u_bank1.\u_spram.$procdff$3609 ($dff) from module reed_top.
+Setting constant 0-bit at position 4 on $flatten\capture.\u_bank0.\u_spram.$procdff$3606 ($dff) from module reed_top.
+Setting constant 0-bit at position 5 on $flatten\capture.\u_bank0.\u_spram.$procdff$3606 ($dff) from module reed_top.
+Setting constant 0-bit at position 6 on $flatten\capture.\u_bank0.\u_spram.$procdff$3606 ($dff) from module reed_top.
+Setting constant 0-bit at position 7 on $flatten\capture.\u_bank0.\u_spram.$procdff$3606 ($dff) from module reed_top.
+Setting constant 0-bit at position 8 on $flatten\capture.\u_bank0.\u_spram.$procdff$3606 ($dff) from module reed_top.
+Setting constant 0-bit at position 9 on $flatten\capture.\u_bank0.\u_spram.$procdff$3606 ($dff) from module reed_top.
+Setting constant 0-bit at position 10 on $flatten\capture.\u_bank0.\u_spram.$procdff$3606 ($dff) from module reed_top.
+Setting constant 0-bit at position 11 on $flatten\capture.\u_bank0.\u_spram.$procdff$3606 ($dff) from module reed_top.
+Setting constant 0-bit at position 12 on $flatten\capture.\u_bank0.\u_spram.$procdff$3606 ($dff) from module reed_top.
+Setting constant 0-bit at position 13 on $flatten\capture.\u_bank0.\u_spram.$procdff$3606 ($dff) from module reed_top.
+Setting constant 0-bit at position 14 on $flatten\capture.\u_bank0.\u_spram.$procdff$3606 ($dff) from module reed_top.
+Setting constant 0-bit at position 15 on $flatten\capture.\u_bank0.\u_spram.$procdff$3606 ($dff) from module reed_top.
+Setting constant 0-bit at position 0 on $flatten\capture.\u_bank0.\u_spram.$procdff$3609 ($dff) from module reed_top.
+Setting constant 0-bit at position 1 on $flatten\capture.\u_bank0.\u_spram.$procdff$3609 ($dff) from module reed_top.
+Setting constant 0-bit at position 2 on $flatten\capture.\u_bank0.\u_spram.$procdff$3609 ($dff) from module reed_top.
+Setting constant 0-bit at position 3 on $flatten\capture.\u_bank0.\u_spram.$procdff$3609 ($dff) from module reed_top.
+Setting constant 0-bit at position 8 on $flatten\capture.\u_bank0.\u_spram.$procdff$3609 ($dff) from module reed_top.
+Setting constant 0-bit at position 9 on $flatten\capture.\u_bank0.\u_spram.$procdff$3609 ($dff) from module reed_top.
+Setting constant 0-bit at position 10 on $flatten\capture.\u_bank0.\u_spram.$procdff$3609 ($dff) from module reed_top.
+Setting constant 0-bit at position 11 on $flatten\capture.\u_bank0.\u_spram.$procdff$3609 ($dff) from module reed_top.
+Setting constant 0-bit at position 12 on $flatten\capture.\u_bank0.\u_spram.$procdff$3609 ($dff) from module reed_top.
+Setting constant 0-bit at position 13 on $flatten\capture.\u_bank0.\u_spram.$procdff$3609 ($dff) from module reed_top.
+Setting constant 0-bit at position 14 on $flatten\capture.\u_bank0.\u_spram.$procdff$3609 ($dff) from module reed_top.
+Setting constant 0-bit at position 15 on $flatten\capture.\u_bank0.\u_spram.$procdff$3609 ($dff) from module reed_top.
+Setting constant 0-bit at position 0 on $flatten\capture.\u_bank0.\u_spram.$procdff$3612 ($dff) from module reed_top.
+Setting constant 0-bit at position 1 on $flatten\capture.\u_bank0.\u_spram.$procdff$3612 ($dff) from module reed_top.
+Setting constant 0-bit at position 2 on $flatten\capture.\u_bank0.\u_spram.$procdff$3612 ($dff) from module reed_top.
+Setting constant 0-bit at position 3 on $flatten\capture.\u_bank0.\u_spram.$procdff$3612 ($dff) from module reed_top.
+Setting constant 0-bit at position 4 on $flatten\capture.\u_bank0.\u_spram.$procdff$3612 ($dff) from module reed_top.
+Setting constant 0-bit at position 5 on $flatten\capture.\u_bank0.\u_spram.$procdff$3612 ($dff) from module reed_top.
+Setting constant 0-bit at position 6 on $flatten\capture.\u_bank0.\u_spram.$procdff$3612 ($dff) from module reed_top.
+Setting constant 0-bit at position 7 on $flatten\capture.\u_bank0.\u_spram.$procdff$3612 ($dff) from module reed_top.
+Setting constant 0-bit at position 12 on $flatten\capture.\u_bank0.\u_spram.$procdff$3612 ($dff) from module reed_top.
+Setting constant 0-bit at position 13 on $flatten\capture.\u_bank0.\u_spram.$procdff$3612 ($dff) from module reed_top.
+Setting constant 0-bit at position 14 on $flatten\capture.\u_bank0.\u_spram.$procdff$3612 ($dff) from module reed_top.
+Setting constant 0-bit at position 15 on $flatten\capture.\u_bank0.\u_spram.$procdff$3612 ($dff) from module reed_top.
+Setting constant 0-bit at position 0 on $flatten\capture.\u_bank0.\u_spram.$procdff$3615 ($dff) from module reed_top.
+Setting constant 0-bit at position 1 on $flatten\capture.\u_bank0.\u_spram.$procdff$3615 ($dff) from module reed_top.
+Setting constant 0-bit at position 2 on $flatten\capture.\u_bank0.\u_spram.$procdff$3615 ($dff) from module reed_top.
+Setting constant 0-bit at position 3 on $flatten\capture.\u_bank0.\u_spram.$procdff$3615 ($dff) from module reed_top.
+Setting constant 0-bit at position 4 on $flatten\capture.\u_bank0.\u_spram.$procdff$3615 ($dff) from module reed_top.
+Setting constant 0-bit at position 5 on $flatten\capture.\u_bank0.\u_spram.$procdff$3615 ($dff) from module reed_top.
+Setting constant 0-bit at position 6 on $flatten\capture.\u_bank0.\u_spram.$procdff$3615 ($dff) from module reed_top.
+Setting constant 0-bit at position 7 on $flatten\capture.\u_bank0.\u_spram.$procdff$3615 ($dff) from module reed_top.
+Setting constant 0-bit at position 8 on $flatten\capture.\u_bank0.\u_spram.$procdff$3615 ($dff) from module reed_top.
+Setting constant 0-bit at position 9 on $flatten\capture.\u_bank0.\u_spram.$procdff$3615 ($dff) from module reed_top.
+Setting constant 0-bit at position 10 on $flatten\capture.\u_bank0.\u_spram.$procdff$3615 ($dff) from module reed_top.
+Setting constant 0-bit at position 11 on $flatten\capture.\u_bank0.\u_spram.$procdff$3615 ($dff) from module reed_top.
+Setting constant 0-bit at position 0 on $flatten\capture.\u_bank1.\u_spram.$procdff$3612 ($dff) from module reed_top.
+Setting constant 0-bit at position 1 on $flatten\capture.\u_bank1.\u_spram.$procdff$3612 ($dff) from module reed_top.
+Setting constant 0-bit at position 2 on $flatten\capture.\u_bank1.\u_spram.$procdff$3612 ($dff) from module reed_top.
+Setting constant 0-bit at position 3 on $flatten\capture.\u_bank1.\u_spram.$procdff$3612 ($dff) from module reed_top.
+Setting constant 0-bit at position 4 on $flatten\capture.\u_bank1.\u_spram.$procdff$3612 ($dff) from module reed_top.
+Setting constant 0-bit at position 5 on $flatten\capture.\u_bank1.\u_spram.$procdff$3612 ($dff) from module reed_top.
+Setting constant 0-bit at position 6 on $flatten\capture.\u_bank1.\u_spram.$procdff$3612 ($dff) from module reed_top.
+Setting constant 0-bit at position 7 on $flatten\capture.\u_bank1.\u_spram.$procdff$3612 ($dff) from module reed_top.
+Setting constant 0-bit at position 12 on $flatten\capture.\u_bank1.\u_spram.$procdff$3612 ($dff) from module reed_top.
+Setting constant 0-bit at position 13 on $flatten\capture.\u_bank1.\u_spram.$procdff$3612 ($dff) from module reed_top.
+Setting constant 0-bit at position 14 on $flatten\capture.\u_bank1.\u_spram.$procdff$3612 ($dff) from module reed_top.
+Setting constant 0-bit at position 15 on $flatten\capture.\u_bank1.\u_spram.$procdff$3612 ($dff) from module reed_top.
+Setting constant 0-bit at position 0 on $flatten\capture.\u_bank1.\u_spram.$procdff$3615 ($dff) from module reed_top.
+Setting constant 0-bit at position 1 on $flatten\capture.\u_bank1.\u_spram.$procdff$3615 ($dff) from module reed_top.
+Setting constant 0-bit at position 2 on $flatten\capture.\u_bank1.\u_spram.$procdff$3615 ($dff) from module reed_top.
+Setting constant 0-bit at position 3 on $flatten\capture.\u_bank1.\u_spram.$procdff$3615 ($dff) from module reed_top.
+Setting constant 0-bit at position 4 on $flatten\capture.\u_bank1.\u_spram.$procdff$3615 ($dff) from module reed_top.
+Setting constant 0-bit at position 5 on $flatten\capture.\u_bank1.\u_spram.$procdff$3615 ($dff) from module reed_top.
+Setting constant 0-bit at position 6 on $flatten\capture.\u_bank1.\u_spram.$procdff$3615 ($dff) from module reed_top.
+Setting constant 0-bit at position 7 on $flatten\capture.\u_bank1.\u_spram.$procdff$3615 ($dff) from module reed_top.
+Setting constant 0-bit at position 8 on $flatten\capture.\u_bank1.\u_spram.$procdff$3615 ($dff) from module reed_top.
+Setting constant 0-bit at position 9 on $flatten\capture.\u_bank1.\u_spram.$procdff$3615 ($dff) from module reed_top.
+Setting constant 0-bit at position 10 on $flatten\capture.\u_bank1.\u_spram.$procdff$3615 ($dff) from module reed_top.
+Setting constant 0-bit at position 11 on $flatten\capture.\u_bank1.\u_spram.$procdff$3615 ($dff) from module reed_top.
+Setting constant 0-bit at position 0 on $procdff$3665 ($dff) from module reed_top.
+Setting constant 0-bit at position 1 on $procdff$3665 ($dff) from module reed_top.
+Setting constant 0-bit at position 2 on $procdff$3665 ($dff) from module reed_top.
+Setting constant 0-bit at position 3 on $procdff$3665 ($dff) from module reed_top.
+Setting constant 0-bit at position 4 on $procdff$3665 ($dff) from module reed_top.
+Setting constant 0-bit at position 5 on $procdff$3665 ($dff) from module reed_top.
+Setting constant 0-bit at position 6 on $procdff$3665 ($dff) from module reed_top.
+Setting constant 0-bit at position 7 on $procdff$3665 ($dff) from module reed_top.
+Setting constant 0-bit at position 8 on $procdff$3665 ($dff) from module reed_top.
+Setting constant 0-bit at position 9 on $procdff$3665 ($dff) from module reed_top.
+Setting constant 0-bit at position 10 on $procdff$3665 ($dff) from module reed_top.
+Setting constant 0-bit at position 11 on $procdff$3665 ($dff) from module reed_top.
+Setting constant 0-bit at position 12 on $procdff$3665 ($dff) from module reed_top.
+Setting constant 0-bit at position 13 on $procdff$3665 ($dff) from module reed_top.
+Setting constant 0-bit at position 14 on $procdff$3665 ($dff) from module reed_top.
+Setting constant 0-bit at position 15 on $procdff$3665 ($dff) from module reed_top.
+Setting constant 0-bit at position 16 on $procdff$3665 ($dff) from module reed_top.
+Setting constant 0-bit at position 17 on $procdff$3665 ($dff) from module reed_top.
+Setting constant 0-bit at position 18 on $procdff$3665 ($dff) from module reed_top.
+Setting constant 0-bit at position 19 on $procdff$3665 ($dff) from module reed_top.
+Setting constant 0-bit at position 20 on $procdff$3665 ($dff) from module reed_top.
+Setting constant 0-bit at position 21 on $procdff$3665 ($dff) from module reed_top.
+Setting constant 0-bit at position 22 on $procdff$3665 ($dff) from module reed_top.
+Setting constant 0-bit at position 23 on $procdff$3665 ($dff) from module reed_top.
+Setting constant 0-bit at position 0 on $procdff$3662 ($dff) from module reed_top.
+Setting constant 0-bit at position 1 on $procdff$3662 ($dff) from module reed_top.
+Setting constant 0-bit at position 2 on $procdff$3662 ($dff) from module reed_top.
+Setting constant 0-bit at position 3 on $procdff$3662 ($dff) from module reed_top.
+Setting constant 0-bit at position 4 on $procdff$3662 ($dff) from module reed_top.
+Setting constant 0-bit at position 5 on $procdff$3662 ($dff) from module reed_top.
+Setting constant 0-bit at position 6 on $procdff$3662 ($dff) from module reed_top.
+Setting constant 0-bit at position 7 on $procdff$3662 ($dff) from module reed_top.
+Setting constant 0-bit at position 8 on $procdff$3662 ($dff) from module reed_top.
+Setting constant 0-bit at position 9 on $procdff$3662 ($dff) from module reed_top.
+Setting constant 0-bit at position 10 on $procdff$3662 ($dff) from module reed_top.
+Setting constant 0-bit at position 11 on $procdff$3662 ($dff) from module reed_top.
+Setting constant 0-bit at position 12 on $procdff$3662 ($dff) from module reed_top.
+Setting constant 0-bit at position 13 on $procdff$3662 ($dff) from module reed_top.
+Setting constant 0-bit at position 14 on $procdff$3662 ($dff) from module reed_top.
+Setting constant 0-bit at position 15 on $procdff$3662 ($dff) from module reed_top.
+Setting constant 0-bit at position 24 on $procdff$3662 ($dff) from module reed_top.
+Setting constant 0-bit at position 25 on $procdff$3662 ($dff) from module reed_top.
+Setting constant 0-bit at position 26 on $procdff$3662 ($dff) from module reed_top.
+Setting constant 0-bit at position 27 on $procdff$3662 ($dff) from module reed_top.
+Setting constant 0-bit at position 28 on $procdff$3662 ($dff) from module reed_top.
+Setting constant 0-bit at position 29 on $procdff$3662 ($dff) from module reed_top.
+Setting constant 0-bit at position 30 on $procdff$3662 ($dff) from module reed_top.
+Setting constant 0-bit at position 31 on $procdff$3662 ($dff) from module reed_top.
+Setting constant 0-bit at position 0 on $procdff$3659 ($dff) from module reed_top.
+Setting constant 0-bit at position 1 on $procdff$3659 ($dff) from module reed_top.
+Setting constant 0-bit at position 2 on $procdff$3659 ($dff) from module reed_top.
+Setting constant 0-bit at position 3 on $procdff$3659 ($dff) from module reed_top.
+Setting constant 0-bit at position 4 on $procdff$3659 ($dff) from module reed_top.
+Setting constant 0-bit at position 5 on $procdff$3659 ($dff) from module reed_top.
+Setting constant 0-bit at position 6 on $procdff$3659 ($dff) from module reed_top.
+Setting constant 0-bit at position 7 on $procdff$3659 ($dff) from module reed_top.
+Setting constant 0-bit at position 16 on $procdff$3659 ($dff) from module reed_top.
+Setting constant 0-bit at position 17 on $procdff$3659 ($dff) from module reed_top.
+Setting constant 0-bit at position 18 on $procdff$3659 ($dff) from module reed_top.
+Setting constant 0-bit at position 19 on $procdff$3659 ($dff) from module reed_top.
+Setting constant 0-bit at position 20 on $procdff$3659 ($dff) from module reed_top.
+Setting constant 0-bit at position 21 on $procdff$3659 ($dff) from module reed_top.
+Setting constant 0-bit at position 22 on $procdff$3659 ($dff) from module reed_top.
+Setting constant 0-bit at position 23 on $procdff$3659 ($dff) from module reed_top.
+Setting constant 0-bit at position 24 on $procdff$3659 ($dff) from module reed_top.
+Setting constant 0-bit at position 25 on $procdff$3659 ($dff) from module reed_top.
+Setting constant 0-bit at position 26 on $procdff$3659 ($dff) from module reed_top.
+Setting constant 0-bit at position 27 on $procdff$3659 ($dff) from module reed_top.
+Setting constant 0-bit at position 28 on $procdff$3659 ($dff) from module reed_top.
+Setting constant 0-bit at position 29 on $procdff$3659 ($dff) from module reed_top.
+Setting constant 0-bit at position 30 on $procdff$3659 ($dff) from module reed_top.
+Setting constant 0-bit at position 31 on $procdff$3659 ($dff) from module reed_top.
+Setting constant 0-bit at position 8 on $procdff$3656 ($dff) from module reed_top.
+Setting constant 0-bit at position 9 on $procdff$3656 ($dff) from module reed_top.
+Setting constant 0-bit at position 10 on $procdff$3656 ($dff) from module reed_top.
+Setting constant 0-bit at position 11 on $procdff$3656 ($dff) from module reed_top.
+Setting constant 0-bit at position 12 on $procdff$3656 ($dff) from module reed_top.
+Setting constant 0-bit at position 13 on $procdff$3656 ($dff) from module reed_top.
+Setting constant 0-bit at position 14 on $procdff$3656 ($dff) from module reed_top.
+Setting constant 0-bit at position 15 on $procdff$3656 ($dff) from module reed_top.
+Setting constant 0-bit at position 16 on $procdff$3656 ($dff) from module reed_top.
+Setting constant 0-bit at position 17 on $procdff$3656 ($dff) from module reed_top.
+Setting constant 0-bit at position 18 on $procdff$3656 ($dff) from module reed_top.
+Setting constant 0-bit at position 19 on $procdff$3656 ($dff) from module reed_top.
+Setting constant 0-bit at position 20 on $procdff$3656 ($dff) from module reed_top.
+Setting constant 0-bit at position 21 on $procdff$3656 ($dff) from module reed_top.
+Setting constant 0-bit at position 22 on $procdff$3656 ($dff) from module reed_top.
+Setting constant 0-bit at position 23 on $procdff$3656 ($dff) from module reed_top.
+Setting constant 0-bit at position 24 on $procdff$3656 ($dff) from module reed_top.
+Setting constant 0-bit at position 25 on $procdff$3656 ($dff) from module reed_top.
+Setting constant 0-bit at position 26 on $procdff$3656 ($dff) from module reed_top.
+Setting constant 0-bit at position 27 on $procdff$3656 ($dff) from module reed_top.
+Setting constant 0-bit at position 28 on $procdff$3656 ($dff) from module reed_top.
+Setting constant 0-bit at position 29 on $procdff$3656 ($dff) from module reed_top.
+Setting constant 0-bit at position 30 on $procdff$3656 ($dff) from module reed_top.
+Setting constant 0-bit at position 31 on $procdff$3656 ($dff) from module reed_top.
+
+9.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \reed_top..
+Removed 399 unused cells and 2223 unused wires.
+<suppressed ~411 debug messages>
+
+9.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module reed_top.
+<suppressed ~36 debug messages>
+
+9.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+9.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \reed_top..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~705 debug messages>
+
+9.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \reed_top.
+    New ctrl vector for $pmux cell $flatten\cpu.$procmux$1792: { $auto$opt_reduce.cc:138:opt_pmux$4666 $flatten\cpu.$procmux$1751_CMP }
+    New ctrl vector for $pmux cell $flatten\cpu.$procmux$1981: { $auto$opt_reduce.cc:138:opt_pmux$4668 $flatten\cpu.$procmux$1751_CMP $flatten\cpu.$procmux$1776_CMP }
+    New ctrl vector for $pmux cell $flatten\cpu.$procmux$2162: { $flatten\cpu.$procmux$2163_CMP $flatten\cpu.$procmux$1707_CMP $flatten\cpu.$procmux$2168_CMP $auto$opt_reduce.cc:138:opt_pmux$4670 $flatten\cpu.$procmux$1901_CMP $flatten\cpu.$procmux$1751_CMP $flatten\cpu.$procmux$2110_CMP $flatten\cpu.$procmux$1776_CMP $flatten\cpu.$procmux$2130_CMP $flatten\cpu.$procmux$2251_CMP $flatten\cpu.$procmux$2157_CMP }
+    New ctrl vector for $pmux cell $flatten\cpu.$procmux$2369: { $auto$opt_reduce.cc:138:opt_pmux$4672 $flatten\cpu.$procmux$1776_CMP $flatten\cpu.$procmux$1751_CMP $auto$opt_reduce.cc:138:opt_pmux$3740 }
+    New ctrl vector for $pmux cell $flatten\cpu.$procmux$2510: { $auto$opt_reduce.cc:138:opt_pmux$4674 $flatten\cpu.$procmux$1751_CMP $auto$opt_reduce.cc:138:opt_pmux$3748 $auto$opt_reduce.cc:138:opt_pmux$3750 }
+  Optimizing cells in module \reed_top.
+Performed a total of 5 changes.
+
+9.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\reed_top'.
+Computing hashes of 1179 cells of `\reed_top'.
+Finding duplicate cells in `\reed_top'.
+Computing hashes of 1002 cells of `\reed_top'.
+Finding duplicate cells in `\reed_top'.
+Computing hashes of 985 cells of `\reed_top'.
+Finding duplicate cells in `\reed_top'.
+Computing hashes of 984 cells of `\reed_top'.
+Finding duplicate cells in `\reed_top'.
+Computing hashes of 983 cells of `\reed_top'.
+Finding duplicate cells in `\reed_top'.
+<suppressed ~588 debug messages>
+Removed a total of 196 cells.
+
+9.13. Executing OPT_DFF pass (perform DFF optimizations).
+Adding EN signal on $flatten\capture.\u_bank1.\u_spram.$procdff$3603 ($dff) from module reed_top (D = $flatten\capture.\u_bank1.\u_spram.$spram.v:15$memrd$403$\mem_DATA, Q = \capture.u_bank1.u_spram.DATAOUT).
+Adding EN signal on $auto$ff.cc:338:slice$4077 ($sdffe) from module reed_top (D = $flatten\cpu.$procmux$1792_Y, Q = \cpu.lsu_beat).
+Adding EN signal on $auto$ff.cc:338:slice$4157 ($sdffe) from module reed_top (D = $flatten\cpu.$procmux$1981_Y, Q = \cpu.next_pc_reg).
+Adding EN signal on $auto$ff.cc:338:slice$4244 ($sdffe) from module reed_top (D = $flatten\cpu.$procmux$2162_Y, Q = \cpu.state).
+Adding EN signal on $auto$ff.cc:338:slice$4299 ($sdffe) from module reed_top (D = $flatten\cpu.$procmux$2369_Y, Q = \cpu.trap).
+Adding EN signal on $auto$ff.cc:338:slice$4351 ($sdffe) from module reed_top (D = $flatten\cpu.$procmux$2510_Y, Q = \cpu.mem_valid).
+Adding EN signal on $flatten\capture.\u_bank0.\u_spram.$procdff$3603 ($dff) from module reed_top (D = $flatten\capture.\u_bank0.\u_spram.$spram.v:15$memrd$403$\mem_DATA, Q = \capture.u_bank0.u_spram.DATAOUT).
+
+9.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \reed_top..
+Removed 3 unused cells and 199 unused wires.
+<suppressed ~4 debug messages>
+
+9.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module reed_top.
+
+9.16. Rerunning OPT passes. (Maybe there is more to do..)
+
+9.17. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \reed_top..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~676 debug messages>
+
+9.18. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \reed_top.
+    New input vector for $reduce_and cell $auto$simple.cc:231:make_patterns_logic$4710: { $auto$simple.cc:213:make_patterns_logic$4707 $auto$simple.cc:213:make_patterns_logic$4360 $auto$simple.cc:213:make_patterns_logic$4086 $auto$simple.cc:213:make_patterns_logic$4084 $auto$simple.cc:213:make_patterns_logic$4080 $auto$simple.cc:213:make_patterns_logic$4078 }
+    New input vector for $reduce_and cell $auto$simple.cc:231:make_patterns_logic$4705: { $auto$simple.cc:213:make_patterns_logic$4702 $auto$simple.cc:213:make_patterns_logic$4700 $auto$simple.cc:213:make_patterns_logic$4314 $auto$simple.cc:213:make_patterns_logic$4312 $auto$simple.cc:213:make_patterns_logic$4310 $auto$simple.cc:213:make_patterns_logic$4308 $auto$simple.cc:213:make_patterns_logic$4306 $auto$simple.cc:213:make_patterns_logic$4304 $auto$simple.cc:213:make_patterns_logic$4302 $auto$simple.cc:213:make_patterns_logic$4300 }
+    New input vector for $reduce_and cell $auto$simple.cc:231:make_patterns_logic$4684: { $auto$simple.cc:213:make_patterns_logic$4681 $auto$simple.cc:213:make_patterns_logic$4679 $auto$simple.cc:213:make_patterns_logic$4677 $auto$simple.cc:213:make_patterns_logic$4086 $auto$simple.cc:213:make_patterns_logic$4084 $auto$simple.cc:213:make_patterns_logic$4082 $auto$simple.cc:213:make_patterns_logic$4080 $auto$simple.cc:213:make_patterns_logic$4078 }
+    New input vector for $reduce_and cell $auto$simple.cc:231:make_patterns_logic$4693: { $auto$simple.cc:213:make_patterns_logic$4690 $auto$simple.cc:213:make_patterns_logic$4688 $auto$simple.cc:213:make_patterns_logic$4686 $auto$simple.cc:213:make_patterns_logic$4172 $auto$simple.cc:213:make_patterns_logic$4166 $auto$simple.cc:213:make_patterns_logic$4068 $auto$simple.cc:213:make_patterns_logic$4066 $auto$simple.cc:213:make_patterns_logic$4064 $auto$simple.cc:213:make_patterns_logic$4062 $auto$simple.cc:213:make_patterns_logic$4060 $auto$simple.cc:213:make_patterns_logic$4058 $auto$simple.cc:213:make_patterns_logic$4056 }
+    New input vector for $reduce_and cell $auto$simple.cc:231:make_patterns_logic$4698: { $auto$simple.cc:213:make_patterns_logic$4695 $auto$simple.cc:213:make_patterns_logic$4251 $auto$simple.cc:213:make_patterns_logic$4249 $auto$simple.cc:213:make_patterns_logic$4247 $auto$simple.cc:213:make_patterns_logic$4245 }
+  Optimizing cells in module \reed_top.
+Performed a total of 5 changes.
+
+9.19. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\reed_top'.
+Computing hashes of 995 cells of `\reed_top'.
+Finding duplicate cells in `\reed_top'.
+Computing hashes of 990 cells of `\reed_top'.
+Finding duplicate cells in `\reed_top'.
+<suppressed ~15 debug messages>
+Removed a total of 5 cells.
+
+9.20. Executing OPT_DFF pass (perform DFF optimizations).
+
+9.21. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \reed_top..
+Removed 5 unused cells and 10 unused wires.
+<suppressed ~6 debug messages>
+
+9.22. Executing OPT_EXPR pass (perform const folding).
+Optimizing module reed_top.
+
+9.23. Rerunning OPT passes. (Maybe there is more to do..)
+
+9.24. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \reed_top..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~678 debug messages>
+
+9.25. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \reed_top.
+Performed a total of 0 changes.
+
+9.26. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\reed_top'.
+Computing hashes of 985 cells of `\reed_top'.
+Finding duplicate cells in `\reed_top'.
+Removed a total of 0 cells.
+
+9.27. Executing OPT_DFF pass (perform DFF optimizations).
+
+9.28. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \reed_top..
+
+9.29. Executing OPT_EXPR pass (perform const folding).
+Optimizing module reed_top.
+
+9.30. Finished fast OPT passes. (There is nothing left to do.)
+
+10. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+11. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \reed_top..
+
+12. Executing CHECK pass (checking for obvious problems).
+Checking module reed_top...
+Found and reported 0 problems.
+
+13. Executing CXXRTL backend.
+
+13.1. Executing HIERARCHY pass (managing design hierarchy).
+Attribute `top' found on module `reed_top'. Setting top module to reed_top.
+
+13.1.1. Analyzing design hierarchy..
+Top module:  \reed_top
+
+13.1.2. Analyzing design hierarchy..
+Top module:  \reed_top
+Removed 0 unused modules.
+
+13.2. Executing FLATTEN pass (flatten design).
+
+13.3. Executing PROC pass (convert processes to netlists).
+
+13.3.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+13.3.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Removed a total of 0 dead cases.
+
+13.3.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 0 redundant assignments.
+Promoted 0 assignments to connections.
+
+13.3.4. Executing PROC_INIT pass (extract init attributes).
+
+13.3.5. Executing PROC_ARST pass (detect async resets in processes).
+
+13.3.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+
+13.3.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+
+13.3.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+
+13.3.9. Executing PROC_DFF pass (convert process syncs to FFs).
+
+13.3.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+13.3.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+13.3.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module reed_top.
+
+Module `reed_top' contains feedback arcs through wires:
+  $flatten\uart.$0$memwr$\fifo$reed_uart.v:121$416_EN[7:0]$470
+  $flatten\capture.\u_bank0.\u_spram.$0$memwr$\mem$spram.v:20$359_EN[15:0]$372
+  $flatten\capture.\u_bank1.\u_spram.$0$memwr$\mem$spram.v:20$359_EN[15:0]$372
+  $flatten\capture.\u_bank0.\u_spram.$0$memwr$\mem$spram.v:19$358_EN[15:0]$369
+  $flatten\capture.\u_bank1.\u_spram.$0$memwr$\mem$spram.v:19$358_EN[15:0]$369
+  $flatten\capture.\u_bank1.\u_spram.$0$memwr$\mem$spram.v:17$356_EN[15:0]$363
+  $flatten\capture.\u_bank0.\u_spram.$0$memwr$\mem$spram.v:17$356_EN[15:0]$363
+  $flatten\capture.\u_bank0.\u_spram.$0$memwr$\mem$spram.v:18$357_EN[15:0]$366
+  $flatten\capture.\u_bank1.\u_spram.$0$memwr$\mem$spram.v:18$357_EN[15:0]$366
+  $0$memwr$\ram$reed_top.v:240$175_EN[31:0]$264
+  $0$memwr$\ram$reed_top.v:238$173_EN[31:0]$258
+  $0$memwr$\ram$reed_top.v:237$172_EN[31:0]$255
+  $0$memwr$\ram$reed_top.v:239$174_EN[31:0]$261
+  $flatten\cpu.$0$memwr$\regs$reed_cpu.v:130$46_EN[31:0]$70
+  $flatten\uart.$2$memwr$\fifo$reed_uart.v:121$416_EN[7:0]$479
+  $flatten\capture.\u_bank0.\u_spram.$3$memwr$\mem$spram.v:20$359_EN[15:0]$415
+  $flatten\capture.\u_bank0.\u_spram.$3$memwr$\mem$spram.v:19$358_EN[15:0]$412
+  $flatten\capture.\u_bank0.\u_spram.$3$memwr$\mem$spram.v:17$356_EN[15:0]$406
+  $flatten\capture.\u_bank0.\u_spram.$3$memwr$\mem$spram.v:18$357_EN[15:0]$409
+Module `reed_top' contains buffered combinatorial wires:
+  uart.tx_frame
+Warning: Design contains feedback wires, which require delta cycles during evaluation.
+
+Warnings: 1 unique messages, 1 total
+End of script. Logfile hash: 779c0d744d
+Yosys 0.72+162 (git sha1 4d3a41fae, Release, GNU /usr/bin/x86_64-w64-mingw32-g++ 15.2.1)
+Time spent: 4% 7x opt_expr (0 sec), 4% 6x read_verilog (0 sec), ...

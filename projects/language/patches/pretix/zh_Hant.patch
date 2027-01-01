@@ -1,0 +1,282 @@
+--- a/src/pretix/locale/zh_Hant/LC_MESSAGES/django.po
++++ b/src/pretix/locale/zh_Hant/LC_MESSAGES/django.po
+@@ -534,11 +534,11 @@
+ 
+ #: pretix/api/webhooks.py
+ msgid "Refund of payment canceled"
+-msgstr "退款已完成"
++msgstr "退款已取消"
+ 
+ #: pretix/api/webhooks.py
+ msgid "Refund of payment failed"
+-msgstr "退款已完成"
++msgstr "退款失敗"
+ 
+ #: pretix/api/webhooks.py
+ msgid "Payment confirmed"
+@@ -5349,9 +5349,7 @@
+ "ticket requires special attention. You can use this for example for student "
+ "tickets to indicate to the person at check-in that the student ID card still "
+ "needs to be checked."
+-msgstr ""
+-"如果設訂此選項，應用程式將隨機顯示一條可見警告，指出此票證需要特別注意。例"
+-"如，你可以將其用於學生票，以在辦理登機手續時向該人表明仍需要檢查學生證。"
++msgstr "啟用此選項後，驗票應用程式會顯示警告，提醒工作人員這張票需要特別留意。例如，你可以為學生票啟用此選項，提醒驗票人員還需查驗學生證。"
+ 
+ #: pretix/base/models/items.py
+ msgid ""
+@@ -7335,16 +7333,14 @@
+ 
+ #: pretix/base/payment.py
+ msgid "Maximum order total"
+-msgstr "最多訂單總數"
++msgstr "最高訂單總額"
+ 
+ #: pretix/base/payment.py
+ msgid ""
+ "This payment will be available only if the order total is equal to or below "
+ "the given value. The order total for this purpose may be computed without "
+ "taking the fees imposed by this payment method into account."
+-msgstr ""
+-"僅當訂單總額等於或超過給定值時，此付款才可用。為此目的計算的訂單總額可以在不"
+-"考慮此付款方式收取的費用的情況下計算。"
++msgstr "僅當訂單總額等於或低於給定值時，此付款才可用。為此目的計算的訂單總額可以在不考慮此付款方式收取的費用的情況下計算。"
+ 
+ #: pretix/base/payment.py
+ msgid "Additional fee"
+@@ -8427,7 +8423,7 @@
+ #: pretix/presale/templates/pretixpresale/event/index.html
+ #: pretix/presale/views/waiting.py pretix/presale/views/widget.py
+ msgid "The booking period for this event has not yet started."
+-msgstr "此活動的預訂期已結束或尚未開始。"
++msgstr "此活動的預訂期尚未開始。"
+ 
+ #: pretix/base/services/cart.py
+ msgid "The booking period for this event has ended."
+@@ -8449,7 +8445,7 @@
+ msgid ""
+ "The booking period for one of the events in your cart has ended. The "
+ "affected positions have been removed from your cart."
+-msgstr "此活動的預訂期尚未開始。受影響的順位已從你的購物車中刪除。"
++msgstr "購物車中有一場活動的預訂期已結束。受影響的項目已從你的購物車中移除。"
+ 
+ #: pretix/base/services/cart.py
+ msgid "The entered price is not a number."
+@@ -9494,7 +9490,7 @@
+ msgid ""
+ "You can not change the plan since seat \"%s\" is not present in the new plan "
+ "and is already used in a voucher."
+-msgstr "你無法更改計劃，因為新計劃中不存在座位“%s”，並且已售出。"
++msgstr "你無法變更座位圖，因為新座位圖中沒有座位「%s」，而此座位已用於優惠券。"
+ 
+ #: pretix/base/services/shredder.py pretix/control/views/shredder.py
+ msgid ""
+@@ -10624,9 +10620,7 @@
+ "via the control panel. If you disable the waiting list but keep this option "
+ "enabled, tickets will still be sent out."
+ msgstr ""
+-"如果票證量變為免費，請自動創建優惠券並將其發送給該產品等候名單上的第一個人。"
+-"如果未啟動，則不會自動發送郵件，但你可以通過控制面板手動發送。如你禁用候補名"
+-"單但保持啟用此選項，則仍會發送門票。"
++"當有空出的門票名額時，系統會自動建立優惠券，並寄給該商品候補名單上的第一個人。若未啟用此選項，系統不會自動寄信，但你仍可透過控制台手動寄送。若停用候補名單但保留此選項，系統仍會向候補者寄送購票憑證。"
+ 
+ #: pretix/base/settings.py
+ msgid "Waiting list response time"
+@@ -11605,7 +11599,7 @@
+ msgid ""
+ "This email will be sent out this many days before the order expires. If the "
+ "value is 0, the mail will never be sent."
+-msgstr "此電子郵件將在訂單到期前很多天發出。如果值為 0，則永遠不會發送郵件。"
++msgstr "此處設定的天數決定系統會在訂單到期前幾天寄出這封電子郵件。若設為 0，系統就不會寄出這封郵件。"
+ 
+ #: pretix/base/settings.py
+ #, python-brace-format
+@@ -11775,32 +11769,29 @@
+ "Best regards,  \n"
+ "Your {event} team"
+ msgstr ""
+-"你好\n"
++"你好，\n"
+ "\n"
+-"你已將自己提交到 {event} 的候補名單，\n"
+-"該商品 {product}。\n"
++"你先前已加入 {event} 的「{product}」候補名單。\n"
+ "\n"
+-"我們現在為你準備好了一張票！您可以在我們的售票處兌換\n"
+-"在接下來的 {hours} 小時內，輸入以下優惠券代碼：\n"
++"現在有一張票可以讓你兌換！請在接下來的 {hours} 小時內，\n"
++"到我們的售票網站輸入以下優惠券代碼來兌換門票：\n"
+ "\n"
+ "{code}\n"
+ "\n"
+-"或者，你可以按下以下連結：\n"
++"你也可以直接點選以下連結：\n"
+ "\n"
+ "{url}\n"
+ "\n"
+-"請注意，此連結僅在接下來的{hours}小時內有效！\n"
+-"如果你不這樣做，我們會將門票重新分配給候補名單中的下一個人\n"
+-"並在該時間範圍內兌換優惠券。\n"
++"請注意，此連結僅在接下來的 {hours} 小時內有效！\n"
++"若你未在期限內兌換優惠券，我們會將這張票分配給下一位候補者。\n"
+ "\n"
+-"如果你不再需要票，我們請你點選\n"
+-"以下連結讓我們知道。這樣，我們可以儘快發送票證\n"
+-"並盡可能寄給候補名單上的下一個人：\n"
++"如果你已經不需要這張票，請點選以下連結通知我們，\n"
++"讓我們能儘快將這張票分配給下一位候補者：\n"
+ "\n"
+ "{url_remove}\n"
+ "\n"
+-"在此致意\n"
+-"你的 {event} 團隊"
++"祝好，  \n"
++"{event} 團隊"
+ 
+ #: pretix/base/settings.py
+ #, python-brace-format
+@@ -14132,8 +14123,7 @@
+ msgid ""
+ "This email will be sent out this many days before the order event starts. If "
+ "the field is empty, the mail will never be sent."
+-msgstr ""
+-"此電子郵件將在訂單活動開始前很多天發送。如果該欄位為空，則永遠不會發送郵件。"
++msgstr "此處設定的天數決定系統會在訂單所屬活動開始前幾天寄出這封電子郵件。若此欄位留空，系統就不會寄出這封郵件。"
+ 
+ #: pretix/control/forms/event.py
+ msgid "Subject for received order"
+@@ -15857,9 +15847,7 @@
+ "manual refund to-do list. Do not check if you want to refund some of the "
+ "orders by offsetting with different orders or issuing gift cards."
+ msgstr ""
+-"將建立手動退款，該退款將列在手動退款待辦事項清單中。在功能上與自動退款結合使"
+-"用時，只有使用不支援自動退款的付款方式的付款才會出現在你的手動退款待辦事項清"
+-"單中。不要檢查你是否想通過用不同的訂單抵消或發行禮品卡來退還某些訂單。"
++"系統會建立手動退款，並列入手動退款待辦清單。若同時啟用自動退款，只有使用不支援自動退款方式的付款會列入此清單。若你想用其他訂單抵銷部分訂單的款項，或發行禮品卡作為退款，請勿勾選此選項。"
+ 
+ #: pretix/control/forms/orders.py
+ msgid ""
+@@ -16336,7 +16324,7 @@
+ msgid ""
+ "The voucher only matches hidden products but you have not selected that it "
+ "should show them."
+-msgstr "憑證僅符合隱藏的產品，但你尚未選擇，因此應該顯示。"
++msgstr "此優惠券僅適用於隱藏商品，但你尚未勾選顯示這些商品的選項。"
+ 
+ #: pretix/control/forms/vouchers.py
+ #, python-format
+@@ -19919,9 +19907,7 @@
+ "If the change leads to a price reduction and automatic refunds are enabled "
+ "for self-service cancellations, the system will try to refund the money "
+ "automatically."
+-msgstr ""
+-"如果更改系統導致降價，並且為了取消自助服務而啟用自動退款，系統將嘗試自動退"
+-"款。"
++msgstr "如果變更訂單導致價格降低，且已為自助取消訂單啟用自動退款，系統就會嘗試自動退款。"
+ 
+ #: pretix/control/templates/pretixcontrol/event/cancel.html
+ msgid ""
+@@ -25102,9 +25088,7 @@
+ "responsibility to handle the exchange of money to offset the transactions "
+ "between the two organizers."
+ msgstr ""
+-"你可以邀請其他召集人接受你的禮物卡。完成此操作後，他們需要轉到其帳戶中的同一"
+-"頁面，並接受你的邀請。請注意，其他召集人也可以向禮物卡充值，你需要從他們那邊"
+-"收集禮品卡。你有責任處理貨幣兌換，以抵消兩個召集人之間的交易。"
++"你可以邀請其他主辦單位接受你的禮品卡。發出邀請後，對方須在自己的帳戶中前往同一頁面接受邀請。請注意，其他主辦單位也可以為禮品卡儲值，你需要向對方收取這些款項。雙方交易所產生的款項結算由你負責。"
+ 
+ #: pretix/control/templates/pretixcontrol/organizers/giftcard_acceptance_list.html
+ msgid ""
+@@ -26352,11 +26336,7 @@
+ "or even overlapping time slots, working with just one large check-in list "
+ "will be easier."
+ msgstr ""
+-"你可以選擇為系列中的每個日期單獨添加一個或多個簽到清單，也可以為所有日期僅使"
+-"用一個簽到清單，並通過簽到規則限制入場。哪種方法更好取決於多種因素，例如系列"
+-"中的日期數。對於每天具有一個或多個事件日期的系列，單個清單通常更有説明。如果"
+-"你使用日期來表示同一天的多個時間段，甚至重疊的時間段，則僅使用一個大型簽到清"
+-"單會更容易。"
++"你可以為系列活動中的每一場分別新增一份或多份簽到清單，也可以讓所有場次共用一份簽到清單，並透過簽到規則限制入場。哪種方式較好取決於多項因素，例如系列活動的場次數量。若每天最多一場，通常為各場次分別建立清單會更有幫助。若同一天有多個時段，甚至時段彼此重疊，使用一份共用的大型簽到清單會比較容易。"
+ 
+ #: pretix/control/templates/pretixcontrol/subevents/bulk.html
+ #: pretix/control/templates/pretixcontrol/subevents/bulk_edit.html
+@@ -26456,9 +26436,7 @@
+ msgid ""
+ "It is possible that some of the above dates can't be deleted if a plugin has "
+ "data attached to them. In that case, they will be disabled instead."
+-msgstr ""
+-"如果外掛程式附加了數據，則可能無法刪除上述某些日期。在這種情況下，外掛將被禁"
+-"用。"
++msgstr "若外掛程式有資料與上述某些場次關聯，這些場次可能無法刪除。在這種情況下，系統會改為停用這些場次。"
+ 
+ #: pretix/control/templates/pretixcontrol/subevents/delete_bulk.html
+ msgid ""
+@@ -27212,9 +27190,7 @@
+ msgid ""
+ "This voucher is currently used in %(number)s cart sessions and might not be "
+ "free to use until the cart sessions expire."
+-msgstr ""
+-"此憑證當前在%(number)s 的購物車對話中使用，在購物車對話過期之前，可能無法免費"
+-"使用。"
++msgstr "此優惠券目前正由 %(number)s 個購物車工作階段使用。在這些工作階段到期之前，此優惠券可能無法再次使用。"
+ 
+ #: pretix/control/templates/pretixcontrol/vouchers/detail.html
+ msgid "Remove cart positions"
+@@ -27378,7 +27354,7 @@
+ msgid ""
+ "Currently, no vouchers will be sent since your event is not live or is not "
+ "selling tickets."
+-msgstr "目前，由於你的活動未進行直播或不出售門票，因此不會發送優惠券。"
++msgstr "目前，由於你的活動尚未上線或未在售票，因此不會發送優惠券。"
+ 
+ #: pretix/control/templates/pretixcontrol/waitinglist/index.html
+ msgid ""
+@@ -34706,7 +34682,7 @@
+ msgid ""
+ "Please note that we still await approval by the event organizer before your "
+ "order is confirmed."
+-msgstr "請留意，在你付款並完成此訂單之前，我們仍在等待活動組織者的批准。"
++msgstr "請留意，你的訂單仍須等候活動主辦單位核准後才會確認。"
+ 
+ #: pretix/presale/templates/pretixpresale/event/order.html
+ msgid ""
+@@ -34898,7 +34874,7 @@
+ #: pretix/presale/templates/pretixpresale/event/order.html
+ msgid ""
+ "You can request to cancel this order, but you will not receive a refund."
+-msgstr "你可以取消此訂單，但不會收到退款。"
++msgstr "你可以申請取消此訂單，但不會收到退款。"
+ 
+ #: pretix/presale/templates/pretixpresale/event/order.html
+ msgid "You can cancel this order, but you will not receive a refund."
+@@ -35239,9 +35215,7 @@
+ "Note that you will only receive one ticket. If you need multiple tickets, "
+ "you need to add yourself to the waiting list multiple times. There is no "
+ "guarantee that you will receive a certain number of tickets."
+-msgstr ""
+-"請留意，你只會收到一張票。 如果你需要多張票，你需要使用不同的電子郵件地址，多"
+-"次將自己添加到候補名單。 無法保證你會收到一定數量的門票。"
++msgstr "請留意，你只會收到一張票。如果你需要多張票，你需要多次將自己加入候補名單。無法保證你會收到一定數量的門票。"
+ 
+ #: pretix/presale/templates/pretixpresale/event/waitinglist.html
+ msgid ""
+@@ -35275,9 +35249,7 @@
+ "You have been selected from our waiting list to buy a ticket. If you do not "
+ "need the ticket any more, please be so kind and remove your ticket from the "
+ "list so we can pass it on to the next person waiting as quickly as possible!"
+-msgstr ""
+-"你已從我們的候補名單中被選中並已經購買門票。 如果你不再需要門票，請將你的門票"
+-"從名單中刪除，以便我們盡快將其傳遞給下一個等待的人！"
++msgstr "你已從候補名單中獲選，可以購買門票。如果你不再需要門票，請放棄候補名額，讓我們儘快將名額讓給下一位候補者！"
+ 
+ #: pretix/presale/templates/pretixpresale/event/waitinglist_remove.html
+ msgctxt "waitinglist"
+@@ -36077,7 +36049,7 @@
+ 
+ #: pretix/presale/views/order.py
+ msgid "You may only change your order in a way that increases the total price."
+-msgstr "你不得以更改總價的方式更改訂單。"
++msgstr "你只能在訂單總額增加的情況下變更訂單。"
+ 
+ #: pretix/presale/views/order.py
+ msgid "You may not change your order in a way that changes the total price."

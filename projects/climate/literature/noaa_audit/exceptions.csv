@@ -1,0 +1,2 @@
+site,date,dp_mm,nos_mm,minor,moderate,major,eq_flag,gt_err,ge_err,gmt_diff,gmt_hourdiff,lst_diff,lst_hourdiff
+8665530,2015-09-30,3170,3170,1,0,0,1,1,0,0,0,0,1

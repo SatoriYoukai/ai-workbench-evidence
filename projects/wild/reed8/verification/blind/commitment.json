@@ -1,0 +1,19 @@
+{
+  "sealedUTC": "2027-01-01T04:31:42.031582+00:00",
+  "sha256": {
+    "PLAN.md": "995ccc4848afa22351ac61f2831a29aa5b99b2dc8ea687f0103f849b8d99f4b8",
+    "prepare.py": "72a4d4afab9ee5fe40ef78e8fe811928b5c43a940f1dd6769d3821289c426511",
+    "source/hd44780-reset-init-hello.sr": "8766d1ac6dfe512c2c13bd66c4d74dd0ba839f990a9b7507afe19aa7637c8c4a",
+    "source/adxl345_axis.sr": "d293a89cb2ff076239cf583d73722fe2f94049432dbe636915fa295fc6e14ed8",
+    "inputs/one.bin": "76be8b528d0075f7aae98d6fa57a6d3c83ae480a8469e668d7b0af968995ac71",
+    "inputs/pair.bin": "06eb7d6a69ee19e5fbdf749018d3d2abfa04bcbd1365db312eb86dc7169389b8",
+    "inputs/walk.bin": "8a762fd7709f1443e7c8ea751a497293c9fe03b4ceb32d323716512361ab5a45",
+    "inputs/ramp.bin": "342cd910ce4b77c972c974c33ffb02b23869331a2737a6bd5fe431acc2e78e72",
+    "inputs/rand.bin": "9f61171dbeb03553a695019b07608819c84f8797f916b024aecffb4737253101",
+    "inputs/reverse.bin": "74db2bbc5f5b444e13285c1885373f29f058b14a6a930a84d8c23c6801155336",
+    "inputs/lcd.bin": "d39b350846b8bc4b628ea1c2466224af04f1228f2ecb4c3e5fabbf6651993b02",
+    "inputs/spi.bin": "55980417a78425f3a46faca09db4db11c8cc3cae1f30bcdf9209d08278342120",
+    "inputs/full.bin": "9cdd5df7e873e2a3363aeec1db742d1dbf9fba7d333bbb75e33015d5bcfa17b9",
+    "manifest.json": "52edff92e9ad96ed715cc7bb45f7b483ed027ebb5a2a9379821f6e3023037c6f"
+  }
+}

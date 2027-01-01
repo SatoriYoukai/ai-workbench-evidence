@@ -1,0 +1,14 @@
+{
+  "eligible_park_chains": 12767,
+  "label_count": {
+    "numeric": {
+      "True": 11389
+    },
+    "ADDED": {
+      "True": 1157
+    },
+    "NONREV": {
+      "True": 221
+    }
+  }
+}

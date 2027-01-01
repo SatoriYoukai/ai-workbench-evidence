@@ -1,0 +1,2 @@
+PASS: all directed trap, split, trace, and restart checks passed.
+verification/traps/tb_traps.v:483: $finish called at 8786000 (1ps)

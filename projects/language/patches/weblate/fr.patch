@@ -1,0 +1,20 @@
+--- a/weblate/locale/fr/LC_MESSAGES/django.po
++++ b/weblate/locale/fr/LC_MESSAGES/django.po
+@@ -552,7 +552,7 @@
+ msgstr "Quelqu’un a essayé de se connecter avec votre courriel."
+ 
+ msgid "Somebody attempted to register using your e-mail address."
+-msgstr "Quelqu’un a essayé de se connecter avec votre courriel."
++msgstr "Quelqu’un a essayé de s’inscrire avec votre adresse courriel."
+ 
+ #. Translators: Audit log entry
+ #, python-brace-format
+@@ -4470,7 +4470,7 @@
+ msgstr "Vous n'êtes pas autorisé à supprimer des entrées du glossaire."
+ 
+ msgid "You do not have permission to upload glossary entries."
+-msgstr "Vous n'êtes pas autorisé à ajouter des entrées au glossaire."
++msgstr "Vous n'êtes pas autorisé à téléverser des entrées du glossaire."
+ 
+ msgid ""
+ "Only privileged users can edit strings directly in this language because of "

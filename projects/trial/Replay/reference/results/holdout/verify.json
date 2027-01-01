@@ -1,0 +1,12 @@
+{
+  "cohort": "holdout",
+  "trajectories": 576,
+  "mismatched_trajectories": 0,
+  "mismatched_points": 0,
+  "mismatched_final": 0,
+  "max_abs_pp": 0,
+  "pub_sequences_sha256": "4856cdfbf25dbeeca42aff17e796d25c49e6d169f8a53482af87e1bc00b120f2",
+  "clean_sequences_sha256": "836924579667208975a4f6a7979996e67939bb5624265f88aa9f13e72bb70293",
+  "points": 115200,
+  "n_seeds": 64
+}

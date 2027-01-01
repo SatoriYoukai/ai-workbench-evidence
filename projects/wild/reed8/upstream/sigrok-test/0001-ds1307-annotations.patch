@@ -1,0 +1,12 @@
+diff --git a/decoder/test/ds1307/rtc_ds1307_500khz_sqw32khz_mode12h_pm.output b/decoder/test/ds1307/rtc_ds1307_500khz_sqw32khz_mode12h_pm.output
+index 9f6f73a10e814327fbf88d751e00bce695daf23c..5d7ebe8d3f860f1cb3369fbc3c7cd4ff9bcb45b6 100644
+--- a/decoder/test/ds1307/rtc_ds1307_500khz_sqw32khz_mode12h_pm.output
++++ b/decoder/test/ds1307/rtc_ds1307_500khz_sqw32khz_mode12h_pm.output
+@@ -34,5 +34,5 @@
+ 526-531 ds1307: bit_reserved: "Reserved bit" "Reserved" "Rsvd" "R"
+ 501-506 ds1307: bit_out: "Output control: 0" "OUT: 0" "O: 0" "O"
+ 516-521 ds1307: bit_sqwe: "Square wave output: disabled" "SQWE: disabled" "SQWE: 0" "S: 0" "S"
+-531-541 ds1307: bit_rs: "Square wave output rate: 32768Hz" "Square wave rate: 32768Hz" "SQW rate: 32768Hz" "Rate: 32768Hz" "RS: 0" "RS" "R"
+-10-552 ds1307: read_date_time: "Read date/time: Friday, 02.02.2019 08:39:41"
++531-541 ds1307: bit_rs: "Square wave output rate: 32768Hz" "Square wave rate: 32768Hz" "SQW rate: 32768Hz" "Rate: 32768Hz" "RS: 32768Hz" "RS" "R"
++10-552 ds1307: read_date_time: "Read date/time: Friday, 02.02.2019 20:39:41"

@@ -1,0 +1,19 @@
+{
+  "n": 52,
+  "d": 24,
+  "norm": 33000000000,
+  "score": 44381046,
+  "max_cosine": "8055159784639673873/181500000000000000000",
+  "max_dot": 48330958707838043238,
+  "max_pair_zero_based": [
+    40,
+    0
+  ],
+  "source_score": 44381046,
+  "source_pair_zero_based": [
+    46,
+    5
+  ],
+  "source_strictly_better_before_tick_rounding": true,
+  "max_distance_to_rotated_normalized_source_le": "0.000000000301"
+}

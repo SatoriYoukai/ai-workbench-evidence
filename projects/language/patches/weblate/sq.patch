@@ -1,0 +1,463 @@
+--- a/weblate/locale/sq/LC_MESSAGES/django.po
++++ b/weblate/locale/sq/LC_MESSAGES/django.po
+@@ -1603,8 +1603,8 @@
+ 
+ msgid "The authentication response has expired. Please try signing in again."
+ msgstr ""
+-"S’u verifikua dot përgjigja nga procesi i mirëfilltësimit. Ju lutemi, "
+-"riprovoni të bëni hyrjen."
++"Përgjigjja e mirëfilltësimit ka skaduar. Ju lutemi, riprovoni të bëni "
++"hyrjen."
+ 
+ msgid "The authorization code was rejected. Please try signing in again."
+ msgstr ""
+@@ -1905,7 +1905,7 @@
+ msgstr ""
+ 
+ msgid "The component is not scheduled for background processing today."
+-msgstr "Përbërësi i përkthimeve qe planifikuar për heqje."
++msgstr "Përbërësi nuk është planifikuar për përpunim në prapaskenë sot."
+ 
+ msgid "There are no eligible strings to process."
+ msgstr ""
+@@ -1972,7 +1972,7 @@
+ msgstr ""
+ 
+ msgid "configured"
+-msgstr "E paformësuar"
++msgstr "e formësuar"
+ 
+ msgid "The SSL certificates have to be provided for SSL connection."
+ msgstr "Për lidhje SSL duhen dhënë dëshmi SSL."
+@@ -3214,7 +3214,7 @@
+ msgstr ""
+ 
+ msgid "The resource was created."
+-msgstr "Burimi s’mund të krijohet."
++msgstr "Burimi u krijua."
+ 
+ msgid "The request was accepted for asynchronous processing."
+ msgstr ""
+@@ -3229,7 +3229,7 @@
+ msgstr ""
+ 
+ msgid "The authenticated user does not have permission for this operation."
+-msgstr "Përdoruesi s’ka leje të administrojë sajtin e dhënë."
++msgstr "Përdoruesi i mirëfilltësuar nuk ka leje për këtë veprim."
+ 
+ msgid "The requested resource was not found or is not accessible."
+ msgstr ""
+@@ -3238,10 +3238,10 @@
+ msgstr "Metodë kërkesash HTTP e palejuar."
+ 
+ msgid "The requested response media type is not available."
+-msgstr "Token-i dhënë s’është i vlefshëm."
++msgstr "Lloji i kërkuar i medias për përgjigjen nuk është i disponueshëm."
+ 
+ msgid "The request media type is not supported."
+-msgstr "Lloj kartelash i pambuluar si kartelë media."
++msgstr "Lloji i medias së kërkesës nuk mbështetet."
+ 
+ msgid "The resource is locked."
+ msgstr "Ky burim është i kyçur. Klikoni për të parë më tepër hollësi."
+@@ -4404,7 +4404,9 @@
+ msgstr ""
+ 
+ msgid "Blocked users cannot be granted project administration rights."
+-msgstr "Etiketa shtesë mund të përkufizohen nga përgjegjësit e projektit."
++msgstr ""
++"Përdoruesve të bllokuar nuk mund t’u jepen të drejta administrimi të "
++"projektit."
+ 
+ #, python-format
+ msgid ""
+@@ -8587,8 +8589,7 @@
+ msgstr ""
+ 
+ msgid "Sign out and reset password by e-mail"
+-msgstr ""
+-"S’ricaktohet dot fjalëkalim, mirëfilltësimet me email janë të çaktivizuara."
++msgstr "Dilni dhe ricaktoni fjalëkalimin me email"
+ 
+ msgid ""
+ "No sign-in method is available to confirm your identity. Contact an "
+@@ -8732,7 +8733,7 @@
+ msgstr[1] "%(count)s projekte"
+ 
+ msgid "No watched projects."
+-msgstr "Projekte të mbikëqyrur"
++msgstr "Nuk ka projekte të mbikëqyrura."
+ 
+ msgid "Notification languages"
+ msgstr "Pa njoftime"
+@@ -8907,7 +8908,7 @@
+ msgstr "Hyni me fjalëkalim"
+ 
+ msgid "Configured"
+-msgstr "E paformësuar"
++msgstr "E formësuar"
+ 
+ msgid "Not configured"
+ msgstr "E paformësuar"
+@@ -11331,7 +11332,7 @@
+ msgstr[1] "%(errors_count)s të anashkaluar për shkak gabimesh"
+ 
+ msgid "Write pending Weblate translations to the repository."
+-msgstr "Rikthe te parazgjedhjet depon Weblate dhe riapliko përkthimet"
++msgstr "Shkruaj në depo përkthimet e Weblate-it që janë në pritje."
+ 
+ #, python-format
+ msgid "%(count)s outgoing commit"
+@@ -11355,7 +11356,7 @@
+ msgstr[1] "%(count)s parashtrime që mungojnë"
+ 
+ msgid "Pull upstream changes into the Weblate repository."
+-msgstr "Weblate-i s’kreu dot “push” te depoja “upstream”."
++msgstr "Merr ndryshimet nga depoja burimore dhe zbatoji në depon e Weblate-it."
+ 
+ msgid "Allow changes to the Weblate repository"
+ msgstr "Lejo ndryshime te depoja Weblate"
+@@ -11392,7 +11393,7 @@
+ msgstr "Përkthimet Weblate janë kyçur"
+ 
+ msgid "Lock to pause translation changes."
+-msgstr "Kyç telefonin në rast ndryshimesh akselerometrike"
++msgstr "Kyçeni për të pezulluar ndryshimet në përkthime."
+ 
+ msgid "Choose which translations to keep"
+ msgstr "Ju lutemi, përzgjidhni cila vlerë të mbahet."
+@@ -11413,30 +11414,31 @@
+ msgstr "Përfundim:"
+ 
+ msgid "Reset the configured branch to upstream."
+-msgstr "S’u krye dot reset te dega e largët në %s."
++msgstr ""
++"Rikthe degën e konfiguruar në gjendjen e degës përkatëse në depon burimore."
+ 
+ msgid "Data loss:"
+ msgstr "Humbje të dhënash:"
+ 
+ msgid "Local commits and pending translation changes are discarded."
+ msgstr ""
+-"Weblate-i ka ndryshime të pashqyrtuara përkthimesh për këto projekte që nga %"
+-"(date)s."
++"Parashtrimet vendore dhe ndryshimet pezull të përkthimeve do të hidhen tej."
+ 
+ #. Translators: Reapply means writing Weblate’s translations onto the repository after resetting it to upstream.
+ msgid "Reset and reapply translations"
+-msgstr "Rikthe te parazgjedhjet depon Weblate dhe riapliko përkthimet"
++msgstr "Rikthe degën dhe riapliko përkthimet"
+ 
+ msgid ""
+ "Weblate has the translations you want to keep, or its checkout is missing."
+ msgstr ""
+-"Weblate-i ka ndryshime të pashqyrtuara përkthimesh për këto projekte që nga %"
+-"(date)s."
++"Weblate-i ka përkthimet që doni të ruani ose i mungon kopja vendore e depos."
+ 
+ msgid ""
+ "Reset the configured branch to upstream, then write Weblate translations "
+ "again."
+-msgstr "Përdorini me kujdes këto veprime, mund të shpien në humbje të dhënash."
++msgstr ""
++"Rikthe degën e konfiguruar në gjendjen e degës burimore, pastaj shkruaj "
++"sërish përkthimet e Weblate-it."
+ 
+ msgid ""
+ "Supported Git checkouts can be rebuilt if missing; damaged Git metadata "
+@@ -11455,7 +11457,7 @@
+ "njëkohësuara me Weblate-in."
+ 
+ msgid "Write all Weblate translations to the files."
+-msgstr "Ngarkon në Weblate përkthime nga kartela."
++msgstr "Shkruaj në kartela të gjitha përkthimet e Weblate-it."
+ 
+ msgid "Rescan"
+ msgstr "Rikontrollo"
+@@ -11482,7 +11484,9 @@
+ msgstr ""
+ 
+ msgid "Unpushed commits on those branches are deleted."
+-msgstr "{unpushed_commits} te {unpushed_branches}"
++msgstr ""
++"Në këto degë do të fshihen parashtrimet që nuk janë dërguar në depon e "
++"largët."
+ 
+ msgid "File management"
+ msgstr ""
+@@ -11493,22 +11497,23 @@
+ msgstr "Hiq Përsëdytje"
+ 
+ msgid "A translation file has repeated strings absent from Weblate."
+-msgstr "U zëvendësua përkthim nga ngarkim"
++msgstr ""
++"Një kartelë përkthimi ka vargje të përsëritura që nuk shfaqen në Weblate."
+ 
+ msgid "Remove repeated identifiers from the file."
+-msgstr "Hiqe %1$s nga kartela %2$s"
++msgstr "Hiq nga kartela përsëritjet e identifikuesve."
+ 
+ msgid "Cleanup unused"
+-msgstr "E papërdorur"
++msgstr "Hiq vargjet e papërdorura"
+ 
+ msgid "Translations still contain strings removed from the base file."
+-msgstr "Prej kartelës së ngarkuar s’u importuan vargje."
++msgstr "Përkthimet përmbajnë ende vargje të hequra nga kartela bazë."
+ 
+ msgid "Remove those strings from the translation file."
+-msgstr "Detyron shkrim të krejt vargjeve te kartelat e përkthimit."
++msgstr "Hiqi këto vargje nga kartela e përkthimit."
+ 
+ msgid "Remove obsolete"
+-msgstr "Suppression de la vérification d'obsolescence de la version Qt"
++msgstr "Hiq vargjet e vjetëruara"
+ 
+ msgid "Obsolete PO entries should be removed now."
+ msgstr ""
+@@ -13013,7 +13018,7 @@
+ msgstr "Emër kartele"
+ 
+ msgid "Not recorded"
+-msgstr "incizuar më"
++msgstr "Nuk është regjistruar"
+ 
+ msgid "Submitted by"
+ msgstr "Parashtruar nga"
+@@ -13024,7 +13029,7 @@
+ msgstr "Asistencë profesionale"
+ 
+ msgid "Password validation completed."
+-msgstr "Vleftësimi i email-it u plotësua."
++msgstr "Vleftësimi i fjalëkalimeve përfundoi."
+ 
+ msgid "Legacy e-mail identity check completed."
+ msgstr ""
+@@ -13052,7 +13057,7 @@
+ msgstr "Filtroni"
+ 
+ msgid "Actions apply only to checked findings on this page."
+-msgstr "Përzgjidhni krejt vargjet burim"
++msgstr "Veprimet zbatohen vetëm për gjetjet e përzgjedhura në këtë faqe."
+ 
+ msgid "Select all on this page"
+ msgstr "Përzgjidh gjithçka në këtë faqe"
+@@ -15692,7 +15697,7 @@
+ msgstr "Weblate-i s’kreu dot “push” te depoja “upstream”."
+ 
+ msgid "Push the repository"
+-msgstr "S’u krye dot push te depoja."
++msgstr "Dërgo ndryshimet në depon e largët"
+ 
+ #, fuzzy
+ #| msgid "The project has had active development for at least three months."
+@@ -17808,13 +17813,13 @@
+ msgstr "U riemërtua kategori"
+ 
+ msgid "A component category was moved."
+-msgstr "U hoq një kategori përbërësi."
++msgstr "U zhvendos një kategori përbërësish."
+ 
+ msgid "Category moved"
+-msgstr "U hoq kategori"
++msgstr "U zhvendos kategoria"
+ 
+ msgid "Weblate could not save a changed string."
+-msgstr "Weblate s’ekzekutoi dot shtesën e programthit."
++msgstr "Weblate-i nuk mundi të ruante një varg të ndryshuar."
+ 
+ msgid "A new string was found while synchronizing from the repository."
+ msgstr "U shtua varg burim te depoja"
+@@ -17823,13 +17828,13 @@
+ msgstr "U shtua varg te depoja"
+ 
+ msgid "A string was changed while processing an uploaded file."
+-msgstr "Prej kartelës së ngarkuar s’u importuan vargje."
++msgstr "Një varg u ndryshua gjatë përpunimit të një kartele të ngarkuar."
+ 
+ msgid "String updated in the upload"
+ msgstr "U përditësua varg prej ngarkimi"
+ 
+ msgid "A new string was found while processing an uploaded file."
+-msgstr "Detyron shkrim të krejt vargjeve te kartelat e përkthimit."
++msgstr "U gjet një varg i ri gjatë përpunimit të një kartele të ngarkuar."
+ 
+ msgid "String added in the upload"
+ msgstr "U shtua varg te ngarkimi"
+@@ -17851,25 +17856,26 @@
+ 
+ msgid "A translation was marked as needing editing by an enforced check."
+ msgstr ""
+-"Përkthimet me shenjë se lypin përpunim, nuk shkruhen te kartela e përkthimit."
++"Një kontroll i detyrueshëm e shënoi përkthimin si të tillë që kërkon "
++"redaktim."
+ 
+ msgid "Applied enforced check"
+ msgstr "U zbatua kontroll me detyrim"
+ 
+ msgid "A translation edit was propagated to another matching string."
+-msgstr "Zbatoje përkthimin e përzgjedhur te krejt vargjet nga shpërhapje"
++msgstr "Një ndryshim në përkthim u përhap te një varg tjetër përkatës."
+ 
+ msgid "Propagated change"
+ msgstr "U përhap ndryshimi"
+ 
+ msgid "A file was uploaded to a translation."
+-msgstr "Përkthimi i ngarkuar është shumë i madh."
++msgstr "U ngarkua një kartelë për një përkthim."
+ 
+ msgid "File uploaded"
+ msgstr "Kartela u ngarkua"
+ 
+ msgid "Additional source-string flags were updated."
+-msgstr "Krejt depot u përditësuan."
++msgstr "U përditësuan flamurkat shtesë të vargut burim."
+ 
+ msgid "Extra flags updated"
+ msgstr "U përditësuan flamurka shtesë"
+@@ -17899,7 +17905,7 @@
+ msgstr "Njëkohësim i detyruar përkthimesh"
+ 
+ msgid "Translation files were forcibly rescanned for changes."
+-msgstr "Kartelat e përkthimit u njëkohësuan."
++msgstr "Kartelat e përkthimit u rikontrolluan me detyrim për ndryshime."
+ 
+ msgid "Forced rescan of translations"
+ msgstr "Riskanim i detyruar përkthimesh"
+@@ -17911,7 +17917,7 @@
+ msgstr "Fotoja e ekranit u hoq"
+ 
+ msgid "A label was added to a string."
+-msgstr "U shtua varg"
++msgstr "Një vargu iu shtua një etiketë."
+ 
+ msgid "Label added"
+ msgstr "Etiketa u shtua"
+@@ -17923,7 +17929,7 @@
+ msgstr "Etiketa u hoq"
+ 
+ msgid "The repository working tree was cleaned up."
+-msgstr "U pastruan krejt depot."
++msgstr "U pastrua pema e punës e depos."
+ 
+ msgid "Repository cleanup"
+ msgstr "Pastrim depoje"
+@@ -18001,26 +18007,25 @@
+ msgstr "U lëviz projekt"
+ 
+ msgid "A remote repository update was completed."
+-msgstr "S’u plotësua dot veprim depoje."
++msgstr "Përditësimi i depos së largët përfundoi."
+ 
+ msgid "Remote repository updated"
+-msgstr "S’ka depo të largët"
++msgstr "Depoja e largët u përditësua"
+ 
+ msgid "Updating a remote repository failed."
+-msgstr ""
+-"Nëse duhet lejuar apo jo përditësimi i kësaj depoje nga hook-ë të largët."
++msgstr "Përditësimi i depos së largët dështoi."
+ 
+ msgid "Remote repository update failed"
+-msgstr "Krijoni depo të largët kopjeruajtjesh"
++msgstr "Dështoi përditësimi i depos së largët"
+ 
+ msgid "A component alert was dismissed."
+-msgstr "U shfaq sinjalizim i ri në një përbërës"
++msgstr "Një sinjalizim i përbërësit u shpërfill."
+ 
+ msgid "Alert dismissed"
+-msgstr "Sinjalizim"
++msgstr "Sinjalizimi u shpërfill"
+ 
+ msgid "A component alert was reopened after its context changed."
+-msgstr "U shkaktua sinjalizim"
++msgstr "Një sinjalizim i përbërësit u rihap pasi ndryshoi konteksti i tij."
+ 
+ msgid "Alert reopened"
+ msgstr "Rihapur"
+@@ -21486,22 +21491,22 @@
+ msgstr "S’u arrit të përtypej kartela %(file)s: %(error)s"
+ 
+ msgid "Removing duplicate strings is not supported for this file format."
+-msgstr "Për këtë format kartelash s’mbulohet shtim dhe heqje gjedhesh."
++msgstr "Ky format kartele nuk e mbështet heqjen e vargjeve të përsëritura."
+ 
+ msgid "No duplicate strings were found in the translation file."
+-msgstr "U gjet varg i përsëdytur te kartela."
++msgstr "Nuk u gjetën vargje të përsëritura në kartelën e përkthimit."
+ 
+ msgid "Cleanup of unused strings is not supported for this file format."
+-msgstr "Për këtë format kartelash s’mbulohet shtim dhe heqje gjedhesh."
++msgstr "Ky format kartele nuk e mbështet heqjen e vargjeve të papërdorura."
+ 
+ msgid "No unused strings were found in the translation file."
+-msgstr "Detyron shkrim të krejt vargjeve te kartelat e përkthimit."
++msgstr "Nuk u gjetën vargje të papërdorura në kartelën e përkthimit."
+ 
+ msgid "Removing obsolete strings is not supported for this file format."
+-msgstr "Për këtë format kartelash s’mbulohet shtim dhe heqje gjedhesh."
++msgstr "Ky format kartele nuk e mbështet heqjen e vargjeve të vjetëruara."
+ 
+ msgid "No obsolete strings were found in the translation file."
+-msgstr "Detyron shkrim të krejt vargjeve te kartelat e përkthimit."
++msgstr "Nuk u gjetën vargje të vjetëruara në kartelën e përkthimit."
+ 
+ msgid "“{}”"
+ msgstr "“{}”"
+@@ -22457,19 +22462,19 @@
+ msgstr "S’u arrit të kyçej depoja, ka në ecuri e sipër një tjetër veprim."
+ 
+ msgid "This repository operation is already queued."
+-msgstr "S’u plotësua dot veprim depoje."
++msgstr "Ky veprim për depon është tashmë në radhë."
+ 
+ msgid "Repository operation has been queued."
+-msgstr "Veprimi i regjistrimit është kundërshtuar."
++msgstr "Veprimi për depon u vu në radhë."
+ 
+ msgid "Duplicate strings have been removed from the translation file."
+-msgstr "Ju lutemi, ndreqeni duke hequr një nga kartelat e përkthimit."
++msgstr "Vargjet e përsëritura u hoqën nga kartela e përkthimit."
+ 
+ msgid "Unused strings have been removed from the translation file."
+-msgstr "Ju lutemi, ndreqeni duke hequr një nga kartelat e përkthimit."
++msgstr "Vargjet e papërdorura u hoqën nga kartela e përkthimit."
+ 
+ msgid "Obsolete strings have been removed from the translation file."
+-msgstr "Ju lutemi, ndreqeni duke hequr një nga kartelat e përkthimit."
++msgstr "Vargjet e vjetëruara u hoqën nga kartela e përkthimit."
+ 
+ msgid "The text is too long to preview."
+ msgstr "U mohua: Mesazh tekst shumë i gjatë."
+@@ -22484,7 +22489,9 @@
+ msgstr "Krejt përbërësit tani janë kyçur për përditësime përkthimesh!"
+ 
+ msgid "Allowed components are now locked for translation updates!"
+-msgstr "Krejt përbërësit tani janë kyçur për përditësime përkthimesh!"
++msgstr ""
++"Përbërësit që keni leje të kyçni tani janë kyçur për përditësime "
++"përkthimesh!"
+ 
+ msgid "Component is now open for translation updates."
+ msgstr "Përbërësi tani është i hapur për përditësime përkthimesh."
+@@ -22493,7 +22500,9 @@
+ msgstr "Krejt përbërësit tani janë të hapur për përditësime përkthimesh."
+ 
+ msgid "Allowed components are now open for translation updates."
+-msgstr "Krejt përbërësit tani janë të hapur për përditësime përkthimesh."
++msgstr ""
++"Përbërësit që keni leje të shkyçni tani janë të hapur për përditësime "
++"përkthimesh."
+ 
+ msgid "Generating report…"
+ msgstr "Po prodhohet…"
+@@ -25063,7 +25072,7 @@
+ msgstr "Hapësira pune Weblate"
+ 
+ msgid "Please type in the workspace name to confirm its removal."
+-msgstr "Ju lutemi, që ta ripohoni, shtypni identifikuesin e kategorisë."
++msgstr "Shkruani emrin e hapësirës së punës për të konfirmuar heqjen e saj."
+ 
+ msgid "The workspace name does not match the one marked for removal!"
+ msgstr "Identifikuesi nuk përputhet me atë me shenjë për fshirje!"

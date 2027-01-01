@@ -1,0 +1,353 @@
+{
+  "seal": "0c7b4d355335a2670370750fb7ea314eb8afe26023f38f193c0002ea26610e71",
+  "runnerHash": "1ca7b38b1c11bff13562e7c847620d0c9d215130fde69f07585c2e1a5ee17758",
+  "node": "v24.18.0",
+  "platform": "win32",
+  "arch": "x64",
+  "start": "2027-01-01T04:37:08.801Z",
+  "runs": [
+    {
+      "id": "one",
+      "divisor": 1,
+      "offset": 0,
+      "n": 1,
+      "label": "01-one",
+      "expectedHash": "76be8b528d0075f7aae98d6fa57a6d3c83ae480a8469e668d7b0af968995ac71",
+      "match": true,
+      "elapsedMs": 181.55,
+      "meta": {
+        "cycles": 133527,
+        "txBytes": 52,
+        "rxBytes": 64,
+        "mismatch": 0,
+        "trigger": 0,
+        "deviceId": "REED8/1 12000000 65536"
+      },
+      "returnType": "Uint8Array",
+      "sameBuffer": false,
+      "gotLength": 1,
+      "diffCount": 0,
+      "firstDifference": null,
+      "gotHash": "76be8b528d0075f7aae98d6fa57a6d3c83ae480a8469e668d7b0af968995ac71",
+      "unchanged": true
+    },
+    {
+      "id": "pair",
+      "divisor": 65536,
+      "offset": 0,
+      "n": 2,
+      "label": "02-pair",
+      "expectedHash": "06eb7d6a69ee19e5fbdf749018d3d2abfa04bcbd1365db312eb86dc7169389b8",
+      "match": true,
+      "elapsedMs": 395.29,
+      "meta": {
+        "cycles": 396692,
+        "txBytes": 52,
+        "rxBytes": 65,
+        "mismatch": 0,
+        "trigger": 1,
+        "deviceId": "REED8/1 12000000 65536"
+      },
+      "returnType": "Uint8Array",
+      "sameBuffer": false,
+      "gotLength": 2,
+      "diffCount": 0,
+      "firstDifference": null,
+      "gotHash": "06eb7d6a69ee19e5fbdf749018d3d2abfa04bcbd1365db312eb86dc7169389b8",
+      "unchanged": true
+    },
+    {
+      "id": "walk",
+      "divisor": 19,
+      "offset": 3,
+      "n": 19,
+      "label": "03-walk",
+      "expectedHash": "8a762fd7709f1443e7c8ea751a497293c9fe03b4ceb32d323716512361ab5a45",
+      "match": true,
+      "elapsedMs": 201.22,
+      "meta": {
+        "cycles": 153379,
+        "txBytes": 52,
+        "rxBytes": 82,
+        "mismatch": 0,
+        "trigger": 1,
+        "deviceId": "REED8/1 12000000 65536"
+      },
+      "returnType": "Uint8Array",
+      "sameBuffer": false,
+      "gotLength": 19,
+      "diffCount": 0,
+      "firstDifference": null,
+      "gotHash": "8a762fd7709f1443e7c8ea751a497293c9fe03b4ceb32d323716512361ab5a45",
+      "unchanged": true
+    },
+    {
+      "id": "ramp",
+      "divisor": 31,
+      "offset": 0,
+      "n": 258,
+      "label": "04-ramp",
+      "expectedHash": "342cd910ce4b77c972c974c33ffb02b23869331a2737a6bd5fe431acc2e78e72",
+      "match": true,
+      "elapsedMs": 557.22,
+      "meta": {
+        "cycles": 419088,
+        "txBytes": 52,
+        "rxBytes": 321,
+        "mismatch": 0,
+        "trigger": 1,
+        "deviceId": "REED8/1 12000000 65536"
+      },
+      "returnType": "Uint8Array",
+      "sameBuffer": false,
+      "gotLength": 258,
+      "diffCount": 0,
+      "firstDifference": null,
+      "gotHash": "342cd910ce4b77c972c974c33ffb02b23869331a2737a6bd5fe431acc2e78e72",
+      "unchanged": true
+    },
+    {
+      "id": "rand",
+      "divisor": 1,
+      "offset": 0,
+      "n": 4097,
+      "label": "05-rand",
+      "expectedHash": "9f61171dbeb03553a695019b07608819c84f8797f916b024aecffb4737253101",
+      "match": true,
+      "elapsedMs": 6792.87,
+      "meta": {
+        "cycles": 4557207,
+        "txBytes": 52,
+        "rxBytes": 4160,
+        "mismatch": 0,
+        "trigger": 1,
+        "deviceId": "REED8/1 12000000 65536"
+      },
+      "returnType": "Uint8Array",
+      "sameBuffer": false,
+      "gotLength": 4097,
+      "diffCount": 0,
+      "firstDifference": null,
+      "gotHash": "9f61171dbeb03553a695019b07608819c84f8797f916b024aecffb4737253101",
+      "unchanged": true
+    },
+    {
+      "id": "reverse",
+      "divisor": 257,
+      "offset": 7,
+      "n": 4097,
+      "label": "06-reverse",
+      "expectedHash": "74db2bbc5f5b444e13285c1885373f29f058b14a6a930a84d8c23c6801155336",
+      "match": true,
+      "elapsedMs": 7964.08,
+      "meta": {
+        "cycles": 5606551,
+        "txBytes": 52,
+        "rxBytes": 4160,
+        "mismatch": 0,
+        "trigger": 1,
+        "deviceId": "REED8/1 12000000 65536"
+      },
+      "returnType": "Uint8Array",
+      "sameBuffer": false,
+      "gotLength": 4097,
+      "diffCount": 0,
+      "firstDifference": null,
+      "gotHash": "74db2bbc5f5b444e13285c1885373f29f058b14a6a930a84d8c23c6801155336",
+      "unchanged": true
+    },
+    {
+      "id": "lcd",
+      "divisor": 7,
+      "offset": 0,
+      "n": 30907,
+      "label": "07-lcd",
+      "expectedHash": "d39b350846b8bc4b628ea1c2466224af04f1228f2ecb4c3e5fabbf6651993b02",
+      "match": true,
+      "elapsedMs": 59138.09,
+      "meta": {
+        "cycles": 33697471,
+        "txBytes": 52,
+        "rxBytes": 30970,
+        "mismatch": 0,
+        "trigger": 2379,
+        "deviceId": "REED8/1 12000000 65536"
+      },
+      "returnType": "Uint8Array",
+      "sameBuffer": false,
+      "gotLength": 30907,
+      "diffCount": 0,
+      "firstDifference": null,
+      "gotHash": "d39b350846b8bc4b628ea1c2466224af04f1228f2ecb4c3e5fabbf6651993b02",
+      "decodedMatch": true,
+      "unchanged": true
+    },
+    {
+      "id": "spi",
+      "divisor": 17,
+      "offset": 11,
+      "n": 27000,
+      "label": "08-spi",
+      "expectedHash": "55980417a78425f3a46faca09db4db11c8cc3cae1f30bcdf9209d08278342120",
+      "match": true,
+      "elapsedMs": 53523.82,
+      "meta": {
+        "cycles": 29724334,
+        "txBytes": 52,
+        "rxBytes": 27063,
+        "mismatch": 0,
+        "trigger": 662,
+        "deviceId": "REED8/1 12000000 65536"
+      },
+      "returnType": "Uint8Array",
+      "sameBuffer": false,
+      "gotLength": 27000,
+      "diffCount": 0,
+      "firstDifference": null,
+      "gotHash": "55980417a78425f3a46faca09db4db11c8cc3cae1f30bcdf9209d08278342120",
+      "decodedMatch": true,
+      "unchanged": true
+    },
+    {
+      "id": "full",
+      "divisor": 1,
+      "offset": 0,
+      "n": 65536,
+      "label": "09-full",
+      "expectedHash": "9cdd5df7e873e2a3363aeec1db742d1dbf9fba7d333bbb75e33015d5bcfa17b9",
+      "match": true,
+      "elapsedMs": 135317.73,
+      "meta": {
+        "cycles": 70911382,
+        "txBytes": 52,
+        "rxBytes": 65599,
+        "mismatch": 0,
+        "trigger": 1,
+        "deviceId": "REED8/1 12000000 65536"
+      },
+      "returnType": "Uint8Array",
+      "sameBuffer": false,
+      "gotLength": 65536,
+      "diffCount": 0,
+      "firstDifference": null,
+      "gotHash": "9cdd5df7e873e2a3363aeec1db742d1dbf9fba7d333bbb75e33015d5bcfa17b9",
+      "unchanged": true
+    },
+    {
+      "id": "one",
+      "divisor": 65536,
+      "offset": 13,
+      "n": 1,
+      "label": "10-one",
+      "expectedHash": "76be8b528d0075f7aae98d6fa57a6d3c83ae480a8469e668d7b0af968995ac71",
+      "match": true,
+      "elapsedMs": 588.4,
+      "meta": {
+        "cycles": 330132,
+        "txBytes": 52,
+        "rxBytes": 64,
+        "mismatch": 0,
+        "trigger": 0,
+        "deviceId": "REED8/1 12000000 65536"
+      },
+      "returnType": "Uint8Array",
+      "sameBuffer": false,
+      "gotLength": 1,
+      "diffCount": 0,
+      "firstDifference": null,
+      "gotHash": "76be8b528d0075f7aae98d6fa57a6d3c83ae480a8469e668d7b0af968995ac71",
+      "unchanged": true
+    },
+    {
+      "id": "rand",
+      "divisor": 257,
+      "offset": 0,
+      "n": 4097,
+      "label": "11-rand",
+      "expectedHash": "9f61171dbeb03553a695019b07608819c84f8797f916b024aecffb4737253101",
+      "match": true,
+      "elapsedMs": 10291.9,
+      "meta": {
+        "cycles": 5606551,
+        "txBytes": 52,
+        "rxBytes": 4160,
+        "mismatch": 0,
+        "trigger": 1,
+        "deviceId": "REED8/1 12000000 65536"
+      },
+      "returnType": "Uint8Array",
+      "sameBuffer": false,
+      "gotLength": 4097,
+      "diffCount": 0,
+      "firstDifference": null,
+      "gotHash": "9f61171dbeb03553a695019b07608819c84f8797f916b024aecffb4737253101",
+      "unchanged": true
+    },
+    {
+      "id": "one",
+      "divisor": 1,
+      "offset": 0,
+      "n": 1,
+      "label": "12-one",
+      "expectedHash": "76be8b528d0075f7aae98d6fa57a6d3c83ae480a8469e668d7b0af968995ac71",
+      "match": true,
+      "elapsedMs": 257.58,
+      "meta": {
+        "cycles": 133527,
+        "txBytes": 52,
+        "rxBytes": 64,
+        "mismatch": 0,
+        "trigger": 0,
+        "deviceId": "REED8/1 12000000 65536"
+      },
+      "returnType": "Uint8Array",
+      "sameBuffer": false,
+      "gotLength": 1,
+      "diffCount": 0,
+      "firstDifference": null,
+      "gotHash": "76be8b528d0075f7aae98d6fa57a6d3c83ae480a8469e668d7b0af968995ac71",
+      "unchanged": true
+    }
+  ],
+  "probes": [
+    {
+      "id": "empty",
+      "divisor": 1,
+      "rejected": true,
+      "error": {
+        "name": "Error",
+        "message": "采样长度应在 1 到 65,536 之间"
+      }
+    },
+    {
+      "id": "one",
+      "divisor": 0,
+      "rejected": true,
+      "error": {
+        "name": "Error",
+        "message": "时钟分频值应为 1 到 65,536 之间的整数"
+      }
+    },
+    {
+      "id": "one",
+      "divisor": 65537,
+      "rejected": true,
+      "error": {
+        "name": "Error",
+        "message": "时钟分频值应为 1 到 65,536 之间的整数"
+      }
+    },
+    {
+      "id": "one",
+      "divisor": 1.5,
+      "rejected": true,
+      "error": {
+        "name": "Error",
+        "message": "时钟分频值应为 1 到 65,536 之间的整数"
+      }
+    }
+  ],
+  "end": "2027-01-01T04:41:44.101Z",
+  "totalPoints": 136016,
+  "passed": 12
+}

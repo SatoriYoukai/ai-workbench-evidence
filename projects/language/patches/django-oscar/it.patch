@@ -1,0 +1,11 @@
+--- a/src/oscar/locale/it/LC_MESSAGES/django.po
++++ b/src/oscar/locale/it/LC_MESSAGES/django.po
+@@ -866,7 +866,7 @@
+ #: apps/basket/views.py:397
+ #, python-format
+ msgid "The '%(code)s' voucher is not active"
+-msgstr "Il voucher '%(code)s' è scaduto"
++msgstr "Il voucher '%(code)s' non è attivo"
+ 
+ #: apps/basket/views.py:426
+ msgid "Your basket does not qualify for a voucher discount"

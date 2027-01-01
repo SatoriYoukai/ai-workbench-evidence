@@ -1,0 +1,25 @@
+{
+  "url": "https://performancedata.mbta.com/lamp/tableau/alerts/LAMP_RT_ALERTS.parquet",
+  "etag": "\"58635d0384519e8752dfd0c9cb29845c-17\"",
+  "last_modified": "Fri, 01 Jan 2027 04:45:35 GMT",
+  "retrieved_utc": "2027-01-01T04:46:14.450889+00:00",
+  "sha256": "93d46ad47e8b4c1e4be9912b496968b9fb40ac76b2bbb98ae66c6db6e757aec0",
+  "bytes": 137093587,
+  "rows_scanned": 5348731,
+  "without_route": 115778,
+  "without_start": 1216119,
+  "without_end": 1479549,
+  "all_date_candidate_rows": 265887,
+  "date_bounds_boston": [
+    "2026-09-14 00:00:00",
+    "2026-09-20 03:00:00"
+  ],
+  "candidates": 1443,
+  "candidate_ids": 79,
+  "without_route_candidates": 5,
+  "station_only_candidates": 3,
+  "direct_stop_no_route": 0,
+  "all_candidates_sha256": "128fc81c13c653bfe4490aefe19ee4263711644aeafa6849a1472e96bd56b1ac",
+  "selected_sha256": "71fcf3a03f3f103b00943c90690d5b3cb5df983f097f31f499ed5a7eafa9a7d1",
+  "wood_context_sha256": "d9e05f7b2014d23a41379386f6d829db5c53e93649292fa42a86c15ea3d0804f"
+}

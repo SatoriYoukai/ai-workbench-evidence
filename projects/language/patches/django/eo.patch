@@ -1,0 +1,11 @@
+--- a/django/contrib/humanize/locale/eo/LC_MESSAGES/django.po
++++ b/django/contrib/humanize/locale/eo/LC_MESSAGES/django.po
+@@ -304,7 +304,7 @@
+ #. weeks'
+ #, python-format
+ msgid "%(delta)s from now"
+-msgstr "antaŭ %(delta)s"
++msgstr "post %(delta)s"
+ 
+ #. Translators: 'naturaltime-past' strings will be included in '%(delta)s ago'
+ #, python-format

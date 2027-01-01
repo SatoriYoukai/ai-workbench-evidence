@@ -1,0 +1,34 @@
+{
+  "url": "https://www.arcgis.com/sharing/rest/content/items/a6d2a50d28fc43d8a4f86f73085d17b0/data",
+  "projection_sha256": "8d3cfb0850e88bbbc8ca09df2624bc04dd0ab5676dbdd3497c51c9bbb41e90c8",
+  "compressed_block_sha256": {
+    "Events_2026/2026-08_HREvents.csv": "3e251620b9c72ed1d16e33fb6df39fde1edc44d4dc369c4eb91a71ad1f10754d",
+    "Events_2026/2026-09_HREvents.csv": "9dd6b89052f3ebcd1a50aa7e39cea92c07cee9fc4f4baa4fd9c38806aa3c3376",
+    "Events_2026/2026-10_HREvents.csv": "df60737e3067d52cf8350394ad64362436381aadc121a5e529e77279e68cf8fb",
+    "Events_2026/2026-11_HREvents.csv": "f421ac63dd8b29de5828a1e6264cbea4f3e3ec78a0791ae3d67338f4186f524b"
+  },
+  "etag": "\"b63b7205782f7edba6a930e34051c921-15\"",
+  "time_utc": "2027-01-01T04:20:52.357343+00:00",
+  "results": {
+    "park_arr": 22363,
+    "park_dep_timed": 83,
+    "park_dep_present": 22323,
+    "arc_dtx_present": 22234,
+    "arc_dtx_arr_timed": 22234,
+    "arc_south_arr_timed": 22297,
+    "arc_dep_timed_with_dtx": 0,
+    "arc_dep_timed_without_dtx": 83,
+    "arc_lamp_next_same": 82,
+    "arc_dtx_timed_and_park_dep_na": 22234,
+    "arc_dtx_timed_and_south_timed": 22219,
+    "arc_dtx_timed_park_dep_absent": 0,
+    "all_three_arr_timed_park_dep_na": 22219
+  },
+  "stations_after_park_if_dep_timed": {
+    "70079": 76,
+    "70081": 4,
+    "70101": 1,
+    "70095": 1,
+    "70085": 1
+  }
+}

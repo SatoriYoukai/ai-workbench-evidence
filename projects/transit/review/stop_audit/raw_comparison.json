@@ -1,0 +1,23 @@
+{
+  "our_station_days": 122891,
+  "other_station_days": 122891,
+  "ours_distinct": 122891,
+  "other_distinct": 122891,
+  "compared_fields": [
+    "n",
+    "null_stop",
+    "null_move",
+    "null_both",
+    "null_stop_with_move"
+  ],
+  "complete_match": true,
+  "raw_totals": {
+    "n": 14733104,
+    "null_stop": 190977,
+    "null_move": 772385,
+    "null_both": 0,
+    "null_stop_with_move": 190977
+  },
+  "days_with_20_missing": 2731,
+  "source_sha256": "b2e022dd4d9b3a967a6e8bfc9897c41ad9905be575f05edc67ea99943dee64b5"
+}

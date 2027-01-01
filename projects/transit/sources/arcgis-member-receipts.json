@@ -1,0 +1,227 @@
+{
+  "2026-01-ArcGIS-Park.json": {
+    "source": "https://www.arcgis.com/sharing/rest/content/items/a6d2a50d28fc43d8a4f86f73085d17b0/data",
+    "entry": "Events_2026/2026-01_HREvents.csv",
+    "time_utc": "2027-01-01T04:09:05.629460+00:00",
+    "compressed_bytes": 17741084,
+    "file_bytes": 116828890,
+    "crc32": "816BC98D",
+    "byte_range": [
+      42,
+      17741203
+    ],
+    "compressed_block_sha256": "139edb5c9a9e74cd8b7c9309b964ef8f2b5c991951e6b968035c51123ff3346a",
+    "last_modified": "Thu, 10 Dec 2026 15:51:24 GMT",
+    "etag": "\"b63b7205782f7edba6a930e34051c921-15\"",
+    "row_count": 10597,
+    "heavy_rail_rows": 981780,
+    "projection_sha256": "695056c04352a6d73aeceba5db6c310d1641940887433254d0fd3ea5c4366814"
+  },
+  "2026-02-ArcGIS-Park.json": {
+    "source": "https://www.arcgis.com/sharing/rest/content/items/a6d2a50d28fc43d8a4f86f73085d17b0/data",
+    "entry": "Events_2026/2026-02_HREvents.csv",
+    "time_utc": "2027-01-01T04:09:12.012910+00:00",
+    "compressed_bytes": 16589815,
+    "file_bytes": 108894925,
+    "crc32": "BEA33DEB",
+    "byte_range": [
+      34229051,
+      50818943
+    ],
+    "compressed_block_sha256": "0791cdf57a0744620be5e8029c96814ef2eab075be46f655a60b0b7e08cb10b6",
+    "last_modified": "Thu, 10 Dec 2026 15:51:24 GMT",
+    "etag": "\"b63b7205782f7edba6a930e34051c921-15\"",
+    "row_count": 10227,
+    "heavy_rail_rows": 913206,
+    "projection_sha256": "afc5ff9d945ddd53ff51c1db23434d6ac7f0b996b8b49087cec91b1f07462875"
+  },
+  "2026-03-ArcGIS-Park.json": {
+    "source": "https://www.arcgis.com/sharing/rest/content/items/a6d2a50d28fc43d8a4f86f73085d17b0/data",
+    "entry": "Events_2026/2026-03_HREvents.csv",
+    "time_utc": "2027-01-01T04:09:18.643360+00:00",
+    "compressed_bytes": 18762898,
+    "file_bytes": 123745692,
+    "crc32": "12122D80",
+    "byte_range": [
+      65243544,
+      84006519
+    ],
+    "compressed_block_sha256": "be9c33e3cf45a70266ab9d00f5de7806283e16288d17135353f71e56dc83a7cc",
+    "last_modified": "Thu, 10 Dec 2026 15:51:24 GMT",
+    "etag": "\"b63b7205782f7edba6a930e34051c921-15\"",
+    "row_count": 11439,
+    "heavy_rail_rows": 1040576,
+    "projection_sha256": "b1922847a1a72f22ab22275b300f4c765b3ca0d2bd729757b36cee3729bac22a"
+  },
+  "2026-04-ArcGIS-Park.json": {
+    "source": "https://www.arcgis.com/sharing/rest/content/items/a6d2a50d28fc43d8a4f86f73085d17b0/data",
+    "entry": "Events_2026/2026-04_HREvents.csv",
+    "time_utc": "2027-01-01T04:09:25.507743+00:00",
+    "compressed_bytes": 20401810,
+    "file_bytes": 132184252,
+    "crc32": "0199A592",
+    "byte_range": [
+      101193696,
+      121595583
+    ],
+    "compressed_block_sha256": "ccf14ca3c766a46cf4ad68ad461a1e00b2dc5a0e2d5f821b933285f745d5cce5",
+    "last_modified": "Thu, 10 Dec 2026 15:51:24 GMT",
+    "etag": "\"b63b7205782f7edba6a930e34051c921-15\"",
+    "row_count": 11913,
+    "heavy_rail_rows": 1110950,
+    "projection_sha256": "951b2595bd458d8f9d8309993d47bda56f9574ece14d12cee86ba1839208914c"
+  },
+  "2026-05-ArcGIS-Park.json": {
+    "source": "https://www.arcgis.com/sharing/rest/content/items/a6d2a50d28fc43d8a4f86f73085d17b0/data",
+    "entry": "Events_2026/2026-05_HREvents.csv",
+    "time_utc": "2027-01-01T04:09:32.014218+00:00",
+    "compressed_bytes": 23098239,
+    "file_bytes": 125101453,
+    "crc32": "7B8A1C3A",
+    "byte_range": [
+      137484945,
+      160583261
+    ],
+    "compressed_block_sha256": "b2993ec6b80a016e474a38efcea7943694617ed7311d879c4ade05d434047220",
+    "last_modified": "Thu, 10 Dec 2026 15:51:24 GMT",
+    "etag": "\"b63b7205782f7edba6a930e34051c921-15\"",
+    "row_count": 11174,
+    "heavy_rail_rows": 1048038,
+    "projection_sha256": "f400432d8acf080403b4b4acca5a6bb639fb11e937822d5b956efd3da073a8bb"
+  },
+  "2026-06-ArcGIS-Park.json": {
+    "source": "https://www.arcgis.com/sharing/rest/content/items/a6d2a50d28fc43d8a4f86f73085d17b0/data",
+    "entry": "Events_2026/2026-06_HREvents.csv",
+    "time_utc": "2027-01-01T04:09:38.956210+00:00",
+    "compressed_bytes": 20392849,
+    "file_bytes": 131863751,
+    "crc32": "806FF63D",
+    "byte_range": [
+      176476166,
+      196869092
+    ],
+    "compressed_block_sha256": "7064a07e3e48358a348295bf2fdb54a143c85ed299a927f9e0b3a18bb58f84cf",
+    "last_modified": "Thu, 10 Dec 2026 15:51:24 GMT",
+    "etag": "\"b63b7205782f7edba6a930e34051c921-15\"",
+    "row_count": 12317,
+    "heavy_rail_rows": 1107670,
+    "projection_sha256": "f705018039166859ad8a3397808e337ab75f59cde2fead2f473a93170d3cc258"
+  },
+  "2026-07-ArcGIS-Park.json": {
+    "source": "https://www.arcgis.com/sharing/rest/content/items/a6d2a50d28fc43d8a4f86f73085d17b0/data",
+    "entry": "Events_2026/2026-07_HREvents.csv",
+    "time_utc": "2027-01-01T04:08:34.185606+00:00",
+    "compressed_bytes": 20404300,
+    "file_bytes": 132937908,
+    "crc32": "C200CEAF",
+    "byte_range": [
+      212804027,
+      233208404
+    ],
+    "compressed_block_sha256": "d7584adbfeefea1494169c80f9af95eead4b5677deb5e6ecc12ff47f22292879",
+    "last_modified": "Thu, 10 Dec 2026 15:51:24 GMT",
+    "etag": "\"b63b7205782f7edba6a930e34051c921-15\"",
+    "row_count": 9353,
+    "heavy_rail_rows": 1090914,
+    "projection_sha256": "99a25c0e0cb88e8495fc4a495cd477c240fa8323c47d3d036b7c01622900af80"
+  },
+  "2026-08-ArcGIS-Park.json": {
+    "source": "https://www.arcgis.com/sharing/rest/content/items/a6d2a50d28fc43d8a4f86f73085d17b0/data",
+    "entry": "Events_2026/2026-08_HREvents.csv",
+    "time_utc": "2027-01-01T04:05:04.606392+00:00",
+    "compressed_bytes": 18417130,
+    "file_bytes": 121404774,
+    "crc32": "216D5755",
+    "byte_range": [
+      249679110,
+      268096317
+    ],
+    "compressed_block_sha256": "3e251620b9c72ed1d16e33fb6df39fde1edc44d4dc369c4eb91a71ad1f10754d",
+    "last_modified": "Thu, 10 Dec 2026 15:51:24 GMT",
+    "etag": "\"b63b7205782f7edba6a930e34051c921-15\"",
+    "row_count": 12484,
+    "reused": "aug-arcgis-park.csv",
+    "projection_sha256": "d0f85eb60856c551f27974a67d66e3a76553553026c719e8534528ea10b8b98c"
+  },
+  "2026-09-ArcGIS-Park.json": {
+    "source": "https://www.arcgis.com/sharing/rest/content/items/a6d2a50d28fc43d8a4f86f73085d17b0/data",
+    "entry": "Events_2026/2026-09_HREvents.csv",
+    "time_utc": "2027-01-01T04:08:41.004918+00:00",
+    "compressed_bytes": 20076736,
+    "file_bytes": 130675292,
+    "crc32": "91C42ADC",
+    "byte_range": [
+      280993670,
+      301070483
+    ],
+    "compressed_block_sha256": "9dd6b89052f3ebcd1a50aa7e39cea92c07cee9fc4f4baa4fd9c38806aa3c3376",
+    "last_modified": "Thu, 10 Dec 2026 15:51:24 GMT",
+    "etag": "\"b63b7205782f7edba6a930e34051c921-15\"",
+    "row_count": 12427,
+    "heavy_rail_rows": 1100092,
+    "projection_sha256": "2d04f87b8a898b9438310d5a5de13794de37548db940ea83ffe1bc80f93292d6"
+  },
+  "2026-10-ArcGIS-Park.json": {
+    "source": "https://www.arcgis.com/sharing/rest/content/items/a6d2a50d28fc43d8a4f86f73085d17b0/data",
+    "entry": "Events_2026/2026-10_HREvents.csv",
+    "time_utc": "2027-01-01T04:08:48.612204+00:00",
+    "compressed_bytes": 20980041,
+    "file_bytes": 136057661,
+    "crc32": "AE26638B",
+    "byte_range": [
+      315293007,
+      336273125
+    ],
+    "compressed_block_sha256": "df60737e3067d52cf8350394ad64362436381aadc121a5e529e77279e68cf8fb",
+    "last_modified": "Thu, 10 Dec 2026 15:51:24 GMT",
+    "etag": "\"b63b7205782f7edba6a930e34051c921-15\"",
+    "row_count": 13050,
+    "heavy_rail_rows": 1146428,
+    "projection_sha256": "f0260baaf44234bccd9ee0be1a8ebf5baca7eb4721ddcf3a822e3e1fcaa73861"
+  },
+  "2026-11-ArcGIS-Park.json": {
+    "source": "https://www.arcgis.com/sharing/rest/content/items/a6d2a50d28fc43d8a4f86f73085d17b0/data",
+    "entry": "Events_2026/2026-11_HREvents.csv",
+    "time_utc": "2027-01-01T04:08:58.991458+00:00",
+    "compressed_bytes": 19483001,
+    "file_bytes": 127589902,
+    "crc32": "5698EFA5",
+    "byte_range": [
+      351469761,
+      370952839
+    ],
+    "compressed_block_sha256": "f421ac63dd8b29de5828a1e6264cbea4f3e3ec78a0791ae3d67338f4186f524b",
+    "last_modified": "Thu, 10 Dec 2026 15:51:24 GMT",
+    "etag": "\"b63b7205782f7edba6a930e34051c921-15\"",
+    "row_count": 11603,
+    "heavy_rail_rows": 1073592,
+    "projection_sha256": "f02341a8cda723811f66764a28d3cbef1d19dc18a0f0d8d413334baab690b739"
+  },
+  "arcgis-directory.json": {
+    "url": "https://www.arcgis.com/sharing/rest/content/items/a6d2a50d28fc43d8a4f86f73085d17b0/data",
+    "etag": "\"b63b7205782f7edba6a930e34051c921-15\"",
+    "modified": "Thu, 10 Dec 2026 15:51:24 GMT",
+    "heavy_members": [
+      "Events_2026/2026-01_HREvents.csv",
+      "Events_2026/2026-02_HREvents.csv",
+      "Events_2026/2026-03_HREvents.csv",
+      "Events_2026/2026-04_HREvents.csv",
+      "Events_2026/2026-05_HREvents.csv",
+      "Events_2026/2026-06_HREvents.csv",
+      "Events_2026/2026-07_HREvents.csv",
+      "Events_2026/2026-08_HREvents.csv",
+      "Events_2026/2026-09_HREvents.csv",
+      "Events_2026/2026-10_HREvents.csv",
+      "Events_2026/2026-11_HREvents.csv"
+    ],
+    "archive_bytes": 383622952
+  },
+  "arcgis-20260909-one-trip.json": {
+    "url": "https://www.arcgis.com/sharing/rest/content/items/a6d2a50d28fc43d8a4f86f73085d17b0/data",
+    "projection_sha256": "c27958bf1e5d23d4e5323c907dc3deb1f460b29b77df369f65c40bcd2cc6fa57",
+    "compressed_block_sha256": "9dd6b89052f3ebcd1a50aa7e39cea92c07cee9fc4f4baa4fd9c38806aa3c3376",
+    "entry": "Events_2026/2026-09_HREvents.csv",
+    "etag": "\"b63b7205782f7edba6a930e34051c921-15\"",
+    "time_utc": "2027-01-01T04:12:35.924771+00:00"
+  }
+}

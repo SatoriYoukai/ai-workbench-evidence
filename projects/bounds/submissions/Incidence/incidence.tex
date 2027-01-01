@@ -1,0 +1,182 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,top=23mm,bottom=25mm,left=27mm,right=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{18,64,92}
+\definecolor{muted}{RGB}{80,86,96}
+\usepackage[colorlinks=true,urlcolor=ink,linkcolor=ink,citecolor=ink]{hyperref}
+\hypersetup{pdftitle={The rectangle-free extremum on a 26 by 40 board}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\V}{\mathcal V}
+\newcommand{\Y}{\mathcal Y}
+\newcommand{\X}{\mathcal X}
+\newcommand{\M}{\mathcal M}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{2pt}
+\setlength{\emergencystretch}{1.8em}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries\color{ink} The rectangle-free extremum\\[3pt]on a $26$ by $40$ board\par}
+\vspace{7pt}
+{\small\color{muted} Research note \quad 1 January 2027}
+\end{center}
+\begin{abstract}
+A $26\times40$ binary matrix with no all-one $2\times2$ submatrix has at most $180$ ones, and this is attained. The usual pair count gives $181$ as an upper bound. At that value a $25\times40$ submatrix would be the incidence matrix of a pseudo-complement of a triangle of order six, with six pairwise disjoint columns. We give a direct proof that this incidence structure is unique, reconstructing it from the Petersen graph. Its columns admit at most five pairwise disjoint members. All thirty such choices fall into two orbits under its automorphism group $A_5$. No enumeration is needed for the proof.
+\end{abstract}
+\section{One extra row}
+Let $z(m,n)$ denote the maximum number of marks on an $m\times n$ board with no four marks at the corners of a rectangle. Rows and columns in a rectangle need not be consecutive. Equivalently, the bipartite incidence graph has no four-cycle. Regard rows as points and columns as sets of points, called lines. Two different lines meet in at most one point.
+
+\begin{theorem}\label{thm}
+We have $z(25,40)=175$ and $z(26,40)=180$. The $25\times40$ extremizer is unique up to row and column permutations. Its extensions by a row of weight five form two isomorphism classes.
+\end{theorem}
+
+Dam\'asdi, H\'eger and Sz\H onyi \cite[Corollary 3.19, (3.5)]{DHS} give $z(25+r,40)\le175+6r$ by specializing their order parameter to six. The bound at $r=0$ is attained by the known pseudo-complement of a triangle of order six \cite{Prince,Gao}. Hering and Krebs \cite{HK} also describe a construction of a $25$-line pure partial plane of order six using the Petersen graph and the icosahedron. Gao's computer classification \cite[Theorem 15]{Gao} implies uniqueness here, as explained in Section~\ref{extensions}. We give a self-contained proof for this particular incidence structure and use it to settle the next row. We do not classify $26\times40$ extremizers without a $175$-mark subarray.
+
+\begin{lemma}\label{core}
+A rectangle-free $25\times40$ board has at most $175$ marks. At equality every point is on seven lines, three of size five and four of size four, and every two points lie on a unique line. A rectangle-free $26\times40$ board with at least $181$ marks would arise from such an equality case by adding a point on six pairwise disjoint lines.
+\end{lemma}
+\begin{proof}
+For $25$ rows let $s_L$ be the number of marks in column $L$. Then
+\[
+4\sum_Ls_L-400\le\sum_L\binom{s_L}{2}\le\binom{25}{2}=300.
+\]
+On $26$ rows the right side becomes $325$, giving at most $181$ marks. On $25$ rows the first gap is $\sum_L(s_L-4)(s_L-5)/2$. At equality every pair of points is covered, and the lines consist of fifteen \emph{long} lines of size five and twenty-five \emph{short} lines of size four. At a point of degree $d$ on $f$ long lines, $24=3d+f$. Hence $6\le d\le8$. A point of degree six lies only on long lines and a point of degree eight only on short lines. They could not be joined. The average degree is seven, so all degrees are seven.
+
+Delete a lightest row from a putative $26\times40$ board with at least $181$ marks. Its weight is at least six by the bound just proved. If it were at least seven, the other rows would all have weight at least seven, attaining the bound on $25$ rows. The deleted row would require at least seven disjoint columns of size at least four, impossible on $25$ points. Thus it has weight six and the remaining board attains equality.
+\end{proof}
+
+\section{A model on five symbols}\label{model}
+Put $\Omega=\{1,2,3,4,5\}$ and $\V=\binom{\Omega}{2}$. Write $ij$ for the unordered pair $\{i,j\}$. The Petersen graph $H$ has vertex set $\V$, with disjoint pairs adjacent. Write $ab|cd$ for the edge joining $ab$ to $cd$. It omits the symbol $k$ outside $\{a,b,c,d\}$. The three edges omitting $k$ form a set $\Y_k$. Define a cyclic permutation $F$ of each $\Y_k$ by
+\[
+  F(ab|cd)=ac|bd,\qquad F^2(ab|cd)=ad|bc
+  \quad\text{if }(a,b,c,d,k)\text{ is even}.
+\]
+This is well defined. Exchanging the two pairs or reversing both pairs preserves the displayed matchings. Replacing $(b,c,d)$ by $(c,d,b)$ cycles the matchings.
+
+Take points $P_u,B_u$ for $u\in\V$ and $A_i$ for $i\in\Omega$. The lines are
+\begin{align*}
+ S_i &= \{P_u:i\in u\},\\
+ T_{ij} &= \{P_{ij},A_i,A_j,B_{ij}\},\\
+ R_u &= \{P_u\}\cup\{B_v:u\cap v=\varnothing\},\\
+ L_e &= \{A_k\}\cup\{P_u:u\in F(e)\}\cup\{B_v:v\in F^2(e)\},
+       \qquad e\in\Y_k .
+\end{align*}
+Here membership in an edge means being one of its two endpoints. For example $L_{12|34}=\{A_5,P_{13},P_{24},B_{14},B_{23}\}$.
+
+To check the construction, take two distinct points of the same letter. Two $A$'s determine their $T$. Two $P$'s with overlapping labels determine an $S$, and two $B$'s with overlapping labels determine the $R$ indexed by the complementary pair. With disjoint labels two $P$'s or two $B$'s determine a unique long line by $F$ or $F^2$. For $A_i$ and a point labelled by $u$, use $T_u$ if $i\in u$, and otherwise the unique long line omitting $i$ with that point.
+
+For $P_u,B_v$, use $T_u$ if $u=v$ and $R_u$ if $u\cap v=\varnothing$. In the remaining case write $u=ac$ and $v=ad$. Of the two assignments of the unused symbols to $b,k$ exactly one makes $(a,b,c,d,k)$ even. This gives precisely the common line $L_{ab|cd}$. Thus the $25$ rows have $175$ marks and no rectangle. The five columns
+\[
+                S_5,\quad T_{12},\quad T_{34},\quad R_{13},\quad R_{24}
+\]
+are pairwise disjoint, giving a $26$th row and $180$ marks.
+
+One can also see the $\mathrm{PG}(3,2)$ substructure mentioned by Prince \cite{Prince}. Delete the ten $P$'s and five $S$'s. Identify $A_i$ and $B_{ij}$ with $e_i$ and $e_i+e_j$ in $\mathbb F_2^5/\langle\mathbf 1\rangle$, respectively. These are the fifteen nonzero vectors. Each of the $35$ surviving triples has sum zero, so the triples are exactly the projective lines.
+
+\section{The graph on the long lines}
+Start afresh with any $175$-mark equality case of Lemma~\ref{core}. Let $G$ be the graph on its long lines, adjacency meaning disjointness. For a short line $U$, let $J(U)$ be the set of long lines disjoint from $U$.
+
+\begin{lemma}\label{counts}
+$G$ is $4$-regular. A long line misses five short lines. A short line misses three long lines and twelve short lines. The number of lines disjoint from both members of a distinct pair is
+\[
+\begin{array}{c|ccc}
+ & \text{long, long}&\text{long, short}&\text{short, short}\\ \hline
+ \text{disjoint}&3&4&6\\
+ \text{intersecting}&1&3&6
+\end{array}
+\]
+\end{lemma}
+\begin{proof}
+A line of size $a$ meets $1+6a$ lines including itself. Of these $1+2a$ are long if the line is long, and $3a$ are long if it is short. For lines of sizes $a,b$, the number meeting both is $ab$ when disjoint and $7+(a-1)(b-1)$ when intersecting, by joining pairs of points. Apply inclusion-exclusion.
+\end{proof}
+
+\begin{lemma}\label{petersen}
+$G$ is the line graph of the Petersen graph.
+\end{lemma}
+\begin{proof}
+Two nonadjacent vertices in $G$ have at most one common neighbor. Thus the neighborhood of each vertex $x$ is a union of disjoint cliques. Indeed an induced three-vertex path there would have endpoints with two common neighbors. For different components of this neighborhood, a vertex from each has $x$ as its only common disjoint line, by Lemma~\ref{counts}. If $y$ is an isolated vertex of the neighborhood, $x,y$ have three common disjoint short lines. Two isolated vertices would therefore require six distinct short lines disjoint from $x$, one too many.
+
+A neighborhood consisting of a triangle and an isolated vertex is also impossible. In this case $x$ is in a $4$-clique $K$ that is not in a $5$-clique. Each vertex of $K$ has a single neighbor outside $K$. These four neighbors are distinct, since a vertex adjacent to two members of $K$ must be adjacent to all four. They are pairwise nonadjacent, since otherwise one of them and a nonneighbor in $K$ would have two common neighbors. At each outside vertex $y$, its neighbor $z$ in $K$ is isolated in the neighborhood of $y$, since all other neighbors of $z$ lie in $K$. The other three neighbors of $y$ must therefore form a triangle. The four resulting $4$-cliques are pairwise disjoint and avoid $K$. Indeed any two intersecting $4$-cliques in a $4$-regular graph share at least three vertices, so by the common-neighbor bound their union is a clique. This would require at least twenty vertices.
+
+The remaining neighborhoods are $K_4$ and $2K_2$. The former gives a component $K_5$. In a component of the latter kind each edge lies in exactly one triangle and each vertex lies in exactly two. Make an auxiliary graph on the triangles, each old vertex joining its two triangles. This is a simple cubic graph, with the given component as its line graph. It has no triangle. Indeed, three pairwise adjacent edges of the auxiliary graph correspond to a triangle of the original component, so by construction they all have that triangle as a common endpoint. It has no four-cycle, since opposite edges would give nonadjacent old vertices with two common neighbors.
+
+Consequently the auxiliary graph has at least $1+3+6=10$ vertices, by counting through distance two. It has at least fifteen edges, so equality holds and the component exhausts $G$. The cubic graph is uniquely determined. The six vertices at distance two form a $6$-cycle, and those with the same parent must be opposite. This gives the Petersen graph $H$, which is cubic on ten vertices and has no triangle or four-cycle by its two-subset description.
+
+It remains to rule out $G=3K_5$. Each component gives a class of five long lines partitioning the points. Each short line misses exactly one long line in each class. If long $L$ misses short $U$, no long line misses both. Thus their four common disjoint lines are precisely the other four short lines missing $L$. In particular the five short lines missing $L$ are mutually disjoint.
+
+For each class $C$ add a point $c_C$, and for each long line $L$ add a point $p_L$. Extend every $L$ in class $C$ by $c_C,p_L$. Extend each short line by the three $p_L$ for the long lines it misses. Add one line per class $C$ containing its five $p_L$ and the two $c_D$ with $D\ne C$. All $43$ lines have size seven and each point has degree seven. Two short lines can acquire at most one common point, since two long lines from different classes have only one common disjoint line. If they acquire one they were disjoint. All other pairs of lines meet once by construction. Counting pairs gives a projective plane of order six.
+
+For completeness, such a plane cannot exist. Its incidence matrix $M$ satisfies $MM^{\mathsf T}=6I+\mathbf{1}\mathbf{1}^{\mathsf T}$ and $|\det M|=7\cdot6^{21}$. Modulo three the rank is at least $22$, since a rank deficit of $h$ makes the determinant divisible by $3^h$ by row elimination. Differences of rows therefore span a totally isotropic subspace of dimension at least $21$ in $\mathbf{1}^{\perp}$ over $\mathbb F_3$. This space of dimension $42$ has Gram determinant $43\equiv1$ in the basis $e_i-e_{43}$, $1\le i\le42$. Choosing another basis beginning with $21$ vectors of a totally isotropic subspace would give a block matrix $\left(\begin{smallmatrix}0&D\\ D^{\mathsf T}&E\end{smallmatrix}\right)$ of determinant $(-1)^{21}\det(D)^2$, a nonsquare. This contradicts invariance of the determinant square class.
+\end{proof}
+
+\section{The short lines and their intersections}
+Label the long lines $L_e$ by the edges of $H$ as in Lemma~\ref{petersen}. For $u\in\V$ let $\X_u$ denote the three edges through $u$. Identify $J(U)$ with its three edge labels.
+
+\begin{lemma}\label{types}
+The triples $J(U)$ consist of each $\Y_i$ once and each $\X_u$ twice. Denote the respective short lines by $S_i$ and the two \emph{twins} of type $u$. The twins of type $ij$ meet at $P_{ij}=S_i\cap S_j$. The ten points $P_{ij}$ are distinct.
+\end{lemma}
+\begin{proof}
+Two incident edges of $H$ have one common neighbor in $G$. Two distinct edges with the same omission have none, since their endpoints are different pairings of the same four symbols and no pair across the pairings is disjoint. All remaining pairs have one. Indeed the four neighbors of any vertex in $G$ induce $2K_2$, so they lead to eight distinct vertices at distance two, leaving precisely two beyond that distance.
+
+By Lemma~\ref{counts}, a pair of edge labels therefore occurs together among the triples $J(U)$ twice for incident edges, once for two edges with the same omission, and never otherwise. In a triple with two edges of the same omission the third must have that omission too, as the first two have no common neighbor in $G$. Otherwise the three edges form a star since $H$ has no triangles. This proves the multiplicities.
+
+The twelve short lines disjoint from $S_i$ are precisely the twins whose labels avoid $i$. To see this, each of the three long lines indexed by $\Y_i$ has four common disjoint lines with $S_i$. All four are short since the edges of $\Y_i$ are pairwise nonadjacent in $G$. These three sets of four are disjoint, as no other short line misses two of these long lines. They consist of the twins at the six endpoints of $\Y_i$. In particular all $S_i$ meet each other.
+
+For twins $U,U'$ of type $u$, the six common disjoint lines are already accounted for by the three long lines in $\X_u$ and the three $S_i$ with $i\notin u$. Thus a short line of another twin type can miss at most one of $U,U'$. Suppose $U,U'$ were disjoint. For a neighbor $v$ of $u$ in $H$ put $e=u|v\in\Y_i$. The four lines missing both $L_e$ and $U$ would already be the two other long lines from $\X_u$, the line $S_i$, and $U'$. So $U$ could miss neither twin of type $v$. It would miss at most $3+1+6=10$ short lines, a contradiction.
+
+Hence $U,U'$ meet, and $U$ misses exactly one twin in each of the other nine types to reach twelve disjoint short lines. No line of another twin type can pass through their intersection. That point has four short lines, forcing the other two to be $S_i,S_j$ for $u=ij$. This accounts for all four short lines there and shows the ten points are distinct.
+\end{proof}
+
+\section{Reconstructing the points}
+The four points on $S_i$ are now known. For $e=ab|cd$ omitting $k$, $L_e$ misses $S_k$ and meets each other $S_i$ once, so the $P$-labels on $L_e$ form a pairing of $\Omega\setminus\{k\}$. This pairing cannot be $e$, as $L_e$ misses the twins of types $ab,cd$. For fixed $k$ the pairings on the three lines are distinct, as two common points are impossible. Thus the assignment is one of two $3$-cycles on $\Y_k$.
+
+These choices agree across all five omissions after relabelling. In fact the disjoint lines $L_{ab|cd}$ and $L_{ab|ck}$ must pair $c$ with different members of $\{a,b\}$. Thus the choice for any one omission determines every other choice. The rule $F$ of Section~\ref{model} has this property, since exchanging $d,k$ reverses parity. An odd permutation reverses all five cycles, so we may assume the assignment is $F$.
+
+For each of the fifteen remaining points $x$, draw on $\Omega$ a graph $D_x$ whose four edges are the types of the short lines through $x$. These types are distinct, by Lemma~\ref{types}. A point $P_u$ lies with $x$ on such a short line precisely when $u$ is an edge of $D_x$. Let $m_i$ count long lines through $x$ omitting $i$. Counting the four lines through $x$ that meet $S_i$ gives
+\[
+                4=\deg_{D_x}(i)+3-m_i .
+\]
+If $L_e$ through $x$ omits $k$, the four pair labels in $e$ and $F(e)$ cannot occur in $D_x$. The two labels in $e$ correspond to twins missing $L_e$, and the two in $F(e)$ correspond to points already joined to $x$ by $L_e$. Thus among the pairs avoiding $k$, only the two members of $F^2(e)$ are available.
+
+If two long lines through $x$ omit $k$, their two available pairings are disjoint as sets of labels. Every edge of $D_x$ then contains $k$. So $D_x$ is the star at $k$ and all three long lines omit $k$. There is at most one such point $A_k$.
+
+Otherwise the three omissions are distinct and $D_x$ has degree sequence $2,2,2,1,1$. For every degree-two vertex $k$, deleting it leaves two disjoint edges, precisely the pairing $F^2(e)$ of the incident long line omitting $k$. A graph with this degree sequence is either a five-vertex path or a triangle plus a separate edge. The path fails the deletion condition at the neighbor of an endpoint. In the second case the separate edge $u$ determines $D_x$ and then all three incident long lines by the deletion rule. There is at most one such point $B_u$.
+
+There are just five possibilities for $A_k$ and ten for $B_u$, so each occurs. The two $B$-labels on $L_e$ must belong to $F^2(e)$, since its omission is on the triangle in each corresponding graph $D_x$. This recovers exactly the long lines of Section~\ref{model}.
+
+Finally, $A_i$ and $A_j$ have no common long line. Their common short line is a twin of type $u=ij$. For each $v$ disjoint from $u$, $B_v$ shares a long line with $A_i$, as $i$ lies on its triangle. Thus the last point on the twin through $A_i,A_j,P_u$ is $B_u$. The other twin contains $P_u$ and the three $B_v$ with $v$ disjoint from $u$. This proves uniqueness.
+
+\section{The maximum extensions}\label{extensions}
+An automorphism preserves the long lines, so acts on $G$. The graph $H$ is recovered from its line graph by the triangles in Lemma~\ref{petersen}. Its automorphisms are permutations of $\Omega$, because the five independent sets of size four in $H$ are exactly the four pairs containing a fixed symbol. Indeed, pairwise intersecting two-subsets without a common element form a subfamily of a triangle. The action on $H$ is faithful. Fixing the long lines fixes each $S_i$ by its triple, hence each $P_{ij}$. It also fixes each remaining point by its three long lines, hence every line. Preserving the pairing assignment $F$ requires an even permutation, and all even permutations preserve the displayed lines. The full group is therefore $A_5$.
+
+This also explains the group order $360$ in Gao's last array \cite[Appendix 6.1]{Gao}. Regard the $25$ rows as sets of seven column labels and add three unused labels. Any two rows intersect in one label by Lemma~\ref{core}, so this is a pure partial plane of order six on $43$ labels in Gao's convention. Of the four arrays in that classification, only the last uses just $40$ labels. Thus the classification also implies uniqueness. Permuting the three unused labels independently multiplies the group order by $3!$, giving $60\cdot 6=360$.
+
+Consider a family of pairwise disjoint columns. If it contains $L_{ab|cd}$ with omitted symbol $k$, the only available short lines are $S_k$ and the twins of types $ab,cd$. At most one twin of each type can be used, hence at most three short lines. If at least two long lines are present, their edges in $H$ form part of a star, so there are at most three long lines. The only short lines missing both of two such lines are the twins at their common endpoint, of which at most one can be taken. Thus a family of five or more consists only of short lines.
+
+There can be at most one $S_i$, at most two $T$'s and at most two $R$'s. Indeed two $T$'s are disjoint precisely when their labels are disjoint, and the same holds for $R$'s. Thus six columns are impossible, proving the upper bound in Theorem~\ref{thm} by Lemma~\ref{core}.
+
+\pagebreak
+For five columns one must take $S_i$ and choose two pairings of $\Omega\setminus\{i\}$, the first for the two $T$'s and the second for the two $R$'s. They must be distinct and any such choice works, since $T_u$ and $R_v$ are disjoint exactly when $u,v$ have one symbol in common. This gives $5\cdot3\cdot2=30$ choices. The stabilizer of $i$ in $A_5$ acts cyclically and transitively on the three pairings, giving two orbits on ordered pairs of distinct pairings. The added row is the unique row of weight five, so these two orbits are also the two isomorphism classes asserted in the theorem. \hfill$\square$
+
+\begin{thebibliography}{9}
+\bibitem{DHS}
+G.~Dam\'asdi, T.~H\'eger and T.~Sz\H onyi,
+\href{https://real.mtak.hu/13977/1/DHSzFIN.pdf}{The Zarankiewicz problem, cages, and geometries},
+\emph{Ann. Univ. Sci. Budapest. E\"otv\"os Sect. Math.} \textbf{56} (2013), 3--37.
+
+\bibitem{Gao}
+Y.~Gao,
+\href{https://www.combinatorics.org/ojs/index.php/eljc/article/view/v25i4p10}{The largest pure partial planes of order 6 have size 25},
+\emph{Electron. J. Combin.} \textbf{25} (2018), no.~4, P4.10.
+\bibitem{HK}
+C.~Hering and A.~Krebs,
+\href{https://doi.org/10.1007/s10623-007-9098-x}{A partial plane of order 6 constructed from the icosahedron},
+\emph{Des. Codes Cryptogr.} \textbf{44} (2007), 287--292.
+\bibitem{Prince}
+A.~R.~Prince,
+\href{https://doi.org/10.1007/s10623-009-9279-x}{Pure partial planes of order 6 with 25 lines},
+\emph{Des. Codes Cryptogr.} \textbf{52} (2009), 243--247.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,12 @@
+{
+  "cohort": "gate",
+  "trajectories": 576,
+  "mismatched_trajectories": 0,
+  "mismatched_points": 0,
+  "mismatched_final": 0,
+  "max_abs_pp": 0,
+  "pub_sequences_sha256": "1a959a6e98c9b814993d96fd64bb2208b6dd3db45ca7525f0d00713c00c998ce",
+  "clean_sequences_sha256": "8e43ddecd3bf4815ac3db3804b6821916c8fcfd80b1144c8c514b22fd4fa82cc",
+  "points": 115200,
+  "n_seeds": 64
+}

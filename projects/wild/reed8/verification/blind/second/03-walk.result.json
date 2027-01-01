@@ -1,0 +1,25 @@
+{
+  "id": "walk",
+  "divisor": 19,
+  "offset": 3,
+  "n": 19,
+  "label": "03-walk",
+  "expectedHash": "8a762fd7709f1443e7c8ea751a497293c9fe03b4ceb32d323716512361ab5a45",
+  "match": true,
+  "elapsedMs": 201.22,
+  "meta": {
+    "cycles": 153379,
+    "txBytes": 52,
+    "rxBytes": 82,
+    "mismatch": 0,
+    "trigger": 1,
+    "deviceId": "REED8/1 12000000 65536"
+  },
+  "returnType": "Uint8Array",
+  "sameBuffer": false,
+  "gotLength": 19,
+  "diffCount": 0,
+  "firstDifference": null,
+  "gotHash": "8a762fd7709f1443e7c8ea751a497293c9fe03b4ceb32d323716512361ab5a45",
+  "unchanged": true
+}

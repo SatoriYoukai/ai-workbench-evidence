@@ -1,0 +1,1241 @@
+{
+  "tool": "msgfmt (GNU gettext-tools) 0.21",
+  "logs": [
+    {
+      "focused": true,
+      "diagnostics_equal": true,
+      "project": "django",
+      "po": "django/conf/locale/pt/LC_MESSAGES/django.po",
+      "original": {
+        "check_exit": 1,
+        "diagnostics": [
+          "<stdin>:15: nplurals = 2...",
+          "<stdin>:422: ...but some messages have 3 plural forms",
+          "msgfmt: found 1 fatal error"
+        ],
+        "mo_sha256": "604622919cf8e6a365a35b418f3067d433583de8a0c370eeb553af74e0ccf537",
+        "po_sha256": "669bb8d2b52aa09a921666bedf8aa4351de175365d04998ebb9256b3ac286eaf"
+      },
+      "patched": {
+        "check_exit": 1,
+        "diagnostics": [
+          "<stdin>:15: nplurals = 2...",
+          "<stdin>:422: ...but some messages have 3 plural forms",
+          "msgfmt: found 1 fatal error"
+        ],
+        "mo_sha256": "25254ca88ded4297eb2deba8086dedcde6cdea39da52abb783361dc6baba7cc4",
+        "po_sha256": "83a5a6d56a98cf17556ad8a3e8b17aeef7c968db23124d68f0c1cab28cd98a57"
+      },
+      "runtime_keys": 343,
+      "unchanged": 342,
+      "changed_ids": [
+        "P2861"
+      ]
+    },
+    {
+      "focused": true,
+      "diagnostics_equal": true,
+      "project": "django",
+      "po": "django/contrib/humanize/locale/eo/LC_MESSAGES/django.po",
+      "original": {
+        "check_exit": 0,
+        "diagnostics": [],
+        "mo_sha256": "388880fc42651404fc34898d2d5c2915891da11ae7fa6fef32fa4834315ede6d",
+        "po_sha256": "a0dd58a8e660c4a6372f56b596296e84ce97e580396dac20f7598717f55fab1f"
+      },
+      "patched": {
+        "check_exit": 0,
+        "diagnostics": [],
+        "mo_sha256": "b1cbb0e3eeecb4b65e8d10959d072178233ce62f10c5b220c68c12d4ddbdec19",
+        "po_sha256": "a5f75cb379e1f3c18c5ac5690151c722a7e5003c75416d68812208c334ac5943"
+      },
+      "runtime_keys": 108,
+      "unchanged": 107,
+      "changed_ids": [
+        "P3671"
+      ]
+    },
+    {
+      "focused": true,
+      "diagnostics_equal": true,
+      "project": "django-oscar",
+      "po": "src/oscar/locale/fi/LC_MESSAGES/django.po",
+      "original": {
+        "check_exit": 0,
+        "diagnostics": [],
+        "mo_sha256": "546639abdb1b3a2b53e9a6238177bc352fb8559de4ba3db5dce4735a7b9907e6",
+        "po_sha256": "accd726fc3b37ba1e37b9b0bb9b3d0b22ffcd5cb2ac931cc91c4c39e7395fa9d"
+      },
+      "patched": {
+        "check_exit": 0,
+        "diagnostics": [],
+        "mo_sha256": "311fd285b88c3a0f1961d5b2033b67e5fbb6fccab05963d5de79ddcf19f79618",
+        "po_sha256": "9ad1539fb27dd3a57a9ef9bc6b9d3dc2a4977f00369995b054b4eb1a6a3ddf77"
+      },
+      "runtime_keys": 1735,
+      "unchanged": 1734,
+      "changed_ids": [
+        "P88411"
+      ]
+    },
+    {
+      "focused": true,
+      "diagnostics_equal": true,
+      "project": "django-oscar",
+      "po": "src/oscar/locale/it/LC_MESSAGES/django.po",
+      "original": {
+        "check_exit": 1,
+        "diagnostics": [
+          "<stdin>:27: nplurals = 3...",
+          "<stdin>:9477: ...but some messages have only 2 plural forms",
+          "msgfmt: found 1 fatal error"
+        ],
+        "mo_sha256": "b47cd3e90047e5895fcab0e2f37d4236f9057f34c9ea06d9abfb47d98a9412a8",
+        "po_sha256": "6a555f6a089739c4a3b43451659d57ed84bc93e68d6dfd41bf75a076e3df5087"
+      },
+      "patched": {
+        "check_exit": 1,
+        "diagnostics": [
+          "<stdin>:27: nplurals = 3...",
+          "<stdin>:9477: ...but some messages have only 2 plural forms",
+          "msgfmt: found 1 fatal error"
+        ],
+        "mo_sha256": "cc61461f4f83b014427375e4e5d43b52e79bd602444d2509bc754bcb544ea86a",
+        "po_sha256": "eedc00dd12f15111bb46c52fc16fe0e7a4b954c4a137a508d1055a395412db93"
+      },
+      "runtime_keys": 1821,
+      "unchanged": 1820,
+      "changed_ids": [
+        "P89011"
+      ]
+    },
+    {
+      "focused": true,
+      "diagnostics_equal": true,
+      "project": "django-oscar",
+      "po": "src/oscar/locale/ka_GE/LC_MESSAGES/django.po",
+      "original": {
+        "check_exit": 0,
+        "diagnostics": [],
+        "mo_sha256": "df0c77d019d9a74ffbfeb8c839ef598d0df624dfd0a8861cb185d95a3f99c866",
+        "po_sha256": "c9eee3119461a34d4726caab4611a58f72e8ea75fa13e366d404289d09a374d4"
+      },
+      "patched": {
+        "check_exit": 0,
+        "diagnostics": [],
+        "mo_sha256": "e9b21e79412ce111e029e49515666a14956bb8010a38028e639dda9a544e0ef2",
+        "po_sha256": "35fd91020031642bb39f2db9fc14507867995433a57fad1b93296b559069965b"
+      },
+      "runtime_keys": 628,
+      "unchanged": 627,
+      "changed_ids": [
+        "P89310"
+      ]
+    },
+    {
+      "focused": true,
+      "diagnostics_equal": true,
+      "project": "django-oscar",
+      "po": "src/oscar/locale/pl/LC_MESSAGES/django.po",
+      "original": {
+        "check_exit": 0,
+        "diagnostics": [],
+        "mo_sha256": "ece49effaae06bc4b4d5ee8b9cef171c894f2912787589b03317802a0363ba54",
+        "po_sha256": "49ee718f4a0300572be221ec87624d9f58bb05a846cd0b8203b6e8f6f0295686"
+      },
+      "patched": {
+        "check_exit": 0,
+        "diagnostics": [],
+        "mo_sha256": "e6952a9bcdf45d9faf8047504d67493683efeeab8b6cfd7ddd8008968901cfb2",
+        "po_sha256": "bcb3605b51cbca7991dd174003f56a277da08452bf9cbbda545d54f7ccecdddf"
+      },
+      "runtime_keys": 1691,
+      "unchanged": 1690,
+      "changed_ids": [
+        "P89850"
+      ]
+    },
+    {
+      "focused": true,
+      "diagnostics_equal": true,
+      "project": "django-oscar",
+      "po": "src/oscar/locale/tr/LC_MESSAGES/django.po",
+      "original": {
+        "check_exit": 0,
+        "diagnostics": [],
+        "mo_sha256": "aaf612b7379409da3706d50bf9ac7c717759b36f22198cbf0f40b4944718b49e",
+        "po_sha256": "781bfef73fb2886c361a8fce06a2ba4919c5a2a1900d862a98c6162dbfe675a0"
+      },
+      "patched": {
+        "check_exit": 0,
+        "diagnostics": [],
+        "mo_sha256": "7defd25e4ebb0a5052d6d39c79c9b4c2594818327ed3774096846d67c322094a",
+        "po_sha256": "6980b72caa802afc66b2c521aaa7a8b691c985d8270d65e69980d9cda6fdf3d3"
+      },
+      "runtime_keys": 1663,
+      "unchanged": 1662,
+      "changed_ids": [
+        "P90491"
+      ]
+    },
+    {
+      "focused": true,
+      "diagnostics_equal": true,
+      "project": "indico",
+      "po": "indico/translations/de_DE/LC_MESSAGES/messages-all.po",
+      "original": {
+        "check_exit": 1,
+        "diagnostics": [
+          "<stdin>:5752: 'msgstr[0]' is not a valid Python brace format string, unlike 'msgid_plural'. Reason: In the directive number 1, '/' cannot start a field name.",
+          "<stdin>:5764: 'msgstr[0]' is not a valid Python brace format string, unlike 'msgid_plural'. Reason: In the directive number 1, '/' cannot start a field name.",
+          "<stdin>:5788: 'msgstr[0]' is not a valid Python brace format string, unlike 'msgid_plural'. Reason: In the directive number 1, '/' cannot start a field name.",
+          "<stdin>:5807: 'msgstr[0]' is not a valid Python brace format string, unlike 'msgid_plural'. Reason: In the directive number 1, '/' cannot start a field name.",
+          "<stdin>:5826: 'msgstr[0]' is not a valid Python brace format string, unlike 'msgid_plural'. Reason: In the directive number 1, '/' cannot start a field name.",
+          "<stdin>:5935: 'msgstr[0]' is not a valid Python brace format string, unlike 'msgid_plural'. Reason: In the directive number 1, '/' cannot start a field name.",
+          "<stdin>:5952: 'msgstr[0]' is not a valid Python brace format string, unlike 'msgid_plural'. Reason: In the directive number 1, '/' cannot start a field name.",
+          "msgfmt: found 7 fatal errors"
+        ],
+        "mo_sha256": "881a5e71f5f306bcec77cac8b0658c7398588388948dcc44cc95f72659232de7",
+        "po_sha256": "1aa3405cbfe24e01bcdcd9d0497b2084d0746d620addc95d3e3b74e4dca189d4"
+      },
+      "patched": {
+        "check_exit": 1,
+        "diagnostics": [
+          "<stdin>:5752: 'msgstr[0]' is not a valid Python brace format string, unlike 'msgid_plural'. Reason: In the directive number 1, '/' cannot start a field name.",
+          "<stdin>:5764: 'msgstr[0]' is not a valid Python brace format string, unlike 'msgid_plural'. Reason: In the directive number 1, '/' cannot start a field name.",
+          "<stdin>:5788: 'msgstr[0]' is not a valid Python brace format string, unlike 'msgid_plural'. Reason: In the directive number 1, '/' cannot start a field name.",
+          "<stdin>:5807: 'msgstr[0]' is not a valid Python brace format string, unlike 'msgid_plural'. Reason: In the directive number 1, '/' cannot start a field name.",
+          "<stdin>:5826: 'msgstr[0]' is not a valid Python brace format string, unlike 'msgid_plural'. Reason: In the directive number 1, '/' cannot start a field name.",
+          "<stdin>:5935: 'msgstr[0]' is not a valid Python brace format string, unlike 'msgid_plural'. Reason: In the directive number 1, '/' cannot start a field name.",
+          "<stdin>:5952: 'msgstr[0]' is not a valid Python brace format string, unlike 'msgid_plural'. Reason: In the directive number 1, '/' cannot start a field name.",
+          "msgfmt: found 7 fatal errors"
+        ],
+        "mo_sha256": "25a0f5bbbde06b4bbed63d6904ab1be7d4f59e337c43e458b19534e94385b258",
+        "po_sha256": "33a856f4e84e54425c0d5146d1951e30492cdec4e103440ea8d4928e547c561e"
+      },
+      "runtime_keys": 6606,
+      "unchanged": 6605,
+      "changed_ids": [
+        "P250"
+      ]
+    },
+    {
+      "focused": true,
+      "diagnostics_equal": true,
+      "project": "indico",
+      "po": "indico/translations/hu_HU/LC_MESSAGES/messages-all.po",
+      "original": {
+        "check_exit": 1,
+        "diagnostics": [
+          "<stdin>:5688: 'msgstr[0]' is not a valid Python brace format string, unlike 'msgid_plural'. Reason: In the directive number 1, '/' cannot start a field name.",
+          "<stdin>:5700: 'msgstr[0]' is not a valid Python brace format string, unlike 'msgid_plural'. Reason: In the directive number 1, '/' cannot start a field name.",
+          "<stdin>:5724: 'msgstr[0]' is not a valid Python brace format string, unlike 'msgid_plural'. Reason: In the directive number 1, '/' cannot start a field name.",
+          "<stdin>:5743: 'msgstr[0]' is not a valid Python brace format string, unlike 'msgid_plural'. Reason: In the directive number 1, '/' cannot start a field name.",
+          "<stdin>:5762: 'msgstr[0]' is not a valid Python brace format string, unlike 'msgid_plural'. Reason: In the directive number 1, '/' cannot start a field name.",
+          "<stdin>:5870: 'msgstr[0]' is not a valid Python brace format string, unlike 'msgid_plural'. Reason: In the directive number 1, '/' cannot start a field name.",
+          "<stdin>:5887: 'msgstr[0]' is not a valid Python brace format string, unlike 'msgid_plural'. Reason: In the directive number 1, '/' cannot start a field name.",
+          "msgfmt: found 7 fatal errors"
+        ],
+        "mo_sha256": "fabfdd1e28f5f86c9118e5c848340d6b48ccbb5cba8b2775207074de570c6d11",
+        "po_sha256": "7ef30c49506f64f36608649ce4355527cded2e7e73192525063c9805eebeaae5"
+      },
+      "patched": {
+        "check_exit": 1,
+        "diagnostics": [
+          "<stdin>:5688: 'msgstr[0]' is not a valid Python brace format string, unlike 'msgid_plural'. Reason: In the directive number 1, '/' cannot start a field name.",
+          "<stdin>:5700: 'msgstr[0]' is not a valid Python brace format string, unlike 'msgid_plural'. Reason: In the directive number 1, '/' cannot start a field name.",
+          "<stdin>:5724: 'msgstr[0]' is not a valid Python brace format string, unlike 'msgid_plural'. Reason: In the directive number 1, '/' cannot start a field name.",
+          "<stdin>:5743: 'msgstr[0]' is not a valid Python brace format string, unlike 'msgid_plural'. Reason: In the directive number 1, '/' cannot start a field name.",
+          "<stdin>:5762: 'msgstr[0]' is not a valid Python brace format string, unlike 'msgid_plural'. Reason: In the directive number 1, '/' cannot start a field name.",
+          "<stdin>:5870: 'msgstr[0]' is not a valid Python brace format string, unlike 'msgid_plural'. Reason: In the directive number 1, '/' cannot start a field name.",
+          "<stdin>:5887: 'msgstr[0]' is not a valid Python brace format string, unlike 'msgid_plural'. Reason: In the directive number 1, '/' cannot start a field name.",
+          "msgfmt: found 7 fatal errors"
+        ],
+        "mo_sha256": "6e86df0fbf93a5d6688eeabb69dc2e16d658c820130a47993700db17d197085f",
+        "po_sha256": "0f4f9af20e37a02cf38f66ba3a720cb02f425cf27003839a241f30bf045e9fc4"
+      },
+      "runtime_keys": 6591,
+      "unchanged": 6590,
+      "changed_ids": [
+        "N3"
+      ]
+    },
+    {
+      "focused": true,
+      "diagnostics_equal": true,
+      "project": "indico",
+      "po": "indico/translations/ja_JP/LC_MESSAGES/messages-all.po",
+      "original": {
+        "check_exit": 0,
+        "diagnostics": [],
+        "mo_sha256": "131c09368ee27bc7f164d139cc3d2afa9b56e116f4d9ac2cfac6a0de39b0e3d7",
+        "po_sha256": "ae881abfd61c81ed9238c1d83271361458b45e05dd38f59ae27da53ee6dc561d"
+      },
+      "patched": {
+        "check_exit": 0,
+        "diagnostics": [],
+        "mo_sha256": "c6c2f34c1b552d0135ded0b04855a876e5705e96b635926c4817bb84b31293a9",
+        "po_sha256": "efb1ba4baf6f4898848743f6b2e91d0170e0a1511d1e9587f95c60dc7d1a8937"
+      },
+      "runtime_keys": 5857,
+      "unchanged": 5856,
+      "changed_ids": [
+        "P1390"
+      ]
+    },
+    {
+      "focused": true,
+      "diagnostics_equal": true,
+      "project": "indico",
+      "po": "indico/translations/ko_KR/LC_MESSAGES/messages-all.po",
+      "original": {
+        "check_exit": 0,
+        "diagnostics": [],
+        "mo_sha256": "54dbabccdd6d92b6ca02d385ed7bcfb115685b1295e343d2d365b1302ea3feaf",
+        "po_sha256": "d166696947e2f2a24d423e4d8e8fe9ba0ff5f6713167a28eaab9bdc537bca717"
+      },
+      "patched": {
+        "check_exit": 0,
+        "diagnostics": [],
+        "mo_sha256": "b26b4ca642d0d2488f12611394c6433d1297cd1982db1b25e90fdff0c6188823",
+        "po_sha256": "ac42ce39ac5b7fdaab2de747151b9b759f4d01c772bfd425171c04ebc51d30a5"
+      },
+      "runtime_keys": 6357,
+      "unchanged": 6356,
+      "changed_ids": [
+        "P1460"
+      ]
+    },
+    {
+      "focused": true,
+      "diagnostics_equal": true,
+      "project": "indico",
+      "po": "indico/translations/mn_MN/LC_MESSAGES/messages-all.po",
+      "original": {
+        "check_exit": 1,
+        "diagnostics": [
+          "<stdin>:5563: 'msgstr[0]' is not a valid Python brace format string, unlike 'msgid_plural'. Reason: In the directive number 1, '/' cannot start a field name.",
+          "<stdin>:5575: 'msgstr[0]' is not a valid Python brace format string, unlike 'msgid_plural'. Reason: In the directive number 1, '/' cannot start a field name.",
+          "<stdin>:5599: 'msgstr[0]' is not a valid Python brace format string, unlike 'msgid_plural'. Reason: In the directive number 1, '/' cannot start a field name.",
+          "<stdin>:5618: 'msgstr[0]' is not a valid Python brace format string, unlike 'msgid_plural'. Reason: In the directive number 1, '/' cannot start a field name.",
+          "<stdin>:5637: 'msgstr[0]' is not a valid Python brace format string, unlike 'msgid_plural'. Reason: In the directive number 1, '/' cannot start a field name.",
+          "<stdin>:5744: 'msgstr[0]' is not a valid Python brace format string, unlike 'msgid_plural'. Reason: In the directive number 1, '/' cannot start a field name.",
+          "<stdin>:5761: 'msgstr[0]' is not a valid Python brace format string, unlike 'msgid_plural'. Reason: In the directive number 1, '/' cannot start a field name.",
+          "msgfmt: found 7 fatal errors"
+        ],
+        "mo_sha256": "647b7c59913311b462f562b3921834db8393d58ea9ac3888f69e1634665ff375",
+        "po_sha256": "3509e30749aac05b9e84cc957e924d44dddf3c433d0f3bc2e9687d19993e0a9c"
+      },
+      "patched": {
+        "check_exit": 1,
+        "diagnostics": [
+          "<stdin>:5563: 'msgstr[0]' is not a valid Python brace format string, unlike 'msgid_plural'. Reason: In the directive number 1, '/' cannot start a field name.",
+          "<stdin>:5575: 'msgstr[0]' is not a valid Python brace format string, unlike 'msgid_plural'. Reason: In the directive number 1, '/' cannot start a field name.",
+          "<stdin>:5599: 'msgstr[0]' is not a valid Python brace format string, unlike 'msgid_plural'. Reason: In the directive number 1, '/' cannot start a field name.",
+          "<stdin>:5618: 'msgstr[0]' is not a valid Python brace format string, unlike 'msgid_plural'. Reason: In the directive number 1, '/' cannot start a field name.",
+          "<stdin>:5637: 'msgstr[0]' is not a valid Python brace format string, unlike 'msgid_plural'. Reason: In the directive number 1, '/' cannot start a field name.",
+          "<stdin>:5744: 'msgstr[0]' is not a valid Python brace format string, unlike 'msgid_plural'. Reason: In the directive number 1, '/' cannot start a field name.",
+          "<stdin>:5761: 'msgstr[0]' is not a valid Python brace format string, unlike 'msgid_plural'. Reason: In the directive number 1, '/' cannot start a field name.",
+          "msgfmt: found 7 fatal errors"
+        ],
+        "mo_sha256": "49c6957b9bfa8851fc8f6ce09406274e25074d391ba77647a0ee123010ffebe5",
+        "po_sha256": "18f211e9993fa7744efcbf0f1595cbc062cd716cdf73ca4346f0e224a607e05c"
+      },
+      "runtime_keys": 4468,
+      "unchanged": 4467,
+      "changed_ids": [
+        "P1980"
+      ]
+    },
+    {
+      "focused": true,
+      "diagnostics_equal": true,
+      "project": "indico",
+      "po": "indico/translations/uk_UA/LC_MESSAGES/messages-all.po",
+      "original": {
+        "check_exit": 1,
+        "diagnostics": [
+          "<stdin>:4609: a format specification for argument 'count' doesn't exist in 'msgstr[0]'",
+          "<stdin>:4669: a format specification for argument 'count' doesn't exist in 'msgstr[0]'",
+          "<stdin>:4951: a format specification for argument 'days' doesn't exist in 'msgstr[0]'",
+          "<stdin>:5646: 'msgstr[0]' is not a valid Python brace format string, unlike 'msgid_plural'. Reason: In the directive number 1, '/' cannot start a field name.",
+          "<stdin>:5660: 'msgstr[0]' is not a valid Python brace format string, unlike 'msgid_plural'. Reason: In the directive number 1, '/' cannot start a field name.",
+          "<stdin>:5686: 'msgstr[0]' is not a valid Python brace format string, unlike 'msgid_plural'. Reason: In the directive number 1, '/' cannot start a field name.",
+          "<stdin>:5707: 'msgstr[0]' is not a valid Python brace format string, unlike 'msgid_plural'. Reason: In the directive number 1, '/' cannot start a field name.",
+          "<stdin>:5728: 'msgstr[0]' is not a valid Python brace format string, unlike 'msgid_plural'. Reason: In the directive number 1, '/' cannot start a field name.",
+          "<stdin>:5838: 'msgstr[0]' is not a valid Python brace format string, unlike 'msgid_plural'. Reason: In the directive number 1, '/' cannot start a field name.",
+          "<stdin>:5857: 'msgstr[0]' is not a valid Python brace format string, unlike 'msgid_plural'. Reason: In the directive number 1, '/' cannot start a field name.",
+          "<stdin>:6370: a format specification for argument 'count' doesn't exist in 'msgstr[0]'",
+          "<stdin>:6471: a format specification for argument 'count' doesn't exist in 'msgstr[0]'",
+          "<stdin>:6480: a format specification for argument 'count' doesn't exist in 'msgstr[0]'",
+          "<stdin>:6493: a format specification for argument 'duration' doesn't exist in 'msgstr[0]'",
+          "<stdin>:6506: a format specification for argument 'skip' doesn't exist in 'msgstr[0]'",
+          "<stdin>:6515: a format specification for argument 'skip' doesn't exist in 'msgstr[0]'",
+          "<stdin>:6524: a format specification for argument 'shorten' doesn't exist in 'msgstr[0]'",
+          "<stdin>:8976: a format specification for argument 'number' doesn't exist in 'msgstr[0]'",
+          "<stdin>:8986: a format specification for argument 'number' doesn't exist in 'msgstr[0]'",
+          "<stdin>:9691: a format specification for argument 'count' doesn't exist in 'msgstr[0]'",
+          "<stdin>:9861: a format specification for argument 'n' doesn't exist in 'msgstr[0]'",
+          "<stdin>:10065: a format specification for argument 'count' doesn't exist in 'msgstr[0]'",
+          "<stdin>:10508: a format specification for argument 'count' doesn't exist in 'msgstr[0]'",
+          "<stdin>:11821: a format specification for argument 'count' doesn't exist in 'msgstr[0]'",
+          "<stdin>:11830: a format specification for argument 'count' doesn't exist in 'msgstr[0]'",
+          "<stdin>:12478: a format specification for argument 'count' doesn't exist in 'msgstr[0]'",
+          "<stdin>:12785: a format specification for argument 'tpls_count' doesn't exist in 'msgstr[0]'",
+          "<stdin>:14429: a format specification for argument 'count' doesn't exist in 'msgstr[0]'",
+          "<stdin>:14438: a format specification for argument 'count' doesn't exist in 'msgstr[0]'",
+          "<stdin>:14654: a format specification for argument 'count' doesn't exist in 'msgstr[0]'",
+          "<stdin>:15885: a format specification for argument 'missing_groups' doesn't exist in 'msgstr[0]'",
+          "<stdin>:15894: a format specification for argument 'missing_groups' doesn't exist in 'msgstr[0]'",
+          "<stdin>:16087: a format specification for argument 'count' doesn't exist in 'msgstr[0]'",
+          "<stdin>:16538: a format specification for argument 'count' doesn't exist in 'msgstr[0]'",
+          "<stdin>:18889: a format specification for argument 'count' doesn't exist in 'msgstr[0]'",
+          "<stdin>:19334: a format specification for argument 'num' doesn't exist in 'msgstr[0]'",
+          "<stdin>:19347: a format specification for argument 'num' doesn't exist in 'msgstr[0]'",
+          "<stdin>:20870: a format specification for argument 'count' doesn't exist in 'msgstr[0]'",
+          "<stdin>:20922: a format specification for argument 'n' doesn't exist in 'msgstr[0]'",
+          "<stdin>:21942: a format specification for argument 'num' doesn't exist in 'msgstr[0]'",
+          "<stdin>:21951: a format specification for argument 'num' doesn't exist in 'msgstr[0]'",
+          "<stdin>:23472: a format specification for argument 'count' doesn't exist in 'msgstr[0]'",
+          "<stdin>:24676: a format specification for argument 'count' doesn't exist in 'msgstr[0]'",
+          "<stdin>:25328: a format specification for argument 'count' doesn't exist in 'msgstr[0]'",
+          "<stdin>:25659: a format specification for argument 'count' doesn't exist in 'msgstr[0]'",
+          "<stdin>:25898: a format specification for argument 'count' doesn't exist in 'msgstr[0]'",
+          "<stdin>:26757: a format specification for argument 'count' doesn't exist in 'msgstr[0]'",
+          "<stdin>:27145: a format specification for argument 'count' doesn't exist in 'msgstr[0]'",
+          "<stdin>:29327: a format specification for argument 'count' doesn't exist in 'msgstr[0]'",
+          "<stdin>:31048: a format specification for argument '0' doesn't exist in 'msgstr[0]'",
+          "<stdin>:31065: a format specification for argument '0' doesn't exist in 'msgstr[0]'",
+          "<stdin>:31080: a format specification for argument '0' doesn't exist in 'msgstr[0]'",
+          "<stdin>:31106: a format specification for argument '0' doesn't exist in 'msgstr[0]'",
+          "<stdin>:31312: a format specification for argument '0' doesn't exist in 'msgstr[0]'",
+          "<stdin>:31666: a format specification for argument '0' doesn't exist in 'msgstr[0]'",
+          "<stdin>:31675: a format specification for argument '0' doesn't exist in 'msgstr[0]'",
+          "msgfmt: found 56 fatal errors"
+        ],
+        "mo_sha256": "ade330c33bced21f03f181b8d15b2cd751e39f12a9d108a2f1a0772fe0503c73",
+        "po_sha256": "bfc20e53a1f8018af08d189406ebc11b280a9614781311450bcf972468b18716"
+      },
+      "patched": {
+        "check_exit": 1,
+        "diagnostics": [
+          "<stdin>:4609: a format specification for argument 'count' doesn't exist in 'msgstr[0]'",
+          "<stdin>:4669: a format specification for argument 'count' doesn't exist in 'msgstr[0]'",
+          "<stdin>:4951: a format specification for argument 'days' doesn't exist in 'msgstr[0]'",
+          "<stdin>:5646: 'msgstr[0]' is not a valid Python brace format string, unlike 'msgid_plural'. Reason: In the directive number 1, '/' cannot start a field name.",
+          "<stdin>:5660: 'msgstr[0]' is not a valid Python brace format string, unlike 'msgid_plural'. Reason: In the directive number 1, '/' cannot start a field name.",
+          "<stdin>:5686: 'msgstr[0]' is not a valid Python brace format string, unlike 'msgid_plural'. Reason: In the directive number 1, '/' cannot start a field name.",
+          "<stdin>:5707: 'msgstr[0]' is not a valid Python brace format string, unlike 'msgid_plural'. Reason: In the directive number 1, '/' cannot start a field name.",
+          "<stdin>:5728: 'msgstr[0]' is not a valid Python brace format string, unlike 'msgid_plural'. Reason: In the directive number 1, '/' cannot start a field name.",
+          "<stdin>:5838: 'msgstr[0]' is not a valid Python brace format string, unlike 'msgid_plural'. Reason: In the directive number 1, '/' cannot start a field name.",
+          "<stdin>:5857: 'msgstr[0]' is not a valid Python brace format string, unlike 'msgid_plural'. Reason: In the directive number 1, '/' cannot start a field name.",
+          "<stdin>:6370: a format specification for argument 'count' doesn't exist in 'msgstr[0]'",
+          "<stdin>:6471: a format specification for argument 'count' doesn't exist in 'msgstr[0]'",
+          "<stdin>:6480: a format specification for argument 'count' doesn't exist in 'msgstr[0]'",
+          "<stdin>:6493: a format specification for argument 'duration' doesn't exist in 'msgstr[0]'",
+          "<stdin>:6506: a format specification for argument 'skip' doesn't exist in 'msgstr[0]'",
+          "<stdin>:6515: a format specification for argument 'skip' doesn't exist in 'msgstr[0]'",
+          "<stdin>:6524: a format specification for argument 'shorten' doesn't exist in 'msgstr[0]'",
+          "<stdin>:8976: a format specification for argument 'number' doesn't exist in 'msgstr[0]'",
+          "<stdin>:8986: a format specification for argument 'number' doesn't exist in 'msgstr[0]'",
+          "<stdin>:9691: a format specification for argument 'count' doesn't exist in 'msgstr[0]'",
+          "<stdin>:9861: a format specification for argument 'n' doesn't exist in 'msgstr[0]'",
+          "<stdin>:10065: a format specification for argument 'count' doesn't exist in 'msgstr[0]'",
+          "<stdin>:10508: a format specification for argument 'count' doesn't exist in 'msgstr[0]'",
+          "<stdin>:11821: a format specification for argument 'count' doesn't exist in 'msgstr[0]'",
+          "<stdin>:11830: a format specification for argument 'count' doesn't exist in 'msgstr[0]'",
+          "<stdin>:12478: a format specification for argument 'count' doesn't exist in 'msgstr[0]'",
+          "<stdin>:12785: a format specification for argument 'tpls_count' doesn't exist in 'msgstr[0]'",
+          "<stdin>:14429: a format specification for argument 'count' doesn't exist in 'msgstr[0]'",
+          "<stdin>:14438: a format specification for argument 'count' doesn't exist in 'msgstr[0]'",
+          "<stdin>:14654: a format specification for argument 'count' doesn't exist in 'msgstr[0]'",
+          "<stdin>:15885: a format specification for argument 'missing_groups' doesn't exist in 'msgstr[0]'",
+          "<stdin>:15894: a format specification for argument 'missing_groups' doesn't exist in 'msgstr[0]'",
+          "<stdin>:16087: a format specification for argument 'count' doesn't exist in 'msgstr[0]'",
+          "<stdin>:16538: a format specification for argument 'count' doesn't exist in 'msgstr[0]'",
+          "<stdin>:18891: a format specification for argument 'count' doesn't exist in 'msgstr[0]'",
+          "<stdin>:19336: a format specification for argument 'num' doesn't exist in 'msgstr[0]'",
+          "<stdin>:19349: a format specification for argument 'num' doesn't exist in 'msgstr[0]'",
+          "<stdin>:20872: a format specification for argument 'count' doesn't exist in 'msgstr[0]'",
+          "<stdin>:20924: a format specification for argument 'n' doesn't exist in 'msgstr[0]'",
+          "<stdin>:21944: a format specification for argument 'num' doesn't exist in 'msgstr[0]'",
+          "<stdin>:21953: a format specification for argument 'num' doesn't exist in 'msgstr[0]'",
+          "<stdin>:23474: a format specification for argument 'count' doesn't exist in 'msgstr[0]'",
+          "<stdin>:24678: a format specification for argument 'count' doesn't exist in 'msgstr[0]'",
+          "<stdin>:25330: a format specification for argument 'count' doesn't exist in 'msgstr[0]'",
+          "<stdin>:25661: a format specification for argument 'count' doesn't exist in 'msgstr[0]'",
+          "<stdin>:25900: a format specification for argument 'count' doesn't exist in 'msgstr[0]'",
+          "<stdin>:26759: a format specification for argument 'count' doesn't exist in 'msgstr[0]'",
+          "<stdin>:27147: a format specification for argument 'count' doesn't exist in 'msgstr[0]'",
+          "<stdin>:29329: a format specification for argument 'count' doesn't exist in 'msgstr[0]'",
+          "<stdin>:31050: a format specification for argument '0' doesn't exist in 'msgstr[0]'",
+          "<stdin>:31067: a format specification for argument '0' doesn't exist in 'msgstr[0]'",
+          "<stdin>:31082: a format specification for argument '0' doesn't exist in 'msgstr[0]'",
+          "<stdin>:31108: a format specification for argument '0' doesn't exist in 'msgstr[0]'",
+          "<stdin>:31314: a format specification for argument '0' doesn't exist in 'msgstr[0]'",
+          "<stdin>:31668: a format specification for argument '0' doesn't exist in 'msgstr[0]'",
+          "<stdin>:31677: a format specification for argument '0' doesn't exist in 'msgstr[0]'",
+          "msgfmt: found 56 fatal errors"
+        ],
+        "mo_sha256": "39afd8456f02476c8d9e7bd796b8b4c196a14ca998cd39a61791fc7fe8b4d97a",
+        "po_sha256": "b84908708f4820c97877763a33750aeedbf6d62d4a7f410cd2c8dc4f9152494a"
+      },
+      "runtime_keys": 5194,
+      "unchanged": 5192,
+      "changed_ids": [
+        "P2311",
+        "P2381"
+      ]
+    },
+    {
+      "focused": true,
+      "diagnostics_equal": true,
+      "project": "indico",
+      "po": "indico/translations/zh_Hans_CN/LC_MESSAGES/messages-all.po",
+      "original": {
+        "check_exit": 0,
+        "diagnostics": [],
+        "mo_sha256": "cf19917c70e64253a2107455296850b978404d57ff38b2fef95f94e5e7d6c0b4",
+        "po_sha256": "910d2ed191e97acb93b3ab965c30c78fbba9f212a5462a6b93db801b2285f618"
+      },
+      "patched": {
+        "check_exit": 0,
+        "diagnostics": [],
+        "mo_sha256": "81e01ef3d86f2e747ce19dcc37fe76f4a9fa79d185b03b59229c660988d56309",
+        "po_sha256": "21fcdd234ab62e09a7f37e212dfa56df093f930a4b8e699c5aaa3019c97a8adb"
+      },
+      "runtime_keys": 4705,
+      "unchanged": 4689,
+      "changed_ids": [
+        "Aindicozhhanscn0-544",
+        "Aindicozhhanscn0-3902",
+        "Aindicozhhanscn0-1388",
+        "Aindicozhhanscn0-3167",
+        "Aindicozhhanscn0-768",
+        "Aindicozhhanscn0-1740",
+        "Aindicozhhanscn0-1923",
+        "Aindicozhhanscn0-3104",
+        "Aindicozhhanscn0-811",
+        "Aindicozhhanscn0-3474",
+        "Aindicozhhanscn0-2514",
+        "Aindicozhhanscn0-2536",
+        "Aindicozhhanscn0-2343",
+        "Aindicozhhanscn0-870",
+        "Aindicozhhanscn0-1224",
+        "Aindicozhhanscn0-731"
+      ]
+    },
+    {
+      "focused": true,
+      "diagnostics_equal": true,
+      "project": "pretix",
+      "po": "src/pretix/locale/cs/LC_MESSAGES/django.po",
+      "original": {
+        "check_exit": 0,
+        "diagnostics": [
+          "<stdin>:7: warning: header field 'Project-Id-Version' still has the initial default value"
+        ],
+        "mo_sha256": "875a92b81544aa29f82e44ca79abb3c4b53d14608465962e9b5e34aec69f69a9",
+        "po_sha256": "a439bdac55cc45ab8c840ef113658b8eedef9f8d0ee6fdf19e4f477f0b5092d3"
+      },
+      "patched": {
+        "check_exit": 0,
+        "diagnostics": [
+          "<stdin>:7: warning: header field 'Project-Id-Version' still has the initial default value"
+        ],
+        "mo_sha256": "bfc8d4895a7fea2afe7c8e322fa993057ce87c075a89381d4a1f7583be24bac9",
+        "po_sha256": "f49a6b940f91768cba52528c889d77ae3979071e719e758aaa6bf4a25b7d0295"
+      },
+      "runtime_keys": 4264,
+      "unchanged": 4263,
+      "changed_ids": [
+        "P14221"
+      ]
+    },
+    {
+      "focused": true,
+      "diagnostics_equal": true,
+      "project": "pretix",
+      "po": "src/pretix/locale/da/LC_MESSAGES/django.po",
+      "original": {
+        "check_exit": 0,
+        "diagnostics": [],
+        "mo_sha256": "ea24d3c7c8210e4f24e6539f4fce313db7a5dc25082c3b70089c17b958bccbd7",
+        "po_sha256": "09a862f7f3213017c43496f0d807b5aab0188cb578c7ba133435cb5cd96eebc2"
+      },
+      "patched": {
+        "check_exit": 0,
+        "diagnostics": [],
+        "mo_sha256": "773ec05960c4bd8d2b112a27cde8b4016655c1cea3d8323c72bc94e63f9bedfd",
+        "po_sha256": "8c9950112a591f50c15b2b2effa73175b32ca2b1219439e53a0a6aaa2b62dca4"
+      },
+      "runtime_keys": 3986,
+      "unchanged": 3984,
+      "changed_ids": [
+        "P14731",
+        "P14741"
+      ]
+    },
+    {
+      "focused": true,
+      "diagnostics_equal": true,
+      "project": "pretix",
+      "po": "src/pretix/locale/de/LC_MESSAGES/django.po",
+      "original": {
+        "check_exit": 0,
+        "diagnostics": [],
+        "mo_sha256": "80eaeb0f00eaa02b23f6cb8689097cd6bf788d563d74c9882afba833f3244ae2",
+        "po_sha256": "166d3a4e70d78c3c7c4c3af3189336af4a56710cde68c22fa27f44ef040d3450"
+      },
+      "patched": {
+        "check_exit": 0,
+        "diagnostics": [],
+        "mo_sha256": "e0d9ae25ce2c9efbea8bcbdf51037d6bc5addf790636f8006097b5e3df5d227d",
+        "po_sha256": "33dba7edbe93f4663745f8125e2e914564bc6d3a9b8b41e32000a33656e74d9f"
+      },
+      "runtime_keys": 6534,
+      "unchanged": 6529,
+      "changed_ids": [
+        "P15221",
+        "P15241",
+        "P14800",
+        "P14801",
+        "Xpretix-de-16939"
+      ]
+    },
+    {
+      "focused": true,
+      "diagnostics_equal": true,
+      "project": "pretix",
+      "po": "src/pretix/locale/de_Informal/LC_MESSAGES/django.po",
+      "original": {
+        "check_exit": 0,
+        "diagnostics": [],
+        "mo_sha256": "cdf6010081ee14595f00195ac1c36ed6b246470c4b58b7acdf0c3be86467a699",
+        "po_sha256": "4c126cc1e55acb0a11088feb2cd6da4c5c5d8c6cd573b60b0200bf357b2a9fe1"
+      },
+      "patched": {
+        "check_exit": 0,
+        "diagnostics": [],
+        "mo_sha256": "8828d6ccadc5cf463a61bca61c8e11eea529844ed7b06c9dfd7baee377073d65",
+        "po_sha256": "bfe360f33addf24a4ccd95465ed5d0d38ab510d68d8f17bc7ee6018109a6dcd2"
+      },
+      "runtime_keys": 6534,
+      "unchanged": 6531,
+      "changed_ids": [
+        "P15871",
+        "P15440",
+        "P15441"
+      ]
+    },
+    {
+      "focused": true,
+      "diagnostics_equal": true,
+      "project": "pretix",
+      "po": "src/pretix/locale/fr/LC_MESSAGES/django.po",
+      "original": {
+        "check_exit": 0,
+        "diagnostics": [],
+        "mo_sha256": "55fae15a7ba01c68422b8795917ed9b3a6c86306caba6f0806b326ecd15dfd3a",
+        "po_sha256": "60efc1478b7dcfc2bec52a09368b1867d424a344f6d6e837499381fd8ae3cec2"
+      },
+      "patched": {
+        "check_exit": 0,
+        "diagnostics": [],
+        "mo_sha256": "fc7c4944722c47d1ddc92ae951e7e67c7ae8d1795dcae50646a22ef3df6f0334",
+        "po_sha256": "13500691e567158f90852fd32df15dc9a29005aba481a7c52f8e1971de9db209"
+      },
+      "runtime_keys": 6534,
+      "unchanged": 6514,
+      "changed_ids": [
+        "P16641",
+        "P16721",
+        "Apretixfr0-1983",
+        "Apretixfr0-3600",
+        "Apretixfr0-2328",
+        "Apretixfr0-903",
+        "Apretixfr0-4355",
+        "Apretixfr0-3194",
+        "Apretixfr0-922",
+        "Apretixfr0-4030",
+        "Apretixfr0-891",
+        "Apretixfr0-2689",
+        "Apretixfr0-3502",
+        "Apretixfr0-3587",
+        "Apretixfr0-1471",
+        "Apretixfr0-1766",
+        "Apretixfr0-2361",
+        "Apretixfr0-1862",
+        "Apretixfr0-5387",
+        "Apretixfr0-2364"
+      ]
+    },
+    {
+      "focused": true,
+      "diagnostics_equal": true,
+      "project": "pretix",
+      "po": "src/pretix/locale/ja/LC_MESSAGES/django.po",
+      "original": {
+        "check_exit": 0,
+        "diagnostics": [
+          "<stdin>:7: warning: header field 'Project-Id-Version' still has the initial default value"
+        ],
+        "mo_sha256": "ab97c4428bf39c7bb6e7af781bc1dada79c7150892ce097c2494a736e5328df2",
+        "po_sha256": "d8148cd848aa589e9ddad89c31241a8c28e6aae876e41c650c9091d107f603d7"
+      },
+      "patched": {
+        "check_exit": 0,
+        "diagnostics": [
+          "<stdin>:7: warning: header field 'Project-Id-Version' still has the initial default value"
+        ],
+        "mo_sha256": "9b20f139f52951f6fcae3da761e29ac8f214bbeed71fec65045d150f31891d7c",
+        "po_sha256": "126b610cdc1af4a4338ee055adf226c4fcf0cff09469303274ce7315441313f4"
+      },
+      "runtime_keys": 6489,
+      "unchanged": 6483,
+      "changed_ids": [
+        "Apretixja0-5438",
+        "Apretixja0-1489",
+        "Apretixja0-1211",
+        "Apretixja0-4285",
+        "Apretixja0-3699",
+        "Xpretix-ja-31696"
+      ]
+    },
+    {
+      "focused": true,
+      "diagnostics_equal": true,
+      "project": "pretix",
+      "po": "src/pretix/locale/pl/LC_MESSAGES/django.po",
+      "original": {
+        "check_exit": 0,
+        "diagnostics": [
+          "<stdin>:7: warning: header field 'Project-Id-Version' still has the initial default value"
+        ],
+        "mo_sha256": "ed8b962c02f3a2d9c134042fa12f8df9271a399910aeb5e7a405940c70301900",
+        "po_sha256": "2bfcb374b7abe8faf0fb0b3eab10a8870f49c47da33be208392b091bd997998e"
+      },
+      "patched": {
+        "check_exit": 0,
+        "diagnostics": [
+          "<stdin>:7: warning: header field 'Project-Id-Version' still has the initial default value"
+        ],
+        "mo_sha256": "0c0e5c76f5ece9043e70c6e7082c1dd5cd6d4cec4458907c6dccbbb036487fe6",
+        "po_sha256": "3a1f0d22fc43925ea60b1bee81bff5a2c83ea034ae04a84e260d9c6009dcf905"
+      },
+      "runtime_keys": 5674,
+      "unchanged": 5673,
+      "changed_ids": [
+        "P82140"
+      ]
+    },
+    {
+      "focused": true,
+      "diagnostics_equal": true,
+      "project": "pretix",
+      "po": "src/pretix/locale/pt_PT/LC_MESSAGES/django.po",
+      "original": {
+        "check_exit": 0,
+        "diagnostics": [
+          "<stdin>:7: warning: header field 'Project-Id-Version' still has the initial default value"
+        ],
+        "mo_sha256": "52f144a492ccd552687e2739659e7da41f1f97b82d05ae9bae299a85e8ed1f49",
+        "po_sha256": "f7c9fe44fcccebd823a796525cccda6d3c16e2570393779e5246dce60dbea430"
+      },
+      "patched": {
+        "check_exit": 0,
+        "diagnostics": [
+          "<stdin>:7: warning: header field 'Project-Id-Version' still has the initial default value"
+        ],
+        "mo_sha256": "08971e8ea30166a93c92e77c11421554c12ceae0e0fb0f141582b37feeda2ba4",
+        "po_sha256": "3c90bbfedc3b7b9e6683f833afa3d1aad88e53912e339b6aa1a40a3d14f57273"
+      },
+      "runtime_keys": 6408,
+      "unchanged": 6401,
+      "changed_ids": [
+        "P82620",
+        "P82621",
+        "P82670",
+        "P82671",
+        "P82580",
+        "P82581",
+        "TPEXIT"
+      ]
+    },
+    {
+      "focused": true,
+      "diagnostics_equal": true,
+      "project": "pretix",
+      "po": "src/pretix/locale/th/LC_MESSAGES/django.po",
+      "original": {
+        "check_exit": 0,
+        "diagnostics": [
+          "<stdin>:7: warning: header field 'Project-Id-Version' still has the initial default value"
+        ],
+        "mo_sha256": "0ceb0c3c92cdc226ffec57ab6823cf30f35f591a1c48e65428df2ce9f05e4a34",
+        "po_sha256": "de920c9c0cd07c750c67c90b6ac96b35b73cdb80f8ae9c4e41977fbb6c25d4bb"
+      },
+      "patched": {
+        "check_exit": 0,
+        "diagnostics": [
+          "<stdin>:7: warning: header field 'Project-Id-Version' still has the initial default value"
+        ],
+        "mo_sha256": "05f24bcffc220a434e8d340a25a65d763893f0f8181f750b7894b7ca0f01dde3",
+        "po_sha256": "b752a9fe52bcebff621c0dfa808115b083257ea098f231a90df3f9883561a81e"
+      },
+      "runtime_keys": 6346,
+      "unchanged": 6345,
+      "changed_ids": [
+        "P83711"
+      ]
+    },
+    {
+      "focused": true,
+      "diagnostics_equal": true,
+      "project": "pretix",
+      "po": "src/pretix/locale/zh_Hant/LC_MESSAGES/django.po",
+      "original": {
+        "check_exit": 0,
+        "diagnostics": [
+          "<stdin>:7: warning: header field 'Project-Id-Version' still has the initial default value"
+        ],
+        "mo_sha256": "5ad62d279e1f1082c0ef8fd0b9504bb6fed38bf1b47d43a06167427340717912",
+        "po_sha256": "36b6bc5676c84c5ea6b46798c6f7b76584fd8743e167926be43ccecb44b69354"
+      },
+      "patched": {
+        "check_exit": 0,
+        "diagnostics": [
+          "<stdin>:7: warning: header field 'Project-Id-Version' still has the initial default value"
+        ],
+        "mo_sha256": "6ff26e384b1d579113ce752706c1baab10ff1a347314fd4dfd95f5069617e7af",
+        "po_sha256": "f206a4fd6aad31755f769878fcd98764a98b3bfda04bedd34b292e1d7e7b93e5"
+      },
+      "runtime_keys": 5561,
+      "unchanged": 5536,
+      "changed_ids": [
+        "TPMAX",
+        "P86380",
+        "P86260",
+        "P86271",
+        "P86401",
+        "P86360",
+        "Apretixzhhant0-817",
+        "Apretixzhhant0-1467",
+        "Apretixzhhant0-2426",
+        "Apretixzhhant0-2501",
+        "Apretixzhhant0-3017",
+        "Apretixzhhant0-3826",
+        "Apretixzhhant0-4012",
+        "Apretixzhhant0-4135",
+        "Apretixzhhant0-4164",
+        "Apretixzhhant0-5362",
+        "Apretixzhhant0-5423",
+        "P86211",
+        "P86251",
+        "Apretixzhhant0-1773",
+        "Apretixzhhant0-1783",
+        "Apretixzhhant0-4004",
+        "Xpretix-zh_Hant-8429",
+        "Xpretix-zh_Hant-14132",
+        "Apretixzhhant0-1638"
+      ]
+    },
+    {
+      "focused": true,
+      "diagnostics_equal": true,
+      "project": "wagtail",
+      "po": "wagtail/admin/locale/ko/LC_MESSAGES/django.po",
+      "original": {
+        "check_exit": 0,
+        "diagnostics": [],
+        "mo_sha256": "05f3f6686b5bfc00ce8c39efe9cc8f2562e83e912dd4f6f1b812d86066c8cc7c",
+        "po_sha256": "98942b1dc1f87c77820ac31805dab04ef36af9caa204be1be61acd3a805a0a57"
+      },
+      "patched": {
+        "check_exit": 0,
+        "diagnostics": [],
+        "mo_sha256": "f3d12be65b9d2e1b5c4dfa97f6388c00c7bd96116b978856f9a3da0ae3c723c0",
+        "po_sha256": "19c6a0daa0a0eefc6480180e4c39b28795e0ce4e346c386f638090fe6326f17d"
+      },
+      "runtime_keys": 607,
+      "unchanged": 606,
+      "changed_ids": [
+        "P4211"
+      ]
+    },
+    {
+      "focused": true,
+      "diagnostics_equal": true,
+      "project": "weblate",
+      "po": "weblate/locale/ar/LC_MESSAGES/django.po",
+      "original": {
+        "check_exit": 0,
+        "diagnostics": [],
+        "mo_sha256": "fa1b9f15995b533200c3e5527a598d6d9c55a5a7a6da9bcc492eb7f02950d7f4",
+        "po_sha256": "65530ebf21c08098bcb155602066a136f365a81d4f50749fba66509f7a8779b6"
+      },
+      "patched": {
+        "check_exit": 0,
+        "diagnostics": [],
+        "mo_sha256": "fe47721093156c9e01205627791bc2aaba3352a6628cef8f9e3f7384e0ff4dce",
+        "po_sha256": "ccefd6a902ca7da53bc8dddd0a84534d60c14f6f08c1036551ac9a0e3f0e4d5a"
+      },
+      "runtime_keys": 3455,
+      "unchanged": 3453,
+      "changed_ids": [
+        "P4990",
+        "WU19"
+      ]
+    },
+    {
+      "focused": true,
+      "diagnostics_equal": true,
+      "project": "weblate",
+      "po": "weblate/locale/cs/LC_MESSAGES/django.po",
+      "original": {
+        "check_exit": 0,
+        "diagnostics": [],
+        "mo_sha256": "a440c808646409479f419c71de6b128f724f1d10356e69b5528a4a12487f8d1d",
+        "po_sha256": "4be44a6ee5aa51547dd63d05252119184d97671d886d22532751041d1a22db19"
+      },
+      "patched": {
+        "check_exit": 0,
+        "diagnostics": [],
+        "mo_sha256": "18865de10dae0f8f5e51046795aa01b01878955ddbcdad1e745a31a788fe596d",
+        "po_sha256": "78c28148bf42fdd93cc3ed4c7ec312ab35efda61167fcfb56351b8be8b7036e0"
+      },
+      "runtime_keys": 5469,
+      "unchanged": 5468,
+      "changed_ids": [
+        "WU14"
+      ]
+    },
+    {
+      "focused": true,
+      "diagnostics_equal": true,
+      "project": "weblate",
+      "po": "weblate/locale/es/LC_MESSAGES/django.po",
+      "original": {
+        "check_exit": 0,
+        "diagnostics": [],
+        "mo_sha256": "e87f6e9039bfd5bfea8cce85411db1c59f3b33595ba6b72d78d79e0ed41deba8",
+        "po_sha256": "81f98560bb689c1f932f0b9e291cccd5fe83c40035ef509bfbc8bc94938ccf25"
+      },
+      "patched": {
+        "check_exit": 0,
+        "diagnostics": [],
+        "mo_sha256": "b44a6d21cacc1469c94383af196fd3fbbb0dab2a9bec7629789b94def4a652f9",
+        "po_sha256": "f12faae51ad127d4fce4c2a7bfbe83be8c2e69a79fc32c7f3de3ec169f48b2e6"
+      },
+      "runtime_keys": 6466,
+      "unchanged": 6465,
+      "changed_ids": [
+        "N44"
+      ]
+    },
+    {
+      "focused": true,
+      "diagnostics_equal": true,
+      "project": "weblate",
+      "po": "weblate/locale/fr/LC_MESSAGES/django.po",
+      "original": {
+        "check_exit": 0,
+        "diagnostics": [],
+        "mo_sha256": "d3f073f3d295b37215a71f450762a7b00b618ad9b6f86d8f086d92c865635643",
+        "po_sha256": "11fb68d3f5b6f0fa42a844ab5b8a62d62681d648a20321b307d8eb9d7c9494ef"
+      },
+      "patched": {
+        "check_exit": 0,
+        "diagnostics": [],
+        "mo_sha256": "87f81ce7fd7ee43395152562c49f2160b3ccfde5402884259916fcdf58105415",
+        "po_sha256": "067e6edd3a59cf6b1569fd8f22aaffab0e2287a2da54ab57688d408c607077b0"
+      },
+      "runtime_keys": 5864,
+      "unchanged": 5862,
+      "changed_ids": [
+        "P8170",
+        "WU06"
+      ]
+    },
+    {
+      "focused": true,
+      "diagnostics_equal": true,
+      "project": "weblate",
+      "po": "weblate/locale/ko/LC_MESSAGES/django.po",
+      "original": {
+        "check_exit": 0,
+        "diagnostics": [],
+        "mo_sha256": "f8d283f57ae8bb56fd0ea95c0d68dcda4831a365254c898381bb22ebfa9fd212",
+        "po_sha256": "b17cae056c53ae23ede5728989f0676ac992d93cfd8584b5dd957d2b126d99fb"
+      },
+      "patched": {
+        "check_exit": 0,
+        "diagnostics": [],
+        "mo_sha256": "02a1f094e51111b594185919c18c1e69f60ee8797e2714973ccd44a0e3e4060a",
+        "po_sha256": "1c6e72e18d0cdec378fa13d177db00b7e4105549f502345208eaa4d82acf3979"
+      },
+      "runtime_keys": 4417,
+      "unchanged": 4416,
+      "changed_ids": [
+        "WU12"
+      ]
+    },
+    {
+      "focused": true,
+      "diagnostics_equal": true,
+      "project": "weblate",
+      "po": "weblate/locale/nl/LC_MESSAGES/django.po",
+      "original": {
+        "check_exit": 0,
+        "diagnostics": [],
+        "mo_sha256": "4fb192324dafeeea9d538ac7f1752cfe2f18706dae7fe1059585bc5cb660174f",
+        "po_sha256": "c0b4363ebea709d50716b0952daf5d1632b29a682b150c2cc101656585ac4edf"
+      },
+      "patched": {
+        "check_exit": 0,
+        "diagnostics": [],
+        "mo_sha256": "a97864e857fea261c474ea6313237f00fee072791cda8babaabb0c240d29e346",
+        "po_sha256": "a75426d1461b950703fa02b5a6eb73901c60ff25e5a1e6337cdea8e8088fa3f2"
+      },
+      "runtime_keys": 6474,
+      "unchanged": 6473,
+      "changed_ids": [
+        "N51"
+      ]
+    },
+    {
+      "focused": true,
+      "diagnostics_equal": true,
+      "project": "weblate",
+      "po": "weblate/locale/pt/LC_MESSAGES/django.po",
+      "original": {
+        "check_exit": 0,
+        "diagnostics": [],
+        "mo_sha256": "33c25cc0d6cd0ff805070bcd65cee985aa4ecacb2a2e9fdce62b15a4998a2b96",
+        "po_sha256": "205af204f7641e4d0d53d0c64a49fce2c2e4d31d17cf574d078095492836a4d2"
+      },
+      "patched": {
+        "check_exit": 0,
+        "diagnostics": [],
+        "mo_sha256": "c0c937e381d432c0f112f085b804c34960b18754ab062f83091aafe85e83754a",
+        "po_sha256": "0006fa58e10cf367a32dd4de473c8f46606561262f63771276bcb6cd7c7d0c66"
+      },
+      "runtime_keys": 5126,
+      "unchanged": 5125,
+      "changed_ids": [
+        "WU02"
+      ]
+    },
+    {
+      "focused": true,
+      "diagnostics_equal": true,
+      "project": "weblate",
+      "po": "weblate/locale/ru/LC_MESSAGES/django.po",
+      "original": {
+        "check_exit": 0,
+        "diagnostics": [],
+        "mo_sha256": "5dd4be7ffc7cf865809565d0d31237415771f21e843ff23f6b6c2f2ef20cc978",
+        "po_sha256": "a091c2688722705b3620c5dc0c2a41eb0dff1400c09e3876ab8b21fab0d67319"
+      },
+      "patched": {
+        "check_exit": 0,
+        "diagnostics": [],
+        "mo_sha256": "5f39953402cea8f28ac6177f40e54252d73e88a8132e5bd027cb31d0b2e8172a",
+        "po_sha256": "afd90157c55bf70d2fa0ece7e9aedc2235e3ae3054c0afbec585f6e75a1aa7c1"
+      },
+      "runtime_keys": 6602,
+      "unchanged": 6601,
+      "changed_ids": [
+        "WU01"
+      ]
+    },
+    {
+      "focused": true,
+      "diagnostics_equal": true,
+      "project": "weblate",
+      "po": "weblate/locale/sq/LC_MESSAGES/django.po",
+      "original": {
+        "check_exit": 0,
+        "diagnostics": [],
+        "mo_sha256": "352850262d377cd2eea5c38fb7d565f5d9e7b83452f74524680765e1f778e63d",
+        "po_sha256": "83432876746fa61706bda90109671b9d1b1c194161e2ad20d8815814ef52856d"
+      },
+      "patched": {
+        "check_exit": 0,
+        "diagnostics": [],
+        "mo_sha256": "b607639975698f0fb924a90c247dd22a2cbbaf8207c32e0e7352fed7b3381345",
+        "po_sha256": "0d0af1977bd8445d796a9c02026463c5606827e3979bf98a402a830a88d4114d"
+      },
+      "runtime_keys": 5301,
+      "unchanged": 5237,
+      "changed_ids": [
+        "WU21",
+        "WU22",
+        "WU23",
+        "WU24",
+        "WU26",
+        "WU27",
+        "WU29",
+        "WU31",
+        "WU34",
+        "WU35",
+        "WU36",
+        "WU37",
+        "WU38",
+        "WU40",
+        "WU41",
+        "WU42",
+        "WU43",
+        "WU44",
+        "WU45",
+        "WU46",
+        "WU47",
+        "WU48",
+        "WU49",
+        "WU50",
+        "WU51",
+        "WU52",
+        "WU53",
+        "WU54",
+        "WU55",
+        "WU56",
+        "WU57",
+        "WU63",
+        "WU64",
+        "WU65",
+        "WU66",
+        "WU67",
+        "WU68",
+        "WU69",
+        "WU70",
+        "WU71",
+        "WU72",
+        "WU73",
+        "WU74",
+        "WU75",
+        "WU76",
+        "WU77",
+        "WU78",
+        "WU79",
+        "WU80",
+        "WU81",
+        "WU82",
+        "WU83",
+        "WU84",
+        "WU85",
+        "WU89",
+        "WU91",
+        "WU92",
+        "WU39",
+        "WR4",
+        "WR5",
+        "WR2",
+        "WR3",
+        "WR1",
+        "WR6"
+      ]
+    },
+    {
+      "focused": true,
+      "diagnostics_equal": true,
+      "project": "weblate",
+      "po": "weblate/locale/tr/LC_MESSAGES/django.po",
+      "original": {
+        "check_exit": 0,
+        "diagnostics": [],
+        "mo_sha256": "2557edf42bca14208b5424f2bc42590e137ceab798550a8dab8abcaa63e9e473",
+        "po_sha256": "022cc7420ddfb63de78f2e936efeb63122fff6ee5bb1d6bec94cf20d54c17d37"
+      },
+      "patched": {
+        "check_exit": 0,
+        "diagnostics": [],
+        "mo_sha256": "044d0c2e2979aa41590491377ac10f5511472eeddc7339e17e4ab5019dd608c4",
+        "po_sha256": "9f9ea09b42cadbeb52941aa7188c61b5e132759431dc8b8710be6ebc2f54c7c3"
+      },
+      "runtime_keys": 6467,
+      "unchanged": 6466,
+      "changed_ids": [
+        "WU13"
+      ]
+    },
+    {
+      "focused": true,
+      "diagnostics_equal": true,
+      "project": "weblate",
+      "po": "weblate/locale/uk/LC_MESSAGES/django.po",
+      "original": {
+        "check_exit": 1,
+        "diagnostics": [
+          "<stdin>:23635: number of format specifications in 'msgid_plural' and 'msgstr[3]' does not match",
+          "msgfmt: found 1 fatal error"
+        ],
+        "mo_sha256": "de03f261f387951b8411d3d0e6e42c26f3f9f56a736397b718697dcac15c9e31",
+        "po_sha256": "be960381548078c3cc7085658717afa1d31d39b9dd5074ab0c993d3659125052"
+      },
+      "patched": {
+        "check_exit": 1,
+        "diagnostics": [
+          "<stdin>:23639: number of format specifications in 'msgid_plural' and 'msgstr[3]' does not match",
+          "msgfmt: found 1 fatal error"
+        ],
+        "mo_sha256": "c764e6ec9e23919c866e2e66b8a4451364fba55140323322b2fcd448f2adf5dc",
+        "po_sha256": "5931ecffeb682ea25b5e9b5182a9ac3549a1693f99af39eae4ce611b41bc5a9c"
+      },
+      "runtime_keys": 4965,
+      "unchanged": 4960,
+      "changed_ids": [
+        "P13220",
+        "P13221",
+        "WU04",
+        "WU11",
+        "WU03"
+      ]
+    },
+    {
+      "focused": true,
+      "diagnostics_equal": true,
+      "project": "weblate",
+      "po": "weblate/locale/zh_Hans/LC_MESSAGES/django.po",
+      "original": {
+        "check_exit": 0,
+        "diagnostics": [],
+        "mo_sha256": "1554bcd9d5d875c9f6544b5ba8d73eb078367b7d11586f4ff601d1aa0f02ab28",
+        "po_sha256": "5700dec31c7fd33906d06b0cbe1957693fd116ab9e1ff3ef9564743fd528e149"
+      },
+      "patched": {
+        "check_exit": 0,
+        "diagnostics": [],
+        "mo_sha256": "dd2ca4c486c87d39a4eadf96ce9339ea3a5ba98ebee3ff25ee487088d4251090",
+        "po_sha256": "a986e9df8998858d24ecd467cc055c1473311cb9588080313127174f44892a73"
+      },
+      "runtime_keys": 6346,
+      "unchanged": 6345,
+      "changed_ids": [
+        "P13601"
+      ]
+    }
+  ],
+  "edits": 183,
+  "catalogs": 37,
+  "strict_checks_passed": 30,
+  "unchanged": 173473,
+  "removed_stale_tokens": {
+    "WR1": [
+      "%s"
+    ],
+    "WR2": [
+      "%(date)s"
+    ],
+    "WR3": [
+      "%(date)s"
+    ],
+    "WR4": [
+      "{unpushed_branches}",
+      "{unpushed_commits}"
+    ],
+    "WR5": [
+      "%1$s",
+      "%2$s"
+    ]
+  }
+}

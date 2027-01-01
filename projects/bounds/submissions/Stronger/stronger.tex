@@ -1,0 +1,106 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{21,69,94}
+\usepackage[colorlinks=true,linkcolor=ink]{hyperref}
+\hypersetup{pdftitle={A larger neighborhood and a steeper local growth bound}}
+\newtheorem*{theorem}{Theorem}
+\newcommand{\F}{\mathrm F}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\E}{\mathcal E}
+\newcommand{\G}{\mathcal G}
+\newcommand{\HH}{\mathcal H}
+\setlength{\parindent}{1.1em}
+\setlength{\parskip}{2pt}
+\begin{document}
+\begin{center}
+{\Large\bfseries\color{ink} A larger neighborhood and a steeper local growth bound\par}
+\vspace{5pt}
+{\small Supplement to \emph{A strict local optimum for 52 points on the sphere in 24 dimensions}\\
+Research note \quad 1 January 2027}
+\end{center}
+
+Let $U$ denote the exact code constructed in the main note, $t=c(U)$ its largest off-diagonal inner product and $\widehat X$ the row normalization of the published decimal coordinates. We use the two inequalities in the lemma \emph{Transfer to the exact code}. One additional $52\times52$ integer test suffices to strengthen the local estimate.
+
+\begin{theorem}
+For any ordered set $Y$ of $52$ unit row vectors in $\mathbb R^{24}$, let
+$d=d_{\F}(Y,U)$ be the least Frobenius distance under orthogonal transformations and relabelings. Then $c(Y)\ge t+bd$ whenever $d\le A$, with either row of the following table.
+\[
+\begin{array}{c|c|c}
+ A & b & \text{Sufficient condition}\\ \hline
+ .00181 & 5\cdot 10^{-6} & d_{\max}(Y,\widehat X)\le1/4000\\
+ .00220 & 10^{-6} & d_{\max}(Y,\widehat X)\le1/3300
+\end{array}
+\]
+Here $d_{\max}$ uses the largest Euclidean row norm in place of the Frobenius norm. The first slope is $250$ times the linear coefficient in the main note. The assertion concerns local growth only.
+\end{theorem}
+
+\begin{proof}
+The last column follows from
+$d\le\sqrt{52}\,(d_{\max}(Y,\widehat X)+2\cdot10^{-12})$
+by the alignment estimate in the main note. Align $Y$ to attain $d$, write $Z=Y-U$, and suppose $d>0$. Differentiating in skew-symmetric directions gives $U^\top Z=Z^\top U$.
+
+\paragraph{Stress upper bound.}
+For the rational weights $w$ and normal multipliers $\ell$ in the main note, the supplementary checker verifies positivity of every leading principal minor of
+\[
+ 10^{14}\left(15.99\,\mathrm{Id}-\diag(\ell)+W\right).
+\]
+Here $W$ is the symmetric matrix of weights. Hence for the transferred weights $\omega$ and multipliers $\lambda$, with weight matrix $\Omega$, the main note's bound on the change of the stress form gives
+\[
+ \G(Z)=\operatorname{tr}\big(Z^\top(\diag(\lambda)-\Omega)Z\big)
+ \le (15.99+6\cdot10^{-7})d^2<16d^2.
+\]
+We need only this upper bound. The form can be negative.
+
+\paragraph{Signed contact gaps.}
+On the unordered contacts $ij\in\E$ put $g_{ij}=t-y_i\cdot y_j$ and $q_{ij}=z_i\cdot z_j$. Since $u_i\cdot z_i=-\|z_i\|^2/2$ and $\Omega U=\diag(\lambda)U$, expansion gives
+\[
+ (J_U Z)_{ij}=u_i\cdot z_j+u_j\cdot z_i=-g_{ij}-q_{ij},\qquad
+ S=\sum_{\E}\omega_{ij}g_{ij}=\tfrac12\G(Z),\qquad s=S/d^2\le 8 .
+\]
+Write $\|g\|_\omega^2=\sum_{\E}\omega_{ij}g_{ij}^2$ and set $\delta=\max(0,c(Y)-t)$. The negative part $g_-$ has entries at most $\delta$, so
+$\|g_-\|_\omega\le\sqrt{718}\,\delta<27\delta$ if $\delta>0$, and is zero otherwise. The positive part $g_+$ satisfies
+\[
+ .28\|g_+\|_\omega
+ \le\sum_{\E}\omega_{ij}(g_+)_{ij}
+ \le S+718\delta
+\]
+because each $\sqrt{\omega_{ij}}>\sqrt{.079}>.28$. Consequently
+\begin{equation}\label{upper}
+ .28\|g\|_\omega \le S+726\delta .
+\end{equation}
+
+\paragraph{Two lower bounds.}
+The rotation term of $\HH$ vanishes. Its normal term is
+$2.5\sum_i\|z_i\|^4\le 2.5d^4$. The two transferred inequalities in the main note therefore imply
+\[
+ \|J_U Z\|_\omega^2\ \ge\
+ d^2\big(\max\{.00089,\ .00015+.00056s\}-2.5d^2\big).
+\]
+Since $\|q\|_\omega^2\le2.33\sum_{i<j}\|z_i\|^2\|z_j\|^2\le(2.33/2)d^4$,
+the reverse triangle inequality gives
+\[
+ \|g\|_\omega/d\ \ge\
+ \sqrt{\max\{.00089,\ .00015+.00056s\}-2.5A^2}-1.08 A.
+\]
+Combining with \eqref{upper} requires care for $s<0$. Replacing $s$ by $s'=\max\{4/3,s\}$ in the term $-sd$ gives the valid lower bound $-s'A$. For $s\le4/3$, use the constant $.00089$ under the maximum. For $4/3\le s\le 8$, use $.00015+.00056s$. The resulting right side in
+\[
+ 726\,\delta/d\ \ge\
+ .28\left(\sqrt{.00015+.00056s-2.5 A^2}-1.08 A\right)-sA
+ \qquad(4/3\le s\le8)
+\]
+is concave in $s$ and attains its minimum at an endpoint.
+At $s=4/3$ both square-root estimates exceed $.029$, and at $s=8$ the second exceeds $.0679$, for each $A$ in the table. Thus in all cases
+\[
+ 726\,\delta/d\ \ge\
+ \min\left\{.28(.029-1.08A)-\tfrac43 A,\
+              .28(.0679-1.08A)-8A\right\}>726b.
+\]
+This implies $\delta>0$, hence $c(Y)=t+\delta$, as claimed.
+\end{proof}
+
+\paragraph{Reproduction.}
+After checking the main note's certificates, run
+\texttt{python -IBOS stronger.py} from \texttt{submissions/Stronger}. The script reads the same \texttt{../Sphere52/stress.json}. It checks the hash, computes the leading minors by fraction-free elimination and verifies the scalar bounds using rational arithmetic. The main note supplies the exact code and the transferred inequalities.
+\end{document}

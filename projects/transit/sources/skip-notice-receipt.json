@@ -1,0 +1,34 @@
+{
+  "url": "https://performancedata.mbta.com/lamp/tableau/alerts/LAMP_RT_ALERTS.parquet",
+  "last_modified": "Fri, 01 Jan 2027 04:45:35 GMT",
+  "sha256": "93d46ad47e8b4c1e4be9912b496968b9fb40ac76b2bbb98ae66c6db6e757aec0",
+  "bytes": 137093587,
+  "retrieved_utc": "2027-01-01T04:46:14.450889+00:00",
+  "notice_versions_sha256": "084fbd2583c9aab57578e2ab5d82eefb0190f8c11f6871cb26c3356a0adf2e71",
+  "press": [
+    {
+      "url": "https://www.mbta.com/news/2026-09-18/mbta-continues-modernizing-and-investing-improve-reliability-accessibility-and-more",
+      "path": "skip-press-2026-09-18.html",
+      "sha256": "d6e6b189e91ae79a669180606388fad750d192c94e825334aa777ab82f0a08aa",
+      "bytes": 107937
+    },
+    {
+      "url": "https://www.mbta.com/news/2026-10-16/mbta-continues-modernizing-and-investing-improve-reliability-accessibility-and-more",
+      "path": "skip-press-2026-10-16.html",
+      "sha256": "633f62c6f9fbdc34648a877b0a58583769b9758a427c3577fecaca074a0ba5d7",
+      "bytes": 113487
+    },
+    {
+      "url": "https://www.mbta.com/news/2026-10-18/mbta-orange-line-speeds-increased-55-mph-between-assembly-station-and-north-station",
+      "path": "skip-press-2026-10-18.html",
+      "sha256": "f492ed4de63a2b3558044d2c110b2f4c61075524faa147dfac2b20f7483dfd37",
+      "bytes": 89516
+    },
+    {
+      "url": "https://www.mbta.com/news/2026-10-30/red-line-reaches-50-mph-between-north-quincy-and-jfkumass",
+      "path": "skip-press-2026-10-30.html",
+      "sha256": "0a875ec0c09f2210cb909a336e53702b356bff37f15d08f5b65de64a593618ae",
+      "bytes": 89223
+    }
+  ]
+}

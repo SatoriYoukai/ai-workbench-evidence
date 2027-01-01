@@ -1,0 +1,93 @@
+{
+  "bitstream_bytes": 104090,
+  "bitstream_roundtrip": "identical",
+  "bitstream_sha256": "25b1104c23b0b60325821f341447abddd0658c6dd6fd084373723b7b4ceb1023",
+  "board": "iCEBreaker v1.0e, iCE40UP5K-SG48",
+  "clock_MHz": {
+    "clk$SB_IO_IN_$glb_clk": {
+      "achieved": 21.08414649963379,
+      "constraint": 12
+    }
+  },
+  "compiler": "riscv-none-elf-gcc (xPack GNU RISC-V Embedded GCC x86_64) 15.2.0",
+  "ebr_bytes": 8192,
+  "firmware_hex_sha256": "79d8f9414ba9621cc5a7063f286108b432a69539458d93ab566547d08f310d22",
+  "firmware_image_bytes": 1424,
+  "nextpnr": "\"nextpnr-ice40\" -- Next Generation Place and Route (Version nextpnr-0.11.1-263-gf6fc8a4a)",
+  "pcf_sha256": "245c1a3f6b55ce19cdbfa46f39eced9499eddb1a8968e30c052accac95721910",
+  "resources": {
+    "ICESTORM_DSP": {
+      "available": 8,
+      "used": 0
+    },
+    "ICESTORM_HFOSC": {
+      "available": 1,
+      "used": 0
+    },
+    "ICESTORM_LC": {
+      "available": 5280,
+      "used": 2356
+    },
+    "ICESTORM_LFOSC": {
+      "available": 1,
+      "used": 0
+    },
+    "ICESTORM_PLL": {
+      "available": 1,
+      "used": 0
+    },
+    "ICESTORM_RAM": {
+      "available": 30,
+      "used": 19
+    },
+    "ICESTORM_SPRAM": {
+      "available": 4,
+      "used": 2
+    },
+    "IO_I3C": {
+      "available": 2,
+      "used": 0
+    },
+    "SB_FILTER_50NS": {
+      "available": 2,
+      "used": 0
+    },
+    "SB_GB": {
+      "available": 8,
+      "used": 5
+    },
+    "SB_I2C": {
+      "available": 2,
+      "used": 0
+    },
+    "SB_IO": {
+      "available": 39,
+      "used": 14
+    },
+    "SB_LEDDA_IP": {
+      "available": 1,
+      "used": 0
+    },
+    "SB_RGBA_DRV": {
+      "available": 1,
+      "used": 0
+    },
+    "SB_SPI": {
+      "available": 2,
+      "used": 0
+    },
+    "SB_WARMBOOT": {
+      "available": 1,
+      "used": 0
+    }
+  },
+  "rtl_hashes": {
+    "reed_capture.v": "b43a958071b5e202d507bb3fb7f903aec4dcb47d4baf74bc9f6f9a37af888096",
+    "reed_cpu.v": "e1090327da1ec6a57a81778e066129876e9a4aed34ff6942aa6df7705adb5807",
+    "reed_top.v": "7bfb600057966d2e69fc69b5ddf88087733b695798ddded8f0074c3124a732de",
+    "reed_uart.v": "103ac82af0246a7a6c181b03adc068ae0c5a913c2734725d210a3e7ce864845b"
+  },
+  "seed": 1,
+  "target": "board",
+  "yosys": "Yosys 0.72+162 (git sha1 4d3a41fae, Release, GNU /usr/bin/x86_64-w64-mingw32-g++ 15.2.1)"
+}

@@ -1,0 +1,223 @@
+{
+  "status": "PASS",
+  "python": "3.10.11",
+  "unicorn": "2.1.4",
+  "iverilog": "Icarus Verilog version 14.0 (devel) (s20260301-1878-g3d9bdcc7e-dirty)",
+  "vvp": "Icarus Verilog runtime version 14.0 (devel) (s20260301-1878-g3d9bdcc7e-dirty)",
+  "rtl_sha256": {
+    "reed_cpu.v": "6e86f51ef6531d53d94fdadb14c33af7d4e15fe3f2b8a9aabbd95d318c9978ec"
+  },
+  "checker_sha256": {
+    "oracle_tb.v": "268cf39f84daa1a1408220f82babb786e1475a812ce0ba3ea3aad0cc721f4f4e",
+    "program.py": "8d66c0de01e3f2d21555098850cd15568490e255d0fcf1aceade108fc7207faf",
+    "reference.py": "6fea3416fc91ca8ad154e93a15eed63dd16a610ff48e94b4e43e0336f3bedd67",
+    "run.py": "41e638c2c724a2877b2e90267034431ab83b24df53e21049efe6d7b16ce13f88"
+  },
+  "batches": [
+    {
+      "reproduce": "python -B verification/oracle/run.py --work build/oracle-0 --random 0 --seed 0x00005eed --wait 0 --wait 7 --watchdog 1024",
+      "random_blocks_per_seed": 0,
+      "totals_once_per_seed": {
+        "retired": 1802,
+        "random_region_retired": 0,
+        "split_load": 78,
+        "split_store": 17,
+        "data_beats": 1491
+      },
+      "streams": [
+        {
+          "seed": "0x00005eed",
+          "sha256": {
+            "code.hex": "9e564b01451585eb79d4077877883a60caf30ece24b127bc54661a7b14d1efea",
+            "data.hex": "dcc1931382fca15d9c10d3665122925ce414808ceb3568e066ab321cb9a51f61",
+            "expected.tsv": "bf6ec970702fb90cb0d1cc5de104ae7f26626800bab3aa366410a7be484f6479"
+          },
+          "bins_hit": {
+            "branches": 12,
+            "lanes": 32,
+            "masks": 10,
+            "op": 39,
+            "registers": 32,
+            "shifts": 192
+          },
+          "counts": {
+            "backward_branch": 3,
+            "backward_jump": 4,
+            "data_beats": 1491,
+            "discarded_write": 57,
+            "fence_i_reserved": 1,
+            "fence_reserved": 1,
+            "jalr_rd_rs1": 1,
+            "load_to_x0": 48,
+            "misaligned_single_beat": 32,
+            "retired": 1802,
+            "split_load": 78,
+            "split_store": 17,
+            "unchanged_write": 112
+          },
+          "runs": [
+            {
+              "accepted": 3294,
+              "cycles": 15496,
+              "longest_stall": 0,
+              "no_wait_acceptances": 3294,
+              "retired": 1802,
+              "stalled_fetch_cycles": 0,
+              "stalled_load_cycles": 0,
+              "stalled_store_cycles": 0,
+              "trace_sha256": "f278b3ec16d20d607f0aa89113f4ddf9196c06e678ed6da40e54bd3dd8fea06e",
+              "wait_max": 0,
+              "wait_seed": "9e372754"
+            },
+            {
+              "accepted": 3294,
+              "cycles": 27151,
+              "longest_stall": 7,
+              "no_wait_acceptances": 395,
+              "retired": 1802,
+              "stalled_fetch_cycles": 6360,
+              "stalled_load_cycles": 4937,
+              "stalled_store_cycles": 358,
+              "trace_sha256": "81c35ac532147ff992aa5f14e6a9ae294062e0daf551308bfbad7c177a0395a3",
+              "wait_max": 7,
+              "wait_seed": "9e372754"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "reproduce": "python -B verification/oracle/run.py --work build/oracle-50000 --random 50000 --seed 0x00005eed --seed 0x72656564 --wait 0 --wait 7 --watchdog 1024",
+      "random_blocks_per_seed": 50000,
+      "totals_once_per_seed": {
+        "retired": 140231,
+        "random_region_retired": 136627,
+        "split_load": 5698,
+        "split_store": 4665,
+        "data_beats": 49420
+      },
+      "streams": [
+        {
+          "seed": "0x00005eed",
+          "sha256": {
+            "code.hex": "62d03e20165af05d86ef169d9b66598c0d40c616221e95fc4e577561dfe0c883",
+            "data.hex": "dcc1931382fca15d9c10d3665122925ce414808ceb3568e066ab321cb9a51f61",
+            "expected.tsv": "f9005e801c41378205558875a394328093b7b6084c7cf480e3aceb4a21418508"
+          },
+          "bins_hit": {
+            "branches": 12,
+            "lanes": 32,
+            "masks": 10,
+            "op": 39,
+            "registers": 32,
+            "shifts": 192
+          },
+          "counts": {
+            "backward_branch": 1594,
+            "backward_jump": 4,
+            "data_beats": 24651,
+            "discarded_write": 1725,
+            "fence_i_reserved": 259,
+            "fence_reserved": 215,
+            "jalr_rd_rs1": 719,
+            "load_to_x0": 306,
+            "misaligned_single_beat": 1456,
+            "random_region_retired": 68639,
+            "retired": 70441,
+            "split_load": 2871,
+            "split_store": 2291,
+            "unchanged_write": 6812
+          },
+          "runs": [
+            {
+              "accepted": 95093,
+              "cycles": 519380,
+              "longest_stall": 0,
+              "no_wait_acceptances": 95093,
+              "retired": 70441,
+              "stalled_fetch_cycles": 0,
+              "stalled_load_cycles": 0,
+              "stalled_store_cycles": 0,
+              "trace_sha256": "9c70023a524fbc300e18d31848baec4564b3b0ed20361ab1b2bd2c97a2f65a04",
+              "wait_max": 0,
+              "wait_seed": "9e372754"
+            },
+            {
+              "accepted": 95093,
+              "cycles": 852124,
+              "longest_stall": 7,
+              "no_wait_acceptances": 11867,
+              "retired": 70441,
+              "stalled_fetch_cycles": 246401,
+              "stalled_load_cycles": 53529,
+              "stalled_store_cycles": 32814,
+              "trace_sha256": "98430948ee7fe231163b5f947d836ba078f099e014215fdc4ae5cacc7b4cac95",
+              "wait_max": 7,
+              "wait_seed": "9e372754"
+            }
+          ]
+        },
+        {
+          "seed": "0x72656564",
+          "sha256": {
+            "code.hex": "e6da8b35455aba73b705d9d426f5552030ac6e1b4dd21ee338987105f1c2ad19",
+            "data.hex": "4a3ba81e198653f2fadc35c23805104f57f435fad097d82395639c370bb4bebd",
+            "expected.tsv": "26e27c839432008cfec0c7ea42d7388398de3452b192f2d31384f78a0299ae54"
+          },
+          "bins_hit": {
+            "branches": 12,
+            "lanes": 32,
+            "masks": 10,
+            "op": 39,
+            "registers": 32,
+            "shifts": 192
+          },
+          "counts": {
+            "backward_branch": 1439,
+            "backward_jump": 4,
+            "data_beats": 24769,
+            "discarded_write": 1763,
+            "fence_i_reserved": 254,
+            "fence_reserved": 267,
+            "jalr_rd_rs1": 688,
+            "load_to_x0": 297,
+            "misaligned_single_beat": 1384,
+            "random_region_retired": 67988,
+            "retired": 69790,
+            "split_load": 2827,
+            "split_store": 2374,
+            "unchanged_write": 6719
+          },
+          "runs": [
+            {
+              "accepted": 94560,
+              "cycles": 514424,
+              "longest_stall": 0,
+              "no_wait_acceptances": 94560,
+              "retired": 69790,
+              "stalled_fetch_cycles": 0,
+              "stalled_load_cycles": 0,
+              "stalled_store_cycles": 0,
+              "trace_sha256": "dfc435bacafa3ca280a4fa47f3b06fcacc99d507a7c0e3bb931fe23fa16246db",
+              "wait_max": 0,
+              "wait_seed": "ec521cdd"
+            },
+            {
+              "accepted": 94560,
+              "cycles": 843651,
+              "longest_stall": 7,
+              "no_wait_acceptances": 11869,
+              "retired": 69790,
+              "stalled_fetch_cycles": 243773,
+              "stalled_load_cycles": 52291,
+              "stalled_store_cycles": 33163,
+              "trace_sha256": "c055424bc620897b3aa64034070d87cd674a5c0ebe432028469a6c93b841af8c",
+              "wait_max": 7,
+              "wait_seed": "ec521cdd"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "clang": "clang version 23.1.6 (https://github.com/llvm/llvm-project 5b10d2d74929eae78912771222c9855af97496f4)",
+  "driver_sha256": "99964de77335bb7906a431828fd8aa6a7e215041416b1a1ad6fc656dfa0e327e",
+  "firmware_hex_sha256": "79d8f9414ba9621cc5a7063f286108b432a69539458d93ab566547d08f310d22",
+  "model_sha256": "a34e699e6a242914cbc718fdd5152480818e381b0b80d2638d54fe1121a8a8a8",
+  "rtl_hashes": {
+    "reed_capture.v": "b43a958071b5e202d507bb3fb7f903aec4dcb47d4baf74bc9f6f9a37af888096",
+    "reed_cpu.v": "e1090327da1ec6a57a81778e066129876e9a4aed34ff6942aa6df7705adb5807",
+    "reed_top.v": "7bfb600057966d2e69fc69b5ddf88087733b695798ddded8f0074c3124a732de",
+    "reed_uart.v": "103ac82af0246a7a6c181b03adc068ae0c5a913c2734725d210a3e7ce864845b"
+  },
+  "script_sha256": "4b6ab24e9ec01783a7d172bf944f8521a7e63304373504c0c15bc7de61534973",
+  "spram_sha256": "59dc4232bbcbde327ef837f014d25158b8e91be0ce65680cf6e5382aee69c216",
+  "wasm_bytes": 64311,
+  "yosys": "Yosys 0.72+162 (git sha1 4d3a41fae, Release, GNU /usr/bin/x86_64-w64-mingw32-g++ 15.2.1)"
+}

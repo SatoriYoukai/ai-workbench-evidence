@@ -1,0 +1,4 @@
+Scheduled dates, eligible, unequal levels: 2261 1737 1459
+{'group': 'all', 'field': 'combined', 'days': 1459, 'matching_shifts': '0', 'other_best_fits': 771, 'other_best_shifts': '-1', 'minus_one': 771, 'plus_one': 756, 'unique': 610}
+{'group': 'all', 'field': 'separate', 'days': 1459, 'matching_shifts': '0', 'other_best_fits': 771, 'other_best_shifts': '-1', 'minus_one': 771, 'plus_one': 763, 'unique': 610}
+{'group': 'all', 'field': 'values', 'days': 1459, 'matching_shifts': '0', 'other_best_fits': 776, 'other_best_shifts': '1', 'minus_one': 772, 'plus_one': 776, 'unique': 596}

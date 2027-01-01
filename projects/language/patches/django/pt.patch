@@ -1,0 +1,11 @@
+--- a/django/conf/locale/pt/LC_MESSAGES/django.po
++++ b/django/conf/locale/pt/LC_MESSAGES/django.po
+@@ -526,7 +526,7 @@
+ 
+ #, python-format
+ msgid "“%(value)s” value must be either True, False, or None."
+-msgstr "Valor “%(value)s” dever ser Verdadeiro ou Falso."
++msgstr "O valor “%(value)s” deve ser True, False ou None."
+ 
+ msgid "Boolean (Either True or False)"
+ msgstr "Boolean (Pode ser True ou False)"

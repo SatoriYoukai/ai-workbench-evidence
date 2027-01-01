@@ -1,0 +1,173 @@
+{
+  "engine": "159.0.8154.113",
+  "file": "Reed8.html",
+  "sha256": "1e199cb57070405aa49a8bedd80bbceb971d069de9919238a4eefdeb631ab4e7",
+  "external": [],
+  "errors": [],
+  "pageNotes": [],
+  "desktop": {
+    "width": 1366,
+    "scrollWidth": 1366,
+    "height": 768,
+    "scrollHeight": 1087,
+    "top": [
+      "REED 8",
+      "信号实验",
+      "波形分析",
+      "芯片布局"
+    ],
+    "editBounds": {
+      "x": 123,
+      "y": 775.359375,
+      "width": 118.078125,
+      "height": 36.296875
+    },
+    "runBounds": {
+      "x": 852.234375,
+      "y": 695.84375,
+      "width": 389.75,
+      "height": 51.1875
+    },
+    "editValue": true,
+    "resultActions": [
+      "实时时钟\nI²C · DS1307",
+      "液晶屏\n4 位 · HD44780",
+      "加速度计\nSPI · ADXL345",
+      "把 SQWE 恢复为 0",
+      "运行电路并回读 →",
+      "保存回读数据",
+      "保存本次记录",
+      "用自己的二进制波形试试 →"
+    ]
+  },
+  "fromEditedRtc": {
+    "usedDirectAction": false,
+    "width": 1366,
+    "scrollWidth": 1366,
+    "height": 690,
+    "scrollHeight": 2101,
+    "top": [
+      "Reed 8 · 逻辑分析仪",
+      "离线检视",
+      "examples/rtc.bin · 内置上游样本 · 1,000 采样 · 500.00 kHz · 总时长 2.000 ms",
+      "查看芯片布局"
+    ],
+    "control": [
+      "0x07 控制\t0x03\tRS=11 (32.768 kHz) · SQWE=0（方波输出关闭） · OUT=0"
+    ]
+  },
+  "importBefore": {
+    "width": 1366,
+    "scrollWidth": 1366,
+    "height": 690,
+    "scrollHeight": 1201,
+    "top": [
+      "Reed 8 · 逻辑分析仪",
+      "离线检视",
+      "reader-probe.bin · 本地导入样本 · 11 采样 · 500.00 kHz · 总时长 22.00 µs",
+      "查看芯片布局"
+    ]
+  },
+  "importChecks": [
+    "仿真采样率：12 MHz ÷ 24 = 500.00 kHz（与当前文件采样率一致）",
+    "一致 · 11 / 11 B (0 差异) · 仿真率 500.00 kHz",
+    "采样 #3（仿真时刻 6.00 µs）",
+    "视野：#0 – #11 (11 / 11 采样 · 22.00 µs · 文件标尺 500.00 kHz)"
+  ],
+  "viewReturned": {
+    "width": 1366,
+    "scrollWidth": 1366,
+    "height": 690,
+    "scrollHeight": 1326,
+    "top": [
+      "Reed 8 · 逻辑分析仪",
+      "离线检视",
+      "reader-probe.bin · RTL 仿真回放输出 · 11 采样 · 仿真 500.00 kHz（12 MHz ÷ 24） · 总时长 22.00 µs",
+      "查看芯片布局"
+    ]
+  },
+  "exportOptions": [
+    "导出 CSV"
+  ],
+  "csv": {
+    "filename": "reader-probe_rtl_i2c.csv",
+    "lines": 1
+  },
+  "fromProofRtc": {
+    "width": 1366,
+    "scrollWidth": 1366,
+    "height": 690,
+    "scrollHeight": 1326,
+    "top": [
+      "Reed 8 · 逻辑分析仪",
+      "离线检视",
+      "reader-probe.bin · RTL 仿真回放输出 · 11 采样 · 仿真 500.00 kHz（12 MHz ÷ 24） · 总时长 22.00 µs",
+      "查看芯片布局"
+    ],
+    "control": []
+  },
+  "phone": {
+    "width": 390,
+    "scrollWidth": 390,
+    "height": 844,
+    "scrollHeight": 1573,
+    "top": [
+      "REED 8",
+      "信号实验",
+      "波形分析",
+      "芯片布局"
+    ],
+    "visibleSimulationNotice": false,
+    "editLabel": [
+      "已修改输入",
+      "已改动 586 个输入样点",
+      "使用完整片段 · 30,907 点",
+      "待运行 · 283 点 · 分频 7",
+      "运行并回读 283 点 →",
+      "ASIX Sigma2 以 50 MHz 录制，每 512 点取一点。保留的 30,907 点与原录制有相同的 68 个锁存值。录制来源 ↗ 芯片手册 ↗"
+    ],
+    "readback": [
+      "Zello LCDcounter 0x000",
+      "逐字节相同 · 共 283 点",
+      "Zello LCDcounter 0x000"
+    ],
+    "波形分析": {
+      "width": 390,
+      "scrollWidth": 390,
+      "height": 756,
+      "scrollHeight": 4215,
+      "top": [
+        "Reed 8 · 逻辑分析仪",
+        "离线检视",
+        "examples/rtc.bin · 内置上游样本 · 1,000 采样 · 500.00 kHz · 总时长 2.000 ms",
+        "查看芯片布局"
+      ]
+    },
+    "芯片布局": {
+      "width": 390,
+      "scrollWidth": 390,
+      "height": 756,
+      "scrollHeight": 2616,
+      "top": [
+        "REED 8   /   FPGA",
+        "返回波形台 ↗",
+        "一条信号能在一拍内走完吗？",
+        ""
+      ]
+    },
+    "验证记录": {
+      "width": 390,
+      "scrollWidth": 390,
+      "height": 844,
+      "scrollHeight": 1967,
+      "top": [
+        "REED 8",
+        "信号实验",
+        "波形分析",
+        "芯片布局"
+      ]
+    }
+  },
+  "outcome": "recorded (inspect navigation, labels and saved data)",
+  "sameFile": true
+}

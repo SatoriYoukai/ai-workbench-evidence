@@ -1,0 +1,132 @@
+{
+  "files": 363,
+  "empty_files": [
+    "2026-01-09",
+    "2026-01-10",
+    "2026-01-11",
+    "2026-03-20",
+    "2026-04-30",
+    "2026-05-12",
+    "2026-06-24",
+    "2026-06-26",
+    "2026-06-27",
+    "2026-07-16",
+    "2026-09-09"
+  ],
+  "threshold": 20,
+  "counts": {
+    "all": {
+      "rows": 14733104,
+      "missing": 190977,
+      "station_days": 122891
+    },
+    "move": {
+      "rows": 13960719,
+      "missing": 190977,
+      "station_days": 113261
+    },
+    "interior": {
+      "rows": 9552050,
+      "missing": 2176,
+      "station_days": 71965
+    }
+  },
+  "sensitivity": [
+    {
+      "scope": "all",
+      "level": 10,
+      "qualified": 107524,
+      "day95": 91,
+      "streak": 580,
+      "both": 91
+    },
+    {
+      "scope": "all",
+      "level": 20,
+      "qualified": 106378,
+      "day95": 85,
+      "streak": 141,
+      "both": 85
+    },
+    {
+      "scope": "all",
+      "level": 30,
+      "qualified": 105617,
+      "day95": 79,
+      "streak": 105,
+      "both": 77
+    },
+    {
+      "scope": "all",
+      "level": 50,
+      "qualified": 104177,
+      "day95": 41,
+      "streak": 57,
+      "both": 40
+    },
+    {
+      "scope": "interior",
+      "level": 10,
+      "qualified": 68136,
+      "day95": 4,
+      "streak": 10,
+      "both": 4
+    },
+    {
+      "scope": "interior",
+      "level": 20,
+      "qualified": 68044,
+      "day95": 4,
+      "streak": 10,
+      "both": 4
+    },
+    {
+      "scope": "interior",
+      "level": 30,
+      "qualified": 67980,
+      "day95": 4,
+      "streak": 10,
+      "both": 4
+    },
+    {
+      "scope": "interior",
+      "level": 50,
+      "qualified": 67699,
+      "day95": 4,
+      "streak": 9,
+      "both": 4
+    },
+    {
+      "scope": "move",
+      "level": 10,
+      "qualified": 99915,
+      "day95": 98,
+      "streak": 628,
+      "both": 98
+    },
+    {
+      "scope": "move",
+      "level": 20,
+      "qualified": 99272,
+      "day95": 92,
+      "streak": 150,
+      "both": 92
+    },
+    {
+      "scope": "move",
+      "level": 30,
+      "qualified": 99143,
+      "day95": 85,
+      "streak": 114,
+      "both": 85
+    },
+    {
+      "scope": "move",
+      "level": 50,
+      "qualified": 98935,
+      "day95": 47,
+      "streak": 63,
+      "both": 46
+    }
+  ]
+}

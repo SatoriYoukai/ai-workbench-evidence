@@ -1,0 +1,11 @@
+Closest pair by great-circle distance (km) (19.929788757992995, '8551762', 'DE', 'Delaware City', '8573927', 'MD', 'Chesapeake City')
+Held-out stations with a development station within 50 km 9
+No six minute threshold days [('9751401', '3438'), ('9751639', '3286'), ('9755371', '3623')]
+robust_flip_20 445
+Equal weight across positive stations 0.17225460904478326
+DJF six only / six 566 3059 0.18502778685845048 omitting group 0.16001069709395616
+MAM six only / six 491 3135 0.15661881977671452 omitting group 0.16783342308382695
+JJA six only / six 557 2703 0.20606733259341473 omitting group 0.15586659754622428
+SON six only / six 747 5380 0.13884758364312266 omitting group 0.1814094638642239
+No retained days [('8775870', '2023'), ('8775870', '2024'), ('8775870', '2025')]
+Below 90% but nonempty [('8551762', '2025', '328'), ('8551910', '2023', '328'), ('8737138', '2023', '326'), ('8775792', '2025', '308'), ('8775870', '2022', '103'), ('9435380', '2023', '327')]

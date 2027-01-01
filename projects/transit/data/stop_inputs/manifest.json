@@ -1,0 +1,47 @@
+{
+  "trips": {
+    "url": "https://performancedata.mbta.com/lamp/gtfs_archive/2026/trips.parquet",
+    "input_sha256": "25b5fe8872b633e7253170fa08809b6b5df4faf760dbed68ebdbb5a74ad7bf67",
+    "sql": "SELECT route_id,direction_id,service_id,trip_id,gtfs_active_date,gtfs_end_date\n                    FROM src WHERE route_id IN ('Blue','Orange','Red') AND ((gtfs_active_date<20260919 AND gtfs_end_date>=20260915) OR (gtfs_active_date<20261026 AND gtfs_end_date>=20261024) OR (gtfs_active_date<20261102 AND gtfs_end_date>=20261031))",
+    "input_rows": 1738877,
+    "output_rows": 17905,
+    "sha256": "7bb64389c601e700f860a4e2699a4d952513ce91c04fea96644b087966532004",
+    "bytes": 58282
+  },
+  "calendar": {
+    "url": "https://performancedata.mbta.com/lamp/gtfs_archive/2026/calendar.parquet",
+    "input_sha256": "06c571bdd5656ca257baab3b57e3e5baad5b4d5ca9fd6f30fcc09129a1de78d8",
+    "sql": "SELECT * FROM src WHERE ((gtfs_active_date<20260919 AND gtfs_end_date>=20260915) OR (gtfs_active_date<20261026 AND gtfs_end_date>=20261024) OR (gtfs_active_date<20261102 AND gtfs_end_date>=20261031))",
+    "input_rows": 7258,
+    "output_rows": 513,
+    "sha256": "56d170c95de8601e33947294913ceda5ac7dca7e0ceda0149de1f6c02d4e6f51",
+    "bytes": 7694
+  },
+  "calendar_dates": {
+    "url": "https://performancedata.mbta.com/lamp/gtfs_archive/2026/calendar_dates.parquet",
+    "input_sha256": "67a564b1caa3c835167ede48fc908106a3cc752daf923e799b8edeebc5e78f26",
+    "sql": "SELECT * FROM src WHERE ((gtfs_active_date<20260919 AND gtfs_end_date>=20260915) OR (gtfs_active_date<20261026 AND gtfs_end_date>=20261024) OR (gtfs_active_date<20261102 AND gtfs_end_date>=20261031)) AND ((date>=20260915 AND date<20260919) OR (date>=20261024 AND date<20261026) OR (date>=20261031 AND date<20261102))",
+    "input_rows": 3273,
+    "output_rows": 26,
+    "sha256": "5975dc1d77fcf311b224b40362a07861bddd19650932ba2a219b7256f4bc082c",
+    "bytes": 1452
+  },
+  "stop_times": {
+    "url": "https://performancedata.mbta.com/lamp/gtfs_archive/2026/stop_times.parquet",
+    "input_sha256": "3f19f494e94a94619eb3e94352ce03db0a1129eb738a97e8342a1b1af74fb3a7",
+    "sql": "SELECT trip_id,stop_id,stop_sequence,pickup_type,drop_off_type,gtfs_active_date,gtfs_end_date\n                    FROM src WHERE stop_id IN ('70050','70103','70028','70029') AND ((gtfs_active_date<20260919 AND gtfs_end_date>=20260915) OR (gtfs_active_date<20261026 AND gtfs_end_date>=20261024) OR (gtfs_active_date<20261102 AND gtfs_end_date>=20261031))",
+    "input_rows": 17839525,
+    "output_rows": 10295,
+    "sha256": "00cc0e876c71f1c8164bfdb8e31db1af9687dbd3b806db9e0d19eaf5bcf594ce",
+    "bytes": 16245
+  },
+  "alerts": {
+    "url": "https://performancedata.mbta.com/lamp/tableau/alerts/LAMP_RT_ALERTS.parquet",
+    "input_sha256": "93d46ad47e8b4c1e4be9912b496968b9fb40ac76b2bbb98ae66c6db6e757aec0",
+    "sql": "SELECT id,cause,effect,effect_detail,\n             \"header_text.translation.text\" AS title, \"description_text.translation.text\" AS details,\n             \"service_effect_text.translation.text\" AS impact,created_timestamp AS created,\n             last_modified_timestamp AS modified,closed_timestamp AS closed,\n             \"active_period.start_timestamp\" AS a,\"active_period.end_timestamp\" AS b,\n             \"informed_entity.route_id\" AS route,\"informed_entity.direction_id\" AS dir,\n             \"informed_entity.stop_id\" AS stop,\"informed_entity.route_type\" AS route_type,\n             \"informed_entity.facility_id\" AS facility\n           FROM src WHERE ((\n      (created_timestamp IS NULL OR created_timestamp < 1789804800) AND\n      (closed_timestamp IS NULL OR closed_timestamp >= 1789444800) AND\n      (\"active_period.start_timestamp\" IS NULL OR \"active_period.start_timestamp\" < 1789804800) AND\n      (\"active_period.end_timestamp\" IS NULL OR \"active_period.end_timestamp\" >= 1789444800)) OR (\n      (created_timestamp IS NULL OR created_timestamp < 1793001600) AND\n      (closed_timestamp IS NULL OR closed_timestamp >= 1792814400) AND\n      (\"active_period.start_timestamp\" IS NULL OR \"active_period.start_timestamp\" < 1793001600) AND\n      (\"active_period.end_timestamp\" IS NULL OR \"active_period.end_timestamp\" >= 1792814400)) OR (\n      (created_timestamp IS NULL OR created_timestamp < 1793610000) AND\n      (closed_timestamp IS NULL OR closed_timestamp >= 1793419200) AND\n      (\"active_period.start_timestamp\" IS NULL OR \"active_period.start_timestamp\" < 1793610000) AND\n      (\"active_period.end_timestamp\" IS NULL OR \"active_period.end_timestamp\" >= 1793419200))) AND (\n             \"informed_entity.route_id\" IS NULL OR \"informed_entity.route_id\" IN ('Blue','Orange','Red') OR\n             \"informed_entity.stop_id\" IN ('70049','70050','70103','70104','70028','70029','place-qamnl','place-ccmnl','place-wimnl')\n             OR regexp_matches(concat_ws(' ',\"header_text.translation.text\",\"description_text.translation.text\",\n              \"service_effect_text.translation.text\"),'community college|quincy adams|wood island','i'))",
+    "input_rows": 5348731,
+    "output_rows": 103109,
+    "sha256": "33cef0d2feed31e252fc944d943a877e403b1ee42ae916e53c02b539094271cb",
+    "bytes": 982497
+  }
+}

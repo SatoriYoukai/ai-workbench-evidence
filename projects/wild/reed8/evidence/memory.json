@@ -1,0 +1,22 @@
+{
+  "result": {
+    "correct": [
+      "Induction step proven: SUCCESS!"
+    ],
+    "wrong_bank": [
+      "SAT proof finished - model found: FAIL!"
+    ],
+    "bad_wire": [
+      "SAT proof finished - model found: FAIL!"
+    ]
+  },
+  "properties": 40,
+  "scope": "Any logical byte after completion, under the synchronous symbolic-word model",
+  "sha256": {
+    "reed_capture.v": "b43a958071b5e202d507bb3fb7f903aec4dcb47d4baf74bc9f6f9a37af888096",
+    "capture_properties.vh": "111891ca08e65a32f555e0696329fefcbc00e4758a6c2be68b0fc99aa4e6230e",
+    "watch.vh": "5cb44b5e6fb9846a1c37bc0bb1beb37aff7898cdfdc59641ac2562b830629794",
+    "symbolic_ram.v": "c197d720f8bce85c88bb1e0c900f238cfb17dafd8540652caa9dc02283e2db06"
+  },
+  "yosys": "Yosys 0.72+162 (git sha1 4d3a41fae, Release, GNU /usr/bin/x86_64-w64-mingw32-g++ 15.2.1)"
+}

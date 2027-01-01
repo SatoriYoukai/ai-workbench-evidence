@@ -1,0 +1,867 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="color-scheme" content="light">
+<title>MountainCar-v0 · 九张时钟表</title>
+<style>
+:root{
+  --paper:#f7f6f1;--white:#fffefb;--ink:#152e32;--text:#354d50;--muted:#536769;
+  --line:#d7ded9;--teal:#006e67;--mint:#e5f3ed;--rust:#ab401d;--peach:#fceada;
+  --mono:ui-monospace,"Cascadia Mono","SFMono-Regular",Consolas,"Liberation Mono",monospace;
+}
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);margin:0;font:16px/1.65 system-ui,-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+button,input{font:inherit;color:inherit}
+button,summary{cursor:pointer}
+button{display:inline-flex;justify-content:center;align-items:center;gap:6px;border:1px solid var(--line);border-radius:7px;background:var(--white);padding:6px 11px;min-height:37px;font-weight:600;line-height:1.3;touch-action:manipulation}
+button:disabled{opacity:.4;cursor:default}
+button:hover:enabled{border-color:var(--teal);background:var(--mint)}
+button:active:enabled{transform:translateY(1px)}
+:focus-visible{outline:3px solid #2778ac;outline-offset:3px}
+input{min-width:0}
+h1,h2,h3,p,figure{margin:0}
+h1,h2,h3{line-height:1.23;text-wrap:balance}
+h1{font-size:clamp(30px,3.8vw,49px);letter-spacing:-.045em;font-weight:760}
+h2{font-size:21px;letter-spacing:-.025em}
+h3{font-size:17px;letter-spacing:-.015em}
+p{color:var(--text)}
+small,.small{font-size:13px;line-height:1.6}
+code,.mono,output{font-family:var(--mono);letter-spacing:-.02em;font-weight:500;font-variant-ligatures:none}
+.muted{color:var(--muted)}
+.teal{color:var(--teal)}
+.rust{color:var(--rust)}
+.shell{width:min(1180px,94%);margin:0 auto}
+header,.row,.brand,.legend,.actions,.group{display:flex;align-items:center;gap:11px;flex-wrap:wrap}
+header,.row{justify-content:space-between}
+header{border-bottom:1px solid #cfd8d3;min-height:64px}
+.brand{font:700 17px/1.2 var(--mono);letter-spacing:-.045em;gap:10px}
+.brand svg{width:42px;height:29px}
+.brand small{font:500 13px/1.1 system-ui,sans-serif;letter-spacing:0;color:var(--muted);padding-left:13px;border-left:1px solid #afc0bb}
+.group{gap:0;border:1px solid #c9d2ce;border-radius:8px;background:#fff;padding:3px}
+.group button{border:0;min-height:29px;padding:4px 12px;font-size:13px;border-radius:5px}
+.group button[aria-pressed="true"],.go,.go:hover:enabled{color:white;background:var(--ink);border-color:var(--ink)}
+.intro{display:grid;grid-template-columns:minmax(0,1fr) 24%;align-items:center;gap:25px;padding:32px 0 26px}
+.intro p{font-size:16px;line-height:1.68;margin-top:12px;max-width:820px}
+.intro strong{color:var(--rust)}
+#hill{display:block;width:100%;height:auto}
+.two{display:grid;grid-template-columns:minmax(0,1.86fr) minmax(315px,1fr);gap:18px;align-items:stretch}
+.panel{background:var(--white);border:1px solid var(--line);border-radius:15px;min-width:0;padding:23px 25px}
+.plot{border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px}
+.plot:last-child{border:0;margin:0;padding-bottom:0}
+.tag{border-radius:5px;padding:3px 7px;background:var(--mint);color:var(--teal);font:650 13px/1.4 var(--mono)}
+.legend{font-size:13px;color:var(--text);gap:15px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.sample{display:inline-block;width:23px;height:0;border-top:3px solid var(--teal)}
+.sample.dash{border-top:2px dashed var(--rust)}
+.sample.band{height:12px;width:13px;border:1px solid #dd986a;background:repeating-linear-gradient(135deg,#fbe7d5,#fbe7d5 3px,#efb88e 3px,#efb88e 4px)}
+.graphic{width:100%;display:block;overflow:visible}
+.drag{margin:8px 0 0;cursor:crosshair;touch-action:pan-y;user-select:none;outline-offset:1px}
+.graphic text{font-family:var(--mono);font-size:12px;fill:var(--muted)}
+.graphic .badge{font-weight:700;font-size:12px;fill:white}
+.graphic .axis{font-size:12px;fill:var(--ink)}
+.graphic .primary{font-size:13px;font-weight:700;fill:var(--ink)}
+.cell-tools{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:3px}
+.cell-tools button{font-size:13px;font-weight:550;min-height:34px;flex-wrap:wrap}
+.cell-tools .mono{font-size:13px;font-weight:650}
+#cellIndex{font-size:12px;text-align:center;color:var(--muted)}
+.hint{font-size:13px;color:var(--muted);line-height:1.55;margin-top:8px}
+.sidebar{display:flex;flex-direction:column}
+.entry{display:flex;align-items:center;gap:6px;margin:10px 0 4px}
+.entry input{width:100%;padding:9px 10px;border:1px solid #afc0bc;border-radius:7px;background:#fff;font-size:16px;line-height:1.5}
+.entry .go{flex:none;min-height:44px;font-size:14px}
+#error,#failure{color:var(--rust);font-weight:650;font-size:14px}
+.outcome{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin:16px 0 13px}
+.outcome>div{border-left:3px solid currentColor;padding-left:13px;min-width:0}
+.outcome output{display:block;font-size:clamp(34px,3.6vw,46px);font-weight:650;line-height:1.1;letter-spacing:-.06em;margin-top:4px}
+.outcome output.long{font-size:clamp(21px,2.2vw,29px);line-height:1.55}
+.outcome .small{font-weight:650}
+.message{border-radius:9px;padding:11px 14px;background:var(--mint);color:var(--teal)}
+.message.slow{background:var(--peach);color:var(--rust)}
+.message.unsure{background:#f0eee5;color:var(--ink)}
+.message b{font-size:16px}
+.message p{margin-top:3px;font-size:14px;line-height:1.5}
+.aside-bottom{margin-top:auto;padding-top:18px}
+.seeds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-top:11px}
+.seeds button{display:block;text-align:left;padding:9px 10px;line-height:1.45}
+.seeds b,.letter{display:inline-grid;place-items:center;background:var(--rust);border-radius:5px;color:#fff;width:21px;height:21px;font:700 13px/1 var(--mono)}
+.seeds .mono{font-size:14px;font-weight:650;margin-left:5px}
+.seeds small{display:block;font:600 12px/1.5 var(--mono);margin-top:6px;color:var(--muted)}
+.seeds button[aria-pressed="true"]{background:#fff6ed;border-color:var(--rust);box-shadow:0 0 0 1px var(--rust)}
+.section{margin-top:21px}
+.section-title{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:32px 0 14px}
+.section-title h2{font-size:26px}
+.section-title p{font-size:14px}
+.timeline{min-width:0}
+.timeline>p{margin:9px 0 7px;font-size:15px}
+.timeline .graphic{margin-top:8px}
+.transport{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:4px 0 13px}
+.transport button{font-size:18px;width:37px;padding:5px;min-height:37px}
+.transport input{flex:1;margin:0;min-width:88px;accent-color:var(--teal);cursor:pointer}
+.transport output{font-weight:650;font-size:15px;min-width:63px}
+.actions{gap:8px;margin:8px 0 0}
+.actions button{font-size:13px;min-height:33px}
+.actions button[aria-pressed="true"]{background:var(--ink);color:white;border-color:var(--ink)}
+.state{display:grid;grid-template-columns:1.12fr 1fr 1fr;align-items:center;gap:8px 10px;margin-top:15px;border-top:1px solid var(--line);padding-top:10px}
+.state>div:nth-child(3n+2),.state>div:nth-child(3n+3){text-align:right}
+.state .field{font:600 14px/1.45 var(--mono)}
+.state .command{font-size:15px;font-weight:650}
+.state .small{line-height:1.35}
+.explain{margin-top:15px;background:#f2f5f1;border-radius:8px;padding:12px 14px;font-size:14px}
+#warning{color:var(--rust);font-size:14px;font-weight:620;padding:8px 0}
+[hidden]{display:none!important}
+.table-caption{font-size:14px;margin:8px 0 12px}
+.menu-head,.choice{display:grid;width:100%;grid-template-columns:.48fr 2.5fr 1.12fr;gap:6px;text-align:left;align-items:center}
+.menu-head{font-size:12px;color:var(--muted);padding:0 6px 6px}
+.choice{background:none;min-height:36px;border:0;border-top:1px solid var(--line);border-radius:0;padding:8px 6px;font:500 14px/1.45 var(--mono);letter-spacing:-.03em}
+.choice:hover:enabled{border-color:var(--line)}
+.choice[aria-pressed="true"]{background:var(--mint);box-shadow:inset 3px 0 0 var(--teal);color:var(--teal);font-weight:700}
+.choice>span:last-child,.menu-head>span:last-child{text-align:right}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:25px;margin-bottom:18px}
+.stats>div{border-left:2px solid #8da7a0;padding-left:15px}
+.stats b{display:block;font:600 clamp(23px,2.4vw,32px)/1.22 var(--mono);letter-spacing:-.06em}
+.stats p{font-size:14px;line-height:1.5;margin-top:6px}
+details{border-top:1px solid var(--line);padding:13px 0}
+details:last-child{padding-bottom:0}
+summary{font-size:16px;font-weight:650}
+details p,details li{font-size:15px;margin-top:10px;max-width:90ch}
+ol{padding-left:22px;color:var(--text)}
+.formula{padding:12px 14px;border-left:3px solid #86aca4;background:#f0f4f0;overflow-wrap:anywhere;font-size:14px}
+.roots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px 12px;margin:12px 0}
+.roots button,.edge{justify-content:space-between;font:500 14px/1.4 var(--mono)}
+.edge{padding:5px 8px}
+.edges{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,1fr);gap:8px 12px;align-items:center;max-width:600px;margin:14px 0}
+.edges button{justify-content:center}
+footer{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:10px;padding:20px 0 32px;color:var(--muted);font-size:13px}
+.textlink{background:none;border:0;color:var(--teal);min-height:33px;padding:3px 0;text-decoration:underline;text-underline-offset:4px}
+@media(max-width:1040px){
+ .panel{padding:19px 18px}
+ .two{gap:14px;grid-template-columns:minmax(0,1.55fr) minmax(311px,1fr)}
+ .seeds button{padding:8px 6px}
+ .choice{font-size:13px}
+ .intro{grid-template-columns:minmax(0,1fr) 21%;gap:14px}
+}
+@media(max-width:830px){
+ .two{grid-template-columns:1fr}
+ .intro{padding:22px 0 18px;grid-template-columns:minmax(0,1fr)}
+ .intro p{font-size:15px}
+ #hill{display:none}
+ .sidebar{display:grid;grid-template-columns:1fr 1fr;gap:0 22px;align-items:start}
+ .aside-bottom{margin:0;padding-top:0}
+ .outcome output{font-size:35px}
+ .roots{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .stats{gap:14px}
+ .stats>div{padding-left:10px}
+ .stats b{font-size:21px}
+}
+@media(max-width:640px){
+ .shell{width:calc(100% - 24px)}
+ header{min-height:54px}
+ .brand{font-size:15px;gap:6px}
+ .brand svg{width:32px}
+ .brand small{display:none}
+ .group button{padding:4px 9px}
+ .intro{gap:0;padding-top:19px}
+ h1{font-size:30px}
+ h2{font-size:19px}
+ .intro p{font-size:14px;line-height:1.6;margin-top:9px}
+ .panel{padding:17px 14px;border-radius:12px}
+ .row{gap:7px}
+ .legend{gap:10px}
+ .plot{padding-bottom:12px;margin-bottom:15px}
+ .cell-tools button{padding:6px 8px;gap:3px}
+ .cell-tools button span{display:block}
+ .cell-tools .mono{font-size:12px}
+ .sidebar{display:flex;gap:0}
+ .sidebar>div{width:100%}
+ .aside-bottom{padding-top:14px}
+ .seeds button{padding:8px}
+ .section-title{gap:6px;margin:24px 0 12px}
+ .section-title h2{font-size:23px}
+ .stats{grid-template-columns:1fr;gap:14px}
+ .stats b{font-size:25px}
+ .stats p{margin-top:2px}
+ .choice{font-size:14px}
+ .state .field{font-size:13px}
+ .state{gap:8px 5px;grid-template-columns:1fr 1fr 1fr}
+ .roots{grid-template-columns:1fr}
+ .edges{gap:6px 5px}
+ .edges button{font-size:12px;padding:6px 2px}
+ .entry input{font-size:16px}
+ .transport{gap:7px}
+ .transport button{width:34px}
+ .transport output{min-width:52px}
+ .section{margin-top:14px}
+ details p,details li{font-size:14px}
+}
+@media(max-width:374px){
+ .panel{padding:14px 10px}
+ h1{font-size:26px}
+ .cell-tools button{display:block;padding:5px}
+ .seeds .mono{font-size:12px}
+ .seeds button{padding:5px}
+ .choice{font-size:12px}
+ .state .field{font-size:12px}
+ .state .command{font-size:13px}
+ .edges button{font-size:11px}
+}
+@media print{body{background:white}.shell{width:100%}.group,.go,.transport button,.transport input,.textlink{display:none}.panel,.plot,.choice{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="shell">
+<header>
+ <div class="brand">
+  <svg viewBox="0 0 49 34" aria-hidden="true"><path d="M2 14Q14 43 29 15T47 6" fill="none" stroke="#006e67" stroke-width="3" stroke-linecap="round"/><circle cx="15" cy="20.5" r="4.3" fill="#ab401d"/><path d="M34 11V2h9l-3.5 3L43 8h-9" fill="#ab401d" stroke="#ab401d"/></svg>
+  MountainCar-v0 <small data-i="brand"></small>
+ </div>
+ <div class="group" role="group" aria-label="语言 / Language"><button id="zh" lang="zh-CN" aria-pressed="true">中文</button><button id="en" lang="en" aria-pressed="false">EN</button></div>
+</header>
+<main id="top">
+ <section class="intro">
+  <div><h1 data-i="title"></h1><p data-i="lead"></p></div>
+  <svg id="hill" viewBox="0 0 282 112" aria-hidden="true"></svg>
+ </section>
+ <noscript>此离线页面需要启用 JavaScript。 This offline page requires JavaScript.</noscript>
+ <p id="failure" role="alert" hidden></p>
+ <div class="two" id="explore">
+  <section class="panel charts">
+   <figure class="plot">
+    <div class="row"><h2 data-i="all"></h2><div class="legend"><span><i class="sample"></i><span data-i="best"></span></span><span><i class="sample band"></i><span data-i="locate"></span></span></div></div>
+    <svg class="graphic drag" role="slider" aria-orientation="horizontal" tabindex="0" id="global"></svg>
+    <figcaption class="hint" data-i="drag"></figcaption>
+   </figure>
+   <figure class="plot">
+    <div class="row"><h2 data-i="zoom"></h2><div class="legend"><span><i class="sample"></i><span data-i="clock"></span></span><span><i class="sample dash"></i>PR #458</span></div></div>
+    <svg class="graphic drag" role="slider" aria-orientation="horizontal" tabindex="0" id="local"></svg>
+    <div class="cell-tools">
+     <button id="left"><span data-i="pickL"></span><span class="mono" id="lval"></span></button>
+     <span id="cellIndex"></span>
+     <button id="right"><span data-i="pickR"></span><span class="mono" id="rval"></span></button>
+    </div>
+    <figcaption class="hint" id="why"></figcaption>
+   </figure>
+  </section>
+  <aside class="panel sidebar">
+   <div>
+    <div class="row"><h2><label for="position" data-i="start"></label></h2><span id="planId" class="tag"></span></div>
+    <form class="entry" id="setPosition" novalidate>
+     <input id="position" type="text" class="mono" spellcheck="false" autocomplete="off" maxlength="25" aria-describedby="domain error">
+     <button type="submit" class="go" data-i="set"></button>
+    </form>
+    <p class="small muted" id="domain">−0.6 ≤ x₀ ≤ −0.4　 · 　v₀ = 0</p><p id="error" role="alert" hidden></p>
+    <div aria-live="polite" aria-atomic="true" id="result">
+     <div class="outcome">
+      <div class="teal"><div class="small" data-i="clockSteps"></div><output id="tclock"></output></div>
+      <div class="rust"><div class="small" data-i="guardSteps"></div><output id="tguard"></output></div>
+     </div>
+     <div class="message" id="message"><b id="diff"></b><p id="detail"></p></div>
+    </div>
+   </div>
+   <div class="aside-bottom">
+    <h3 data-i="examples"></h3>
+    <div class="seeds" id="seeds"></div>
+    <p class="hint" data-i="examplesNote"></p>
+   </div>
+  </aside>
+ </div>
+ <div class="section-title"><h2 data-i="timing"></h2><p data-i="preview"></p></div>
+ <div class="two">
+  <section class="panel timeline">
+   <div class="row"><h3 id="which"></h3><span class="tag" id="pattern"></span></div>
+   <p id="recipe"></p>
+   <div class="legend"><span><i class="sample"></i><span data-i="pushL"></span></span><span><i class="sample" style="border-color:#a6c3ba"></i><span data-i="pushR"></span></span><span><i class="sample band"></i><span data-i="disagree"></span></span></div>
+   <svg id="timeline" class="graphic" role="img"></svg>
+   <div class="transport">
+    <button id="before" aria-label="−1">−</button><input id="scrub" min="0" max="104" type="range" step="1"><button id="after" aria-label="+1">+</button>
+    <output id="tick"></output>
+   </div>
+   <div id="jumps" class="actions"></div>
+   <div class="state" id="state"></div>
+   <p class="explain" id="interpret"></p>
+   <p id="warning" hidden></p>
+   <p class="hint" data-i="tickNote"></p>
+  </section>
+  <section class="panel">
+   <h3 data-i="choose"></h3>
+   <p class="table-caption" data-i="chooser"></p>
+   <div class="menu-head"><span>#</span><span data-i="interval"></span><span>(a, b)</span></div>
+   <div id="menu"></div>
+   <p class="hint" data-i="menuNote"></p>
+  </section>
+ </div>
+ <div class="section-title"><h2 data-i="scope"></h2><p data-i="uniform"></p></div>
+ <section class="panel">
+  <div class="stats">
+   <div><b class="teal">97.65595581</b><p data-i="avg"></p></div>
+   <div><b>99.895443%</b><p data-i="share"></p></div>
+   <div><b class="rust">+0.00104557</b><p data-i="excess"></p></div>
+  </div>
+  <details open>
+   <summary data-i="rootsTitle"></summary>
+   <p data-i="boundaries"></p>
+   <div id="edges" class="edges"></div>
+   <p data-i="endpoints"></p>
+  </details>
+  <details>
+   <summary data-i="modelTitle"></summary>
+   <p data-i="modelIntro"></p>
+   <p class="formula mono">w = clip(v + 0.001u − 0.0025 cos(3x), −0.07, 0.07)<br>x′ = clip(x + w, −1.2, 0.6)<br>v′ = (x′ = −1.2 ∧ w &lt; 0) ? 0 : w</p>
+   <p data-i="guardIntro"></p>
+   <p class="formula mono">v &lt; 0　∧　x &gt; −0.849 + v(8.22 + 178v)<br>∨<br>0 ≤ v &lt; 0.022　∧　−0.474 + v(6.49 − 133v) ≤ x &lt; 0</p>
+   <p data-i="versions"></p><p data-i="notClaim"></p>
+  </details>
+  <details>
+   <summary data-i="proofTitle"></summary>
+   <ol><li data-i="lower"></li><li data-i="upper"></li><li data-i="comparison"></li></ol>
+   <p data-i="rootsNote"></p>
+   <div class="roots" id="roots"></div>
+   <p class="formula mono">97.655955811155 ≤ E[T*] ≤ 97.655955813255<br>0.00104556944 ≤ E[T<sub>PR</sub> − T*] ≤ 0.00104557004<br>99.895442996% ≤ P(T<sub>PR</sub> = T*) ≤ 99.895443056%</p>
+   <p id="sources"></p>
+  </details>
+ </section>
+</main>
+<footer><span data-i="foot"></span><button id="topButton" class="textlink" data-i="back"></button></footer>
+</div>
+<script>
+'use strict';
+
+// A pair in this dictionary is [简体中文, English]. No external fonts or scripts.
+const copy={
+  brand:['实数模型 · 最短时间控制','Real-valued model · Minimum-time control'],
+  title:['看一眼起点，就能最快登顶','One look at the start is enough'],
+  lead:[
+    '在无舍入的实数模型中，从静止出发，按初始位置选九张表中的一张，往后只按时间换向。即使每步都能看完整状态、任选 [−1, 1] 内的推力，也无法更快。翁家翌的 EnvPool PR #458 只在<strong>三个极窄区间</strong>慢一步，其余起点同样最优。501 个等距起点恰好漏掉了这三段。',
+    'Start at rest in exact real arithmetic. Choose one of nine schedules from the starting position, then switch thrust by the clock. Even full feedback with any thrust in [−1, 1] cannot beat it. Jiayi Weng’s EnvPool PR #458 takes one extra step in <strong>three tiny intervals</strong> and ties everywhere else. All 501 equally spaced test points miss them.'
+  ],
+  all:['最快需要几步？','Fewest steps to the goal'],
+  best:['最短步数','Minimum steps'],
+  locate:['慢一步的位置','One-step losses'],
+  drag:['拖动竖线选起点，或点 A、B、C 跳到示例。字母只标位置，实际宽度见下图。两图都可用方向键微调。','Drag to pick a start or tap A, B or C for an example. Letters mark locations only. See the widths below. Arrow keys work on both charts.'],
+  zoom:['放大相邻两点之间 ×500','Between two grid points ×500'],
+  clock:['时钟表','Clock'],
+  pickL:['取左点','Left'],
+  pickR:['取右点','Right'],
+  start:['起点 x₀','Start x₀'],
+  set:['定位','Go'],
+  clockSteps:['时钟表 · 步','Clock · steps'],
+  guardSteps:['PR #458 · 步','PR #458 · steps'],
+  examples:['试试三个漏掉的起点','Try three missed starts'],
+  examplesNote:['按钮给出 Gymnasium 重置种子与两种策略的首达步数。上方读数来自实数模型的根区间。','Each button shows a Gymnasium reset seed and the two first-hit times. The readouts above use root brackets for the real-valued model.'],
+  timing:['在哪一拍换向？','When does the thrust change?'],
+  preview:['以下轨迹用浏览器双精度重算，用来看动作差异。','These trajectories use browser double precision to illustrate the actions.'],
+  pushL:['向左满推','Full left'],
+  pushR:['向右满推','Full right'],
+  disagree:['动作不同','Different thrust'],
+  tickNote:['从 t = 0 开始。表中是完成 t 步后的状态和下一拍的动作。到达后停在终点。双精度轨迹在临界点附近可能与数学结论不同。','Time starts at 0. The table shows the state after t steps and the next action. Each trace stops at its first hit. Double precision may give a different result near a boundary.'],
+  choose:['只在出发时选一次','Choose once at reset'],
+  chooser:['在 a ≤ t < b 时向左推，其余时间向右推。点一行就能试该段的中点。','Push left for a ≤ t < b and right otherwise. Select a row to try its midpoint.'],
+  interval:['初始位置 x₀','Initial position x₀'],
+  menuNote:['八个切点都是精确的三位小数。恰好在切点，选以该点开头的那一行。最后一行包含 −0.400。','All eight cuts are exact three-place decimals. At a cut choose the row that begins there. The last row includes −0.400.'],
+  scope:['结论适用到哪里？','What the result covers'],
+  uniform:['下列近似值按 [−0.6, −0.4] 上连续均匀的起点计算。','Rounded values for a continuous uniform start on [−0.6, −0.4].'],
+  avg:['每次最快登顶的平均步数','Mean minimum number of steps'],
+  share:['PR #458 达到最短步数的起点比例','Share of starts where PR #458 is optimal'],
+  excess:['PR #458 平均多用的步数','Mean extra steps for PR #458'],
+  rootsTitle:['三个区间的边界有多精确？','How precise are the three intervals?'],
+  boundaries:[
+   '每一段都包含真实左端点、排除真实右端点。表中数字是包围区间的中点 m，真实边界位于 m ± 0.000000000010 内。点数字可查看不确定性。页面在包围区间内保留可能值，不把近似小数当成真实边界。',
+   'Each interval includes its true left endpoint and excludes its true right endpoint. The numbers are bracket midpoints m. Every true boundary lies within m ± 0.000000000010. Select a number to see the possible values. The page keeps the uncertainty within a bracket.'
+  ],
+  endpoints:[
+   'A、B 的左端是最短步数减少的起点。C 的左端不同，此时最短步数已经是 84，但反馈规则在 t = 33 改为向右推，提前了一拍。三个右端都是反馈规则重新赶上最短步数的位置。',
+   'At the left ends of A and B the optimum drops by one. At the start of C the optimum is already 84, but the feedback rule starts pushing right at t = 33, one tick earlier than the clock. At each right endpoint the feedback rule catches up.'
+  ],
+  modelTitle:['动力学、反馈规则与实机重放','Dynamics, feedback and the recorded replays'],
+  modelIntro:[
+   '理想 MountainCar-v0 按实数精确运算。初始速度为 0，初始位置在 [−0.6, −0.4]。目标是首次同时满足 x ≥ 0.5 和 v ≥ 0。每拍可以根据完整状态选择任意 u ∈ [−1, 1]，先更新速度再更新位置，触及左墙时负速度归零。clip 把数值限制在指定区间。',
+   'This is MountainCar-v0 in exact real arithmetic. Start at rest in [−0.6, −0.4]. The goal is the first state with x ≥ 0.5 and v ≥ 0. Full feedback may select any u ∈ [−1, 1] each tick. Update velocity before position and reset negative velocity at the left wall. clip bounds its first argument to the indicated range.'
+  ],
+  guardIntro:[
+   '比较的是 EnvPool PR #458 中 MountainCar 启发式的数学规则（代码版本 44ad079b）。若满足以下任一项，取 u = −1，否则取 u = +1。',
+   'The comparison uses the mathematical rule of the MountainCar heuristic in EnvPool PR #458 (revision 44ad079b). Use u = −1 if either condition below holds and u = +1 otherwise.'
+  ],
+  versions:[
+   '三个按钮对应的起点另在 Python 3.12、Gymnasium 1.3.0 和 NumPy 1.26.4 下重放过。反馈读取一条 float32 观测，时钟执行固定动作。三次的步数差都为 1。按钮录入记录中给出的初始位置十进制值，浏览器不会运行 Gymnasium。',
+   'The three examples were also replayed with Python 3.12, Gymnasium 1.3.0 and NumPy 1.26.4. Feedback used a batch of one float32 observation and the clock used fixed actions. Each replay gave a one-step gap. The buttons load the logged decimal starts. The browser does not run Gymnasium.'
+  ],
+  notClaim:[
+   '种子重放没有运行 EnvPool 二进制程序。精确区间与积分结论限于上述实数模型，不能直接外推到其他舍入方式、噪声、重置分布或整个种子集合。',
+   'No EnvPool binary was used for the replays. The exact intervals and integrals apply to the specified real-valued model. Other rounding, noise, reset distributions and population-wide claims about seeds need their own analysis.'
+  ],
+  proofTitle:['为什么全状态反馈也不能更快？','Why can’t full feedback do better?'],
+  lower:[
+   '固定起点和时限 T 后，反馈产生的每条轨迹都对应一列实推力。证明用终点位置对各拍推力的灵敏度限制极大值处的换向次数，再用区间运算排除更早到达。碰墙和速度裁剪要单独检验。由此得到最短步数从 104 降到 83 的 21 个临界起点。',
+   'For a fixed start and horizon T, each feedback trajectory gives a sequence of real thrusts. Sensitivities of final position to the thrusts limit switches at a maximum. Interval bounds then rule out earlier arrival, with separate checks for walls and speed clipping. The optimum falls from 104 to 83 at 21 critical starts.'
+  ],
+  upper:[
+   '反过来，在每个最短步数平台上，逐段包围所选时钟表的轨迹，验证它能按时到达。上下界相合，得到逐点最优。换表的八个切点无须等于最短步数改变的临界点。',
+   'On each plateau, interval bounds on the chosen schedule show that it reaches the goal by the deadline. These matching bounds establish pointwise optimality. The eight cuts for choosing schedules need not be the starts where the optimum changes.'
+  ],
+  comparison:[
+   '再包围反馈规则可能采取的动作，检查尚可能有差距的各段，并隔离换向与首达条件的根。每处损失恰为一步，所以三个区间的总长度除以 0.2 就是平均多用的步数。',
+   'Finally, enclose the possible feedback actions, inspect all remaining candidate losses and isolate the switching and arrival roots. Each loss is exactly one step. The total length of the three intervals divided by 0.2 therefore equals the mean excess.'
+  ],
+  rootsNote:[
+   '每行列出 T 和临界起点 sₜ 的包围区间中点，半宽同为 10⁻¹¹。在真实根处取更短时间。T*(x) = 83 + 满足 x < sₜ 的根数。点任一行查看。',
+   'Each row gives T and the midpoint of the bracket for critical start sₜ, again with half-width 10⁻¹¹. At the true root the shorter time applies. T*(x) = 83 plus the number of roots with x < sₜ. Select any row to inspect it.'
+  ],
+  foot:['离线交互图 · 首达时间以步计 · 两条轨迹独立停止','Offline interactive figure · First hits measured in steps · Independent stopping times'],
+  back:['回到起点 ↑','Back to the start ↑']
+};
+let language=0;
+const $=id=>document.getElementById(id);
+const say=(zh,en)=>language?en:zh;
+const tr=key=>copy[key][language];
+const put=(id,text)=>{$(id).textContent=text};
+const pad=n=>String(n).padStart(2,'0');
+const letter=i=>'ABC'[i];
+const minus=s=>String(s).replace(/-/g,'−');
+// Data are expressed in decimal units, never parsed through floating point.
+// records/roots.json, descending horizons 103,...,83. Each midpoint is in 10^-12.
+const ROOT_MIDS=[
+  -589808197485,-505824809309,-482299248132,-473542039254,
+  -472062350066,-470451882860,-468660500832,-466664920680,
+  -464438302116,-461949555360,-459208424990,-456251415127,
+  -452926908384,-449179113151,-444977303152,-440434834285,
+  -435262389417,-429356614941,-422931274648,-415486000786,-407092752584
+];
+// records/exact_loss.json and records/witnesses.log. Steps are [clock, PR].
+const WITNESSES=[
+ {seed:15513,start:'-0.48226948992937635',steps:[101,102],lo:-482299248132,hi:-482247736350,rule:[12,50]},
+ {seed:815,start:'-0.47204546737717845',steps:[99,100],lo:-472062350066,hi:-472010596696,rule:[0,38]},
+ {seed:1077,start:'-0.41535117464487636',steps:[84,85],lo:-415385455004,hi:-415279606208,rule:[0,33]}
+];
+const S=10n**18n, PICO=10n**6n, MILLI=10n**15n, HALFWIDTH=10n*PICO;
+const ENDS=[-600,-530,-490,-474,-473,-460,-447,-432,-411,-400].map(n=>BigInt(n)*MILLI);
+const PLANS=[[17,55],[15,53],[13,51],[0,38],[0,37],[0,36],[0,35],[0,34],[0,33]];
+const MIN=ENDS[0],MAX=ENDS[9],WIDTH=MAX-MIN,CELL=WIDTH/500n;
+const ROOTS=ROOT_MIDS.map(n=>BigInt(n)*PICO);
+const GAPS=WITNESSES.map(w=>[BigInt(w.lo)*PICO,BigInt(w.hi)*PICO]);
+const CHANGES=ROOTS.map(m=>[m,-1]);
+// The PR first-hit staircase drops later for A and B. In C it rises then recovers.
+const PR_CHANGES=CHANGES.filter(([m])=>m!==GAPS[0][0]&&m!==GAPS[1][0])
+ .concat([[GAPS[0][1],-1],[GAPS[1][1],-1],[GAPS[2][0],1],[GAPS[2][1],-1]])
+ .sort((a,b)=>a[0]<b[0]?-1:1);
+function parseX(s){
+ const z=s.trim().replace(/^−/,'-').replace(',','.');
+ if(!/^-0?\.\d{1,18}$/.test(z))return null;
+ const q=-BigInt(z.split('.')[1].padEnd(18,'0'));
+ return q<MIN||q>MAX?null:q;
+}
+function decimal(x,places=0){
+ const a=x<0n?-x:x, head=(x<0n?'-':'')+(a/S).toString()+'.';
+ const tail=(a%S).toString().padStart(18,'0');
+ return head+(places?tail.slice(0,places):tail.replace(/0+$/,'')||'0');
+}
+function planAt(x){return ENDS.slice(1,9).filter(c=>c<=x).length}
+function cellAt(x){return Math.min(499,Number((x-MIN)/CELL))}
+function classify(x,changes){
+ let lo=104,hi=104;
+ for(const [m,d] of changes){
+  if(x>m+HALFWIDTH){lo+=d;hi+=d}
+  else if(x>=m-HALFWIDTH){lo+=Math.min(0,d);hi+=Math.max(0,d)}
+ }
+ return [lo,hi]
+}
+function classifyLoss(x){
+ for(let j=0;j<GAPS.length;j++){
+  const [a,b]=GAPS[j];
+  if(x<a-HALFWIDTH||x>b+HALFWIDTH)continue;
+  if(x<=a+HALFWIDTH||x>=b-HALFWIDTH)return {diff:null,j};
+  return {diff:1,j}
+ }
+ return {diff:0,j:-1}
+}
+const fmtRange=r=>r[0]===r[1]?String(r[0]):r.join('/');
+const clip=(y,a,b)=>Math.min(b,Math.max(a,y));
+const clampX=(v,l,h)=>v<l?l:v>h?h:v;
+const simGuard=(x,v)=>v<0?x>-.849+v*(8.22+178*v):x<0&&v<.022&&x>=-.474+v*(6.49-133*v);
+function simulate(q,plan){
+ let x=Number(decimal(q)),v=0;
+ const states=[{x,v}],actions=[];
+ for(let t=0;t<200;t++){
+  const left=plan?t>=plan[0]&&t<plan[1]:simGuard(x,v);
+  const u=left?-1:1;
+  actions.push(u);
+  v=clip(v+0.001*u-0.0025*Math.cos(3*x),-.07,.07);
+  x=clip(x+v,-1.2,.6);
+  if(x===-1.2&&v<0)v=0;
+  states.push({x,v});
+  if(x>=.5&&v>=0)return {actions,states,T:t+1,hit:true}
+ }
+ return {actions,states,T:200,hit:false}
+}
+function compare(x){
+ const schedule=planAt(x);
+ const range1=classify(x,CHANGES),range2=classify(x,PR_CHANGES);
+ const left=simulate(x,PLANS[schedule]),right=simulate(x,null);
+ const different=left.actions.map((a,t)=>t<right.T&&a!==right.actions[t]?t:-1).filter(t=>t>=0);
+ const ambiguous=range1[0]!==range1[1]||range2[0]!==range2[1];
+ const mismatch=[left,right].some((trace,k)=>{
+  const [lo,hi]=k?range2:range1;return !trace.hit||trace.T<lo||trace.T>hi
+ });
+ return {schedule,range1,range2,left,right,different,ambiguous,mismatch,...classifyLoss(x)}
+}
+function checkRecords(){
+ if(ROOTS.length!==21||ROOTS.some((m,j)=>m<=MIN||m>=MAX||(j&&m<=ROOTS[j-1]+2n*HALFWIDTH)))return false;
+ const avg=83n*WIDTH+ROOTS.reduce((s,m)=>s+m-MIN,0n);
+ const gap=GAPS.reduce((s,[a,b])=>s+b-a,0n);
+ if(avg-21n*HALFWIDTH!==97655955811155n*(WIDTH/10n**12n)||
+    avg+21n*HALFWIDTH!==97655955813255n*(WIDTH/10n**12n)||
+    gap-6n*HALFWIDTH!==104556944n*(WIDTH/10n**11n)||
+    gap+6n*HALFWIDTH!==104557004n*(WIDTH/10n**11n))return false;
+ return WITNESSES.every((w,i)=>{
+  const x=parseX(w.start),[a,b]=GAPS[i],l=MIN+BigInt(cellAt(x))*CELL;
+  return l<a-HALFWIDTH&&b+HALFWIDTH<l+CELL&&classifyLoss(x).diff===1&&
+   fmtRange(classify(x,CHANGES))===String(w.steps[0])&&fmtRange(classify(x,PR_CHANGES))===String(w.steps[1])
+ })
+}
+// DISPLAY
+
+const INK='#152e32',TEAL='#006e67',RUST='#ab401d',GRID='#dce4df',FILL='#e9f4ef';
+const svgText=(x,y,value,align='middle',cls='')=>'<text x="'+x+'" y="'+y+'" class="'+cls+'" text-anchor="'+align+'">'+value+'</text>';
+const line=(x,y,X,Y,color=GRID,w=1,dash='')=>'<path d="M'+x+' '+y+'L'+X+' '+Y+'" fill="none" stroke="'+color+'" stroke-width="'+w+'" stroke-dasharray="'+dash+'"/>';
+const dot=(x,y,r,fill,stroke='none',size=1)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width="'+size+'"/>';
+const rect=(x,y,w,h,color,r=0)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+color+'" rx="'+r+'"/>';
+const badge=(x,y,j)=>rect(x-10,y-10,20,20,RUST,5)+svgText(x,y+4,letter(j),'middle','badge');
+const stroke=(path,color,width,dash='')=>'<path d="'+path+'" fill="none" stroke="'+color+'" stroke-linejoin="round" stroke-width="'+width+'" stroke-dasharray="'+dash+'"/>';
+const attr=(node,values)=>{for(const name of Object.keys(values))node.setAttribute(name,values[name])};
+const svg=(el,W,H,contents)=>{
+ attr(el,{viewBox:'0 0 '+W+' '+H,height:H});
+ el.innerHTML=contents
+};
+const hatch=(id)=>'<defs><pattern id="'+id+'" patternUnits="userSpaceOnUse" width="6" height="6"><rect width="6" height="6" fill="#fce9d8"/><path d="M0 6L6 0 M-1 1L1 -1 M5 7L7 5" stroke="#eec39d"/></pattern></defs>';
+const startsFrom=m=>104-ROOTS.filter(v=>v<=m).length;
+const mid=(a,b)=>(a+b)/2n;
+let x=parseX(WITNESSES[0].start),cell=cellAt(x),res=compare(x),tick=res.different[0];
+let chartMap={};
+function drawHill(){
+ const pos=z=>10+(z+1.2)/1.8*256;
+ const h=z=>56-36*Math.sin(3*z);
+ let p='';
+ for(let n=0;n<=144;n++){
+  const z=-1.2+n*1.8/144;
+  p+=(n?'L':'M')+pos(z)+' '+h(z);
+ }
+ const goal=pos(.5),y=h(.5),z=Number(decimal(x)),a=pos(z),b=h(z);
+ $('hill').innerHTML='<path d="'+p+'L266 105H10Z" fill="#e7eee7"/>'+stroke(p,TEAL,2.2)+
+  line(goal,y,goal,y-19,INK,1.5)+'<path d="M'+goal+' '+(y-19)+'l14 5 -14 5Z" fill="'+RUST+'"/>'+
+  '<g transform="translate('+a+' '+b+') rotate('+(-37*Math.cos(3*z))+')">'+
+  '<path d="M-12 -6v-4l5 -1 4 -6h9l4 7 4 1v4h-26Z" fill="'+INK+'"/><path d="M-4 -11l3 -4h5l3 4Z" fill="white"/>'+
+  dot(-7,-4,3.4,'white',INK,2)+dot(8,-4,3.4,'white',INK,2)+'</g>'+
+  '<g font-family="monospace" font-size="12" fill="'+INK+'"><text x="'+a+'" y="'+(b-30)+'" text-anchor="middle">x₀</text>'+
+  '<text x="'+(goal-9)+'" y="14" text-anchor="end">x = 0.5</text></g>'
+}
+function staircase(lo,hi,changes,px,py){
+ let value=104;
+ for(const [m,d] of changes)if(m<=lo)value+=d;
+ let path='M'+px(lo)+' '+py(value);
+ for(const [m,d] of changes)if(m>lo&&m<hi){
+  value+=d;path+='H'+px(m)+'V'+py(value)
+ }
+ return path+'H'+px(hi)
+}
+function prepareChart(el,lo,hi,left,right,W){
+ const pos=v=>left+(right-left)*Number(v-lo)/Number(hi-lo);
+ chartMap[el.id]={lo,hi,left,right,W};
+ attr(el,{'aria-valuemin':decimal(lo),'aria-valuemax':decimal(hi),'aria-valuenow':decimal(x),
+ 'aria-valuetext':'x₀ = '+decimal(x)+', '+tr('clock')+' '+fmtRange(res.range1)+', PR #458 '+fmtRange(res.range2),
+ 'aria-label':el.id==='global'?tr('all'):tr('zoom')});
+ return pos
+}
+function drawGlobal(){
+ const el=$('global'),W=Math.max(235,Math.round(el.getBoundingClientRect().width)),mobile=W<465;
+ const H=mobile?180:204,l=34,r=W-15,top=38,bottom=H-31;
+ const px=prepareChart(el,MIN,MAX,l,r,W),py=t=>top+(104-t)*(bottom-top)/21;
+ const curve=staircase(MIN,MAX,CHANGES,px,py);
+ let g='<path d="'+curve+'V'+bottom+'H'+l+'Z" fill="'+FILL+'"/>';
+ for(const v of [104,97,90,83]){
+  g+=line(l,py(v),r,py(v))+svgText(l-8,py(v)+4,v,'end');
+ }
+ const ticks=W<290?[-600,-500,-400]:mobile?[-600,-550,-500,-450,-400]:[-600,-575,-550,-525,-500,-475,-450,-425,-400];
+ for(const v of ticks){
+  const a=px(BigInt(v)*MILLI);
+  g+=line(a,bottom+2,a,bottom+6,'#728982');
+  const anchor=v===-600?'start':v===-400?'end':'middle';
+  g+=svgText(a+(v===-600?-9:v===-400?8:0),H-7,minus((v/1000).toFixed(v%50===0?2:3)),anchor)
+ }
+ g+=stroke(curve,TEAL,2.4);
+ const marker=px(x);
+ g+=line(marker,top-6,marker,bottom+6,INK,1.25,'4 3');
+ for(let j=0;j<3;j++){
+  const a=px(mid(...GAPS[j])),center=py(WITNESSES[j].steps[0])-(bottom-top)/42;
+  const dx=j===0?-8:j===1?8:0;
+  g+=line(a+dx,24,a,top-4,'#cb734a',1.2)+line(a,top-4,a,center,'#cb734a',1.25);
+  g+=dot(a,center,3.7,RUST,'#fff',1.5)+badge(a+dx,14,j)
+ }
+ g+=dot(marker,bottom+2,4,INK,'#fff',1.5);
+ if(res.range1[0]===res.range1[1])g+=dot(marker,py(res.range1[0]),5.6,'#fff',INK,2.4);
+ else g+=dot(marker,py((res.range1[0]+res.range1[1])/2),7,'white',INK,1.5)+svgText(marker,py((res.range1[0]+res.range1[1])/2)+4,'?','middle','primary');
+ svg(el,W,H,g)
+}
+function cellBounds(){const l=MIN+BigInt(cell)*CELL;return [l,l+CELL]}
+
+function drawLocal(){
+ const [lo,hi]=cellBounds(),el=$('local');
+ const W=Math.max(235,Math.round(el.getBoundingClientRect().width)),H=103,l=35,r=W-13;
+ const px=prepareChart(el,lo,hi,l,r,W);
+ const j=GAPS.findIndex(([a,b])=>a>lo&&b<hi);
+ const ta=startsFrom(lo),tb=startsFrom(hi);
+ const py=t=>ta===tb?56:(t===ta?28:82);
+ let g=hatch('windowShade');
+ if(j!==-1){
+  const [a,b]=GAPS[j],u=px(a),v=px(b);
+  g+=rect(u,12,v-u,H-17,'url(#windowShade)')+line(u,12,u,H-5,'#d88b5f')+line(v,12,v,H-5,'#d88b5f')
+ }
+ for(const n of new Set([ta,tb])){
+  g+=line(l,py(n),r,py(n),GRID)+svgText(l-8,py(n)+4,n,'end','axis')
+ }
+ g+=line(l,12,l,H-5,'#8eaaa2',1,'3 4')+line(r,12,r,H-5,'#8eaaa2',1,'3 4');
+ g+=stroke(staircase(lo,hi,CHANGES,px,py),TEAL,4.5);
+ g+=stroke(staircase(lo,hi,PR_CHANGES,px,py),RUST,2.4,'6 5');
+ for(const k of [lo,hi])g+=dot(px(k),py(startsFrom(k)),4.3,INK,'white',1.5);
+ const m=px(x);
+ g+=line(m,9,m,H-5,INK,1.2)+'<path d="M'+(m-5)+' 4h10l-5 7Z" fill="'+INK+'"/>';
+ if(j!==-1)g+=badge(px(mid(...GAPS[j])),54,j);
+ const unique=res.range1[0]===res.range1[1],prUnique=res.range2[0]===res.range2[1];
+ if(unique)g+=dot(m,py(res.range1[0]),5,'white',TEAL,2.6);
+ if(prUnique&&res.diff!==0)g+=dot(m,py(res.range2[0]),4,RUST,'white',1.6);
+ svg(el,W,H,g);
+ put('lval',minus(decimal(lo,4)));put('rval',minus(decimal(hi,4)));
+ put('cellIndex',(cell+1)+' / 500');
+ const note=j===-1?say('这两个网格点之间没有慢一步的区间。选 A、B 或 C，查看网格漏掉的位置。',
+ 'No loss interval lies in this grid cell. Select A, B or C to see one that the grid misses.'):
+ say('两个黑点相距 0.0004，策略都同样快。阴影 '+letter(j)+' 的宽度约为 '+(Number(GAPS[j][1]-GAPS[j][0])/1e18).toFixed(8)+'，整段夹在两点之间。',
+ 'Both policies tie at the two black points, 0.0004 apart. The shaded interval '+letter(j)+' is about '+(Number(GAPS[j][1]-GAPS[j][0])/1e18).toFixed(8)+' wide and fits entirely between them.');
+ put('why',note)
+}
+function renderResult(){
+ const {schedule,range1,range2,diff,j,ambiguous}=res;
+ $('position').value=decimal(x);$('error').hidden=true;$('position').removeAttribute('aria-invalid');
+ put('planId',say('表 ','Plan ')+pad(schedule+1));
+ for(const [id,pair] of [['tclock',range1],['tguard',range2]]){
+  put(id,fmtRange(pair));$(id).classList.toggle('long',pair[0]!==pair[1])
+ }
+ $('message').className='message'+(ambiguous?' unsure':diff===1?' slow':'');
+ put('diff',diff===null?say('差值未定 · 0 或 1 步','Unresolved · 0 or 1 extra step'):
+  diff===1?say('区间 '+letter(j)+' · PR 多用 1 步','Interval '+letter(j)+' · PR takes 1 extra step'):
+  say('两种策略一样快','Both policies tie'));
+ let detail;
+ if(ambiguous)detail=say('起点落在根的包围区间内。斜线分隔两种可能的步数。下方仿真不能消除这里的不确定性。',
+ 'The start lies in a root bracket. A slash separates possible step counts. The simulation below cannot resolve this uncertainty.');
+ else if(diff===0)detail=say('该起点下，两种策略都达到实数模型的最短时间。它们可以用不同动作同时到达。','Both attain the minimum time at this start in the real-valued model. A tie allows different actions.');
+ else detail=[
+  say('时钟表在 t = 13 开始向左，在 t = 51 改向右。两次换向都比 PR 晚一拍。','The clock switches left at t = 13 and right at t = 51. Both switches are one tick later than PR’s.'),
+  say('时钟表在 t = 37 改向右。PR 继续向左推了一拍。','The clock switches right at t = 37. PR keeps pushing left for one more tick.'),
+  say('PR 在 t = 33 已改向右。时钟表再向左推一拍，到 t = 34 才换向。','PR switches right at t = 33. The clock pushes left once more and turns at t = 34.')
+ ][j];
+ put('detail',detail);
+ for(const [i,el] of [...$('seeds').children].entries())el.setAttribute('aria-pressed',x===parseX(WITNESSES[i].start));
+ for(const [i,el] of [...$('menu').children].entries())el.setAttribute('aria-pressed',i===schedule)
+}
+
+const controlName=a=>a===-1?say('← 左推','← Left'):say('右推 →','Right →');
+function drawSequence(){
+ const el=$('timeline'),W=Math.max(235,Math.round(el.getBoundingClientRect().width)),l=61,r=W-12,H=111;
+ const {different,left,right}=res,N=Math.max(left.T,right.T),px=t=>l+(r-l)*t/N;
+ let g=hatch('differ');
+ for(let t=0;t<=N-10;t+=W<420?30:20){
+  g+=line(px(t),10,px(t),86)+svgText(px(t),H-7,t)
+ }
+ g+=svgText(px(N),H-7,N);
+ for(const [i,trc] of [left,right].entries()){
+  const y=i?56:17;
+  g+=svgText(l-8,y+15,i?'PR #458':tr('clock'),'end','axis');
+  let a=0;
+  for(let b=1;b<=trc.T;b++){
+   if(trc.actions[b]===trc.actions[a])continue;
+   const type=trc.actions[a]===-1;
+   g+=rect(px(a),y,px(b)-px(a),22,type?TEAL:'#a6c3ba',1);
+   if(px(b)-px(a)>21)g+='<text x="'+px((a+b)/2)+'" y="'+(y+16)+'" text-anchor="middle" style="font-size:17px;fill:'+(type?'#fff':INK)+'">'+(type?'←':'→')+'</text>';
+   a=b
+  }
+ }
+ for(const t of different){
+  const w=px(t+1)-px(t);
+  g+=rect(px(t),12,w,72,'url(#differ)')+line(px(t+.5),11,px(t+.5),84,RUST,Math.min(w,2.5))
+ }
+ const sel=px(tick);
+ g+=line(sel,7,sel,86,INK,1.4)+dot(sel,6,3.2,INK);
+ svg(el,W,H,g);
+ attr(el,{'aria-label':say('两条推力序列，动作不同的时刻','Two thrust sequences. Differing ticks')+' '+(different.join(', ')||say('无','none'))});
+ el.style.cursor='pointer';
+ el.onclick=ev=>{
+  const box=el.getBoundingClientRect();
+  setTick(Math.floor(((ev.clientX-box.left)*W/box.width-l)*N/(r-l)+1e-8))
+ }
+}
+function compact(v){
+ if(v!==0&&Math.abs(v)<.000001)return minus(v.toExponential(2));
+ return minus(v.toFixed(7))
+}
+function setTick(t){
+ const {left,right,different}=res,N=Math.max(left.T,right.T);
+ tick=clip(t,0,N);
+ $('scrub').value=tick;put('tick','t = '+tick);
+ $('before').disabled=!tick;$('after').disabled=tick>=N;
+ for(const button of $('jumps').children)button.setAttribute('aria-pressed',Number(button.dataset.t)===tick);
+ const a=left.states[Math.min(left.T,tick)],b=right.states[Math.min(right.T,tick)];
+ const act=trace=>tick<trace.T?controlName(trace.actions[tick]):trace.hit?say('已到达','Hit'):say('未到达','No hit');
+ const field=(txt,c)=>'<div class="'+c+'">'+txt+'</div>';
+ $('state').innerHTML=field(say('双精度','Float64'),'small muted')+field(tr('clock'),'small teal')+field('PR #458','small rust')+
+  field(say('位置 x','Position x'),'small')+field(compact(a.x),'field')+field(compact(b.x),'field')+
+  field(say('速度 v','Velocity v'),'small')+field(compact(a.v),'field')+field(compact(b.v),'field')+
+  field(say('下一拍','Next thrust'),'small')+field(act(left),'command teal')+field(act(right),'command rust');
+ let msg;
+ if(tick>=left.T||tick>=right.T){
+  if(tick>=left.T&&tick>=right.T){
+   msg=say('仿真首达步数为时钟表 '+left.T+'，PR '+right.T+'。','Simulated first hits at '+left.T+' steps for the clock and '+right.T+' for PR.')
+  }else{
+   const remaining=tick<right.T?b:a;
+   msg=say('此时'+(tick<right.T?'时钟表':'PR')+'已经到达。另一辆车的位置离 0.5 还差 '+compact(.5-remaining.x)+'。',
+    (tick<right.T?'The clock':'PR')+' has reached the goal. The other car is '+compact(.5-remaining.x)+' short of x = 0.5.')
+  }
+ }else if(different.includes(tick)){
+  msg=(tick===different[0]?say('这是第一次选择不同动作。','This is the first different action. '):say('两种动作在此再次分开。','The actions diverge again. '))+
+   say('时钟表'+(left.actions[tick]<0?'向左':'向右')+'，PR '+(right.actions[tick]<0?'向左':'向右')+'。点 + 看下一步的位置变化。',
+   'The clock pushes '+(left.actions[tick]<0?'left':'right')+' and PR pushes '+(right.actions[tick]<0?'left':'right')+'. Press + to see the effect.')
+ }else msg=different.length===0?say('本次双精度仿真中，首达前的动作完全相同。','In this simulation both controllers use the same actions until arrival.'):
+ say('这一拍动作相同。动作分歧出现在 t = '+different.join('、')+'。','Same action here. The thrusts differ at t = '+different.join(', ')+'.');
+ put('interpret',msg);drawSequence()
+}
+function renderTiming(){
+ const {left,right,different,schedule,ambiguous,mismatch}=res;
+ const [a,b]=PLANS[schedule];
+ put('which',say('时钟表 ','Schedule ')+pad(schedule+1));
+ put('pattern','(a, b) = ('+a+', '+b+')');
+ put('recipe',say((a?'先向右推 '+a+' 拍，再':'先')+'向左推 '+(b-a)+' 拍，从 t = '+b+' 开始一路向右推到终点。',
+  (a?'Push right for '+a+' ticks, then left':'Push left')+' for '+(b-a)+' ticks. From t = '+b+' push right until arrival.'));
+ const n=Math.max(left.T,right.T);
+ $('scrub').max=n;
+ $('jumps').replaceChildren();
+ const jump=(t,label)=>{
+  const btn=document.createElement('button');
+  btn.dataset.t=t;btn.textContent=label;
+  btn.onclick=()=>setTick(t);$('jumps').append(btn)
+ };
+ jump(0,say('起步','Start'));
+ different.forEach(t=>jump(t,say('分歧 ','Diff ')+'t = '+t));
+ jump(Math.min(left.T,right.T),say('首次到达','First hit'));
+ if(left.T!==right.T)jump(n,say('均已到达','Both hit'));
+ $('warning').hidden=!ambiguous&&!mismatch;
+ put('warning',mismatch?say('此处浮点仿真与根区间判定不一致。实数结论以上方证书读数为准。','These floating-point results differ from the root-bracket readout. For the real-valued model use the readout above.'):
+ say('此处接近边界，不能用仿真判定真实步数。','This start is near a boundary. The simulation cannot decide the real-valued result.'));
+ setTick(tick)
+}
+function render(){
+ renderResult();drawHill();drawGlobal();drawLocal();renderTiming()
+}
+function selectX(q,keepCell=false){
+ const [l,h]=cellBounds();x=clampX(q,MIN,MAX);
+ if(!keepCell||x<l||x>h)cell=cellAt(x);
+ res=compare(x);tick=res.different[0]??Math.min(res.left.T,res.right.T);
+ render()
+}
+function goInspect(q){
+ selectX(q);
+ const target=window.innerWidth<831?$('result'):$('explore');
+ target.scrollIntoView({block:window.innerWidth<831?'center':'start'});
+ $('position').focus({preventScroll:true})
+}
+function makeOptions(){
+ $('seeds').innerHTML=WITNESSES.map((w,i)=>'<button type="button" aria-label="'+letter(i)+' · '+say('种子 ','Seed ')+w.seed+'"><b>'+letter(i)+'</b><span class="mono">'+w.seed+'</span><small><span class="teal">'+w.steps[0]+'</span> / <span class="rust">'+w.steps[1]+'</span></small></button>').join('');
+ [...$('seeds').children].forEach((b,i)=>b.onclick=()=>selectX(parseX(WITNESSES[i].start)));
+ $('menu').innerHTML=PLANS.map(([a,b],i)=>'<button class="choice"><span>'+pad(i+1)+'</span><span>['+minus(decimal(ENDS[i],3))+', '+minus(decimal(ENDS[i+1],3))+(i===8?']':')')+'</span><span>('+a+', '+b+')</span></button>').join('');
+ [...$('menu').children].forEach((b,i)=>b.onclick=()=>{
+  selectX(mid(ENDS[i],ENDS[i+1]));
+  if(window.innerWidth<831)$('which').scrollIntoView({block:'start'})
+ });
+ $('edges').innerHTML='<span></span><span class="small">'+say('左端近似值','Left endpoint ≈')+'</span><span class="small">'+say('右端近似值','Right endpoint ≈')+'</span>'+
+  GAPS.map(([a,b],i)=>'<b class="letter">'+letter(i)+'</b><button class="edge">'+minus(decimal(a,12))+'</button><button class="edge">'+minus(decimal(b,12))+'</button>').join('');
+ [...$('edges').querySelectorAll('button')].forEach((b,i)=>b.onclick=()=>goInspect(GAPS.flat()[i]));
+ $('roots').innerHTML=ROOTS.map((m,i)=>'<button><span>T = '+(103-i)+'</span><span>'+minus(decimal(m,12))+'</span></button>').join('');
+ [...$('roots').children].forEach((b,i)=>b.onclick=()=>goInspect(ROOTS[i]))
+}
+function switchLang(n){
+ language=n;document.documentElement.lang=n?'en':'zh-CN';
+ document.title='MountainCar-v0 · '+tr('title');
+ for(const el of document.querySelectorAll('[data-i]'))el.innerHTML=tr(el.dataset.i);
+ $('zh').setAttribute('aria-pressed',!n);$('en').setAttribute('aria-pressed',!!n);
+ $('scrub').setAttribute('aria-label',say('已经执行的步数','Completed steps'));
+ put('sources',say('内置数据取自 roots.json、exact_loss.json 和 witnesses.log。页面核对区间总长度、均值和三个起点。完整证明还依赖极值分析和区间验证程序，页面没有重新运行它们。',
+ 'Data from roots.json, exact_loss.json and witnesses.log. This page checks total interval lengths, the mean and the three starts. The full proof also uses extremum analysis and interval verification programs, which are not run here.'));
+ makeOptions();render()
+}
+
+function bindChart(id){
+ const el=$(id),local=id==='local';
+ let active=null;
+ const pick=event=>{
+  const {lo,hi,left,right,W}=chartMap[id],box=el.getBoundingClientRect();
+  const at=(event.clientX-box.left)*W/box.width,y=event.clientY-box.top;
+  if(!local&&y<=27){
+   for(let i=0;i<3;i++){
+    const dx=i===0?-8:i===1?8:0;
+    const b=left+(right-left)*Number(mid(...GAPS[i])-MIN)/Number(WIDTH)+dx;
+    if(Math.abs(at-b)<=11){selectX(parseX(WITNESSES[i].start));return}
+   }
+  }
+  const t=clip((at-left)/(right-left),0,1);
+  const step=local?10n**9n:10n**12n;
+  selectX(lo+BigInt(Math.round(t*Number((hi-lo)/step)))*step,local)
+ };
+ el.addEventListener('pointerdown',ev=>{
+  if(!ev.isPrimary||ev.button!==0)return;
+  active=ev.pointerId;el.setPointerCapture(active);pick(ev)
+ });
+ el.addEventListener('pointermove',ev=>{if(active===ev.pointerId)pick(ev)});
+ for(const name of ['pointerup','pointercancel','lostpointercapture'])el.addEventListener(name,ev=>{if(ev.pointerId===active)active=null});
+ el.addEventListener('keydown',ev=>{
+  const {lo,hi}=chartMap[id];
+  const step=local?10n**10n:10n**12n,large=local?10n**13n:CELL;
+  const options={ArrowLeft:x-step,ArrowDown:x-step,ArrowRight:x+step,ArrowUp:x+step,Home:lo,End:hi,PageUp:x+large,PageDown:x-large};
+  if(Object.hasOwn(options,ev.key)){
+   ev.preventDefault();selectX(clampX(options[ev.key],lo,hi),local)
+  }
+ })
+}
+$('setPosition').addEventListener('submit',e=>{
+ e.preventDefault();
+ const v=parseX($('position').value);
+ if(v===null){
+  $('position').setAttribute('aria-invalid','true');
+  put('error',say('输入 −0.6 到 −0.4 之间的小数，最多 18 位小数。图仍显示上次有效起点。','Enter a decimal from −0.6 to −0.4, with up to 18 decimal places. The chart retains the last valid start.'));
+  $('error').hidden=false;$('position').focus();return
+ }
+ selectX(v)
+});
+$('position').addEventListener('keydown',e=>{
+ if(e.key==='Escape')renderResult()
+});
+$('left').onclick=()=>selectX(cellBounds()[0],true);
+$('right').onclick=()=>selectX(cellBounds()[1],true);
+$('before').onclick=()=>setTick(tick-1);
+$('after').onclick=()=>setTick(tick+1);
+$('scrub').oninput=ev=>setTick(Number(ev.target.value));
+$('zh').onclick=()=>switchLang(0);
+$('en').onclick=()=>switchLang(1);
+$('topButton').onclick=()=>window.scrollTo(0,0);
+if(checkRecords()){
+ bindChart('global');bindChart('local');
+ switchLang(0);
+ let resize;
+ window.addEventListener('resize',()=>{
+  cancelAnimationFrame(resize);
+  resize=requestAnimationFrame(()=>{drawGlobal();drawLocal();drawSequence()})
+ })
+}else{
+ put('failure','内置数据未通过一致性核对，读图已停用。 Embedded data failed the consistency checks. The viewer is disabled.');
+ $('failure').hidden=false;
+ for(const el of document.querySelectorAll('main > :not(#failure), header button'))el.hidden=true
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+tolerance_mm,least_incompatible_days,alternative_minutes_days,least_incompatible_stations,alternative_minutes_stations
+0,683,6,129,6
+1,653,6,129,6
+2,621,6,128,6
+5,526,6,123,-6
+10,398,-6 6,104,-6
+20,236,-6,70,-6
+50,51,6,23,6
+100,2,6,1,6
+200,0,-6 6,0,-6 6
+500,0,-24 -18 -12 -6 6 12 18,0,-24 -18 -12 -6 6 12 18

@@ -1,0 +1,11 @@
+--- a/weblate/locale/ru/LC_MESSAGES/django.po
++++ b/weblate/locale/ru/LC_MESSAGES/django.po
+@@ -18156,7 +18156,7 @@
+ msgstr "Создан компонент перевода."
+ 
+ msgid "Component created"
+-msgstr "Компонент заблокирован"
++msgstr "Компонент создан"
+ 
+ msgid "A user was invited to a project."
+ msgstr "Пользователь приглашён в проект."

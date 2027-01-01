@@ -1,0 +1,26 @@
+{
+  "proof": "inductive",
+  "scope": "trigger control, acquisition counts, ring addresses, write strobes, read selection",
+  "omissions": [
+    "memory contents",
+    "analog behavior",
+    "eventual trigger",
+    "physical timing"
+  ],
+  "checks": 36,
+  "assumptions": 0,
+  "rejected_control_mutations": [
+    "premature_trigger",
+    "wrong_increment",
+    "reversed_lanes",
+    "off_by_one_origin",
+    "early_done"
+  ],
+  "source_sha256": "b43a958071b5e202d507bb3fb7f903aec4dcb47d4baf74bc9f6f9a37af888096",
+  "properties_sha256": "111891ca08e65a32f555e0696329fefcbc00e4758a6c2be68b0fc99aa4e6230e",
+  "yosys": "Yosys 0.72+162 (git sha1 4d3a41fae, Release, GNU /usr/bin/x86_64-w64-mingw32-g++ 15.2.1)",
+  "proof_lines": [
+    "Base case for induction length 1 proven.",
+    "Induction step proven: SUCCESS!"
+  ]
+}

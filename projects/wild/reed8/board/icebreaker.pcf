@@ -1,0 +1,17 @@
+# iCEBreaker v1.0e, iCE40UP5K-SG48. See docs/inputs.md for the routed PCB revision.
+set_io clk 35
+set_io btn_n 10
+set_io uart_rx 6
+set_io uart_tx 9
+set_io led_g_n 37
+set_io led_r_n 11
+
+# Pmod 1A signal pads 1,2,3,4,7,8,9,10 in that order.
+set_io probes[0] 4
+set_io probes[1] 2
+set_io probes[2] 47
+set_io probes[3] 45
+set_io probes[4] 3
+set_io probes[5] 48
+set_io probes[6] 46
+set_io probes[7] 44

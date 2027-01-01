@@ -1,0 +1,50 @@
+[
+  {
+    "repo": "django/django",
+    "branch": "main",
+    "sha": "6826994b54ae1bda423839601b630dcb849cf749",
+    "head_at_recheck": "6826994b54ae1bda423839601b630dcb849cf749",
+    "confirmed": true,
+    "rechecked": "2027-01-01 05:23:03 UTC"
+  },
+  {
+    "repo": "wagtail/wagtail",
+    "branch": "main",
+    "sha": "3578701d17427a0b19f4c676fe7019162434cf52",
+    "head_at_recheck": "3578701d17427a0b19f4c676fe7019162434cf52",
+    "confirmed": true,
+    "rechecked": "2027-01-01 05:23:04 UTC"
+  },
+  {
+    "repo": "pretix/pretix",
+    "branch": "master",
+    "sha": "8dcb625506a15b14844488c6c48b9198f7b8dfb3",
+    "head_at_recheck": "8dcb625506a15b14844488c6c48b9198f7b8dfb3",
+    "confirmed": true,
+    "rechecked": "2027-01-01 05:23:05 UTC"
+  },
+  {
+    "repo": "WeblateOrg/weblate",
+    "branch": "main",
+    "sha": "ebdccd6cbadd662f9f266a4a2dd6b5bc249ece54",
+    "head_at_recheck": "ebdccd6cbadd662f9f266a4a2dd6b5bc249ece54",
+    "confirmed": true,
+    "rechecked": "2027-01-01 05:23:05 UTC"
+  },
+  {
+    "repo": "django-oscar/django-oscar",
+    "branch": "master",
+    "sha": "b2231ba8e6a8c3161515ccf4ec9e59ffc0439da5",
+    "head_at_recheck": "b2231ba8e6a8c3161515ccf4ec9e59ffc0439da5",
+    "confirmed": true,
+    "rechecked": "2027-01-01 05:23:06 UTC"
+  },
+  {
+    "repo": "indico/indico",
+    "branch": "master",
+    "sha": "0dab0c37edfbc5cbec718749341dedf518483278",
+    "head_at_recheck": "0dab0c37edfbc5cbec718749341dedf518483278",
+    "confirmed": true,
+    "rechecked": "2027-01-01 05:23:07 UTC"
+  }
+]

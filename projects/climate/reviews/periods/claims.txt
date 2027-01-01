@@ -1,0 +1,13 @@
+LST hourly months: full, gaps if screening, lost, lost and flag-free, robust to 20 mm 15760 137 11 9 6
+Of the 11 changed months, with first maximum on March 31, 2025: 8
+GMT-conditional high pinned / available months 1408 1480
+GMT-conditional high pinned / available years 64 68
+All eight monthly threshold witnesses are flag-free, including both annual examples.
+9447130 max of daily highs, threshold, checked peak, time, gap, number of qualifying slots 6502 6521 6542 2025-03-31 05:18 40 6
+  qualifying timestamps: 2025-03-31 05:06, 2025-03-31 05:12, 2025-03-31 05:18, 2025-03-31 05:24, 2025-03-31 05:30, 2025-03-31 05:36
+8652587 max of daily highs, threshold, checked peak, time, gap, number of qualifying slots 1646 1662 1665 2025-10-31 02:06 19 5
+  qualifying timestamps: 2025-10-31 01:42, 2025-10-31 01:48, 2025-10-31 02:00, 2025-10-31 02:06, 2025-10-31 02:12
+8410140 max of daily highs, threshold, checked peak, time, gap, number of qualifying slots 7961 8072 8209 2025-02-28 11:00 248 1
+  qualifying timestamps: 2025-02-28 11:00
+All seven bundled bodies and seven metadata files are byte-identical to their raw sources.
+Section 4 checks passed.

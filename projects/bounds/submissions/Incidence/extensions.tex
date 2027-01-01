@@ -1,0 +1,58 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,top=23mm,bottom=24mm,left=27mm,right=27mm]{geometry}
+\usepackage{amsmath,amsthm,amssymb,xcolor}
+\definecolor{ink}{RGB}{18,64,92}
+\usepackage[colorlinks=true,urlcolor=ink,linkcolor=ink]{hyperref}
+\newtheorem*{prop}{Proposition}
+\setlength{\parindent}{1.2em}
+\setlength{\emergencystretch}{2em}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries\color{ink} Simultaneous extensions of the $175$-mark board\par}
+\vspace{7pt}
+{\small Appendix to \emph{The rectangle-free extremum on a $26$ by $40$ board}\\[3pt]
+Research note \quad 1 January 2027}
+\end{center}
+
+Fix a $25\times40$ rectangle-free board with $175$ marks. Add $r$ rows, keeping all old entries and requiring the enlarged board to remain rectangle-free. We use the five-symbol model and the classification of single rows from Sections 2 and 6 of the accompanying paper. All isomorphisms allow independent permutations of rows and columns.
+
+\begin{prop}
+For $0\le r\le15$ the maximum is $175+5r$ marks subject to retaining the given board. There are exactly two isomorphism classes at $r=15$ and equality. Each has a symmetric representative. For $r>15$ the maximum is at most $190+4r$. In particular, any rectangle-free $40\times40$ board with more than $250$ marks has fewer than $175$ marks in every set of $25$ rows and in every set of $25$ columns.
+\end{prop}
+
+\begin{proof}
+Each additional row uses at most five columns. The thirty choices of size five have the form
+\[
+ W(i,M,N)=\{S_i\}\cup\{T_u:u\in M\}\cup\{R_v:v\in N\},
+\]
+where $M,N$ are distinct pairings of the four symbols other than $i$. Give this choice sign $+$ if $N=F(M)$ and sign $-$ if $N=F^2(M)$. Here $F(ab|cd)=ac|bd$ whenever $(a,b,c,d,i)$ is even. Each sign occurs fifteen times and a transposition of the symbols exchanges signs.
+
+Join two different choices if they cannot occur together, that is, if they share at least two columns. For fixed $i$ this happens exactly when the first pairings agree or the second pairings agree. Indeed distinct pairings on the same four symbols have no common pair. Thus these six choices induce a six-cycle alternating in sign.
+
+For $i\ne j$, a pairing on the symbols other than $i$ and one on the symbols other than $j$ can have at most one common pair. They share one precisely when they correspond under the transposition $(i\,j)$. Two rows in the respective groups are therefore incompatible exactly when $(i\,j)$ takes both pairings of one to those of the other. Indeed a common pair lies among the three shared symbols, and the remaining symbol must be paired with $j$ or $i$, respectively. This gives a perfect matching between any two groups, again reversing signs.
+
+The incompatibility graph is connected, $6$-regular and bipartite with these sign classes. Each independent set has at most fifteen vertices by counting its incident edges. At equality every edge has an endpoint in the set, so the complement is independent too. Connectedness leaves exactly the two sign classes. Since repetition of a row of weight five is forbidden, the count of such new rows is at most fifteen. Taking any $r\le15$ choices of one sign proves attainment, while for $r>15$ the total is at most $175+15\cdot5+4(r-15)=190+4r$. At $r=15$ and equality the old rows are intrinsic by their weight seven. Their automorphisms form $A_5$ and preserve signs. The two extensions are therefore inequivalent. Applying the bound to the transpose as well proves the assertion on sets of columns.
+
+\newpage
+\noindent\textit{Symmetric representatives.} Order the old rows as $A_i,P_u,B_u$ and the columns as $S_i,T_u,R_u,L_e$, using the same ordering on matching index sets. The first $25$ columns on the old rows give a symmetric matrix $D$. To see this, let $U_{i,u}=\mathbf 1_{\{i\in u\}}$ and let $H$ be the adjacency matrix of the Petersen graph. The line formulas give
+\[
+D=\begin{pmatrix}
+0 & U & 0\\
+U^{\mathsf T} & I_{10} & I_{10}\\
+0 & I_{10} & H
+\end{pmatrix}.
+\] Let $C$ be the old block on the fifteen long columns. For the positive extension, index the new rows by $e\in\mathcal Y_i$, using $W(i,F(e),F^2(e))$. For the negative one use $W(i,F^2(e),F(e))$.
+
+Let $P$ and $Q$ be the permutation matrices of the transposition $(1\,2)$ on the old $25$ indices and on the $15$ edge indices, respectively. The transposition $\tau=(1\,2)$ preserves $D$ and reverses $F$. Row $e$ of $C^{\mathsf T}$ is the indicator of $W(i,F(e),F^2(e))$ on the first $25$ columns. Row $e$ of $QC^{\mathsf T}P$ takes row $\tau e$ and relabels its columns by $\tau$. Since $\tau F(\tau e)=F^2(e)$, this gives the indicator of $W(i,F^2(e),F(e))$. Hence the two extensions are
+\[
+ \begin{pmatrix}D&C\\ C^{\mathsf T}&0\end{pmatrix}
+ \qquad\text{and}\qquad
+ \begin{pmatrix}D&C\\ Q C^{\mathsf T}P&0\end{pmatrix}.
+\]
+The first is symmetric. Applying $\operatorname{diag}(P,Q)$ on the left to the second gives the symmetric matrix
+\[\begin{pmatrix}PD&PC\\ C^{\mathsf T}P&0\end{pmatrix},\]
+since $PD=DP$ and $P,Q$ are symmetric involutions.
+\end{proof}
+
+\noindent The bound of $250$ in the square case requires the specified subarray. This argument gives no upper bound of $250$ on the unrestricted square extremum.
+\end{document}

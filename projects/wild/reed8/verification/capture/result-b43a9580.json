@@ -1,0 +1,285 @@
+{
+  "status": "PASS",
+  "mode": "full",
+  "seed": "0xc8",
+  "random_cases": 96,
+  "compile_flags": [
+    "-g2012",
+    "-DNO_ICE40_DEFAULT_ASSIGNMENTS",
+    "-s",
+    "capture_tb"
+  ],
+  "python": "3.10.11",
+  "iverilog": "Icarus Verilog version 14.0 (devel) (s20260301-1878-g3d9bdcc7e-dirty)",
+  "vvp": "Icarus Verilog runtime version 14.0 (devel) (s20260301-1878-g3d9bdcc7e-dirty)",
+  "rtl_sha256": "b43a958071b5e202d507bb3fb7f903aec4dcb47d4baf74bc9f6f9a37af888096",
+  "cells_sha256": "7ad132685c7055fa57f624a8c727eb4b8ec04ce58364bcb679d0aef62723e34b",
+  "checker_sha256": {
+    "capture_tb.v": "0545b7a9cd74b3542752c5f2cde6ad06e39df6a6143eeabdf55be774713f9617",
+    "reference.py": "e6ffdec8e4d1cecaf65ae499b52bf8bd2986c8a51defb6261c80fb8ef9b4188f",
+    "run.py": "86f30108e5b0f52771c00fd0f7ee85340acf02effc6fef081df316bd6a5983ec"
+  },
+  "spram_instances_from_cells": 2,
+  "vectors_sha256": "085fbf550dab1a6807ef0e305d6bcda1645d20380a35299e1c6a3da5df3e8d26",
+  "coverage": {
+    "cycles": 1120219,
+    "sample_beats": 443021,
+    "checked_read_cycles": 206264,
+    "indices_swept_across_windows": 203085,
+    "cases": 114,
+    "completed": 108,
+    "aborted": 3,
+    "reset_during_capture": 3,
+    "random": {
+      "edge": 49,
+      "level": 47
+    },
+    "directed": [
+      {
+        "id": 1,
+        "name": "one_level",
+        "n": 1,
+        "p": 0,
+        "d": 1,
+        "edge": false,
+        "sampled": 1,
+        "trigger": 0,
+        "cancel": null,
+        "clear_after": null
+      },
+      {
+        "id": 2,
+        "name": "one_edge",
+        "n": 1,
+        "p": 0,
+        "d": 1,
+        "edge": true,
+        "sampled": 4,
+        "trigger": 3,
+        "cancel": null,
+        "clear_after": null
+      },
+      {
+        "id": 3,
+        "name": "prefill_high",
+        "n": 6,
+        "p": 5,
+        "d": 1,
+        "edge": false,
+        "sampled": 6,
+        "trigger": 5,
+        "cancel": null,
+        "clear_after": null
+      },
+      {
+        "id": 4,
+        "name": "edge_already_high",
+        "n": 5,
+        "p": 2,
+        "d": 2,
+        "edge": true,
+        "sampled": 8,
+        "trigger": 5,
+        "cancel": null,
+        "clear_after": null
+      },
+      {
+        "id": 5,
+        "name": "edge_at_prefill",
+        "n": 5,
+        "p": 2,
+        "d": 3,
+        "edge": true,
+        "sampled": 5,
+        "trigger": 2,
+        "cancel": null,
+        "clear_after": null
+      },
+      {
+        "id": 6,
+        "name": "arm_edge_pulse",
+        "n": 4,
+        "p": 0,
+        "d": 1,
+        "edge": false,
+        "sampled": 5,
+        "trigger": 1,
+        "cancel": null,
+        "clear_after": "abort"
+      },
+      {
+        "id": 7,
+        "name": "arm_edge_div2",
+        "n": 1,
+        "p": 0,
+        "d": 2,
+        "edge": false,
+        "sampled": 1,
+        "trigger": 0,
+        "cancel": null,
+        "clear_after": "reset"
+      },
+      {
+        "id": 8,
+        "name": "abort_prefill",
+        "n": 17,
+        "p": 15,
+        "d": 3,
+        "edge": false,
+        "sampled": 12,
+        "trigger": null,
+        "cancel": "abort",
+        "clear_after": null
+      },
+      {
+        "id": 9,
+        "name": "abort_final_edge",
+        "n": 8,
+        "p": 0,
+        "d": 1,
+        "edge": false,
+        "sampled": 7,
+        "trigger": 0,
+        "cancel": "abort",
+        "clear_after": null
+      },
+      {
+        "id": 10,
+        "name": "reset_trigger_edge",
+        "n": 11,
+        "p": 3,
+        "d": 1,
+        "edge": false,
+        "sampled": 3,
+        "trigger": null,
+        "cancel": "reset",
+        "clear_after": null
+      },
+      {
+        "id": 11,
+        "name": "reset_after_trigger",
+        "n": 9,
+        "p": 0,
+        "d": 2,
+        "edge": false,
+        "sampled": 5,
+        "trigger": 0,
+        "cancel": "reset",
+        "clear_after": null
+      },
+      {
+        "id": 12,
+        "name": "edge_no_transition",
+        "n": 1,
+        "p": 0,
+        "d": 3,
+        "edge": true,
+        "sampled": 4100,
+        "trigger": null,
+        "cancel": "abort",
+        "clear_after": null
+      },
+      {
+        "id": 13,
+        "name": "level_no_match",
+        "n": 9,
+        "p": 5,
+        "d": 1,
+        "edge": false,
+        "sampled": 4100,
+        "trigger": null,
+        "cancel": "reset",
+        "clear_after": null
+      },
+      {
+        "id": 14,
+        "name": "restart",
+        "n": 19,
+        "p": 7,
+        "d": 5,
+        "edge": true,
+        "sampled": 59,
+        "trigger": 47,
+        "cancel": null,
+        "clear_after": null
+      },
+      {
+        "id": 15,
+        "name": "full_first",
+        "n": 65536,
+        "p": 0,
+        "d": 1,
+        "edge": false,
+        "sampled": 65536,
+        "trigger": 0,
+        "cancel": null,
+        "clear_after": null
+      },
+      {
+        "id": 16,
+        "name": "full_last_wrap",
+        "n": 65536,
+        "p": 65535,
+        "d": 1,
+        "edge": true,
+        "sampled": 229375,
+        "trigger": 229374,
+        "cancel": null,
+        "clear_after": null
+      },
+      {
+        "id": 17,
+        "name": "full_middle",
+        "n": 65536,
+        "p": 32768,
+        "d": 1,
+        "edge": false,
+        "sampled": 131083,
+        "trigger": 98315,
+        "cancel": null,
+        "clear_after": null
+      },
+      {
+        "id": 18,
+        "name": "max_divisor",
+        "n": 3,
+        "p": 1,
+        "d": 65536,
+        "edge": true,
+        "sampled": 3,
+        "trigger": 1,
+        "cancel": null,
+        "clear_after": null
+      }
+    ]
+  },
+  "negative_controls": {
+    "status_x": {
+      "rejected": true,
+      "at_cycle": 1,
+      "observed": "x00"
+    },
+    "data_x": {
+      "rejected": true,
+      "at_cycle": 10,
+      "observed": "xx"
+    }
+  },
+  "observed_full_windows": {
+    "full_first": {
+      "indices": 65536,
+      "distinct_values": 256,
+      "sha256": "67fd6552eb82c98efe3e9a2d3bfdac56edf0698398b05f6e69faccd57ce3e1a5"
+    },
+    "full_last_wrap": {
+      "indices": 65536,
+      "distinct_values": 256,
+      "sha256": "94610305c06073e6dd34ca3dbad37aa29da019dc2847cb54bc22eb153869f0c4"
+    },
+    "full_middle": {
+      "indices": 65536,
+      "distinct_values": 256,
+      "sha256": "c3cf10581da1b358ed2860b4811a8c7b52cc93532e317d70e07d69445600c939"
+    }
+  }
+}

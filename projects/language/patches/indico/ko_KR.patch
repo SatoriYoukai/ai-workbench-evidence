@@ -1,0 +1,11 @@
+--- a/indico/translations/ko_KR/LC_MESSAGES/messages-all.po
++++ b/indico/translations/ko_KR/LC_MESSAGES/messages-all.po
+@@ -25786,7 +25786,7 @@
+ #: indico/modules/events/timetable/templates/balloons/contribution.html
+ #, python-format
+ msgid "Are you sure you want to delete the contribution '%(title)s'?"
+-msgstr "발표 '%(title)s'를 일정에서 제외하겠습니까?"
++msgstr "발표 '%(title)s'를 정말 삭제하겠습니까?"
+ 
+ #: indico/modules/events/timetable/templates/balloons/contribution.html
+ msgid "View contribution details"

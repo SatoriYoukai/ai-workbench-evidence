@@ -1,0 +1,85 @@
+{
+  "indico": {
+    "number": 8,
+    "pair": 266,
+    "file": 19,
+    "lookups": 65513,
+    "collisions": 2008
+  },
+  "sphinx": {
+    "file": 70,
+    "lookups": 18953,
+    "collisions": 201,
+    "pair": 11,
+    "number": 2
+  },
+  "django": {
+    "file": 1226,
+    "lookups": 68100,
+    "collisions": 3343,
+    "pair": 94,
+    "number": 25
+  },
+  "wagtail": {
+    "file": 1068,
+    "lookups": 61527,
+    "collisions": 1455,
+    "pair": 123,
+    "number": 2
+  },
+  "weblate": {
+    "file": 278,
+    "lookups": 226008,
+    "collisions": 4103,
+    "pair": 877,
+    "number": 24
+  },
+  "pretix": {
+    "file": 103,
+    "lookups": 186611,
+    "collisions": 13285,
+    "error": 5,
+    "number": 201,
+    "pair": 7272
+  },
+  "django-allauth": {
+    "pair": 65,
+    "file": 46,
+    "lookups": 17235,
+    "collisions": 525,
+    "number": 23
+  },
+  "django-cms": {
+    "file": 192,
+    "lookups": 19672,
+    "collisions": 688,
+    "number": 27,
+    "pair": 47
+  },
+  "djangorestframework": {
+    "file": 60,
+    "lookups": 4243,
+    "collisions": 21,
+    "pair": 8
+  },
+  "django-oscar": {
+    "file": 93,
+    "lookups": 61092,
+    "collisions": 4046,
+    "pair": 369,
+    "number": 10
+  },
+  "mailman": {
+    "file": 33,
+    "lookups": 7445,
+    "collisions": 26,
+    "pair": 11,
+    "number": 2
+  },
+  "octoprint": {
+    "pair": 8,
+    "file": 1,
+    "lookups": 1982,
+    "collisions": 43
+  }
+}

@@ -1,0 +1,11 @@
+--- a/indico/translations/hu_HU/LC_MESSAGES/messages-all.po
++++ b/indico/translations/hu_HU/LC_MESSAGES/messages-all.po
+@@ -17198,7 +17198,7 @@
+ "2017-12-03T12:00:00%(endsubitem)s"
+ msgstr ""
+ "Kezdő dátum/idő %(link)sISO 8601%(endlink)s formátumban %(subitem)spl. "
+-"2017-12-03T12:00:00:00%(endsubitem)s"
++"2017-12-03T12:00:00%(endsubitem)s"
+ 
+ #: indico/modules/events/contributions/templates/management/import_contributions.html
+ msgid "Duration (minutes)"

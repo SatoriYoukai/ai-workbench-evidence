@@ -1,0 +1,20 @@
+{
+  "arcgis-next-stop-totals.json": true,
+  "tableau-vs-daily-keys-differences.csv": true,
+  "blue-clock-examples.csv": true,
+  "blue-clock-runs.csv": true,
+  "blue-gtfs-planned.csv": true,
+  "blue-key-comparison.csv": true,
+  "blue-station-coverage.csv": true,
+  "blue-tableau-examples.csv": true,
+  "blue-wood-evidence.csv": true,
+  "park-arcgis-aggregation.csv": true,
+  "park-arcgis-exception-counts.csv": true,
+  "tableau-empty-day-check.csv": true,
+  "tableau-example-rows.csv": true,
+  "tableau-green-examples.csv": true,
+  "tableau-h2-summary.csv": true,
+  "tableau-post-exceptions.csv": true,
+  "tableau-triple-check.csv": true,
+  "tableau-vs-daily-keys.csv": true
+}

@@ -1,0 +1,20 @@
+--- a/weblate/locale/ar/LC_MESSAGES/django.po
++++ b/weblate/locale/ar/LC_MESSAGES/django.po
+@@ -5167,7 +5167,7 @@
+ msgstr "سطر جديد زائد"
+ 
+ msgid "Source and translation do not both end with a newline."
+-msgstr "لا يبدأ كل من النص الأصلي والترجمة بسطر جديد."
++msgstr "ينتهي أحد النصين فقط، الأصلي أو الترجمة، بسطر جديد."
+ 
+ msgid "Starting spaces"
+ msgstr "البداية بالمسافة"
+@@ -27421,7 +27421,7 @@
+ msgstr ""
+ 
+ msgid "Page font"
+-msgstr "الصفحة غير موجودة"
++msgstr "خط الصفحة"
+ 
+ #, fuzzy
+ #| msgid "Add font"

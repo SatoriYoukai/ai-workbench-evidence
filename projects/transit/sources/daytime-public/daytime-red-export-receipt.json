@@ -1,0 +1,62 @@
+{
+  "provider": "Massachusetts Department of Transportation (MassDOT) via MBTA and ClickHouse datasets",
+  "public_page": "https://everything.select/dataset/gtfs",
+  "table": "gtfs_vehicle_positions",
+  "timezone": "America/New_York",
+  "summary": {
+    "submitted_approx_utc": "2027-01-01T05:05:05Z",
+    "read_after_reconnection_utc": "2027-01-01T05:11:37Z",
+    "query": "daytime-red-triples.sql",
+    "displayed_rows": 6,
+    "displayed_execution_seconds": 1.65,
+    "read_server_rows": "49.06 M",
+    "read_server_bytes": "116.63 MB",
+    "transcription": "daytime-red-triples.csv",
+    "recomputed": "daytime-red-aggregate-recheck.csv"
+  },
+  "per_run": {
+    "preview_approx_utc": "2027-01-01T05:12:18Z",
+    "query": "daytime-red-grouped.sql",
+    "displayed_preview_rows": 25,
+    "displayed_execution_seconds": 0.12,
+    "read_server_rows": "49.06 M",
+    "read_server_bytes": "116.63 MB",
+    "export_file": "daytime-red-grouped.csv",
+    "download_mtime_utc": "2027-01-01T05:13:07.158871Z",
+    "format": "CSVWithNames",
+    "rows_excluding_header": 1138,
+    "bytes": 124468,
+    "sha256": "66f4756e661c065fdbf4fd2a87495664ef2ac1151fc516f2bc71d3c190776214"
+  },
+  "sql_note": "SQL line breaks and spacing normalized for legibility. Dates and filters unchanged. No credentials entered. Queries are read-only.",
+  "dates": [
+    "2026-12-02",
+    "2026-12-16",
+    "2026-12-30"
+  ],
+  "extracted_columns": [
+    "d",
+    "dr",
+    "tid",
+    "vid",
+    "a",
+    "b",
+    "c",
+    "mid_moves",
+    "last_moves"
+  ],
+  "files": {
+    "daytime-red-aggregate-recheck.csv": "6772de56a74f22f04d6f5b3c0aec2e134b7ec2e1b1060c014188cb46f285d587",
+    "daytime-red-grouped.csv": "66f4756e661c065fdbf4fd2a87495664ef2ac1151fc516f2bc71d3c190776214",
+    "daytime-red-grouped.sql": "5712cddfabb3492074daccd652d8f7b0445cc93356347786ae4925deaaeae3f7",
+    "daytime-red-paired-exceptions.csv": "68cdbf96c05b2e1c773abee7a610db3e0493f8deb7eb6fc597daa9954a1433a0",
+    "daytime-red-paired-summary.csv": "196bf43b42746fb6c1f47dd3a7a87cd2b4a9a33021f77fdc5ad4066fda16dfde",
+    "daytime-red-paired.csv": "9e10385bd0395d229bb840ac682e6536d6e0603f5bf5acc149e5f4e2ffe9967e",
+    "daytime-red-triples-vs-lamp.csv": "ae97a3d63512dc35b9bb74ae24b6176ad3f312edf5d3efe11a5875d6abecc3b0",
+    "daytime-red-triples.csv": "be43f0d7624647b283935cfd563bae75f8c930f7b5a80664e4e4169bc78f5a37",
+    "daytime-red-triples.sql": "eccf2b9acc9030568c39f73b229a641ec1dfb2c31006d1edd37b170ca8e91751",
+    "daytime-red-vs-lamp.csv": "3145d569a567bad8364d29fd7788b993fccd23229a305107473cdc6b9e96a84d",
+    "daytime-red.csv": "7d87fc84d1a0ecdcf3d153b33224d0eac6468de7c8f390f6e1b4f96e54a785ae",
+    "daytime-red.sql": "1f3eeeeaddca7e53bda72ed94acca84ee7b4ecf4dca6bcc9f83f4a710746714c"
+  }
+}

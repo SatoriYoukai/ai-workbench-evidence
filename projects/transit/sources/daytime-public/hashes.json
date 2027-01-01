@@ -1,0 +1,13 @@
+{
+  "daytime-red-export-receipt.json": "bed6e453c614812a6b1bcdde0ef8255d41ef28b2c48f5d2eb819e98a3f2e3baa",
+  "daytime-red-grouped.sql": "5712cddfabb3492074daccd652d8f7b0445cc93356347786ae4925deaaeae3f7",
+  "daytime-red-paired-summary.csv": "196bf43b42746fb6c1f47dd3a7a87cd2b4a9a33021f77fdc5ad4066fda16dfde",
+  "daytime-red-source.json": "5141db6cc00bed4aa7438492ad8b46e30c440e55aec26f054f22fba12c61ec2a",
+  "daytime-red-triples-summary.csv": "1e871882bd43728f198d0ce153daef5fb12c2174e4d4a033d49ea0dc694b0ae0",
+  "daytime-red-triples.sql": "eccf2b9acc9030568c39f73b229a641ec1dfb2c31006d1edd37b170ca8e91751",
+  "daytime-red-vs-lamp.csv": "3145d569a567bad8364d29fd7788b993fccd23229a305107473cdc6b9e96a84d",
+  "daytime-red.csv": "7d87fc84d1a0ecdcf3d153b33224d0eac6468de7c8f390f6e1b4f96e54a785ae",
+  "daytime-red.sql": "1f3eeeeaddca7e53bda72ed94acca84ee7b4ecf4dca6bcc9f83f4a710746714c",
+  "README.md": "28ad941f9ba39005289ed1503c3234631555f0c2ce0b0a52f4ec874f20649ea9",
+  "verify.py": "c55821f081da53e640062a625163aa85d60162b93a4516bc051e942b65ebf4a4"
+}

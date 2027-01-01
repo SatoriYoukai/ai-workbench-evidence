@@ -1,0 +1,25 @@
+{
+  "id": "one",
+  "divisor": 65536,
+  "offset": 13,
+  "n": 1,
+  "label": "10-one",
+  "expectedHash": "76be8b528d0075f7aae98d6fa57a6d3c83ae480a8469e668d7b0af968995ac71",
+  "match": true,
+  "elapsedMs": 588.4,
+  "meta": {
+    "cycles": 330132,
+    "txBytes": 52,
+    "rxBytes": 64,
+    "mismatch": 0,
+    "trigger": 0,
+    "deviceId": "REED8/1 12000000 65536"
+  },
+  "returnType": "Uint8Array",
+  "sameBuffer": false,
+  "gotLength": 1,
+  "diffCount": 0,
+  "firstDifference": null,
+  "gotHash": "76be8b528d0075f7aae98d6fa57a6d3c83ae480a8469e668d7b0af968995ac71",
+  "unchanged": true
+}

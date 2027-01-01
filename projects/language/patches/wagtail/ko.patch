@@ -1,0 +1,11 @@
+--- a/wagtail/admin/locale/ko/LC_MESSAGES/django.po
++++ b/wagtail/admin/locale/ko/LC_MESSAGES/django.po
+@@ -858,7 +858,7 @@
+ 
+ #, python-format
+ msgid "The page \"%(title)s\" has been submitted to workflow \"%(workflow)s\""
+-msgstr "페이지\"%(title)s\"가 작업\"%(workflow)s\"안에 승인되었습니다."
++msgstr "\"%(title)s\" 페이지가 \"%(workflow)s\" 워크플로우에 제출되었습니다."
+ 
+ msgid "Publishing…"
+ msgstr "게시 중..."

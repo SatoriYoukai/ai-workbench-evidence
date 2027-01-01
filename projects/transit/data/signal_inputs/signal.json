@@ -1,0 +1,9 @@
+{
+  "url": "https://performancedata.mbta.com/lamp/tableau/alerts/LAMP_RT_ALERTS.parquet",
+  "input_sha256": "93d46ad47e8b4c1e4be9912b496968b9fb40ac76b2bbb98ae66c6db6e757aec0",
+  "sql": "WITH extracted AS (\n          SELECT id,cause,effect,effect_detail,\n             \"header_text.translation.text\" AS title, \"description_text.translation.text\" AS details,\n             \"service_effect_text.translation.text\" AS impact,created_timestamp AS created,\n             last_modified_timestamp AS modified,closed_timestamp AS closed,\n             \"active_period.start_timestamp\" AS a,\"active_period.end_timestamp\" AS b,\n             \"informed_entity.route_id\" AS route,\"informed_entity.direction_id\" AS dir,\n             \"informed_entity.stop_id\" AS stop,\"informed_entity.route_type\" AS route_type,\n             concat_ws(' ',title,details,impact) AS words\n          FROM src\n       ), matched AS (\n          SELECT * EXCLUDE(words),\n             regexp_matches(words,'\\bsignals?\\s+maintenances?\\b','i') AS maintenance,\n             regexp_matches(words,'\\bsignals?\\s+works?\\b','i') AS work,\n             regexp_matches(words,'\\bsignals?\\s+upgrades?\\b','i') AS upgrades,\n             regexp_matches(words,'\\bsignals?\\s+repairs?\\b','i') AS repairs\n          FROM extracted\n       )\n       SELECT * FROM matched WHERE (maintenance OR work OR upgrades OR repairs)\n    AND (created IS NULL OR created<1798707600) AND (closed IS NULL OR closed>=1767243600)\n       AND (a IS NULL OR a<1798707600) AND (b IS NULL OR b>=1767243600)",
+  "input_rows": 5348731,
+  "output_rows": 9588,
+  "sha256": "8a6d1850929b48510f628ef8f1abef102786812da29ecd629ef38699273d5312",
+  "bytes": 22041
+}

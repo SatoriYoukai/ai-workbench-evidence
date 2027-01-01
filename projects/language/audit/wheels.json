@@ -1,0 +1,86 @@
+[
+  {
+    "project": "indico",
+    "version": "3.3.15",
+    "filename": "indico-3.3.15-py3-none-any.whl",
+    "url": "https://files.pythonhosted.org/packages/f6/d0/bfed6eed7d9b745aa1dde5569006e5e291980c1621e315d3349f139bb0ad/indico-3.3.15-py3-none-any.whl",
+    "sha256": "180e22625aaa7086f3ee111831c10b228e81815c70bf2ee93e191781d31efd8e"
+  },
+  {
+    "project": "sphinx",
+    "version": "9.2.0",
+    "filename": "sphinx-9.2.0-py3-none-any.whl",
+    "url": "https://files.pythonhosted.org/packages/c4/28/a0c50761cd215b7042f4bc617a6bc5c0cd7be62f75bc908e169e28a4d21e/sphinx-9.2.0-py3-none-any.whl",
+    "sha256": "4c3ec13b612712c0d3ce4cbdd9e3eb91e68577e07a8e31f32f21cf178453578c"
+  },
+  {
+    "project": "django",
+    "version": "6.1.4",
+    "filename": "django-6.1.4-py3-none-any.whl",
+    "url": "https://files.pythonhosted.org/packages/5e/fa/9d178231a76bcfbf70335e39dabdb7ab78ab31ed8b88592c2e984fc7f506/django-6.1.4-py3-none-any.whl",
+    "sha256": "941282c664a01ab88c5d895c53ddcd30bb171df880a8f21cae526823ee6ce57b"
+  },
+  {
+    "project": "wagtail",
+    "version": "8.1.1",
+    "filename": "wagtail-8.1.1-py3-none-any.whl",
+    "url": "https://files.pythonhosted.org/packages/5b/86/151aaf565c0494244b9519acff2195de686eee6f4ec8b66f7c33723cf3a1/wagtail-8.1.1-py3-none-any.whl",
+    "sha256": "2b6bc059592cfde14da32a1be5112e7c796510e193d4b7cd252db04a142a2055"
+  },
+  {
+    "project": "weblate",
+    "version": "2026.12.2",
+    "filename": "weblate-2026.12.2-py3-none-any.whl",
+    "url": "https://files.pythonhosted.org/packages/16/73/eca8f1a909c3e9e1fc3c004a4f4a408cd6059e6bd016bc78da97fcb5bd90/weblate-2026.12.2-py3-none-any.whl",
+    "sha256": "a517b34ccabcb3a0d3595da491734232d3dbf2f557a0aaeaf3d612d049f7f22e"
+  },
+  {
+    "project": "pretix",
+    "version": "2026.10.2",
+    "filename": "pretix-2026.10.2-py3-none-any.whl",
+    "url": "https://files.pythonhosted.org/packages/3e/a3/b77053e6c2183509d2c782037659050cd6071bee9f85b483528d38ebee59/pretix-2026.10.2-py3-none-any.whl",
+    "sha256": "67f232ce3f6b6b106c426e2f9debb5893decbf0820b855b3e2c158a422c63d5c"
+  },
+  {
+    "project": "django-allauth",
+    "version": "65.23.4",
+    "filename": "django_allauth-65.23.4-py3-none-any.whl",
+    "url": "https://files.pythonhosted.org/packages/2d/a9/0444174f42982a0056c8fd3ba049c80d80880d26de8cf98329a4e5b66364/django_allauth-65.23.4-py3-none-any.whl",
+    "sha256": "2b555a519c9bcda9d57ae6ed8f04d465475728137a09f01deeb263eac01e7461"
+  },
+  {
+    "project": "django-cms",
+    "version": "5.1.3",
+    "filename": "django_cms-5.1.3-py3-none-any.whl",
+    "url": "https://files.pythonhosted.org/packages/38/86/9c152b55cd64083bc5450be00a86be70947c88a906aba533f84a184f8288/django_cms-5.1.3-py3-none-any.whl",
+    "sha256": "acf31919aab389d2bea253efa97a901bf55e96046a252f23a7a742e495848a5e"
+  },
+  {
+    "project": "djangorestframework",
+    "version": "3.18.3",
+    "filename": "djangorestframework-3.18.3-py3-none-any.whl",
+    "url": "https://files.pythonhosted.org/packages/c4/dd/de5f4543765bec94e036a5e9593a42f8fa7efec8de78eb56b9ca834385f3/djangorestframework-3.18.3-py3-none-any.whl",
+    "sha256": "8544bb674846731b1e3c9b309236ee1dc412905a0aa725be2ec193ca950a7d12"
+  },
+  {
+    "project": "django-oscar",
+    "version": "4.2.1",
+    "filename": "django_oscar-4.2.1-py3-none-any.whl",
+    "url": "https://files.pythonhosted.org/packages/2d/03/ba3a8079226f146ac522599f72d01cbddb1bb87b84026dc5da04d2d22ce8/django_oscar-4.2.1-py3-none-any.whl",
+    "sha256": "adbb95ea0130859c204cc6fb221052d6d437ecbaa90800e8418a809f72645e9c"
+  },
+  {
+    "project": "mailman",
+    "version": "3.3.10",
+    "filename": "mailman-3.3.10-py3-none-any.whl",
+    "url": "https://files.pythonhosted.org/packages/14/a2/5283a279fc4d712118863dfb08d912099a81c6e6ad4bfa3aa7401bb3d54b/mailman-3.3.10-py3-none-any.whl",
+    "sha256": "0f63ed38efa938357074e993d6a9b2d81bedaab92f5b3ecdd519890259893f37"
+  },
+  {
+    "project": "octoprint",
+    "version": "2.0.3",
+    "filename": "octoprint-2.0.3-py3-none-any.whl",
+    "url": "https://files.pythonhosted.org/packages/c0/7e/af57eda5bbb5ac8affb2ded54cd53979fafd6df4a2ee1e47b5f45e8f08bb/octoprint-2.0.3-py3-none-any.whl",
+    "sha256": "e637ebebbef03c59c85401881e7bf7d4db8a32bf4ec12dacb9c7cd4d4d70cd7a"
+  }
+]

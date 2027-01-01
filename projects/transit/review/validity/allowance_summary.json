@@ -1,0 +1,65 @@
+{
+  "n": 23303,
+  "days": 62,
+  "extra_dtx": [
+    {
+      "date": "20261216",
+      "trip": [
+        "80151577"
+      ],
+      "all": [
+        196572,
+        196572
+      ],
+      "common_only": [
+        196572,
+        196572
+      ]
+    }
+  ],
+  "window": "2026-10-15 through 2026-12-30, dates with eligible feeder arrivals",
+  "sensitivity": [
+    {
+      "radius_s": 0,
+      "pairs": 1,
+      "nonpositive_lower_pairs": 0,
+      "min_lower_cell": {
+        "park_s": 133,
+        "dtx_s": 322,
+        "radius_s": 0,
+        "total_low_s": 577928,
+        "total_high_s": 2863128,
+        "mean_low_s": 24.8005836,
+        "mean_high_s": 122.8652105
+      }
+    },
+    {
+      "radius_s": 12,
+      "pairs": 625,
+      "nonpositive_lower_pairs": 0,
+      "min_lower_cell": {
+        "park_s": 145,
+        "dtx_s": 310,
+        "radius_s": 12,
+        "total_low_s": 18796,
+        "total_high_s": 2287570,
+        "mean_low_s": 0.8065914,
+        "mean_high_s": 98.1663305
+      }
+    },
+    {
+      "radius_s": 13,
+      "pairs": 729,
+      "nonpositive_lower_pairs": 3,
+      "min_lower_cell": {
+        "park_s": 146,
+        "dtx_s": 309,
+        "radius_s": 13,
+        "total_low_s": -27015,
+        "total_high_s": 2243143,
+        "mean_low_s": -1.1592928,
+        "mean_high_s": 96.2598378
+      }
+    }
+  ]
+}

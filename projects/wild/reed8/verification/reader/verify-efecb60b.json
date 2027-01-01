@@ -1,0 +1,155 @@
+{
+  "engine": "159.0.8154.113",
+  "file": "Reed8.html",
+  "sha256": "efecb60b80e91dc57425c1672368bd39cf6e6878c5425c811e1727a757ae2e93",
+  "external": [],
+  "errors": [],
+  "pageNotes": [],
+  "sessions": [
+    {
+      "kind": "rtc",
+      "edit": false,
+      "bytes": 1000,
+      "outputSha256": "844982c9250f1f9ae65a6d75beeb358448054f28ead486e1265c9e245b1a8b5e",
+      "trigger": 10,
+      "model": "a34e699e6a242914cbc718fdd5152480818e381b0b80d2638d54fe1121a8a8a8",
+      "fromPins": {
+        "registers": "4139680602021903",
+        "time": "20:39:41",
+        "sqwe": false,
+        "rs": 3
+      }
+    },
+    {
+      "kind": "rtc",
+      "edit": true,
+      "bytes": 1000,
+      "outputSha256": "5154fce5dd34a1dfc464564070997972d6195aea2159bfb41b363d7723316935",
+      "trigger": 10,
+      "model": "a34e699e6a242914cbc718fdd5152480818e381b0b80d2638d54fe1121a8a8a8",
+      "changedPositionsVsOriginal": 4,
+      "changedPositionsInReconstructedSegment": 4,
+      "fromPins": {
+        "registers": "4139680602021913",
+        "time": "20:39:41",
+        "sqwe": true,
+        "rs": 3
+      }
+    },
+    {
+      "kind": "lcd",
+      "edit": false,
+      "bytes": 283,
+      "outputSha256": "f63f9bd9eb40df259d4a296f5a29118efcb6d72f77e451c9b6d752f48cf7db16",
+      "trigger": 2,
+      "model": "a34e699e6a242914cbc718fdd5152480818e381b0b80d2638d54fe1121a8a8a8",
+      "fromPins": {
+        "latches": 68,
+        "text": "Hello LCDcounter 0x000"
+      }
+    },
+    {
+      "kind": "lcd",
+      "edit": true,
+      "bytes": 283,
+      "outputSha256": "d394b064c43b743a68b74831d08ff29e80e19c4319d1590c1d22ee12ae4fb4ef",
+      "trigger": 2,
+      "model": "a34e699e6a242914cbc718fdd5152480818e381b0b80d2638d54fe1121a8a8a8",
+      "changedPositionsVsOriginal": 9,
+      "changedPositionsInReconstructedSegment": 586,
+      "fromPins": {
+        "latches": 68,
+        "text": "Zello LCDcounter 0x000"
+      }
+    },
+    {
+      "kind": "spi",
+      "edit": false,
+      "bytes": 686,
+      "outputSha256": "1a670e06ca0c5d622255accf5b8f8537e6ae1fac132efef06d52862a7c4f9539",
+      "trigger": 2,
+      "model": "a34e699e6a242914cbc718fdd5152480818e381b0b80d2638d54fe1121a8a8a8",
+      "fromPins": [
+        [
+          -49,
+          233,
+          -111
+        ],
+        [
+          -49,
+          233,
+          -111
+        ],
+        [
+          -49,
+          234,
+          -112
+        ]
+      ]
+    },
+    {
+      "kind": "spi",
+      "edit": true,
+      "bytes": 686,
+      "outputSha256": "7db02d4514bcf7332aa70050f55451f86d922289e3b5a2a460d398b4ae50e8b6",
+      "trigger": 2,
+      "model": "a34e699e6a242914cbc718fdd5152480818e381b0b80d2638d54fe1121a8a8a8",
+      "changedPositionsVsOriginal": 3,
+      "changedPositionsInReconstructedSegment": 3,
+      "fromPins": [
+        [
+          -49,
+          233,
+          -111
+        ],
+        [
+          -49,
+          233,
+          -111
+        ],
+        [
+          -49,
+          235,
+          -112
+        ]
+      ]
+    }
+  ],
+  "loaded": [
+    {
+      "size": 64311,
+      "sha256": "a34e699e6a242914cbc718fdd5152480818e381b0b80d2638d54fe1121a8a8a8"
+    },
+    {
+      "size": 64311,
+      "sha256": "a34e699e6a242914cbc718fdd5152480818e381b0b80d2638d54fe1121a8a8a8"
+    }
+  ],
+  "evidence": {
+    "sections": [
+      "build",
+      "model",
+      "placement",
+      "browser",
+      "protocol",
+      "sigrok",
+      "mapped_boot",
+      "packing",
+      "capture_controller",
+      "symbolic_memory",
+      "system",
+      "blind_first",
+      "blind_second",
+      "isa"
+    ],
+    "digestMatches": true
+  },
+  "noWasm": {
+    "shown": [
+      "运行失败 · 浏览器未启用 WebAssembly，请换用支持该功能的浏览器。"
+    ],
+    "saveVisible": false
+  },
+  "outcome": "passed",
+  "sameFile": true
+}

@@ -1,0 +1,11 @@
+--- a/src/oscar/locale/fi/LC_MESSAGES/django.po
++++ b/src/oscar/locale/fi/LC_MESSAGES/django.po
+@@ -863,7 +863,7 @@
+ #: apps/basket/views.py:397
+ #, python-format
+ msgid "The '%(code)s' voucher is not active"
+-msgstr "Kuponki '%(code)s' on vanhentunut"
++msgstr "Kuponki '%(code)s' ei ole voimassa"
+ 
+ #: apps/basket/views.py:426
+ msgid "Your basket does not qualify for a voucher discount"

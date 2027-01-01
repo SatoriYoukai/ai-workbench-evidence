@@ -1,0 +1,43 @@
+{
+  "url": "https://everything.select/dataset/gtfs",
+  "table": "gtfs_vehicle_positions",
+  "provider": "Massachusetts Department of Transportation (MassDOT), via MBTA VehiclePositions.pb as archived by ClickHouse datasets",
+  "displayed_page_utc": "2027-01-01T05:03:30Z",
+  "table_rows_displayed": 72459022,
+  "table_compressed_size_displayed": "1.16 GiB",
+  "read_utc": "2027-01-01T05:04:27Z",
+  "source_query": "daytime-red.sql",
+  "query_seconds_displayed": 1.08,
+  "read_rows_displayed": "2.98 M",
+  "read_bytes_displayed": "7.92 MB",
+  "rows_returned": 12,
+  "transcription": "daytime-red.csv",
+  "method": "Manually transcribed all displayed rows. Counts and epoch seconds contain no digit-group spacing in this CSV. All six first/last STOPPED_AT clocks checked against MBTA daily file.",
+  "code_reference": "0ff730a552d707422d0ebf15ec430fb421dcb30b",
+  "files": [
+    {
+      "path": "gtfs/README.md",
+      "sha": "cb2b520a945e4eb3dc2c126892c5fc2aa1c492ce",
+      "at_head_equal": true,
+      "url": "https://github.com/ClickHouse/datasets/blob/0ff730a552d707422d0ebf15ec430fb421dcb30b/gtfs/README.md"
+    },
+    {
+      "path": "gtfs/update/poll.py",
+      "sha": "6bb0c2eea3b4de19999c85de5c709c2e9362719d",
+      "at_head_equal": true,
+      "url": "https://github.com/ClickHouse/datasets/blob/0ff730a552d707422d0ebf15ec430fb421dcb30b/gtfs/update/poll.py"
+    },
+    {
+      "path": "gtfs/update/run.sh",
+      "sha": "ce5a5900881f69f3c50e3dc8325f5ebe9208685a",
+      "at_head_equal": true,
+      "url": "https://github.com/ClickHouse/datasets/blob/0ff730a552d707422d0ebf15ec430fb421dcb30b/gtfs/update/run.sh"
+    },
+    {
+      "path": "gtfs/gtfs_vehicle_positions.sql",
+      "sha": "368660ca8ae86790590385e5a3a0f6f11d6aa25e",
+      "at_head_equal": true,
+      "url": "https://github.com/ClickHouse/datasets/blob/0ff730a552d707422d0ebf15ec430fb421dcb30b/gtfs/gtfs_vehicle_positions.sql"
+    }
+  ]
+}

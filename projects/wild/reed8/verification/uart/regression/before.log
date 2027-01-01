@@ -1,0 +1,4 @@
+=== Starting reed_uart suite (CLKS_PER_BIT=104) ===
+FAIL [CLKS_PER_BIT=104 t=15705000]: False RX activity or error while rx held low after reset
+FATAL: verification/uart/tb_reed_uart.v:62: 
+       Time: 15705000  Scope: tb_reed_uart.suite_nom.fail_msg

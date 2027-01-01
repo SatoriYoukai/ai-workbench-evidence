@@ -1,0 +1,19 @@
+{
+  "url": "https://performancedata.mbta.com/lamp/tableau/alerts/LAMP_RT_ALERTS.parquet",
+  "sha256": "93d46ad47e8b4c1e4be9912b496968b9fb40ac76b2bbb98ae66c6db6e757aec0",
+  "last_modified": "Fri, 01 Jan 2027 04:45:35 GMT",
+  "bytes": 137093587,
+  "rows_scanned": 5348731,
+  "without_route": 115778,
+  "start_boston": "2026-08-13T00:00:00-04:00",
+  "end_boston": "2026-08-14T03:00:00-04:00",
+  "date_candidates": 249556,
+  "selected": 4061,
+  "ids": 117,
+  "selected_no_route": 7,
+  "selected_no_route_station": 0,
+  "all_candidates_sha256": "3d9070fa14abe474a4c233ac5e64c124df0f7456fbc65afdfecac8e38419fc38",
+  "red_and_station_sha256": "662ea43bf8b13fae3145a88edf8394a93bb641dde6b88239f845e3779c31e3c3",
+  "timed_versions_sha256": "89574fe07cd2eaad06a0b9eedb512925aaeef379b781b23676c464cd28849752",
+  "august_park_service_sha256": "c75001051d1fc0182b7e623d852cb95fa82b4e827be36d35e6e69117f125630b"
+}

@@ -1,0 +1,37 @@
+{
+  "days": 62,
+  "events": 23303,
+  "component_sizes": {
+    "p": {
+      "1": 12751,
+      "2": 8
+    },
+    "d": {
+      "1": 12768
+    }
+  },
+  "total_seconds": {
+    "n": 23303,
+    "p_outer_lo": 10162712,
+    "p_shared_lo": 10162712,
+    "p_shared_hi": 12446006,
+    "p_outer_hi": 12446006,
+    "d_outer_lo": 13023934,
+    "d_shared_lo": 13023934,
+    "d_shared_hi": 13025840,
+    "d_outer_hi": 13025840,
+    "outer_lo": 577928,
+    "outer_hi": 2863128,
+    "shared_lo": 577928,
+    "shared_hi": 2863128
+  },
+  "mean_seconds": {
+    "outer_lo": 24.800583615843454,
+    "shared_lo": 24.800583615843454,
+    "shared_hi": 122.86521048792001,
+    "outer_hi": 122.86521048792001
+  },
+  "changed_dates": [],
+  "witnesses_verified": 248,
+  "exhaustive_random_checks": 250
+}

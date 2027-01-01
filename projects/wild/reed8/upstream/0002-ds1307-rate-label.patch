@@ -1,0 +1,13 @@
+diff --git a/decoders/ds1307/pd.py b/decoders/ds1307/pd.py
+index f93ae63edf1fcb3bf7da6f1e9022ac74f1e30cc2..a079efce818b60ffe428927c561fe69778381b91 100644
+--- a/decoders/ds1307/pd.py
++++ b/decoders/ds1307/pd.py
+@@ -179,7 +179,7 @@ class Decoder(srd.Decoder):
+             'SQWE: %sabled' % s2, 'SQWE: %d' % s, 'S: %d' % s, 'S']])
+         self.putd(1, 0, [Ann.BIT_RS, ['Square wave output rate: %s' % r,
+             'Square wave rate: %s' % r, 'SQW rate: %s' % r, 'Rate: %s' % r,
+-            'RS: %s' % s, 'RS', 'R']])
++            'RS: %s' % r, 'RS', 'R']])
+ 
+     def handle_reg_0x3f(self, b): # RAM (bytes 0x08-0x3f)
+         self.putd(7, 0, [Ann.REG_RAM, ['RAM', 'R']])

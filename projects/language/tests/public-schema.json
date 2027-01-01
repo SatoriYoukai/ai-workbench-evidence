@@ -1,0 +1,135 @@
+{
+  "documents": {
+    "en": {
+      "locale": "en",
+      "url": "https://hosted.weblate.org/api/schema/?format=json&lang=en",
+      "sha256": "5cfb963a4d98d8f5fd0503848dd37deeef2bea948c39673593c85c600a9f0281",
+      "observed": "2027-01-01T05:04:00.360316+00:00",
+      "server_date": "Fri, 01 Jan 2027 05:03:58 GMT"
+    },
+    "zh-hans": {
+      "locale": "zh-hans",
+      "url": "https://hosted.weblate.org/api/schema/?format=json&lang=zh-hans",
+      "sha256": "049f47a8237400eeb95f37598616fa4b751a5d4ff0eca1df80a5f8c3a9ce5250",
+      "observed": "2027-01-01T05:04:04.503501+00:00",
+      "server_date": "Fri, 01 Jan 2027 05:04:01 GMT"
+    },
+    "sq": {
+      "locale": "sq",
+      "url": "https://hosted.weblate.org/api/schema/?format=json&lang=sq",
+      "sha256": "0c4d44a40131ca29f12b2f3d0e9f601598e23653dfc2a6e33a593392dc0007e5",
+      "observed": "2027-01-01T05:04:08.257430+00:00",
+      "server_date": "Fri, 01 Jan 2027 05:04:06 GMT"
+    }
+  },
+  "records": [
+    {
+      "id": "P13601",
+      "locale": "zh-hans",
+      "field": "timestamp_before",
+      "source": "List changes at or before this ISO 8601 timestamp.",
+      "target": "将更改列于这个 ISO 8601 时间戳或这个时间戳之后。",
+      "exact_source_occurrences_with_counterpart": 4,
+      "exact_pairs": 4,
+      "unique_paths": 4,
+      "examples": [
+        {
+          "path": "/api/changes/",
+          "method": "get"
+        },
+        {
+          "path": "/api/components/{project__slug}/{slug}/changes/",
+          "method": "get"
+        }
+      ],
+      "opposite_parameter_same_translation": 4
+    },
+    {
+      "id": "WU89",
+      "locale": "sq",
+      "field": "201",
+      "source": "The resource was created.",
+      "target": "Burimi s’mund të krijohet.",
+      "exact_source_occurrences_with_counterpart": 26,
+      "exact_pairs": 26,
+      "unique_paths": 26,
+      "examples": [
+        {
+          "path": "/api/categories/",
+          "method": "post"
+        },
+        {
+          "path": "/api/categories/{id}/announcements/",
+          "method": "post"
+        }
+      ]
+    },
+    {
+      "id": "WU84",
+      "locale": "sq",
+      "field": "406",
+      "source": "The requested response media type is not available.",
+      "target": "Token-i dhënë s’është i vlefshëm.",
+      "exact_source_occurrences_with_counterpart": 224,
+      "exact_pairs": 224,
+      "unique_paths": 134,
+      "examples": [
+        {
+          "path": "/api/",
+          "method": "get"
+        },
+        {
+          "path": "/api/activity/",
+          "method": "get"
+        }
+      ]
+    },
+    {
+      "id": "WU91",
+      "locale": "sq",
+      "field": "403",
+      "source": "The authenticated user does not have permission for this operation.",
+      "target": "Përdoruesi s’ka leje të administrojë sajtin e dhënë.",
+      "exact_source_occurrences_with_counterpart": 201,
+      "exact_pairs": 200,
+      "unique_paths": 116,
+      "examples": [
+        {
+          "path": "/api/",
+          "method": "get"
+        },
+        {
+          "path": "/api/addons/",
+          "method": "get"
+        }
+      ]
+    },
+    {
+      "id": "WU92",
+      "locale": "sq",
+      "field": "415",
+      "source": "The request media type is not supported.",
+      "target": "Lloj kartelash i pambuluar si kartelë media.",
+      "exact_source_occurrences_with_counterpart": 88,
+      "exact_pairs": 88,
+      "unique_paths": 71,
+      "examples": [
+        {
+          "path": "/api/addons/{id}/",
+          "method": "put"
+        },
+        {
+          "path": "/api/addons/{id}/",
+          "method": "patch"
+        }
+      ]
+    }
+  ],
+  "excluded_control": {
+    "field": "204",
+    "locale": "sq",
+    "shared_operations": 34,
+    "both_no_response_body": 34,
+    "target_hits": 0
+  }
+}

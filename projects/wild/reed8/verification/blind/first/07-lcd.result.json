@@ -1,0 +1,26 @@
+{
+  "id": "lcd",
+  "divisor": 7,
+  "offset": 0,
+  "n": 30907,
+  "label": "07-lcd",
+  "expectedHash": "d39b350846b8bc4b628ea1c2466224af04f1228f2ecb4c3e5fabbf6651993b02",
+  "match": true,
+  "elapsedMs": 60202.8,
+  "meta": {
+    "cycles": 33697471,
+    "txBytes": 52,
+    "rxBytes": 30970,
+    "mismatch": 0,
+    "trigger": 2379,
+    "deviceId": "REED8/1 12000000 65536"
+  },
+  "returnType": "Uint8Array",
+  "sameBuffer": false,
+  "gotLength": 30907,
+  "diffCount": 0,
+  "firstDifference": null,
+  "gotHash": "d39b350846b8bc4b628ea1c2466224af04f1228f2ecb4c3e5fabbf6651993b02",
+  "decodedMatch": true,
+  "unchanged": true
+}

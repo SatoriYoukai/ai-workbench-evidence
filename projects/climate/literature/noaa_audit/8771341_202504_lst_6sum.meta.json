@@ -1,0 +1,1 @@
+{"utc": "2027-01-01T03:47:36.172279+00:00", "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?begin_date=20250429&datum=MLLW&end_date=20250502&format=json&interval=6&product=daily_max_min&station=8771341&time_zone=lst&units=metric", "bytes": 947, "sha256": "6d3e0d52ae605962362f9738c2fa602de0cfa920ed5957c4ae65ca87e9058388"}

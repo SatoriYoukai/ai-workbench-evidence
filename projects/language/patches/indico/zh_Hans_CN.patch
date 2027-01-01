@@ -1,0 +1,147 @@
+--- a/indico/translations/zh_Hans_CN/LC_MESSAGES/messages-all.po
++++ b/indico/translations/zh_Hans_CN/LC_MESSAGES/messages-all.po
+@@ -4439,7 +4439,7 @@
+ 
+ #: indico/modules/rb/client/js/common/bookings/BookingDetails.jsx
+ msgid "I understand that this will reject all occurrences of the booking."
+-msgstr "我了解这将拒绝所有的预订。"
++msgstr "我明白，此操作将拒绝这笔预订的所有有效场次。"
+ 
+ #: indico/modules/rb/client/js/common/bookings/BookingDetails.jsx
+ msgid "Please confirm rejecting the booking."
+@@ -5431,7 +5431,7 @@
+ 
+ #: indico/modules/rb/client/js/modules/admin/AttributesPage.jsx
+ msgid "This attribute is not shown in the public room details."
+-msgstr "此属性不显示在公用会议室详细信息中。"
++msgstr "此属性不会显示在会议室的公开详情中。"
+ 
+ #: indico/modules/rb/client/js/modules/admin/AttributesPage.jsx
+ #: indico/modules/rb/client/js/modules/admin/EquipmentTypeList.jsx
+@@ -5679,7 +5679,7 @@
+ msgid ""
+ "Restrict access to the room booking system to these users/groups. If empty, "
+ "all logged-in users have access."
+-msgstr "限制这些用户/组访问会议室预订系统.。如果为空，则所有登录的用户都可以访问。"
++msgstr "仅允许指定的用户和组成员访问会议室预订系统。若留空，所有已登录用户均可访问。"
+ 
+ #: indico/modules/rb/client/js/modules/admin/SettingsPage.jsx
+ msgid "Administrators"
+@@ -5932,8 +5932,7 @@
+ "also block rooms you do not own - however, those blockings have to be "
+ "approved by the owners of those rooms."
+ msgstr ""
+-"当禁用会议室的时候，除了你，会议室管理员和你指定在允许访问列表中的这些用户/组可以在给出的时间框架内，为指定的会议室建立预订。你还可以禁用你没有所有权的会议室"
+-" - 然而， 这些禁用必须被会议室的拥有者批准。"
++"在指定的禁用时段内，您、会议室管理员和“授权的用户/组”列表中的用户及组成员仍可预订这些会议室。您也可以申请禁用他人拥有的会议室。若您无权管理该会议室，系统会将申请发给所有者审批。"
+ 
+ #: indico/modules/rb/client/js/modules/blockings/BlockingModal.jsx
+ msgid ""
+@@ -6267,7 +6266,7 @@
+ 
+ #: indico/modules/rb/client/js/modules/bookRoom/SearchResultCount.jsx
+ msgid "Spaces unavailable during that time slot (click for details)."
+-msgstr "那个时间段里没有空会议室 (点击查看详情)。"
++msgstr "此时段内不可用的会议室（点击查看详情）。"
+ 
+ #: indico/modules/rb/client/js/modules/bookRoom/SearchResultCount.jsx
+ msgid "Unauthorized"
+@@ -9551,7 +9550,7 @@
+ msgid ""
+ "Only allow managers to upload materials to the event, contributions and "
+ "sessions."
+-msgstr "只有管理者才可以上傳會議的題材，及報告內容。"
++msgstr "仅允许管理者向事件、报告和分会上传材料。"
+ 
+ #: indico/modules/attachments/forms.py
+ msgid "Material packages"
+@@ -10574,7 +10573,7 @@
+ "Allow users to view all the events descending from this category in one "
+ "single page. This is not recommended on large categories with thousands of "
+ "events."
+-msgstr "允许用户在一个页面中查看从该类别降序的所有事件。 对于具有数千个事件的大型类别，不建议这样做。"
++msgstr "允许用户在同一页面查看此类别及其各级子类别下的所有可见事件。对于包含数千个事件的大型类别，不建议启用此选项。"
+ 
+ #: indico/modules/categories/forms.py
+ msgid "Future months threshold"
+@@ -12677,7 +12676,7 @@
+ 
+ #: indico/modules/events/forms.py
+ msgid "These users may create unlisted events."
+-msgstr "这些用户可能会创建未列出的事件。"
++msgstr "这些用户有权创建未列出的事件。"
+ 
+ #: indico/modules/events/forms.py
+ msgid "Minimum data retention period"
+@@ -13674,7 +13673,7 @@
+ msgid ""
+ "The full name of the target abstract's submitter, no title (merge or "
+ "duplicate)"
+-msgstr "目标摘要提交人的全名， 没有标题 (合并或副本)"
++msgstr "目标摘要提交人的全名，不含称谓（合并或副本）"
+ 
+ #: indico/modules/events/abstracts/placeholders.py
+ msgid "The first name of the target abstract's submitter (merge or duplicate)"
+@@ -16243,7 +16242,7 @@
+ msgid ""
+ "Do you really want to delete this field? Data stored in this field will be "
+ "lost."
+-msgstr "您确实要删除此字段？按照此字段排序的数据将丢失。"
++msgstr "确定要删除此字段吗？存储在此字段中的数据将丢失。"
+ 
+ #: indico/modules/events/contributions/templates/management/fields_dialog.html
+ msgid "Delete custom field"
+@@ -17248,7 +17247,7 @@
+ msgid ""
+ "The event is too short to fit all timetable entries. It must be at least {} "
+ "longer."
+-msgstr "事件太短，无法容纳所有的日程表条目。它必须至少 {} 长。"
++msgstr "事件时长不足，无法容纳所有日程条目。请将事件时长至少再延长 {}。"
+ 
+ #: indico/modules/events/management/forms.py
+ #, python-brace-format
+@@ -17357,7 +17356,7 @@
+ "the event is moved, this number will be preserved. The \"Invisible\" option "
+ "will also hide the event from the category's event list except for managers."
+ msgstr ""
+-"从类别树中的哪个点开始可以看到此事件（类别编号向上）。适用于“今天的事件”，日历。如果事件被移动，此数字将被保留。“不可见”选项还将从类别的事件列表中隐藏事件，但管理员除外。"
++"设置此事件在类别树中向上可见的层数，适用于“今天的事件”和日历。移动事件后，此设置保持不变。选择“不可见”后，除管理员外，其他用户也无法在该类别的事件列表中看到此事件。"
+ 
+ #: indico/modules/events/management/forms.py
+ msgid "Public registration"
+@@ -21148,7 +21147,7 @@
+ #: indico/modules/events/registration/fields/choices.py
+ #, python-brace-format
+ msgid "Not enough rooms in '{0}'"
+-msgstr "“{0}” 中没有足够的会议室"
++msgstr "“{0}”的住宿房间不足。"
+ 
+ #: indico/modules/events/registration/fields/choices.py
+ #, python-brace-format
+@@ -21641,7 +21640,7 @@
+ 
+ #: indico/modules/events/registration/templates/display/regform_display.html
+ msgid "Account required to register"
+-msgstr "需要注册的帐户"
++msgstr "需登录帐户才能注册此事件"
+ 
+ #: indico/modules/events/registration/templates/display/regform_display.html
+ msgid "In order to apply for this event you have to be logged in."
+@@ -23923,7 +23922,7 @@
+ 
+ #: indico/modules/events/surveys/__init__.py
+ msgid "Grants management access to surveys."
+-msgstr "授予管理层访问调查的权限。"
++msgstr "授予管理调查的权限。"
+ 
+ #: indico/modules/events/surveys/clone.py
+ msgid "The target event already has surveys"
+@@ -26354,7 +26353,7 @@
+ #: indico/modules/oauth/controllers.py
+ #, python-brace-format
+ msgid "Access for '{}' has been successfully revoked."
+-msgstr "对 '{}' 的访问已成功撤销。"
++msgstr "已成功撤销授予应用程序“{}”的访问权限。"
+ 
+ #: indico/modules/oauth/controllers.py
+ msgid "You cannot manage API tokens"

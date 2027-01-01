@@ -1,0 +1,3466 @@
+{
+  "source": {
+    "url": "https://performancedata.mbta.com/lamp/tableau/rail/LAMP_ALL_RT_fields.parquet",
+    "etag": "\"68430b8ea660ff48358b2f9763dbb3eb-560\"",
+    "last_modified": "Fri, 01 Jan 2027 04:23:04 GMT",
+    "bytes": "4692560889"
+  },
+  "footer_sha256": "5add25b55e845d3fcbebed4ebd116cbca00a61de11a7a0830cf98ead97f779f3",
+  "start": "2026-07-01",
+  "end": "2026-12-30",
+  "groups": 183,
+  "covered_days": 183,
+  "missing_days": [],
+  "bytes_of_source_ranges": 389651487,
+  "projected_rows": 109821,
+  "projected_bytes": 11195559,
+  "projections": [
+    {
+      "etag": "\"68430b8ea660ff48358b2f9763dbb3eb-560\"",
+      "time_utc": "2027-01-01T04:26:10.056590+00:00",
+      "byte_range": [
+        4299848691,
+        4302311762
+      ],
+      "request_range": [
+        4299848691,
+        4309023238
+      ],
+      "chunk_sha256": "cd9f2215d7540729dd96dee429d87cdf9e286d33c3852148ac840856c46b639b",
+      "row_group": 439,
+      "projection": "group-439.csv",
+      "days": {
+        "2026-07-01": 661
+      },
+      "projection_sha256": "62bc784430f7dd6274ae5da68bde0ceeb6667fac0781d8de203c456cc760dd95"
+    },
+    {
+      "etag": "\"68430b8ea660ff48358b2f9763dbb3eb-560\"",
+      "time_utc": "2027-01-01T04:26:11.477311+00:00",
+      "byte_range": [
+        4302311763,
+        4304709539
+      ],
+      "request_range": [
+        4299848691,
+        4309023238
+      ],
+      "chunk_sha256": "d4e2800ef265e8ee05df45d765e5874528e6a1e33c527a69892b6720e0d998e9",
+      "row_group": 440,
+      "projection": "group-440.csv",
+      "days": {
+        "2026-07-02": 635
+      },
+      "projection_sha256": "0e01795c3119063a670ad1e9f98b26b1e892bff924f34e25a6ede00af24a7785"
+    },
+    {
+      "etag": "\"68430b8ea660ff48358b2f9763dbb3eb-560\"",
+      "time_utc": "2027-01-01T04:26:11.548577+00:00",
+      "byte_range": [
+        4304709540,
+        4306714877
+      ],
+      "request_range": [
+        4299848691,
+        4309023238
+      ],
+      "chunk_sha256": "eacd7e7d179f1cd65850b8cd16db834f283d3c2358b191306f80ac152c312f00",
+      "row_group": 441,
+      "projection": "group-441.csv",
+      "days": {
+        "2026-07-03": 555
+      },
+      "projection_sha256": "69468759780a5bff6ed5e04b70930b711c14406554c2529bdcb5aed204638321"
+    },
+    {
+      "etag": "\"68430b8ea660ff48358b2f9763dbb3eb-560\"",
+      "time_utc": "2027-01-01T04:26:11.618149+00:00",
+      "byte_range": [
+        4306714878,
+        4309023238
+      ],
+      "request_range": [
+        4299848691,
+        4309023238
+      ],
+      "chunk_sha256": "2ef5ad83d65abe5b251492f8f293a12a88a4571c9a7e9b9a74c80ec5ceab31d9",
+      "row_group": 442,
+      "projection": "group-442.csv",
+      "days": {
+        "2026-07-04": 610
+      },
+      "projection_sha256": "d57ff1f7c5ac051b469c904073f96d7cd08083e365ad13f9bd22c4001ef2b3eb"
+    },
+    {
+      "etag": "\"68430b8ea660ff48358b2f9763dbb3eb-560\"",
+      "time_utc": "2027-01-01T04:26:15.435793+00:00",
+      "byte_range": [
+        4309023239,
+        4310908325
+      ],
+      "request_range": [
+        4309023239,
+        4318346842
+      ],
+      "chunk_sha256": "10440d8d49d7f5e984a41cfc2e4e031bfcb547efdcaed18d25a97e0296544f49",
+      "row_group": 443,
+      "projection": "group-443.csv",
+      "days": {
+        "2026-07-05": 514
+      },
+      "projection_sha256": "4845f69c9d428434367faf8c2a34a308dff1eaaf260857b98d36ff64e869a76d"
+    },
+    {
+      "etag": "\"68430b8ea660ff48358b2f9763dbb3eb-560\"",
+      "time_utc": "2027-01-01T04:26:15.504495+00:00",
+      "byte_range": [
+        4310908326,
+        4313408372
+      ],
+      "request_range": [
+        4309023239,
+        4318346842
+      ],
+      "chunk_sha256": "76f4285bdafb0dc9c4ef104557d48b07420f06b79017c3b4e0f4d477918b4d3e",
+      "row_group": 444,
+      "projection": "group-444.csv",
+      "days": {
+        "2026-07-06": 686
+      },
+      "projection_sha256": "9dc25ed19dec0561217ca196a2e0e72c8b732874f8e1b1712e8b66b012008e43"
+    },
+    {
+      "etag": "\"68430b8ea660ff48358b2f9763dbb3eb-560\"",
+      "time_utc": "2027-01-01T04:26:15.569606+00:00",
+      "byte_range": [
+        4313408373,
+        4315876768
+      ],
+      "request_range": [
+        4309023239,
+        4318346842
+      ],
+      "chunk_sha256": "ea14f934df863a45846421199c84c051a2f23088abd6d3b9a39033d8deae5379",
+      "row_group": 445,
+      "projection": "group-445.csv",
+      "days": {
+        "2026-07-07": 655
+      },
+      "projection_sha256": "c0d789eff759421debcd2ca416abb55f971daee555af25420c797d9d2971bca5"
+    },
+    {
+      "etag": "\"68430b8ea660ff48358b2f9763dbb3eb-560\"",
+      "time_utc": "2027-01-01T04:26:15.665055+00:00",
+      "byte_range": [
+        4315876769,
+        4318346842
+      ],
+      "request_range": [
+        4309023239,
+        4318346842
+      ],
+      "chunk_sha256": "9ee724dd4619f4ca5e6c59b377f880ef4fb14d1eb502b865dc3d9f91687bc102",
+      "row_group": 446,
+      "projection": "group-446.csv",
+      "days": {
+        "2026-07-08": 687
+      },
+      "projection_sha256": "d7e85ed2e34a4341ecedb0a6082c286167b0489908d49b62dcac5d3179e0ac49"
+    },
+    {
+      "etag": "\"68430b8ea660ff48358b2f9763dbb3eb-560\"",
+      "time_utc": "2027-01-01T04:26:18.772331+00:00",
+      "byte_range": [
+        4318346843,
+        4320853017
+      ],
+      "request_range": [
+        4318346843,
+        4327352936
+      ],
+      "chunk_sha256": "e480c78db1dd0055a429aa0664f81d603fb9bad49a9a2d0b19a1df445d9ea771",
+      "row_group": 447,
+      "projection": "group-447.csv",
+      "days": {
+        "2026-07-09": 685
+      },
+      "projection_sha256": "03fe497b0a685af08fcb90756cac68feb0a9a235e7bc7726ae5ee37af3987369"
+    },
+    {
+      "etag": "\"68430b8ea660ff48358b2f9763dbb3eb-560\"",
+      "time_utc": "2027-01-01T04:26:18.852659+00:00",
+      "byte_range": [
+        4320853018,
+        4323342388
+      ],
+      "request_range": [
+        4318346843,
+        4327352936
+      ],
+      "chunk_sha256": "6c7724ca14336d8864eb5e31cb3ffcabe1b0b2964c6785976af4a3be0629455c",
+      "row_group": 448,
+      "projection": "group-448.csv",
+      "days": {
+        "2026-07-10": 698
+      },
+      "projection_sha256": "22fc5c313f96097a6798bbf3db6d6638fd2b864d2f2db1df64cb4099cca2e7b1"
+    },
+    {
+      "etag": "\"68430b8ea660ff48358b2f9763dbb3eb-560\"",
+      "time_utc": "2027-01-01T04:26:18.974605+00:00",
+      "byte_range": [
+        4323342389,
+        4325505259
+      ],
+      "request_range": [
+        4318346843,
+        4327352936
+      ],
+      "chunk_sha256": "935003f2b71de774194f58c8c148c431e6a76805a9caab6ebea0ef55690e4eb7",
+      "row_group": 449,
+      "projection": "group-449.csv",
+      "days": {
+        "2026-07-11": 587
+      },
+      "projection_sha256": "cfbac9f3a42c4f144a7ee5b0eeda1dba1eaa4efde6195483d39497cd3ea8908a"
+    },
+    {
+      "etag": "\"68430b8ea660ff48358b2f9763dbb3eb-560\"",
+      "time_utc": "2027-01-01T04:26:19.082068+00:00",
+      "byte_range": [
+        4325505260,
+        4327352936
+      ],
+      "request_range": [
+        4318346843,
+        4327352936
+      ],
+      "chunk_sha256": "2429aae45f9914ccdb58561821f5122172edb70d5a11df875602341fa9e275cd",
+      "row_group": 450,
+      "projection": "group-450.csv",
+      "days": {
+        "2026-07-12": 508
+      },
+      "projection_sha256": "20287e13364b622a4a6563e8773e7ebe7c71d1047a1ab663fe314d75fe0a741e"
+    },
+    {
+      "etag": "\"68430b8ea660ff48358b2f9763dbb3eb-560\"",
+      "time_utc": "2027-01-01T04:26:21.937583+00:00",
+      "byte_range": [
+        4327352937,
+        4329910664
+      ],
+      "request_range": [
+        4327352937,
+        4334902105
+      ],
+      "chunk_sha256": "c198983857ba2aa57d453a3f36eddaf2cff971841b224eeab7d37d98a3d6d478",
+      "row_group": 451,
+      "projection": "group-451.csv",
+      "days": {
+        "2026-07-13": 661
+      },
+      "projection_sha256": "ec4b1b762346f2ac1c67e72917e0e0f0cf353ed8ac244f2b55a586a1c5ba3a07"
+    },
+    {
+      "etag": "\"68430b8ea660ff48358b2f9763dbb3eb-560\"",
+      "time_utc": "2027-01-01T04:26:22.037016+00:00",
+      "byte_range": [
+        4329910665,
+        4332364996
+      ],
+      "request_range": [
+        4327352937,
+        4334902105
+      ],
+      "chunk_sha256": "bcf4278a3db198b7aa4db295a61df3151dfe13627c5ff22ade266438f17c1ee1",
+      "row_group": 452,
+      "projection": "group-452.csv",
+      "days": {
+        "2026-07-14": 640
+      },
+      "projection_sha256": "fa9795449d0fcdedff885dc17e45f5ec8357d64d74f1f2bdf6357b5cd6d54414"
+    },
+    {
+      "etag": "\"68430b8ea660ff48358b2f9763dbb3eb-560\"",
+      "time_utc": "2027-01-01T04:26:22.122851+00:00",
+      "byte_range": [
+        4332364997,
+        4334902105
+      ],
+      "request_range": [
+        4327352937,
+        4334902105
+      ],
+      "chunk_sha256": "3858331aa7bed0e30c72ee048c95a1b35166a681c24b8c70fd3990c203e8fc2d",
+      "row_group": 453,
+      "projection": "group-453.csv",
+      "days": {
+        "2026-07-15": 625
+      },
+      "projection_sha256": "73f715d6b782036b336c61c3771ba14b84bffbca29e2fccd86b04fecb008340b"
+    },
+    {
+      "etag": "\"68430b8ea660ff48358b2f9763dbb3eb-560\"",
+      "time_utc": "2027-01-01T04:24:05.034927+00:00",
+      "from_prior": "tableau-corridor-454.csv",
+      "chunk_sha256": "f5fc35bf83a0165fe2d250edbc7a00549b3cad1cc93cfbaee7b65b218fa2083d",
+      "byte_range": [
+        4334902106,
+        4337364581
+      ],
+      "row_group": 454,
+      "projection": "group-454.csv",
+      "days": {
+        "2026-07-16": 630
+      },
+      "projection_sha256": "aefdc86eb8952af05fa7ecddbdb765df783698abf60ecb590c57ba9f45b3e2ee"
+    },
+    {
+      "etag": "\"68430b8ea660ff48358b2f9763dbb3eb-560\"",
+      "time_utc": "2027-01-01T04:26:25.045353+00:00",
+      "byte_range": [
+        4337364582,
+        4339797278
+      ],
+      "request_range": [
+        4337364582,
+        4346103699
+      ],
+      "chunk_sha256": "1ad1865ca9a47dcbda84ff85565c028456e3bc6aed6e992b80b22ae5197f3dab",
+      "row_group": 455,
+      "projection": "group-455.csv",
+      "days": {
+        "2026-07-17": 677
+      },
+      "projection_sha256": "83b8cd8ac40c6d3c0bb33d226d58c79a574c8249277a928470918a6f73be58a1"
+    },
+    {
+      "etag": "\"68430b8ea660ff48358b2f9763dbb3eb-560\"",
+      "time_utc": "2027-01-01T04:26:25.120706+00:00",
+      "byte_range": [
+        4339797279,
+        4341801523
+      ],
+      "request_range": [
+        4337364582,
+        4346103699
+      ],
+      "chunk_sha256": "122b104e432f53772dc52ff6a30cdae3d8ea9310bd5eec110999d0c261802c13",
+      "row_group": 456,
+      "projection": "group-456.csv",
+      "days": {
+        "2026-07-18": 531
+      },
+      "projection_sha256": "3599745ca3efe98dbe7b03eb1009fc8e884983ed909d72a12aff3bd0b43c56b4"
+    },
+    {
+      "etag": "\"68430b8ea660ff48358b2f9763dbb3eb-560\"",
+      "time_utc": "2027-01-01T04:26:25.200126+00:00",
+      "byte_range": [
+        4341801524,
+        4343689801
+      ],
+      "request_range": [
+        4337364582,
+        4346103699
+      ],
+      "chunk_sha256": "08dfbe5e65b664b46a933c52ca404986558d7a8b17e01e624ea74ecf4040a8f1",
+      "row_group": 457,
+      "projection": "group-457.csv",
+      "days": {
+        "2026-07-19": 489
+      },
+      "projection_sha256": "4834c68989d3306960cfb515185d08cf33d84cac94b750cfb9ef22de17e09c54"
+    },
+    {
+      "etag": "\"68430b8ea660ff48358b2f9763dbb3eb-560\"",
+      "time_utc": "2027-01-01T04:26:25.241791+00:00",
+      "byte_range": [
+        4343689802,
+        4346103699
+      ],
+      "request_range": [
+        4337364582,
+        4346103699
+      ],
+      "chunk_sha256": "fe07bf42b0a62b0f2086a5c582afe32de9885d24e218bc93d2b100e09abc89a7",
+      "row_group": 458,
+      "projection": "group-458.csv",
+      "days": {
+        "2026-07-20": 635
+      },
+      "projection_sha256": "4d576f93389f4cdc6e1563af9ef9204030e4127505bfc8fa6919ab56d01691b3"
+    },
+    {
+      "etag": "\"68430b8ea660ff48358b2f9763dbb3eb-560\"",
+      "time_utc": "2027-01-01T04:24:08.203554+00:00",
+      "from_prior": "tableau-corridor-459.csv",
+      "chunk_sha256": "f3980df2ee5f21eebbd6fa3db3fe8e6773705d98de23e86fde0e3e78316c15ad",
+      "byte_range": [
+        4346103700,
+        4348303190
+      ],
+      "row_group": 459,
+      "projection": "group-459.csv",
+      "days": {
+        "2026-07-21": 401
+      },
+      "projection_sha256": "9490e8d358a5d784d034b66be0c7a02a1076b7b2950adacd43898180f432ae42"
+    },
+    {
+      "etag": "\"68430b8ea660ff48358b2f9763dbb3eb-560\"",
+      "time_utc": "2027-01-01T04:26:28.089518+00:00",
+      "byte_range": [
+        4348303191,
+        4350507886
+      ],
+      "request_range": [
+        4348303191,
+        4358295774
+      ],
+      "chunk_sha256": "ff72c921848bc95d95968987af5ed76891d787b7a3d49556f0b0d3b222679068",
+      "row_group": 460,
+      "projection": "group-460.csv",
+      "days": {
+        "2026-07-22": 360
+      },
+      "projection_sha256": "46300c33adfcb30d7edcdfc41e726710f473e7a32b489262118875824560f986"
+    },
+    {
+      "etag": "\"68430b8ea660ff48358b2f9763dbb3eb-560\"",
+      "time_utc": "2027-01-01T04:26:28.144266+00:00",
+      "byte_range": [
+        4350507887,
+        4352703373
+      ],
+      "request_range": [
+        4348303191,
+        4358295774
+      ],
+      "chunk_sha256": "fab688d95adfd69eb17f7a2900707f90452324f7e87b824dd25c6809b117e02a",
+      "row_group": 461,
+      "projection": "group-461.csv",
+      "days": {
+        "2026-07-23": 400
+      },
+      "projection_sha256": "3990c2bc89c0cb8b10d68a1c4df0c530e6cec65e65afd7872376d1ef8d842184"
+    },
+    {
+      "etag": "\"68430b8ea660ff48358b2f9763dbb3eb-560\"",
+      "time_utc": "2027-01-01T04:26:28.188381+00:00",
+      "byte_range": [
+        4352703374,
+        4354801643
+      ],
+      "request_range": [
+        4348303191,
+        4358295774
+      ],
+      "chunk_sha256": "5a660cef0978201466c0b9b5ff7607bf60216e864290c7ebcd90ec88fc391bf4",
+      "row_group": 462,
+      "projection": "group-462.csv",
+      "days": {
+        "2026-07-24": 404
+      },
+      "projection_sha256": "e2985e1f30d57d92595740c05c1e6174adb7123b97650fb2fe7ba33875728551"
+    },
+    {
+      "etag": "\"68430b8ea660ff48358b2f9763dbb3eb-560\"",
+      "time_utc": "2027-01-01T04:26:28.257243+00:00",
+      "byte_range": [
+        4354801644,
+        4356599629
+      ],
+      "request_range": [
+        4348303191,
+        4358295774
+      ],
+      "chunk_sha256": "df7d314ad8ec570d52c591a9ba2fedca21d714c917ceb3f1c3d2823329470a0f",
+      "row_group": 463,
+      "projection": "group-463.csv",
+      "days": {
+        "2026-07-25": 385
+      },
+      "projection_sha256": "38b2ad3876511aee5dd5dfe1bb4aa2e0dd786069aed9090dafd7f941b81bbc9e"
+    },
+    {
+      "etag": "\"68430b8ea660ff48358b2f9763dbb3eb-560\"",
+      "time_utc": "2027-01-01T04:26:28.303869+00:00",
+      "byte_range": [
+        4356599630,
+        4358295774
+      ],
+      "request_range": [
+        4348303191,
+        4358295774
+      ],
+      "chunk_sha256": "35a325b6fd78fbdc88bf303b7e16e3be7d17fd6aea107147975de8ed1ec8f62a",
+      "row_group": 464,
+      "projection": "group-464.csv",
+      "days": {
+        "2026-07-26": 370
+      },
+      "projection_sha256": "95508cb82510877dde344b39e1c737ee3c3ed602fc24b924668f3c9af883873b"
+    },
+    {
+      "etag": "\"68430b8ea660ff48358b2f9763dbb3eb-560\"",
+      "time_utc": "2027-01-01T04:26:31.178748+00:00",
+      "byte_range": [
+        4358295775,
+        4360558594
+      ],
+      "request_range": [
+        4358295775,
+        4367186283
+      ],
+      "chunk_sha256": "690ea508c91b2b64633062e9f094fa77f4800082a332b0b682e33dfbe92a9354",
+      "row_group": 465,
+      "projection": "group-465.csv",
+      "days": {
+        "2026-07-27": 348
+      },
+      "projection_sha256": "2f7bbe02a0c518adc48fb8bc53c29cacf6d8aeaf06584a4c4e7bbbd127dde559"
+    },
+    {
+      "etag": "\"68430b8ea660ff48358b2f9763dbb3eb-560\"",
+      "time_utc": "2027-01-01T04:26:31.271613+00:00",
+      "byte_range": [
+        4360558595,
+        4362775062
+      ],
+      "request_range": [
+        4358295775,
+        4367186283
+      ],
+      "chunk_sha256": "633813f830c50b448f90e518439f8ff95e1e7008c2e9e82bd5ec22abcaf8d621",
+      "row_group": 466,
+      "projection": "group-466.csv",
+      "days": {
+        "2026-07-28": 353
+      },
+      "projection_sha256": "bb3731d94fc40bb2b8b5c3268f6fde8dfec4e6e03f71bb4b28603d192e1cc61f"
+    },
+    {
+      "etag": "\"68430b8ea660ff48358b2f9763dbb3eb-560\"",
+      "time_utc": "2027-01-01T04:26:31.369473+00:00",
+      "byte_range": [
+        4362775063,
+        4364997423
+      ],
+      "request_range": [
+        4358295775,
+        4367186283
+      ],
+      "chunk_sha256": "7360a310e5bbaaff4ada6efc9f61ef9f6c955914c8ea6b4458d6373726a324c3",
+      "row_group": 467,
+      "projection": "group-467.csv",
+      "days": {
+        "2026-07-29": 351
+      },
+      "projection_sha256": "b8f39419c8c9c2d68eddb527c13c8aa3f03171a6b732059a8b28781b157640d0"
+    },
+    {
+      "etag": "\"68430b8ea660ff48358b2f9763dbb3eb-560\"",
+      "time_utc": "2027-01-01T04:26:31.426151+00:00",
+      "byte_range": [
+        4364997424,
+        4367186283
+      ],
+      "request_range": [
+        4358295775,
+        4367186283
+      ],
+      "chunk_sha256": "4be2a2af3147f80219aa45264e5dacfb10531babe3c89484f870e1e818a0b5a2",
+      "row_group": 468,
+      "projection": "group-468.csv",
+      "days": {
+        "2026-07-30": 337
+      },
+      "projection_sha256": "3deb68d531f36b94c672597fc96e55acf1a2e2c4c961d2d3654e9d626fc246bd"
+    },
+    {
+      "etag": "\"68430b8ea660ff48358b2f9763dbb3eb-560\"",
+      "time_utc": "2027-01-01T04:26:34.395858+00:00",
+      "byte_range": [
+        4367186284,
+        4369513985
+      ],
+      "request_range": [
+        4367186284,
+        4377332586
+      ],
+      "chunk_sha256": "0f399972d5fdf3c32395c96828321fcc1c4299ffab34dc38efb5d9f4024ab4eb",
+      "row_group": 469,
+      "projection": "group-469.csv",
+      "days": {
+        "2026-07-31": 571
+      },
+      "projection_sha256": "664fef2ff86a844d492b5f97393df62133d200020543c235920d1b3c750bcd93"
+    },
+    {
+      "etag": "\"68430b8ea660ff48358b2f9763dbb3eb-560\"",
+      "time_utc": "2027-01-01T04:26:34.486249+00:00",
+      "byte_range": [
+        4369513986,
+        4371029593
+      ],
+      "request_range": [
+        4367186284,
+        4377332586
+      ],
+      "chunk_sha256": "9e39fe8156a5860bef7030c6a1214d40b5cad113831ed4304edb08e00f0b998e",
+      "row_group": 470,
+      "projection": "group-470.csv",
+      "days": {
+        "2026-08-01": 536
+      },
+      "projection_sha256": "64f5d60bb11b78677146b14fcbe35d3b8df8ee6dec89e618e094b6210457e0c3"
+    },
+    {
+      "etag": "\"68430b8ea660ff48358b2f9763dbb3eb-560\"",
+      "time_utc": "2027-01-01T04:26:34.536850+00:00",
+      "byte_range": [
+        4371029594,
+        4372396532
+      ],
+      "request_range": [
+        4367186284,
+        4377332586
+      ],
+      "chunk_sha256": "0bf0a72d0959b7bb5f569becd4fca2b44a69d990c58236f68d1571e42c20b540",
+      "row_group": 471,
+      "projection": "group-471.csv",
+      "days": {
+        "2026-08-02": 510
+      },
+      "projection_sha256": "b3649dec6d99df6b2f6b799035944ba8ebbd9d96180408d8657327b9c612166d"
+    },
+    {
+      "etag": "\"68430b8ea660ff48358b2f9763dbb3eb-560\"",
+      "time_utc": "2027-01-01T04:26:34.587471+00:00",
+      "byte_range": [
+        4372396533,
+        4374830046
+      ],
+      "request_range": [
+        4367186284,
+        4377332586
+      ],
+      "chunk_sha256": "8aa6acd9e08e57f5a525721d31579a4371586adf9740b4bd3452ede9c18bc806",
+      "row_group": 472,
+      "projection": "group-472.csv",
+      "days": {
+        "2026-08-03": 638
+      },
+      "projection_sha256": "cafa5ba6f357df15b330da1f0d25848a6b200cb97f5a1e5f7935ac0142437566"
+    },
+    {
+      "etag": "\"68430b8ea660ff48358b2f9763dbb3eb-560\"",
+      "time_utc": "2027-01-01T04:26:34.679919+00:00",
+      "byte_range": [
+        4374830047,
+        4377332586
+      ],
+      "request_range": [
+        4367186284,
+        4377332586
+      ],
+      "chunk_sha256": "623c060de4f78442283ae3dea027558c0c9e9c2a2af10677c9a160dd598ec6dc",
+      "row_group": 473,
+      "projection": "group-473.csv",
+      "days": {
+        "2026-08-04": 624
+      },
+      "projection_sha256": "c25b0e128dc0e9e5acc11c245239df4f9b9bd47d90a008b8da088d3c10907a76"
+    },
+    {
+      "etag": "\"68430b8ea660ff48358b2f9763dbb3eb-560\"",
+      "time_utc": "2027-01-01T04:26:37.671453+00:00",
+      "byte_range": [
+        4377332587,
+        4379729096
+      ],
+      "request_range": [
+        4377332587,
+        4386969333
+      ],
+      "chunk_sha256": "9f9a777c743056304f61cacd946632274ee7929612ff78a3985576ff21849e15",
+      "row_group": 474,
+      "projection": "group-474.csv",
+      "days": {
+        "2026-08-05": 606
+      },
+      "projection_sha256": "3283149890c50287f05a36f11a579b551e70604d8eda03198942cc69463a601d"
+    },
+    {
+      "etag": "\"68430b8ea660ff48358b2f9763dbb3eb-560\"",
+      "time_utc": "2027-01-01T04:26:37.753603+00:00",
+      "byte_range": [
+        4379729097,
+        4382111816
+      ],
+      "request_range": [
+        4377332587,
+        4386969333
+      ],
+      "chunk_sha256": "73006666e65adf33ecc1427c3017ddc4216b5e1d2050e8b12f313dd527050191",
+      "row_group": 475,
+      "projection": "group-475.csv",
+      "days": {
+        "2026-08-06": 642
+      },
+      "projection_sha256": "63334c7c22aba637bd6cf3902e662e2f5ca5ef3094cfdecce29760369d57bbcb"
+    },
+    {
+      "etag": "\"68430b8ea660ff48358b2f9763dbb3eb-560\"",
+      "time_utc": "2027-01-01T04:26:37.812739+00:00",
+      "byte_range": [
+        4382111817,
+        4384388135
+      ],
+      "request_range": [
+        4377332587,
+        4386969333
+      ],
+      "chunk_sha256": "57592281490a573c47a360a6843e051f5ca5315adebab1bcd90696b378650f6f",
+      "row_group": 476,
+      "projection": "group-476.csv",
+      "days": {
+        "2026-08-07": 651
+      },
+      "projection_sha256": "6f6a80fdfec39a825c5dc083fb111433e83108f7877b48af1d3ab9338455a82f"
+    },
+    {
+      "etag": "\"68430b8ea660ff48358b2f9763dbb3eb-560\"",
+      "time_utc": "2027-01-01T04:26:37.909513+00:00",
+      "byte_range": [
+        4384388136,
+        4385716495
+      ],
+      "request_range": [
+        4377332587,
+        4386969333
+      ],
+      "chunk_sha256": "74f12a836d113579efe455853b9a71737033ec2672d80ed490e8a0b34eecd46e",
+      "row_group": 477,
+      "projection": "group-477.csv",
+      "days": {
+        "2026-08-08": 531
+      },
+      "projection_sha256": "5c5f56e2c00801a9766a969f21c069c728cef2ab02d72ec1a61669ccb09256ef"
+    },
+    {
+      "etag": "\"68430b8ea660ff48358b2f9763dbb3eb-560\"",
+      "time_utc": "2027-01-01T04:26:37.949552+00:00",
+      "byte_range": [
+        4385716496,
+        4386969333
+      ],
+      "request_range": [
+        4377332587,
+        4386969333
+      ],
+      "chunk_sha256": "b61c1bdff60dcb65c129d3b7c83a4cff37d422f7d4436426aec8bb91ae6b3f10",
+      "row_group": 478,
+      "projection": "group-478.csv",
+      "days": {
+        "2026-08-09": 513
+      },
+      "projection_sha256": "edc33ee665ef53e30534a04140a9a1be27e4287799d27ef6952fe0e10f94178f"
+    },
+    {
+      "etag": "\"68430b8ea660ff48358b2f9763dbb3eb-560\"",
+      "time_utc": "2027-01-01T04:26:40.402380+00:00",
+      "byte_range": [
+        4386969334,
+        4388617040
+      ],
+      "request_range": [
+        4386969334,
+        4390312254
+      ],
+      "chunk_sha256": "6c968b9b5cfcf1e9099cd0a3829884f9b38625b97b918d0111c8bee50eb58b02",
+      "row_group": 479,
+      "projection": "group-479.csv",
+      "days": {
+        "2026-08-10": 548
+      },
+      "projection_sha256": "13f293e9c8bc1995500cc0aaa7a534d3c2e8f3ad657a3f210883ec191bf39a46"
+    },
+    {
+      "etag": "\"68430b8ea660ff48358b2f9763dbb3eb-560\"",
+      "time_utc": "2027-01-01T04:26:40.472325+00:00",
+      "byte_range": [
+        4388617041,
+        4390312254
+      ],
+      "request_range": [
+        4386969334,
+        4390312254
+      ],
+      "chunk_sha256": "954c29efa46e869551875fbbd5b1b53322e08d756656c59db7bb306aaf31e482",
+      "row_group": 480,
+      "projection": "group-480.csv",
+      "days": {
+        "2026-08-11": 648
+      },
+      "projection_sha256": "f76a2b37f3335f821260398d32a45bd14539e56271d6b9dfb8f98b4b912333af"
+    },
+    {
+      "etag": "\"68430b8ea660ff48358b2f9763dbb3eb-560\"",
+      "time_utc": "2027-01-01T04:24:09.955923+00:00",
+      "from_prior": "tableau-corridor-481.csv",
+      "chunk_sha256": "43fc644660e6e20e6c4a71cbf25be65f1f4f1aede312bbd0b7fb809a5d80d611",
+      "byte_range": [
+        4390312255,
+        4392050688
+      ],
+      "row_group": 481,
+      "projection": "group-481.csv",
+      "days": {
+        "2026-08-12": 622
+      },
+      "projection_sha256": "85e99b4864330d66638327d665d84e419b5a2446de4a887a63b9a469cc5756ef"
+    },
+    {
+      "etag": "\"68430b8ea660ff48358b2f9763dbb3eb-560\"",
+      "time_utc": "2027-01-01T04:24:11.876203+00:00",
+      "from_prior": "tableau-corridor-482.csv",
+      "chunk_sha256": "a412f94615035d7f71a5d6fc202ca2bfaeed568b1b74e6a9dfbadbacb7948b84",
+      "byte_range": [
+        4392050689,
+        4393755820
+      ],
+      "row_group": 482,
+      "projection": "group-482.csv",
+      "days": {
+        "2026-08-13": 638
+      },
+      "projection_sha256": "c120d3336e1c9144e75500dde305bd253decdafaf4e7dfda4cf23bba75c9dc32"
+    },
+    {
+      "etag": "\"68430b8ea660ff48358b2f9763dbb3eb-560\"",
+      "time_utc": "2027-01-01T04:24:13.671054+00:00",
+      "from_prior": "tableau-corridor-483.csv",
+      "chunk_sha256": "92fd5d221a216c464edbad9424dc68a1f0698fc1dad110af3d43c44a0fd85045",
+      "byte_range": [
+        4393755821,
+        4395481880
+      ],
+      "row_group": 483,
+      "projection": "group-483.csv",
+      "days": {
+        "2026-08-14": 686
+      },
+      "projection_sha256": "53c23f2fb38db521931275af24144d5af2f9b8661e5fd0fd4d7dcc6da79ac039"
+    },
+    {
+      "etag": "\"68430b8ea660ff48358b2f9763dbb3eb-560\"",
+      "time_utc": "2027-01-01T04:26:43.490070+00:00",
+      "byte_range": [
+        4395481881,
+        4396822650
+      ],
+      "request_range": [
+        4395481881,
+        4404841475
+      ],
+      "chunk_sha256": "d470b4ecad165ddaf8ed95f6c00d365e4b43c969aa104e944d076d358192e008",
+      "row_group": 484,
+      "projection": "group-484.csv",
+      "days": {
+        "2026-08-15": 540
+      },
+      "projection_sha256": "767fda518c9edcd2fa2608888b9c797b91dd88133feb80761ab98bb7cf301842"
+    },
+    {
+      "etag": "\"68430b8ea660ff48358b2f9763dbb3eb-560\"",
+      "time_utc": "2027-01-01T04:26:43.535507+00:00",
+      "byte_range": [
+        4396822651,
+        4398092937
+      ],
+      "request_range": [
+        4395481881,
+        4404841475
+      ],
+      "chunk_sha256": "cbb866134ff8da3616931c6f0084447983216a50e47993a6bbfc68321423cb14",
+      "row_group": 485,
+      "projection": "group-485.csv",
+      "days": {
+        "2026-08-16": 510
+      },
+      "projection_sha256": "1f68396796ede9b3c3ab6b029f15fbc6c19e22d3ab292ed364f7e917458f5842"
+    },
+    {
+      "etag": "\"68430b8ea660ff48358b2f9763dbb3eb-560\"",
+      "time_utc": "2027-01-01T04:26:43.579992+00:00",
+      "byte_range": [
+        4398092938,
+        4400374408
+      ],
+      "request_range": [
+        4395481881,
+        4404841475
+      ],
+      "chunk_sha256": "3b2bdd2238cf8c9eda91b31537c352af3790354c95d8aea92302b1ed7ac727eb",
+      "row_group": 486,
+      "projection": "group-486.csv",
+      "days": {
+        "2026-08-17": 642
+      },
+      "projection_sha256": "5fd68d04cfc5dd976a7b28ad157eebfad63ed3004aac0b183b0c8c6238b1f3ae"
+    },
+    {
+      "etag": "\"68430b8ea660ff48358b2f9763dbb3eb-560\"",
+      "time_utc": "2027-01-01T04:26:43.648206+00:00",
+      "byte_range": [
+        4400374409,
+        4402506362
+      ],
+      "request_range": [
+        4395481881,
+        4404841475
+      ],
+      "chunk_sha256": "e69ba1966ff7892fa5022efe1a6f53f8860245f525f5313edbef7eaef55c9046",
+      "row_group": 487,
+      "projection": "group-487.csv",
+      "days": {
+        "2026-08-18": 635
+      },
+      "projection_sha256": "4da9f34a0de03021cc3c709f5de474e79a8753271d27a5ce68ff5050f6b3d9e6"
+    },
+    {
+      "etag": "\"68430b8ea660ff48358b2f9763dbb3eb-560\"",
+      "time_utc": "2027-01-01T04:26:43.710871+00:00",
+      "byte_range": [
+        4402506363,
+        4404841475
+      ],
+      "request_range": [
+        4395481881,
+        4404841475
+      ],
+      "chunk_sha256": "55b98a0dc4fb6778fa4743aba11986ca276b539ff2c98215c106025fd91cc6d1",
+      "row_group": 488,
+      "projection": "group-488.csv",
+      "days": {
+        "2026-08-19": 642
+      },
+      "projection_sha256": "4ac489ce076e1400037890c09f0e4b4fcb13d9422a69db76c8238c5259e32d60"
+    },
+    {
+      "etag": "\"68430b8ea660ff48358b2f9763dbb3eb-560\"",
+      "time_utc": "2027-01-01T04:26:46.865889+00:00",
+      "byte_range": [
+        4404841476,
+        4406950905
+      ],
+      "request_range": [
+        4404841476,
+        4414731741
+      ],
+      "chunk_sha256": "686a92ccaa2b185cbdcf26ef79fc18e9e88d67fa8ad36054ee56ad29726b0b5f",
+      "row_group": 489,
+      "projection": "group-489.csv",
+      "days": {
+        "2026-08-20": 646
+      },
+      "projection_sha256": "1aaaf2ce86e8e30b1dc93a14f44e287d7770f3f98ddfa3aec4f2a1c524725fe1"
+    },
+    {
+      "etag": "\"68430b8ea660ff48358b2f9763dbb3eb-560\"",
+      "time_utc": "2027-01-01T04:26:46.923980+00:00",
+      "byte_range": [
+        4406950906,
+        4409126335
+      ],
+      "request_range": [
+        4404841476,
+        4414731741
+      ],
+      "chunk_sha256": "b30ae2a1a79b328f353d93960e8b5d258acf22c7a68991cbdd2ab94522464e0c",
+      "row_group": 490,
+      "projection": "group-490.csv",
+      "days": {
+        "2026-08-21": 690
+      },
+      "projection_sha256": "3355d9b56ad2203cc5a08ac787c268dc39253a9b88d8e1d3ba1efb5f2c102d40"
+    },
+    {
+      "etag": "\"68430b8ea660ff48358b2f9763dbb3eb-560\"",
+      "time_utc": "2027-01-01T04:26:46.993872+00:00",
+      "byte_range": [
+        4409126336,
+        4410883290
+      ],
+      "request_range": [
+        4404841476,
+        4414731741
+      ],
+      "chunk_sha256": "a01a17f8af7cd262291cabe1b265bc9f7f155446a6c905f969654c60fba9f6a0",
+      "row_group": 491,
+      "projection": "group-491.csv",
+      "days": {
+        "2026-08-22": 529
+      },
+      "projection_sha256": "f08f3c59798eaf1a6c59f579ffaff5a2691ba5f60049451fec61fe2603cae1cf"
+    },
+    {
+      "etag": "\"68430b8ea660ff48358b2f9763dbb3eb-560\"",
+      "time_utc": "2027-01-01T04:26:47.043926+00:00",
+      "byte_range": [
+        4410883291,
+        4412585778
+      ],
+      "request_range": [
+        4404841476,
+        4414731741
+      ],
+      "chunk_sha256": "cddfe85754cff0a2d7d96f5c88ce5e514cff5055ace1da5e660dba2ef54aae92",
+      "row_group": 492,
+      "projection": "group-492.csv",
+      "days": {
+        "2026-08-23": 503
+      },
+      "projection_sha256": "6dc5b239cae013e97878a427df4ff12534baa897ccc89d77c6a6e9aefed0b69b"
+    },
+    {
+      "etag": "\"68430b8ea660ff48358b2f9763dbb3eb-560\"",
+      "time_utc": "2027-01-01T04:26:47.092607+00:00",
+      "byte_range": [
+        4412585779,
+        4414731741
+      ],
+      "request_range": [
+        4404841476,
+        4414731741
+      ],
+      "chunk_sha256": "35ce0f89870ceff668d7c86dee7bc509f0dab0344b54d597c32529ae639e50cd",
+      "row_group": 493,
+      "projection": "group-493.csv",
+      "days": {
+        "2026-08-24": 662
+      },
+      "projection_sha256": "a255d26ade677984a1672aa3bbcb439a4e672471cf43b70b2ce312ebf515bd16"
+    },
+    {
+      "etag": "\"68430b8ea660ff48358b2f9763dbb3eb-560\"",
+      "time_utc": "2027-01-01T04:26:50.089035+00:00",
+      "byte_range": [
+        4414731742,
+        4416933255
+      ],
+      "request_range": [
+        4414731742,
+        4423547410
+      ],
+      "chunk_sha256": "041f011c806c50a0d1bf44029a7cec533fd71bf196aa085c45bbbb2c2bec8374",
+      "row_group": 494,
+      "projection": "group-494.csv",
+      "days": {
+        "2026-08-25": 675
+      },
+      "projection_sha256": "9c79d1ad3f14b5fc0c06c5d0ff85719970de4686896127941ace910482d85d2f"
+    },
+    {
+      "etag": "\"68430b8ea660ff48358b2f9763dbb3eb-560\"",
+      "time_utc": "2027-01-01T04:26:50.164513+00:00",
+      "byte_range": [
+        4416933256,
+        4419143847
+      ],
+      "request_range": [
+        4414731742,
+        4423547410
+      ],
+      "chunk_sha256": "870e311f6ea593be6916c9d098a6e2bbf75f0c7aabb50dfbce4a2764815fe385",
+      "row_group": 495,
+      "projection": "group-495.csv",
+      "days": {
+        "2026-08-26": 608
+      },
+      "projection_sha256": "db749ed9b158457a04e0261932c9660ef5842304f9b8ab0d0002174d1cefac74"
+    },
+    {
+      "etag": "\"68430b8ea660ff48358b2f9763dbb3eb-560\"",
+      "time_utc": "2027-01-01T04:26:50.236203+00:00",
+      "byte_range": [
+        4419143848,
+        4421330764
+      ],
+      "request_range": [
+        4414731742,
+        4423547410
+      ],
+      "chunk_sha256": "eb647a1e915649c8063cf56a0a0308b399db91d58d98bccc173c9e70f5052474",
+      "row_group": 496,
+      "projection": "group-496.csv",
+      "days": {
+        "2026-08-27": 663
+      },
+      "projection_sha256": "615af4a92be413387833f986d7792be15dd39d793f7f7adce753e024635aaf0a"
+    },
+    {
+      "etag": "\"68430b8ea660ff48358b2f9763dbb3eb-560\"",
+      "time_utc": "2027-01-01T04:26:50.304667+00:00",
+      "byte_range": [
+        4421330765,
+        4423547410
+      ],
+      "request_range": [
+        4414731742,
+        4423547410
+      ],
+      "chunk_sha256": "3993826e8059708c130e4b298adb8c7510b6e9e751e2eed1d7662cab23f93719",
+      "row_group": 497,
+      "projection": "group-497.csv",
+      "days": {
+        "2026-08-28": 676
+      },
+      "projection_sha256": "fc6347ef6904b64c725c2920e6d0940e10ed6146d90a33557523375306607d34"
+    },
+    {
+      "etag": "\"68430b8ea660ff48358b2f9763dbb3eb-560\"",
+      "time_utc": "2027-01-01T04:26:53.246779+00:00",
+      "byte_range": [
+        4423547411,
+        4425349364
+      ],
+      "request_range": [
+        4423547411,
+        4431954175
+      ],
+      "chunk_sha256": "c72c76ecb375e6c70383c7f4978633dc2b1b069cdc91fb9af1b7122e7c72dcfb",
+      "row_group": 498,
+      "projection": "group-498.csv",
+      "days": {
+        "2026-08-29": 537
+      },
+      "projection_sha256": "96539c97e725e03c597972a9cb35f8f942cc93da0cb819dd94d33854e457bc8e"
+    },
+    {
+      "etag": "\"68430b8ea660ff48358b2f9763dbb3eb-560\"",
+      "time_utc": "2027-01-01T04:26:53.297477+00:00",
+      "byte_range": [
+        4425349365,
+        4426995598
+      ],
+      "request_range": [
+        4423547411,
+        4431954175
+      ],
+      "chunk_sha256": "fbacb51c41da597d98862c4a774c7e89a5417d99623ce10745d4c50f3f435957",
+      "row_group": 499,
+      "projection": "group-499.csv",
+      "days": {
+        "2026-08-30": 513
+      },
+      "projection_sha256": "4c176d38f27017d42e2aed31d4ad12dafaa4614aee425e43c07b9b7e445e5696"
+    },
+    {
+      "etag": "\"68430b8ea660ff48358b2f9763dbb3eb-560\"",
+      "time_utc": "2027-01-01T04:26:53.337890+00:00",
+      "byte_range": [
+        4426995599,
+        4429549961
+      ],
+      "request_range": [
+        4423547411,
+        4431954175
+      ],
+      "chunk_sha256": "147a4bc52ca4d4bd9d9502bdff493a5baf60642990712e917d83a8889e5595fe",
+      "row_group": 500,
+      "projection": "group-500.csv",
+      "days": {
+        "2026-08-31": 681
+      },
+      "projection_sha256": "4cd7068dfac9eff09ec20abff0478dba05a95df28e1e2c293751918a3969f4fd"
+    },
+    {
+      "etag": "\"68430b8ea660ff48358b2f9763dbb3eb-560\"",
+      "time_utc": "2027-01-01T04:26:53.412726+00:00",
+      "byte_range": [
+        4429549962,
+        4431954175
+      ],
+      "request_range": [
+        4423547411,
+        4431954175
+      ],
+      "chunk_sha256": "e1cf46e6872c772140cea053d0375b498f9186f6f6a80ff61253494299b8a248",
+      "row_group": 501,
+      "projection": "group-501.csv",
+      "days": {
+        "2026-09-01": 653
+      },
+      "projection_sha256": "f486a86f7b2c2f09a866be166537236a0bfe2c0b4368ca821c0c59b98cce2593"
+    },
+    {
+      "etag": "\"68430b8ea660ff48358b2f9763dbb3eb-560\"",
+      "time_utc": "2027-01-01T04:26:56.252385+00:00",
+      "byte_range": [
+        4431954176,
+        4434395643
+      ],
+      "request_range": [
+        4431954176,
+        4441279912
+      ],
+      "chunk_sha256": "d1ebf0a23c23c69701d2b279b1c349506c17bb3396933a0fffec9fd3cd23ccdf",
+      "row_group": 502,
+      "projection": "group-502.csv",
+      "days": {
+        "2026-09-02": 656
+      },
+      "projection_sha256": "a6bb042bd48b4492dc7c237666685ea2ec2041fe0efedf98963ebeffc951fd66"
+    },
+    {
+      "etag": "\"68430b8ea660ff48358b2f9763dbb3eb-560\"",
+      "time_utc": "2027-01-01T04:26:56.323725+00:00",
+      "byte_range": [
+        4434395644,
+        4436887904
+      ],
+      "request_range": [
+        4431954176,
+        4441279912
+      ],
+      "chunk_sha256": "66b855622bc6d76d38fa783eeb93937d34c9329c8029d77954b39ca26a7ac5a0",
+      "row_group": 503,
+      "projection": "group-503.csv",
+      "days": {
+        "2026-09-03": 679
+      },
+      "projection_sha256": "ce01ac36622f74be8212031a045326d6380968a77f392e81104d174a92328b42"
+    },
+    {
+      "etag": "\"68430b8ea660ff48358b2f9763dbb3eb-560\"",
+      "time_utc": "2027-01-01T04:26:56.393632+00:00",
+      "byte_range": [
+        4436887905,
+        4439356465
+      ],
+      "request_range": [
+        4431954176,
+        4441279912
+      ],
+      "chunk_sha256": "deac6684e055e7b109f0eab33a7a0f3954f0040468f2c3e783a026965f756ffb",
+      "row_group": 504,
+      "projection": "group-504.csv",
+      "days": {
+        "2026-09-04": 697
+      },
+      "projection_sha256": "0e4b4cfffbfc79656da983bb58844caa7454904ffbeb46302335761a5f13c735"
+    },
+    {
+      "etag": "\"68430b8ea660ff48358b2f9763dbb3eb-560\"",
+      "time_utc": "2027-01-01T04:26:56.465320+00:00",
+      "byte_range": [
+        4439356466,
+        4441279912
+      ],
+      "request_range": [
+        4431954176,
+        4441279912
+      ],
+      "chunk_sha256": "b07521c5fa67d6cc88eac9287e0054eacdeb705c6d7a83f001b430922be844ac",
+      "row_group": 505,
+      "projection": "group-505.csv",
+      "days": {
+        "2026-09-05": 541
+      },
+      "projection_sha256": "5f973546676f8690be36589ea28ffb6b76c6af12ac178a436742844e86ab1b3d"
+    },
+    {
+      "etag": "\"68430b8ea660ff48358b2f9763dbb3eb-560\"",
+      "time_utc": "2027-01-01T04:26:59.312757+00:00",
+      "byte_range": [
+        4441279913,
+        4443153298
+      ],
+      "request_range": [
+        4441279913,
+        4447527952
+      ],
+      "chunk_sha256": "97b7f65a32dafe877ff82ef0b3bb0761f82788d47373c430b02c5df3c1a0e937",
+      "row_group": 506,
+      "projection": "group-506.csv",
+      "days": {
+        "2026-09-06": 534
+      },
+      "projection_sha256": "a86e807a58bfa580a2c2bab0c27f37c5beab8328246496e43c76be39d5cccc75"
+    },
+    {
+      "etag": "\"68430b8ea660ff48358b2f9763dbb3eb-560\"",
+      "time_utc": "2027-01-01T04:26:59.372702+00:00",
+      "byte_range": [
+        4443153299,
+        4445016979
+      ],
+      "request_range": [
+        4441279913,
+        4447527952
+      ],
+      "chunk_sha256": "9c5029b38cd2d66a85f983c49d4eef78e09140c7d863acde6ebbb13e02c4de03",
+      "row_group": 507,
+      "projection": "group-507.csv",
+      "days": {
+        "2026-09-07": 535
+      },
+      "projection_sha256": "e642e994c7e3becd18720afb9900f6152cb08c546a931008e2a225323f1ead47"
+    },
+    {
+      "etag": "\"68430b8ea660ff48358b2f9763dbb3eb-560\"",
+      "time_utc": "2027-01-01T04:26:59.430399+00:00",
+      "byte_range": [
+        4445016980,
+        4447527952
+      ],
+      "request_range": [
+        4441279913,
+        4447527952
+      ],
+      "chunk_sha256": "e3be58fa674e404941469e10d186496652d0a8bc9bbfc7bdc76374d8083a2c63",
+      "row_group": 508,
+      "projection": "group-508.csv",
+      "days": {
+        "2026-09-08": 684
+      },
+      "projection_sha256": "e0ff694b7ed396a0be9483a6575c0c4014b935236335ed4b42a96c16c77974cb"
+    },
+    {
+      "etag": "\"68430b8ea660ff48358b2f9763dbb3eb-560\"",
+      "time_utc": "2027-01-01T04:24:19.002656+00:00",
+      "from_prior": "tableau-corridor-509.csv",
+      "chunk_sha256": "b1de446f304ad304c7c79b3377c48ca5903deeae674eff7a5258cafd2488af58",
+      "byte_range": [
+        4447527953,
+        4450066685
+      ],
+      "row_group": 509,
+      "projection": "group-509.csv",
+      "days": {
+        "2026-09-09": 698
+      },
+      "projection_sha256": "2dd922b636bfbb83c39ac0c797c86fc3b946b67713861cdf76556f85df020821"
+    },
+    {
+      "etag": "\"68430b8ea660ff48358b2f9763dbb3eb-560\"",
+      "time_utc": "2027-01-01T04:27:02.473955+00:00",
+      "byte_range": [
+        4450066686,
+        4452377505
+      ],
+      "request_range": [
+        4450066686,
+        4460536554
+      ],
+      "chunk_sha256": "689698114681275a3f1f0114c3a21fb6836a73b3fd77c3ea992fb494a8df68c5",
+      "row_group": 510,
+      "projection": "group-510.csv",
+      "days": {
+        "2026-09-10": 681
+      },
+      "projection_sha256": "8a0570ce146a11f64073c8c7f0eeea679761c51a2f4a69e320d79d6e0a4c49d9"
+    },
+    {
+      "etag": "\"68430b8ea660ff48358b2f9763dbb3eb-560\"",
+      "time_utc": "2027-01-01T04:27:02.532233+00:00",
+      "byte_range": [
+        4452377506,
+        4454664615
+      ],
+      "request_range": [
+        4450066686,
+        4460536554
+      ],
+      "chunk_sha256": "e9608efd3696938139ccae8bd88a9210f820124f2cbd02343a38c4f80147dfb3",
+      "row_group": 511,
+      "projection": "group-511.csv",
+      "days": {
+        "2026-09-11": 677
+      },
+      "projection_sha256": "b1b238c707be0fc30db4a651ace64ec9fc0ecdbe8a63e29e7164c2ef91df0ca9"
+    },
+    {
+      "etag": "\"68430b8ea660ff48358b2f9763dbb3eb-560\"",
+      "time_utc": "2027-01-01T04:27:02.611089+00:00",
+      "byte_range": [
+        4454664616,
+        4456483122
+      ],
+      "request_range": [
+        4450066686,
+        4460536554
+      ],
+      "chunk_sha256": "0390a93461db8819e338495d51b09c8370860b9be21d7be8c0bb7b1b5a354b3f",
+      "row_group": 512,
+      "projection": "group-512.csv",
+      "days": {
+        "2026-09-12": 579
+      },
+      "projection_sha256": "877055439f02ddca57ba38a1c1a9f86c30a53dfd55f3b14e1a0baed040dc63a7"
+    },
+    {
+      "etag": "\"68430b8ea660ff48358b2f9763dbb3eb-560\"",
+      "time_utc": "2027-01-01T04:27:02.665788+00:00",
+      "byte_range": [
+        4456483123,
+        4458257342
+      ],
+      "request_range": [
+        4450066686,
+        4460536554
+      ],
+      "chunk_sha256": "ad7f7eed352d3590f07432e22ed9231d908398c6135117ac6728293783613384",
+      "row_group": 513,
+      "projection": "group-513.csv",
+      "days": {
+        "2026-09-13": 539
+      },
+      "projection_sha256": "166d348dcf1632301d20045a202449eb33d63dc94b8572ac1c221615d527cf1a"
+    },
+    {
+      "etag": "\"68430b8ea660ff48358b2f9763dbb3eb-560\"",
+      "time_utc": "2027-01-01T04:27:02.719557+00:00",
+      "byte_range": [
+        4458257343,
+        4460536554
+      ],
+      "request_range": [
+        4450066686,
+        4460536554
+      ],
+      "chunk_sha256": "0603c4d5c8f19cd23fe10092cac97aa6b639105bea988007bc34054c6fffcc87",
+      "row_group": 514,
+      "projection": "group-514.csv",
+      "days": {
+        "2026-09-14": 701
+      },
+      "projection_sha256": "b7c786cc304aa9d16e11f49989893aac53aecaf877eade99d20f320980bc0a81"
+    },
+    {
+      "etag": "\"68430b8ea660ff48358b2f9763dbb3eb-560\"",
+      "time_utc": "2027-01-01T04:27:05.359608+00:00",
+      "byte_range": [
+        4460536555,
+        4463033235
+      ],
+      "request_range": [
+        4460536555,
+        4465451774
+      ],
+      "chunk_sha256": "ec525106f8fbd5cf81c97b10e8173d1f8541d06423c264ba200c38d3ebe17e27",
+      "row_group": 515,
+      "projection": "group-515.csv",
+      "days": {
+        "2026-09-15": 674
+      },
+      "projection_sha256": "8f8aaf2387bb699abbabf61386f08dc38dbde84d0b4e3fe8c84838a45166238f"
+    },
+    {
+      "etag": "\"68430b8ea660ff48358b2f9763dbb3eb-560\"",
+      "time_utc": "2027-01-01T04:27:05.444787+00:00",
+      "byte_range": [
+        4463033236,
+        4465451774
+      ],
+      "request_range": [
+        4460536555,
+        4465451774
+      ],
+      "chunk_sha256": "20a42d516561f4b47e6f15efcdbf4b67b23390d7c48b364c216c5eaa95ca4e2a",
+      "row_group": 516,
+      "projection": "group-516.csv",
+      "days": {
+        "2026-09-16": 651
+      },
+      "projection_sha256": "b5c6022ffc3efb8ae52ffedb62e92d52b3416f5db714bdd6c733dbfc0710269e"
+    },
+    {
+      "etag": "\"68430b8ea660ff48358b2f9763dbb3eb-560\"",
+      "time_utc": "2027-01-01T04:24:22.652025+00:00",
+      "from_prior": "tableau-corridor-517.csv",
+      "chunk_sha256": "22c3d0d5ae452835f60252e443b44cd046fdee86484926957641e6b4cc17fd90",
+      "byte_range": [
+        4465451775,
+        4467873075
+      ],
+      "row_group": 517,
+      "projection": "group-517.csv",
+      "days": {
+        "2026-09-17": 665
+      },
+      "projection_sha256": "21c795fe9802f337d328c173219880ab6d64d5167628bb3bf736d5a69a48c455"
+    },
+    {
+      "etag": "\"68430b8ea660ff48358b2f9763dbb3eb-560\"",
+      "time_utc": "2027-01-01T04:27:08.432674+00:00",
+      "byte_range": [
+        4467873076,
+        4470344033
+      ],
+      "request_range": [
+        4467873076,
+        4478108457
+      ],
+      "chunk_sha256": "2d09eff971dc921bcb6f0683ec94c88acf7a4497c123a148028dffb7dcaa1433",
+      "row_group": 518,
+      "projection": "group-518.csv",
+      "days": {
+        "2026-09-18": 619
+      },
+      "projection_sha256": "1fbef838b7d981fd0274b7673c66c696a4613fb170069026833e753509fb4dfd"
+    },
+    {
+      "etag": "\"68430b8ea660ff48358b2f9763dbb3eb-560\"",
+      "time_utc": "2027-01-01T04:27:08.493374+00:00",
+      "byte_range": [
+        4470344034,
+        4471821845
+      ],
+      "request_range": [
+        4467873076,
+        4478108457
+      ],
+      "chunk_sha256": "2a46128c56564c96472e954e7d8626263d5c82c6aba41c833d9a1abb69dffc9d",
+      "row_group": 519,
+      "projection": "group-519.csv",
+      "days": {
+        "2026-09-19": 407
+      },
+      "projection_sha256": "eb9b6b7a6354e342fd0bcc78b85b63bf9b9546adda118475444ee4e5e1227926"
+    },
+    {
+      "etag": "\"68430b8ea660ff48358b2f9763dbb3eb-560\"",
+      "time_utc": "2027-01-01T04:27:08.533028+00:00",
+      "byte_range": [
+        4471821846,
+        4473183631
+      ],
+      "request_range": [
+        4467873076,
+        4478108457
+      ],
+      "chunk_sha256": "111db34b6707904a48f630dee2c50fd5245e609b6a39b42ef490735e81357cd8",
+      "row_group": 520,
+      "projection": "group-520.csv",
+      "days": {
+        "2026-09-20": 410
+      },
+      "projection_sha256": "d9379e420f6514e775c3ca61b8c888e50faea4e43ada3124310bead3ad353602"
+    },
+    {
+      "etag": "\"68430b8ea660ff48358b2f9763dbb3eb-560\"",
+      "time_utc": "2027-01-01T04:27:08.567645+00:00",
+      "byte_range": [
+        4473183632,
+        4475617370
+      ],
+      "request_range": [
+        4467873076,
+        4478108457
+      ],
+      "chunk_sha256": "3ab73aded09068cde506b143d8213dfd6abc382ccc655198ddfb8ffa8ad1d5d5",
+      "row_group": 521,
+      "projection": "group-521.csv",
+      "days": {
+        "2026-09-21": 659
+      },
+      "projection_sha256": "22a5e0a34256f29cdff6bb378ae021bb01aa550baba6c73e672cb07047cb67c5"
+    },
+    {
+      "etag": "\"68430b8ea660ff48358b2f9763dbb3eb-560\"",
+      "time_utc": "2027-01-01T04:27:08.625309+00:00",
+      "byte_range": [
+        4475617371,
+        4478108457
+      ],
+      "request_range": [
+        4467873076,
+        4478108457
+      ],
+      "chunk_sha256": "bbf4d1f611603873baf6174adefe2d7a99b4747d183ffbb11f3dbe57f9283f0c",
+      "row_group": 522,
+      "projection": "group-522.csv",
+      "days": {
+        "2026-09-22": 703
+      },
+      "projection_sha256": "7fa2613da712ec4f65e19a4e050ac6ed7e79ef8295d339bc53248b26eedce50a"
+    },
+    {
+      "etag": "\"68430b8ea660ff48358b2f9763dbb3eb-560\"",
+      "time_utc": "2027-01-01T04:27:11.421529+00:00",
+      "byte_range": [
+        4478108458,
+        4480521399
+      ],
+      "request_range": [
+        4478108458,
+        4488071330
+      ],
+      "chunk_sha256": "edaecabef0991e2b43c23484294e68b8457b394c9b01e46cbfff6fb06425e212",
+      "row_group": 523,
+      "projection": "group-523.csv",
+      "days": {
+        "2026-09-23": 663
+      },
+      "projection_sha256": "4549c2e8824458986ddf90411bb62a0be5746fdcea4589f85382cfcdd1e208b2"
+    },
+    {
+      "etag": "\"68430b8ea660ff48358b2f9763dbb3eb-560\"",
+      "time_utc": "2027-01-01T04:27:11.486735+00:00",
+      "byte_range": [
+        4480521400,
+        4482809536
+      ],
+      "request_range": [
+        4478108458,
+        4488071330
+      ],
+      "chunk_sha256": "5a0287b74ba1ae3552fd3ded62c8be1c4e2d328ca2a950679cd5c6f66d7e1ddc",
+      "row_group": 524,
+      "projection": "group-524.csv",
+      "days": {
+        "2026-09-24": 669
+      },
+      "projection_sha256": "ea782f19509856346310b7a45625e26ec0026edce98e7a75ad60cd4de1369ce1"
+    },
+    {
+      "etag": "\"68430b8ea660ff48358b2f9763dbb3eb-560\"",
+      "time_utc": "2027-01-01T04:27:11.548227+00:00",
+      "byte_range": [
+        4482809537,
+        4485103847
+      ],
+      "request_range": [
+        4478108458,
+        4488071330
+      ],
+      "chunk_sha256": "458b02e1d3db8ec427f3dc1587b874d6e11b527cb88224502c6e3a05bf3818fa",
+      "row_group": 525,
+      "projection": "group-525.csv",
+      "days": {
+        "2026-09-25": 543
+      },
+      "projection_sha256": "45bc4db75687463f37c4c5d6473ba821b0f0782710209b4bdea7f176bd79540c"
+    },
+    {
+      "etag": "\"68430b8ea660ff48358b2f9763dbb3eb-560\"",
+      "time_utc": "2027-01-01T04:27:11.613144+00:00",
+      "byte_range": [
+        4485103848,
+        4486650073
+      ],
+      "request_range": [
+        4478108458,
+        4488071330
+      ],
+      "chunk_sha256": "0962c22454a12f83c3b69e9540365b341fd7e9afe062a1af0a21d68da307b325",
+      "row_group": 526,
+      "projection": "group-526.csv",
+      "days": {
+        "2026-09-26": 549
+      },
+      "projection_sha256": "e0cef80e37af3d7fbac73cb3f007d59f76dd8478956f92e231674695d3ca91ef"
+    },
+    {
+      "etag": "\"68430b8ea660ff48358b2f9763dbb3eb-560\"",
+      "time_utc": "2027-01-01T04:27:11.665729+00:00",
+      "byte_range": [
+        4486650074,
+        4488071330
+      ],
+      "request_range": [
+        4478108458,
+        4488071330
+      ],
+      "chunk_sha256": "195c21c66589197b31409ddabb4379a2022ed8a0a085be8193377dfb2d7a2795",
+      "row_group": 527,
+      "projection": "group-527.csv",
+      "days": {
+        "2026-09-27": 531
+      },
+      "projection_sha256": "340ccec4b0e81dd928abf70d94c1a1fe71d659297a32e5d64f15c15f858cb83f"
+    },
+    {
+      "etag": "\"68430b8ea660ff48358b2f9763dbb3eb-560\"",
+      "time_utc": "2027-01-01T04:27:15.217184+00:00",
+      "byte_range": [
+        4488071331,
+        4489974441
+      ],
+      "request_range": [
+        4488071331,
+        4497596123
+      ],
+      "chunk_sha256": "4d2401075c8423e6e50c318f518d422238b1bef3fe9a581580d33f84214fb020",
+      "row_group": 528,
+      "projection": "group-528.csv",
+      "days": {
+        "2026-09-28": 677
+      },
+      "projection_sha256": "ed16f7064ad78b5371fec0939c6b29ec0043fc8f2894afc89697c8ee42206221"
+    },
+    {
+      "etag": "\"68430b8ea660ff48358b2f9763dbb3eb-560\"",
+      "time_utc": "2027-01-01T04:27:15.286071+00:00",
+      "byte_range": [
+        4489974442,
+        4491877019
+      ],
+      "request_range": [
+        4488071331,
+        4497596123
+      ],
+      "chunk_sha256": "da99a33e933731fb12d9c0bc9d3d88e44407d0f30488fed07f181a0c4c6b8d3e",
+      "row_group": 529,
+      "projection": "group-529.csv",
+      "days": {
+        "2026-09-29": 655
+      },
+      "projection_sha256": "87c09020aa636d69cefe8f271c3066c514143937112245b237fae0c3212395ad"
+    },
+    {
+      "etag": "\"68430b8ea660ff48358b2f9763dbb3eb-560\"",
+      "time_utc": "2027-01-01T04:27:15.347370+00:00",
+      "byte_range": [
+        4491877020,
+        4493804026
+      ],
+      "request_range": [
+        4488071331,
+        4497596123
+      ],
+      "chunk_sha256": "00ddb1b06a23fa06c9d1ba3c7ac051bd805790d7a4beeeaf0d07f65ae5ec920d",
+      "row_group": 530,
+      "projection": "group-530.csv",
+      "days": {
+        "2026-09-30": 666
+      },
+      "projection_sha256": "574ac1e60415718e616904c55bb8a3e052685fc36f4d791dbdb28411b03f4227"
+    },
+    {
+      "etag": "\"68430b8ea660ff48358b2f9763dbb3eb-560\"",
+      "time_utc": "2027-01-01T04:27:15.406435+00:00",
+      "byte_range": [
+        4493804027,
+        4495722958
+      ],
+      "request_range": [
+        4488071331,
+        4497596123
+      ],
+      "chunk_sha256": "a10e3a9b12ee11aa82a018c391c17a89359bf2844c97b3fb22fa07b142af5e0e",
+      "row_group": 531,
+      "projection": "group-531.csv",
+      "days": {
+        "2026-10-01": 686
+      },
+      "projection_sha256": "e3b9a298fa5f9cf0842c9387de64ca65f412674c81631c75eb0590d065f859c7"
+    },
+    {
+      "etag": "\"68430b8ea660ff48358b2f9763dbb3eb-560\"",
+      "time_utc": "2027-01-01T04:27:15.464447+00:00",
+      "byte_range": [
+        4495722959,
+        4497596123
+      ],
+      "request_range": [
+        4488071331,
+        4497596123
+      ],
+      "chunk_sha256": "8441c055d79fd7ab6fdef2fcba5623f55957973d1943473380c24494108869ec",
+      "row_group": 532,
+      "projection": "group-532.csv",
+      "days": {
+        "2026-10-02": 686
+      },
+      "projection_sha256": "aac151df0d7fa1f5fe4370a0de9bd656b7d4016624fa3abc0ce538e765c48a4d"
+    },
+    {
+      "etag": "\"68430b8ea660ff48358b2f9763dbb3eb-560\"",
+      "time_utc": "2027-01-01T04:27:18.587000+00:00",
+      "byte_range": [
+        4497596124,
+        4499107345
+      ],
+      "request_range": [
+        4497596124,
+        4507789555
+      ],
+      "chunk_sha256": "dacef1459a14cbf2c08f23741a9e8a14216950d61504c49762163d87139a382a",
+      "row_group": 533,
+      "projection": "group-533.csv",
+      "days": {
+        "2026-10-03": 558
+      },
+      "projection_sha256": "b4b3b149f629e56c2f32afc7434db8d9940dd2ef94f75440b5b2c3259ee8533f"
+    },
+    {
+      "etag": "\"68430b8ea660ff48358b2f9763dbb3eb-560\"",
+      "time_utc": "2027-01-01T04:27:18.635188+00:00",
+      "byte_range": [
+        4499107346,
+        4500511688
+      ],
+      "request_range": [
+        4497596124,
+        4507789555
+      ],
+      "chunk_sha256": "1b85df8f4d00537b2ff057eab5aef5fc56405cd2a9fef91557f8795bbc1d466d",
+      "row_group": 534,
+      "projection": "group-534.csv",
+      "days": {
+        "2026-10-04": 525
+      },
+      "projection_sha256": "107581d71633e48f3ce8ffdc6cbf0da77bcec9470d40107bcbfe44e0d56d7375"
+    },
+    {
+      "etag": "\"68430b8ea660ff48358b2f9763dbb3eb-560\"",
+      "time_utc": "2027-01-01T04:27:18.677306+00:00",
+      "byte_range": [
+        4500511689,
+        4502899329
+      ],
+      "request_range": [
+        4497596124,
+        4507789555
+      ],
+      "chunk_sha256": "ef2877aa34f5608a485f670af355a91661bbdef83acd1dc43e410958912abcd8",
+      "row_group": 535,
+      "projection": "group-535.csv",
+      "days": {
+        "2026-10-05": 680
+      },
+      "projection_sha256": "710ac5f99cfccd776378f08c81249e9b28a9ee4f45a5380b1f87fec1abf9d496"
+    },
+    {
+      "etag": "\"68430b8ea660ff48358b2f9763dbb3eb-560\"",
+      "time_utc": "2027-01-01T04:27:18.736918+00:00",
+      "byte_range": [
+        4502899330,
+        4505385677
+      ],
+      "request_range": [
+        4497596124,
+        4507789555
+      ],
+      "chunk_sha256": "c4b201334d4b33c2ca4c71d585c8e95b53275b6d73d2f6afc5d4520da8590e7c",
+      "row_group": 536,
+      "projection": "group-536.csv",
+      "days": {
+        "2026-10-06": 671
+      },
+      "projection_sha256": "ed8ff646a933883b003aadfef243479e25838557e24b7767ee09b779f9bffe6d"
+    },
+    {
+      "etag": "\"68430b8ea660ff48358b2f9763dbb3eb-560\"",
+      "time_utc": "2027-01-01T04:27:18.817863+00:00",
+      "byte_range": [
+        4505385678,
+        4507789555
+      ],
+      "request_range": [
+        4497596124,
+        4507789555
+      ],
+      "chunk_sha256": "c3f14b0d1fb0b93963689671bdaa3af5352c7594254f381be50a6c6afb51ea68",
+      "row_group": 537,
+      "projection": "group-537.csv",
+      "days": {
+        "2026-10-07": 664
+      },
+      "projection_sha256": "f076c3f2b96048ba4fbeef4e9291aba9896761a8878274bdbc3ad39380d55411"
+    },
+    {
+      "etag": "\"68430b8ea660ff48358b2f9763dbb3eb-560\"",
+      "time_utc": "2027-01-01T04:27:21.676350+00:00",
+      "byte_range": [
+        4507789556,
+        4510192343
+      ],
+      "request_range": [
+        4507789556,
+        4518195234
+      ],
+      "chunk_sha256": "7446e98df4ac0294b1e289ac408eb608ea497949a6457b8cf1181eb4ae7e394b",
+      "row_group": 538,
+      "projection": "group-538.csv",
+      "days": {
+        "2026-10-08": 698
+      },
+      "projection_sha256": "3d97858406a5bcb66374eb23367253c31e3f1fea8a26a9a56b88c258a8334209"
+    },
+    {
+      "etag": "\"68430b8ea660ff48358b2f9763dbb3eb-560\"",
+      "time_utc": "2027-01-01T04:27:21.759128+00:00",
+      "byte_range": [
+        4510192344,
+        4512622356
+      ],
+      "request_range": [
+        4507789556,
+        4518195234
+      ],
+      "chunk_sha256": "000e065b889b8cf5ec25f699c1cdb325fd7a965fa00541ebed07ab09dcf56ffa",
+      "row_group": 539,
+      "projection": "group-539.csv",
+      "days": {
+        "2026-10-09": 703
+      },
+      "projection_sha256": "b0bda9c36f80cb122d215ff45f4e35cbff368dac5cf15e93717591a3071f3896"
+    },
+    {
+      "etag": "\"68430b8ea660ff48358b2f9763dbb3eb-560\"",
+      "time_utc": "2027-01-01T04:27:21.848438+00:00",
+      "byte_range": [
+        4512622357,
+        4514482474
+      ],
+      "request_range": [
+        4507789556,
+        4518195234
+      ],
+      "chunk_sha256": "0d2b66e3f5e42d072bf609591db74d80c273af0ae06531ff14fab79841a11579",
+      "row_group": 540,
+      "projection": "group-540.csv",
+      "days": {
+        "2026-10-10": 573
+      },
+      "projection_sha256": "058742903666d9577aa1a22ba44b9f7dfec17e4e05971bcce674a2a8e85aa5aa"
+    },
+    {
+      "etag": "\"68430b8ea660ff48358b2f9763dbb3eb-560\"",
+      "time_utc": "2027-01-01T04:27:21.906533+00:00",
+      "byte_range": [
+        4514482475,
+        4516288420
+      ],
+      "request_range": [
+        4507789556,
+        4518195234
+      ],
+      "chunk_sha256": "16e8ef2f262986e1a02935f04006841f3586a2156582d8a79164880b12c015d1",
+      "row_group": 541,
+      "projection": "group-541.csv",
+      "days": {
+        "2026-10-11": 516
+      },
+      "projection_sha256": "d0ea8353e24739f5e95e8c5d212a20a730e9e0e8ea1c3aa036f403e77687dcd3"
+    },
+    {
+      "etag": "\"68430b8ea660ff48358b2f9763dbb3eb-560\"",
+      "time_utc": "2027-01-01T04:27:21.958241+00:00",
+      "byte_range": [
+        4516288421,
+        4518195234
+      ],
+      "request_range": [
+        4507789556,
+        4518195234
+      ],
+      "chunk_sha256": "db38547e31862f9df7c5304c705ce7d7485cef6d0a872045da49f4bb48b75cd5",
+      "row_group": 542,
+      "projection": "group-542.csv",
+      "days": {
+        "2026-10-12": 558
+      },
+      "projection_sha256": "3a9c51c736cb7fdeb4250aeae8ffb4ef1722490fa2265eff34b99f22c64d3d9a"
+    },
+    {
+      "etag": "\"68430b8ea660ff48358b2f9763dbb3eb-560\"",
+      "time_utc": "2027-01-01T04:27:25.041366+00:00",
+      "byte_range": [
+        4518195235,
+        4520653706
+      ],
+      "request_range": [
+        4518195235,
+        4527989209
+      ],
+      "chunk_sha256": "41d7e3eeadfdc5411045ec2b6e7cc386e8060db3deb3d59d3501b05be4af96a0",
+      "row_group": 543,
+      "projection": "group-543.csv",
+      "days": {
+        "2026-10-13": 651
+      },
+      "projection_sha256": "610cff1d1e7e5642d4e5adea2b8c80a8875384c2648735162d87975037eab54c"
+    },
+    {
+      "etag": "\"68430b8ea660ff48358b2f9763dbb3eb-560\"",
+      "time_utc": "2027-01-01T04:27:25.105101+00:00",
+      "byte_range": [
+        4520653707,
+        4523067681
+      ],
+      "request_range": [
+        4518195235,
+        4527989209
+      ],
+      "chunk_sha256": "5d487f6f1a2e30bd71b34a0b7902d682724695ffd0e2c9d8b22d31b9be27dfe5",
+      "row_group": 544,
+      "projection": "group-544.csv",
+      "days": {
+        "2026-10-14": 578
+      },
+      "projection_sha256": "266dd56433ff1afd941b76b4347d85feb3289be1f82cf0c0b008c00fc344222c"
+    },
+    {
+      "etag": "\"68430b8ea660ff48358b2f9763dbb3eb-560\"",
+      "time_utc": "2027-01-01T04:27:25.169275+00:00",
+      "byte_range": [
+        4523067682,
+        4525508095
+      ],
+      "request_range": [
+        4518195235,
+        4527989209
+      ],
+      "chunk_sha256": "baa39604c151bb7558797bf38e6e65be316961fa729c386f01e59bc61a7e35bf",
+      "row_group": 545,
+      "projection": "group-545.csv",
+      "days": {
+        "2026-10-15": 668
+      },
+      "projection_sha256": "ea0e18a65652c9383e712e0aee5736d83f31be527db8d3c070e4f7458d0c88ae"
+    },
+    {
+      "etag": "\"68430b8ea660ff48358b2f9763dbb3eb-560\"",
+      "time_utc": "2027-01-01T04:27:25.228564+00:00",
+      "byte_range": [
+        4525508096,
+        4527989209
+      ],
+      "request_range": [
+        4518195235,
+        4527989209
+      ],
+      "chunk_sha256": "32dc726b063ca752c52deff3791e89f875301211e6715636a9be9b18d2e53739",
+      "row_group": 546,
+      "projection": "group-546.csv",
+      "days": {
+        "2026-10-16": 626
+      },
+      "projection_sha256": "20082ff14546d435464ce67bc94080cbc5e4e9b0150da59483a6733cdf0f1cd4"
+    },
+    {
+      "etag": "\"68430b8ea660ff48358b2f9763dbb3eb-560\"",
+      "time_utc": "2027-01-01T04:27:28.168111+00:00",
+      "byte_range": [
+        4527989210,
+        4530035107
+      ],
+      "request_range": [
+        4527989210,
+        4536920492
+      ],
+      "chunk_sha256": "576b1a105316e96f0e2b9e0d5a714e21d42cd051bf9478f4b0ba6381c4bac641",
+      "row_group": 547,
+      "projection": "group-547.csv",
+      "days": {
+        "2026-10-17": 579
+      },
+      "projection_sha256": "77371bbcf3b4518a833523077d4a202a995b79b54da894fda07c81e2c31c2565"
+    },
+    {
+      "etag": "\"68430b8ea660ff48358b2f9763dbb3eb-560\"",
+      "time_utc": "2027-01-01T04:27:28.211800+00:00",
+      "byte_range": [
+        4530035108,
+        4531949232
+      ],
+      "request_range": [
+        4527989210,
+        4536920492
+      ],
+      "chunk_sha256": "39458252dc4bf65f911323eae4c1fd4510f75f7834de2ae9fd776f9377ca7582",
+      "row_group": 548,
+      "projection": "group-548.csv",
+      "days": {
+        "2026-10-18": 532
+      },
+      "projection_sha256": "264f05000aa3a3909deefdfd6b2cc92c85718a77e90b35fb00922536fe72c941"
+    },
+    {
+      "etag": "\"68430b8ea660ff48358b2f9763dbb3eb-560\"",
+      "time_utc": "2027-01-01T04:27:28.253893+00:00",
+      "byte_range": [
+        4531949233,
+        4534475518
+      ],
+      "request_range": [
+        4527989210,
+        4536920492
+      ],
+      "chunk_sha256": "94e4b392db76dcece93ef56cfbece15caf3fb6ab44aaf74c108e2430b91f7dc7",
+      "row_group": 549,
+      "projection": "group-549.csv",
+      "days": {
+        "2026-10-19": 659
+      },
+      "projection_sha256": "46ea6e0b55b9680b189c10e1015fbb8a7b99d5eb08c2a4b88905c1a458e42d3e"
+    },
+    {
+      "etag": "\"68430b8ea660ff48358b2f9763dbb3eb-560\"",
+      "time_utc": "2027-01-01T04:27:28.298839+00:00",
+      "byte_range": [
+        4534475519,
+        4536920492
+      ],
+      "request_range": [
+        4527989210,
+        4536920492
+      ],
+      "chunk_sha256": "fd015071ec88e477a96d00ea1c4d4d442a21a1ea1a95717775d3b7ee2624c8f4",
+      "row_group": 550,
+      "projection": "group-550.csv",
+      "days": {
+        "2026-10-20": 686
+      },
+      "projection_sha256": "1e434e8bec9329f3bf848e0f3c1e66f08b31f75b67365bf17efc9a3ed0b143ce"
+    },
+    {
+      "etag": "\"68430b8ea660ff48358b2f9763dbb3eb-560\"",
+      "time_utc": "2027-01-01T04:27:32.342046+00:00",
+      "byte_range": [
+        4536920493,
+        4539374074
+      ],
+      "request_range": [
+        4536920493,
+        4541812485
+      ],
+      "chunk_sha256": "8e2e845e7f370a89ac7b726533266a6ad72208b4fd5b042eeed78c3f1682f2af",
+      "row_group": 551,
+      "projection": "group-551.csv",
+      "days": {
+        "2026-10-21": 652
+      },
+      "projection_sha256": "bb753f174578a68704eee820d9885ba1fa2fc57b87f5293b6bd1ac987efff931"
+    },
+    {
+      "etag": "\"68430b8ea660ff48358b2f9763dbb3eb-560\"",
+      "time_utc": "2027-01-01T04:27:32.410670+00:00",
+      "byte_range": [
+        4539374075,
+        4541812485
+      ],
+      "request_range": [
+        4536920493,
+        4541812485
+      ],
+      "chunk_sha256": "ddcd6875bf66c87020fac0136a5b4409c077409adeda52c8035efd2c89de3d61",
+      "row_group": 552,
+      "projection": "group-552.csv",
+      "days": {
+        "2026-10-22": 696
+      },
+      "projection_sha256": "b3069b1fd6868fa41f370252fb9467337383a9be053176408f684a3ddc8a8c80"
+    },
+    {
+      "etag": "\"68430b8ea660ff48358b2f9763dbb3eb-560\"",
+      "time_utc": "2027-01-01T04:24:25.026876+00:00",
+      "from_prior": "tableau-corridor-553.csv",
+      "chunk_sha256": "35145041f0b9e6cd7f55495b5ca367e563a8a98188fca2786e3fb33a5349bbf9",
+      "byte_range": [
+        4541812486,
+        4544270562
+      ],
+      "row_group": 553,
+      "projection": "group-553.csv",
+      "days": {
+        "2026-10-23": 697
+      },
+      "projection_sha256": "ae35cba276f1c333726b2fb12164767c0a4fe33c55da1f104d26639ee4a12663"
+    },
+    {
+      "etag": "\"68430b8ea660ff48358b2f9763dbb3eb-560\"",
+      "time_utc": "2027-01-01T04:27:35.324758+00:00",
+      "byte_range": [
+        4544270563,
+        4546192883
+      ],
+      "request_range": [
+        4544270563,
+        4552829049
+      ],
+      "chunk_sha256": "86c6165b57af2c02c1c555c48ec73d57e92744235a8d9fbdc92afeee864b9baf",
+      "row_group": 554,
+      "projection": "group-554.csv",
+      "days": {
+        "2026-10-24": 523
+      },
+      "projection_sha256": "58965a6e7bcba22791397b98ee6c35ef3ae7c7d3bf8ad5d852f6ba675188b779"
+    },
+    {
+      "etag": "\"68430b8ea660ff48358b2f9763dbb3eb-560\"",
+      "time_utc": "2027-01-01T04:27:35.374490+00:00",
+      "byte_range": [
+        4546192884,
+        4547954144
+      ],
+      "request_range": [
+        4544270563,
+        4552829049
+      ],
+      "chunk_sha256": "8288752e371608aef3e96b07c36c686f91d6148dff0b734c7ee4296544b16f82",
+      "row_group": 555,
+      "projection": "group-555.csv",
+      "days": {
+        "2026-10-25": 501
+      },
+      "projection_sha256": "c4bf215e463ef907cb3af862c96d428e29e727b45ae0414bc41822427d4ba7cc"
+    },
+    {
+      "etag": "\"68430b8ea660ff48358b2f9763dbb3eb-560\"",
+      "time_utc": "2027-01-01T04:27:35.423312+00:00",
+      "byte_range": [
+        4547954145,
+        4550363722
+      ],
+      "request_range": [
+        4544270563,
+        4552829049
+      ],
+      "chunk_sha256": "0712aa741bababb32a27dc84172f571e6719336e86a4d3892c67fad010da533c",
+      "row_group": 556,
+      "projection": "group-556.csv",
+      "days": {
+        "2026-10-26": 688
+      },
+      "projection_sha256": "40f937939d1b78d9dbcc04af66bfd8a722797afcf1512798b900f98f0d37bab7"
+    },
+    {
+      "etag": "\"68430b8ea660ff48358b2f9763dbb3eb-560\"",
+      "time_utc": "2027-01-01T04:27:35.501221+00:00",
+      "byte_range": [
+        4550363723,
+        4552829049
+      ],
+      "request_range": [
+        4544270563,
+        4552829049
+      ],
+      "chunk_sha256": "21fb7ba0e7bec508c451729ee46187bb66f60d6fff74c9fcd4f1baf76ace245a",
+      "row_group": 557,
+      "projection": "group-557.csv",
+      "days": {
+        "2026-10-27": 705
+      },
+      "projection_sha256": "404c162a00157fe5c81eba065a5419538161f6417ea2f5dd184ca2e024c11726"
+    },
+    {
+      "etag": "\"68430b8ea660ff48358b2f9763dbb3eb-560\"",
+      "time_utc": "2027-01-01T04:27:38.376852+00:00",
+      "byte_range": [
+        4552829050,
+        4555286213
+      ],
+      "request_range": [
+        4552829050,
+        4562875945
+      ],
+      "chunk_sha256": "7042d3c0312d90b10851be60dac3d06ee9d20cb7cf31345bd89dded7e2c2369f",
+      "row_group": 558,
+      "projection": "group-558.csv",
+      "days": {
+        "2026-10-28": 662
+      },
+      "projection_sha256": "ae2fe67f5554d31eec049b14b953c17b96879a12ba0e13067ba928aab8057f36"
+    },
+    {
+      "etag": "\"68430b8ea660ff48358b2f9763dbb3eb-560\"",
+      "time_utc": "2027-01-01T04:27:38.446013+00:00",
+      "byte_range": [
+        4555286214,
+        4557723833
+      ],
+      "request_range": [
+        4552829050,
+        4562875945
+      ],
+      "chunk_sha256": "a7683477de0a8b832a906173c300b38b248f7ce298270e42f82bd58ec2614338",
+      "row_group": 559,
+      "projection": "group-559.csv",
+      "days": {
+        "2026-10-29": 669
+      },
+      "projection_sha256": "d64ca9e69d7fc27d0377cc930110b0d18c9f89510c1a7a09a0517646e9b7298e"
+    },
+    {
+      "etag": "\"68430b8ea660ff48358b2f9763dbb3eb-560\"",
+      "time_utc": "2027-01-01T04:27:38.533830+00:00",
+      "byte_range": [
+        4557723834,
+        4560131480
+      ],
+      "request_range": [
+        4552829050,
+        4562875945
+      ],
+      "chunk_sha256": "9032a20ff1e9d1ee75f3934be20e7a1e49d832fc252eb9a522099bb7bafa65cc",
+      "row_group": 560,
+      "projection": "group-560.csv",
+      "days": {
+        "2026-10-30": 708
+      },
+      "projection_sha256": "2f70425d707c6e658334ddd63e22d73cdbd487f5f88a1296e34a677663d05db1"
+    },
+    {
+      "etag": "\"68430b8ea660ff48358b2f9763dbb3eb-560\"",
+      "time_utc": "2027-01-01T04:27:38.612320+00:00",
+      "byte_range": [
+        4560131481,
+        4561529760
+      ],
+      "request_range": [
+        4552829050,
+        4562875945
+      ],
+      "chunk_sha256": "df5e7b9d615632b5e1ba207f5f22f082ed77f60544fba2d5e4dc60c81dbc10f9",
+      "row_group": 561,
+      "projection": "group-561.csv",
+      "days": {
+        "2026-10-31": 560
+      },
+      "projection_sha256": "5f80902690a3acdf4373d00f17b3e67bf0b658a85ee2ca804a4c30083d8d172f"
+    },
+    {
+      "etag": "\"68430b8ea660ff48358b2f9763dbb3eb-560\"",
+      "time_utc": "2027-01-01T04:27:38.669856+00:00",
+      "byte_range": [
+        4561529761,
+        4562875945
+      ],
+      "request_range": [
+        4552829050,
+        4562875945
+      ],
+      "chunk_sha256": "9a08dfac62eeeb21b18874d1ec5f4951876b59e71fec8931848f88982801fd08",
+      "row_group": 562,
+      "projection": "group-562.csv",
+      "days": {
+        "2026-11-01": 540
+      },
+      "projection_sha256": "77e32d768b9bdd96438fb8cb2843f3f2e72292680974849ab4c09e6595116cf8"
+    },
+    {
+      "etag": "\"68430b8ea660ff48358b2f9763dbb3eb-560\"",
+      "time_utc": "2027-01-01T04:27:41.738126+00:00",
+      "byte_range": [
+        4562875946,
+        4565342238
+      ],
+      "request_range": [
+        4562875946,
+        4572791536
+      ],
+      "chunk_sha256": "77070f506a571f4c171661f023971e2293e724290063f4da549d8c4d1a0236e6",
+      "row_group": 563,
+      "projection": "group-563.csv",
+      "days": {
+        "2026-11-02": 708
+      },
+      "projection_sha256": "8589fd05416dbb2432d9add0b845d0086f65375f68eeb8f56bad31eafb043858"
+    },
+    {
+      "etag": "\"68430b8ea660ff48358b2f9763dbb3eb-560\"",
+      "time_utc": "2027-01-01T04:27:41.805775+00:00",
+      "byte_range": [
+        4565342239,
+        4567823892
+      ],
+      "request_range": [
+        4562875946,
+        4572791536
+      ],
+      "chunk_sha256": "b29a6f8a6ed6c7e5490456070eb306d022a632a04f6ec0bfca8a6f953127d812",
+      "row_group": 564,
+      "projection": "group-564.csv",
+      "days": {
+        "2026-11-03": 697
+      },
+      "projection_sha256": "41e8f15ee3229bd854f9165265e2a8003f54436cd7dec7c6dd96392a0d2f3495"
+    },
+    {
+      "etag": "\"68430b8ea660ff48358b2f9763dbb3eb-560\"",
+      "time_utc": "2027-01-01T04:27:41.883426+00:00",
+      "byte_range": [
+        4567823893,
+        4570328468
+      ],
+      "request_range": [
+        4562875946,
+        4572791536
+      ],
+      "chunk_sha256": "228a53607b54b4e34985ce262f729cb7102fd5254c7350ddc755ba193162d435",
+      "row_group": 565,
+      "projection": "group-565.csv",
+      "days": {
+        "2026-11-04": 684
+      },
+      "projection_sha256": "f06f686122190698a21e49b26cd0ce33f9a5272ab6c3d5247e4c73af1eb3801e"
+    },
+    {
+      "etag": "\"68430b8ea660ff48358b2f9763dbb3eb-560\"",
+      "time_utc": "2027-01-01T04:27:41.967656+00:00",
+      "byte_range": [
+        4570328469,
+        4572791536
+      ],
+      "request_range": [
+        4562875946,
+        4572791536
+      ],
+      "chunk_sha256": "9b26902adf60410907c6845bd9f5a303a219c470db00b14fec4eddd5442f9da4",
+      "row_group": 566,
+      "projection": "group-566.csv",
+      "days": {
+        "2026-11-05": 647
+      },
+      "projection_sha256": "d92010094072d5156e636cee827990ed9f6cf6ce89c9282f6379f91fbaebc29e"
+    },
+    {
+      "etag": "\"68430b8ea660ff48358b2f9763dbb3eb-560\"",
+      "time_utc": "2027-01-01T04:27:44.882250+00:00",
+      "byte_range": [
+        4572791537,
+        4575165832
+      ],
+      "request_range": [
+        4572791537,
+        4583124383
+      ],
+      "chunk_sha256": "d63ba9c66b204352b7c80c3324c0861a621b408aba4e95814cb447904d9ec85c",
+      "row_group": 567,
+      "projection": "group-567.csv",
+      "days": {
+        "2026-11-06": 632
+      },
+      "projection_sha256": "fc91491b8553fa5175824f7a197124f70d2b9abee984246bc9b7f93caa21d1a6"
+    },
+    {
+      "etag": "\"68430b8ea660ff48358b2f9763dbb3eb-560\"",
+      "time_utc": "2027-01-01T04:27:44.943917+00:00",
+      "byte_range": [
+        4575165833,
+        4576600510
+      ],
+      "request_range": [
+        4572791537,
+        4583124383
+      ],
+      "chunk_sha256": "4453c6a0a7230967971cc9b6cdc203ea0965ee9d9e599ba0a36273b511a84985",
+      "row_group": 568,
+      "projection": "group-568.csv",
+      "days": {
+        "2026-11-07": 537
+      },
+      "projection_sha256": "6f2f6248477ed6951d6680bc7161d4db02250fb9f1a4dd9964c79a0b3e4d3199"
+    },
+    {
+      "etag": "\"68430b8ea660ff48358b2f9763dbb3eb-560\"",
+      "time_utc": "2027-01-01T04:27:45.003483+00:00",
+      "byte_range": [
+        4576600511,
+        4577926051
+      ],
+      "request_range": [
+        4572791537,
+        4583124383
+      ],
+      "chunk_sha256": "20a165c9aacb46825854181727a3c24bc5fc66b31b7569cf941689dd68c2106a",
+      "row_group": 569,
+      "projection": "group-569.csv",
+      "days": {
+        "2026-11-08": 480
+      },
+      "projection_sha256": "f80605418a00d7463bc3eca756b632e61ae9027c777a752c41e800957c6be9d2"
+    },
+    {
+      "etag": "\"68430b8ea660ff48358b2f9763dbb3eb-560\"",
+      "time_utc": "2027-01-01T04:27:45.052979+00:00",
+      "byte_range": [
+        4577926052,
+        4579659227
+      ],
+      "request_range": [
+        4572791537,
+        4583124383
+      ],
+      "chunk_sha256": "74c53f65a1947b97df3fd40253b745bca02b422d2c1bd051d0e097bb22f883cd",
+      "row_group": 570,
+      "projection": "group-570.csv",
+      "days": {
+        "2026-11-09": 607
+      },
+      "projection_sha256": "ee996d00ec9f069248f781d3e3a84f199599f9db3948ed80da82484b816c733d"
+    },
+    {
+      "etag": "\"68430b8ea660ff48358b2f9763dbb3eb-560\"",
+      "time_utc": "2027-01-01T04:27:45.129710+00:00",
+      "byte_range": [
+        4579659228,
+        4581405837
+      ],
+      "request_range": [
+        4572791537,
+        4583124383
+      ],
+      "chunk_sha256": "c2dcb9f61d26336be67e474d23e546a0d0f8d2f8bff9aecb343ca5f8f1cdea94",
+      "row_group": 571,
+      "projection": "group-571.csv",
+      "days": {
+        "2026-11-10": 645
+      },
+      "projection_sha256": "b42b353a2b7b863dd0c548155573ec832a1a84c1c0ce31b966adc4c9a1d83d1f"
+    },
+    {
+      "etag": "\"68430b8ea660ff48358b2f9763dbb3eb-560\"",
+      "time_utc": "2027-01-01T04:27:45.198976+00:00",
+      "byte_range": [
+        4581405838,
+        4583124383
+      ],
+      "request_range": [
+        4572791537,
+        4583124383
+      ],
+      "chunk_sha256": "4be2dec79755bdf364766dacf2bf7caa289a44c8d7999510ce1024b33fb4e13a",
+      "row_group": 572,
+      "projection": "group-572.csv",
+      "days": {
+        "2026-11-11": 647
+      },
+      "projection_sha256": "46e65bbf3b504bdf79a5674374fa75dff7e4290986872f189f642ae8704d42d7"
+    },
+    {
+      "etag": "\"68430b8ea660ff48358b2f9763dbb3eb-560\"",
+      "time_utc": "2027-01-01T04:27:47.813086+00:00",
+      "byte_range": [
+        4583124384,
+        4584718161
+      ],
+      "request_range": [
+        4583124384,
+        4588086450
+      ],
+      "chunk_sha256": "7ea65716f42d7a7287b35cb94211bba2c4b920b497cc1ab482fb2aa0fbe4c562",
+      "row_group": 573,
+      "projection": "group-573.csv",
+      "days": {
+        "2026-11-12": 546
+      },
+      "projection_sha256": "b938eb4780d457cf04017d170daad7abf537968acc07141f5232c3603c868d9b"
+    },
+    {
+      "etag": "\"68430b8ea660ff48358b2f9763dbb3eb-560\"",
+      "time_utc": "2027-01-01T04:27:47.864488+00:00",
+      "byte_range": [
+        4584718162,
+        4586580331
+      ],
+      "request_range": [
+        4583124384,
+        4588086450
+      ],
+      "chunk_sha256": "380a63a2eeddf8889057e4f1c37385a5218e7250ef8c06919a30ee5225170037",
+      "row_group": 574,
+      "projection": "group-574.csv",
+      "days": {
+        "2026-11-13": 619
+      },
+      "projection_sha256": "922845057a7efa76754910ced5f4299fe9cc800f74b8b79bbb44a0ee21787bed"
+    },
+    {
+      "etag": "\"68430b8ea660ff48358b2f9763dbb3eb-560\"",
+      "time_utc": "2027-01-01T04:27:47.924459+00:00",
+      "byte_range": [
+        4586580332,
+        4588086450
+      ],
+      "request_range": [
+        4583124384,
+        4588086450
+      ],
+      "chunk_sha256": "353875ada96f4fc5dae3647410418ff4a3633ed68d3a27238e9cdd56f57838f6",
+      "row_group": 575,
+      "projection": "group-575.csv",
+      "days": {
+        "2026-11-14": 553
+      },
+      "projection_sha256": "c4195c56c7c60b957dbaf2063ebde584bf81558136e13a3852153fd51c393da6"
+    },
+    {
+      "etag": "\"68430b8ea660ff48358b2f9763dbb3eb-560\"",
+      "time_utc": "2027-01-01T04:24:26.837236+00:00",
+      "from_prior": "tableau-corridor-576.csv",
+      "chunk_sha256": "f211cfe5592b4c366725059f40dbf3ab2e82fc8796be68c96f7309a4d6c38712",
+      "byte_range": [
+        4588086451,
+        4589450161
+      ],
+      "row_group": 576,
+      "projection": "group-576.csv",
+      "days": {
+        "2026-11-15": 504
+      },
+      "projection_sha256": "cbfa4ee88c7a6c878dea99bd98df8bd9035ae3803b14628400186046d322a00a"
+    },
+    {
+      "etag": "\"68430b8ea660ff48358b2f9763dbb3eb-560\"",
+      "time_utc": "2027-01-01T04:27:50.872302+00:00",
+      "byte_range": [
+        4589450162,
+        4591911868
+      ],
+      "request_range": [
+        4589450162,
+        4599190079
+      ],
+      "chunk_sha256": "bc2df714d7b6b228157b8ddab10acaa57512d4953d851a475db7f42f5533afcc",
+      "row_group": 577,
+      "projection": "group-577.csv",
+      "days": {
+        "2026-11-16": 676
+      },
+      "projection_sha256": "d117e36c7b812103faffbf106bcb6bed7f03fc369c71591d7b7d9b94e701172b"
+    },
+    {
+      "etag": "\"68430b8ea660ff48358b2f9763dbb3eb-560\"",
+      "time_utc": "2027-01-01T04:27:50.971693+00:00",
+      "byte_range": [
+        4591911869,
+        4594322152
+      ],
+      "request_range": [
+        4589450162,
+        4599190079
+      ],
+      "chunk_sha256": "2852e8895b72b89679c2e5e364d231b15dde56694d5bcbc84829391150fe2884",
+      "row_group": 578,
+      "projection": "group-578.csv",
+      "days": {
+        "2026-11-17": 618
+      },
+      "projection_sha256": "681b9949fca0eebd7acf77b410231a7cf998fc6501b0a17dcc41a889ad574212"
+    },
+    {
+      "etag": "\"68430b8ea660ff48358b2f9763dbb3eb-560\"",
+      "time_utc": "2027-01-01T04:27:51.073199+00:00",
+      "byte_range": [
+        4594322153,
+        4596762742
+      ],
+      "request_range": [
+        4589450162,
+        4599190079
+      ],
+      "chunk_sha256": "0d99c223f75582bbf4b8f240665543679424d4761c1024eea912457f354516b7",
+      "row_group": 579,
+      "projection": "group-579.csv",
+      "days": {
+        "2026-11-18": 605
+      },
+      "projection_sha256": "e43963bb3788826d155db756ae0ba1e33c9be0eed2db535b67de359894884537"
+    },
+    {
+      "etag": "\"68430b8ea660ff48358b2f9763dbb3eb-560\"",
+      "time_utc": "2027-01-01T04:27:51.196134+00:00",
+      "byte_range": [
+        4596762743,
+        4599190079
+      ],
+      "request_range": [
+        4589450162,
+        4599190079
+      ],
+      "chunk_sha256": "8a325e3f3504cbda5ba6e27e5eb79f69e50dcd8f16f37cbd775cb5aeae9a6edd",
+      "row_group": 580,
+      "projection": "group-580.csv",
+      "days": {
+        "2026-11-19": 621
+      },
+      "projection_sha256": "66030daf29195f2330d0874efecf0311b4b0b6ee028cdb85a859d4eac3b05295"
+    },
+    {
+      "etag": "\"68430b8ea660ff48358b2f9763dbb3eb-560\"",
+      "time_utc": "2027-01-01T04:27:54.112578+00:00",
+      "byte_range": [
+        4599190080,
+        4601563417
+      ],
+      "request_range": [
+        4599190080,
+        4607544946
+      ],
+      "chunk_sha256": "0de63402fbdb0867a1cd7b43d60b6607547957a9dacfe0364e9667cfe01c68b5",
+      "row_group": 581,
+      "projection": "group-581.csv",
+      "days": {
+        "2026-11-20": 423
+      },
+      "projection_sha256": "48d82e2380dab9511d2eee130c83cbe63d7044512729ac5cab8043e5bf48db40"
+    },
+    {
+      "etag": "\"68430b8ea660ff48358b2f9763dbb3eb-560\"",
+      "time_utc": "2027-01-01T04:27:54.172773+00:00",
+      "byte_range": [
+        4601563418,
+        4603349671
+      ],
+      "request_range": [
+        4599190080,
+        4607544946
+      ],
+      "chunk_sha256": "288b2267d9b8938a141a224cf48c87fd50ed412e56e2285268a10a9e9d2c8133",
+      "row_group": 582,
+      "projection": "group-582.csv",
+      "days": {
+        "2026-11-21": 371
+      },
+      "projection_sha256": "f55a2d75bbf61c9a936c0e25af49c99831ee02d8e71f0c25dcd38bc946b7f43b"
+    },
+    {
+      "etag": "\"68430b8ea660ff48358b2f9763dbb3eb-560\"",
+      "time_utc": "2027-01-01T04:27:54.210477+00:00",
+      "byte_range": [
+        4603349672,
+        4605086892
+      ],
+      "request_range": [
+        4599190080,
+        4607544946
+      ],
+      "chunk_sha256": "1d8be7aea38a7ca173146690820c09b2008db8b4a9f0f5fba5803d90cd9cd93b",
+      "row_group": 583,
+      "projection": "group-583.csv",
+      "days": {
+        "2026-11-22": 373
+      },
+      "projection_sha256": "d03e15fc1081f88a5b40921cc11feb72c29664496809574afa3e421c84a531fa"
+    },
+    {
+      "etag": "\"68430b8ea660ff48358b2f9763dbb3eb-560\"",
+      "time_utc": "2027-01-01T04:27:54.275883+00:00",
+      "byte_range": [
+        4605086893,
+        4607544946
+      ],
+      "request_range": [
+        4599190080,
+        4607544946
+      ],
+      "chunk_sha256": "e1dcf3192dadcb5aa5f5dab9f785d31800f9532b3eadc99f00b8fa0b83353542",
+      "row_group": 584,
+      "projection": "group-584.csv",
+      "days": {
+        "2026-11-23": 617
+      },
+      "projection_sha256": "4b73004b990fe1deaac861ec813aca9dc58e256ecb0decb1f55ada6d4523d1e4"
+    },
+    {
+      "etag": "\"68430b8ea660ff48358b2f9763dbb3eb-560\"",
+      "time_utc": "2027-01-01T04:27:57.067706+00:00",
+      "byte_range": [
+        4607544947,
+        4609990167
+      ],
+      "request_range": [
+        4607544947,
+        4616562854
+      ],
+      "chunk_sha256": "01fb581cf619e93ba15903e6652a35b8a9fc8ad966d528f6f84a169a05170653",
+      "row_group": 585,
+      "projection": "group-585.csv",
+      "days": {
+        "2026-11-24": 674
+      },
+      "projection_sha256": "1910d7ec69cfe894587922257408e21d29cc00a6c00189a33598e6b08db486a6"
+    },
+    {
+      "etag": "\"68430b8ea660ff48358b2f9763dbb3eb-560\"",
+      "time_utc": "2027-01-01T04:27:57.137871+00:00",
+      "byte_range": [
+        4609990168,
+        4612441475
+      ],
+      "request_range": [
+        4607544947,
+        4616562854
+      ],
+      "chunk_sha256": "2b6b84407ef295d1d9ba3175ef20c20a37dc822c5ab220ea731f643137a127a9",
+      "row_group": 586,
+      "projection": "group-586.csv",
+      "days": {
+        "2026-11-25": 604
+      },
+      "projection_sha256": "969177c04f2a6b06c4829e4b010b46e32409b7cb3df953bdd9548c2efb607203"
+    },
+    {
+      "etag": "\"68430b8ea660ff48358b2f9763dbb3eb-560\"",
+      "time_utc": "2027-01-01T04:27:57.224286+00:00",
+      "byte_range": [
+        4612441476,
+        4614287189
+      ],
+      "request_range": [
+        4607544947,
+        4616562854
+      ],
+      "chunk_sha256": "7c8e7ed65e228f278a9034824726ee6027c24a37ea9a5d946dde28c076c8a13a",
+      "row_group": 587,
+      "projection": "group-587.csv",
+      "days": {
+        "2026-11-26": 516
+      },
+      "projection_sha256": "ce57825662b861a006c5b9d7eed9aa44c18ed634dd43329c4cce975acfbe544d"
+    },
+    {
+      "etag": "\"68430b8ea660ff48358b2f9763dbb3eb-560\"",
+      "time_utc": "2027-01-01T04:27:57.307833+00:00",
+      "byte_range": [
+        4614287190,
+        4616562854
+      ],
+      "request_range": [
+        4607544947,
+        4616562854
+      ],
+      "chunk_sha256": "e39772979e4617c079ae55520d25eda835e067316048b801ec1f9be17d9d7693",
+      "row_group": 588,
+      "projection": "group-588.csv",
+      "days": {
+        "2026-11-27": 536
+      },
+      "projection_sha256": "224c4d738cf197e4a78b8b8b58089b5e82c936143001584ca137b61a09578ba2"
+    },
+    {
+      "etag": "\"68430b8ea660ff48358b2f9763dbb3eb-560\"",
+      "time_utc": "2027-01-01T04:28:00.144625+00:00",
+      "byte_range": [
+        4616562855,
+        4618579673
+      ],
+      "request_range": [
+        4616562855,
+        4625255223
+      ],
+      "chunk_sha256": "4abf3c27ce50cff6d97bbcbd8d6d4086747dc2e33707ca123a89f47693961fab",
+      "row_group": 589,
+      "projection": "group-589.csv",
+      "days": {
+        "2026-11-28": 567
+      },
+      "projection_sha256": "5267b32972ce6134872b7d75fc7719a5d2df11fbd92207583a26d40875f526eb"
+    },
+    {
+      "etag": "\"68430b8ea660ff48358b2f9763dbb3eb-560\"",
+      "time_utc": "2027-01-01T04:28:00.216801+00:00",
+      "byte_range": [
+        4618579674,
+        4620382582
+      ],
+      "request_range": [
+        4616562855,
+        4625255223
+      ],
+      "chunk_sha256": "a337a7ffa4e935a74674958183c469bd7e74816d5af63073ce68dce9fa58701e",
+      "row_group": 590,
+      "projection": "group-590.csv",
+      "days": {
+        "2026-11-29": 507
+      },
+      "projection_sha256": "a1b0ab036c7dd85192257be1f4e957707126cd46dd16a7179d89ca880c23fb70"
+    },
+    {
+      "etag": "\"68430b8ea660ff48358b2f9763dbb3eb-560\"",
+      "time_utc": "2027-01-01T04:28:00.278225+00:00",
+      "byte_range": [
+        4620382583,
+        4622797365
+      ],
+      "request_range": [
+        4616562855,
+        4625255223
+      ],
+      "chunk_sha256": "7839ea6d24d8157aa7059e24b600f5014b5c67a537859c6d3618e705f5ed247f",
+      "row_group": 591,
+      "projection": "group-591.csv",
+      "days": {
+        "2026-11-30": 640
+      },
+      "projection_sha256": "c7bc0c83b1fbe54f5239ba703d996d447853e71a3da294a21b129c28d5892077"
+    },
+    {
+      "etag": "\"68430b8ea660ff48358b2f9763dbb3eb-560\"",
+      "time_utc": "2027-01-01T04:28:00.358171+00:00",
+      "byte_range": [
+        4622797366,
+        4625255223
+      ],
+      "request_range": [
+        4616562855,
+        4625255223
+      ],
+      "chunk_sha256": "ed45f90817bbe79e9868030159269647cdb6e3afa69575ec47bbece77590bcc5",
+      "row_group": 592,
+      "projection": "group-592.csv",
+      "days": {
+        "2026-12-01": 615
+      },
+      "projection_sha256": "1d581dd9f1e185261673b74ac7469be4970cb9917e5f89c4095d0481880d035f"
+    },
+    {
+      "etag": "\"68430b8ea660ff48358b2f9763dbb3eb-560\"",
+      "time_utc": "2027-01-01T04:28:03.198253+00:00",
+      "byte_range": [
+        4625255224,
+        4627736394
+      ],
+      "request_range": [
+        4625255224,
+        4634748926
+      ],
+      "chunk_sha256": "63f462859efd96fb4589446aebbc73ccee4dd1b65127e3db19fd6baee47fd4f9",
+      "row_group": 593,
+      "projection": "group-593.csv",
+      "days": {
+        "2026-12-02": 658
+      },
+      "projection_sha256": "7de15418bba3aa933bec0cac30db9e424ff140c68255ce72b04090a92c924396"
+    },
+    {
+      "etag": "\"68430b8ea660ff48358b2f9763dbb3eb-560\"",
+      "time_utc": "2027-01-01T04:28:03.279146+00:00",
+      "byte_range": [
+        4627736395,
+        4630121283
+      ],
+      "request_range": [
+        4625255224,
+        4634748926
+      ],
+      "chunk_sha256": "7e287055327f3e02963fa7d28c1adf0401586012d2b7cff38d21c7aefa82a8f3",
+      "row_group": 594,
+      "projection": "group-594.csv",
+      "days": {
+        "2026-12-03": 609
+      },
+      "projection_sha256": "b26e1f99706b4dd44eec3c56f29143e2e688181de2e2a9a97e24ef511b4d5fa8"
+    },
+    {
+      "etag": "\"68430b8ea660ff48358b2f9763dbb3eb-560\"",
+      "time_utc": "2027-01-01T04:28:03.350391+00:00",
+      "byte_range": [
+        4630121284,
+        4631909283
+      ],
+      "request_range": [
+        4625255224,
+        4634748926
+      ],
+      "chunk_sha256": "75cf1f95a000c96b4c37c3a9206839b4c132b79253b9facf571ea67f79861f65",
+      "row_group": 595,
+      "projection": "group-595.csv",
+      "days": {
+        "2026-12-04": 657
+      },
+      "projection_sha256": "498fc8f07145182797444d9c9cc8df781ee63135e6ea31c991027b036b7599d9"
+    },
+    {
+      "etag": "\"68430b8ea660ff48358b2f9763dbb3eb-560\"",
+      "time_utc": "2027-01-01T04:28:03.416996+00:00",
+      "byte_range": [
+        4631909284,
+        4633394744
+      ],
+      "request_range": [
+        4625255224,
+        4634748926
+      ],
+      "chunk_sha256": "160ea3ca8d042468461317dfa5739e59a1cbbf15058d05b25140422d4f3b7dd6",
+      "row_group": 596,
+      "projection": "group-596.csv",
+      "days": {
+        "2026-12-05": 563
+      },
+      "projection_sha256": "a1587f3bfc037da3da409be8e980cccdaf321c46c85065771ae34ae10757437a"
+    },
+    {
+      "etag": "\"68430b8ea660ff48358b2f9763dbb3eb-560\"",
+      "time_utc": "2027-01-01T04:28:03.469034+00:00",
+      "byte_range": [
+        4633394745,
+        4634748926
+      ],
+      "request_range": [
+        4625255224,
+        4634748926
+      ],
+      "chunk_sha256": "48d8334a026e93016e4c71c1adaa63464b7817da2a458c773df3d4c03a7d5225",
+      "row_group": 597,
+      "projection": "group-597.csv",
+      "days": {
+        "2026-12-06": 534
+      },
+      "projection_sha256": "1163a9e63bde52fb0abc88c80e386deaf70bdc4006e0312b68f319d1d83dabf7"
+    },
+    {
+      "etag": "\"68430b8ea660ff48358b2f9763dbb3eb-560\"",
+      "time_utc": "2027-01-01T04:28:06.330721+00:00",
+      "byte_range": [
+        4634748927,
+        4636514965
+      ],
+      "request_range": [
+        4634748927,
+        4643800606
+      ],
+      "chunk_sha256": "4b3517595ffd0c38c1b0ebe9c8a1a5b12e7adf918f01ea57c31dea5b29c7a8a7",
+      "row_group": 598,
+      "projection": "group-598.csv",
+      "days": {
+        "2026-12-07": 663
+      },
+      "projection_sha256": "71ca5bdf07221946f46bc1416333a40b937272e365b413205c2d62d8c552387c"
+    },
+    {
+      "etag": "\"68430b8ea660ff48358b2f9763dbb3eb-560\"",
+      "time_utc": "2027-01-01T04:28:06.430821+00:00",
+      "byte_range": [
+        4636514966,
+        4638912731
+      ],
+      "request_range": [
+        4634748927,
+        4643800606
+      ],
+      "chunk_sha256": "6dd98ea0db58caf69d239f9ffe1f26f38e1d1cbfb23415c88273dc52f8215b81",
+      "row_group": 599,
+      "projection": "group-599.csv",
+      "days": {
+        "2026-12-08": 641
+      },
+      "projection_sha256": "c234dc97bc0df7f67ba311276d5203f39c7f288be653b17cb4ecb45bf4051cbc"
+    },
+    {
+      "etag": "\"68430b8ea660ff48358b2f9763dbb3eb-560\"",
+      "time_utc": "2027-01-01T04:28:06.524276+00:00",
+      "byte_range": [
+        4638912732,
+        4641373554
+      ],
+      "request_range": [
+        4634748927,
+        4643800606
+      ],
+      "chunk_sha256": "6f9f82dd957c3bcc1a99a9753dd7231abb83bbf3ed0e05f05e7c5cd69825e7d7",
+      "row_group": 600,
+      "projection": "group-600.csv",
+      "days": {
+        "2026-12-09": 620
+      },
+      "projection_sha256": "288621ccceb78fbc8fc78b9e3c72f52e3787eeb8082790c499cd57d7c9b8766f"
+    },
+    {
+      "etag": "\"68430b8ea660ff48358b2f9763dbb3eb-560\"",
+      "time_utc": "2027-01-01T04:28:06.599153+00:00",
+      "byte_range": [
+        4641373555,
+        4643800606
+      ],
+      "request_range": [
+        4634748927,
+        4643800606
+      ],
+      "chunk_sha256": "e7e5c24a1c2dc52eb1a69aab7f77ee7c0beb305d253f42a3edbc12ea50ad0ebd",
+      "row_group": 601,
+      "projection": "group-601.csv",
+      "days": {
+        "2026-12-10": 673
+      },
+      "projection_sha256": "551b7e1a31875da1c9e3b68f310fedd7a3506d66ce630d5a85e4dbdb410885ef"
+    },
+    {
+      "etag": "\"68430b8ea660ff48358b2f9763dbb3eb-560\"",
+      "time_utc": "2027-01-01T04:28:09.670081+00:00",
+      "byte_range": [
+        4643800607,
+        4646249303
+      ],
+      "request_range": [
+        4643800607,
+        4652019436
+      ],
+      "chunk_sha256": "f5f749a56d10dd63e9703b7e9c99b7b5791cef1760794e3a55aa234e2697b133",
+      "row_group": 602,
+      "projection": "group-602.csv",
+      "days": {
+        "2026-12-11": 673
+      },
+      "projection_sha256": "27e897006a2f9d62942fe9029c78375a258dce626d18b3d93568a21317a87fc6"
+    },
+    {
+      "etag": "\"68430b8ea660ff48358b2f9763dbb3eb-560\"",
+      "time_utc": "2027-01-01T04:28:09.744407+00:00",
+      "byte_range": [
+        4646249304,
+        4648047551
+      ],
+      "request_range": [
+        4643800607,
+        4652019436
+      ],
+      "chunk_sha256": "33fbd8b8ec9efa583bec90cd3a81a341d13d04dbdd0250d0fb0ec00711ff282a",
+      "row_group": 603,
+      "projection": "group-603.csv",
+      "days": {
+        "2026-12-12": 576
+      },
+      "projection_sha256": "a3eca996de23b0bdc0acdc88d66a4f9c879356d0bb9e7ae19bde021f98b54635"
+    },
+    {
+      "etag": "\"68430b8ea660ff48358b2f9763dbb3eb-560\"",
+      "time_utc": "2027-01-01T04:28:09.816829+00:00",
+      "byte_range": [
+        4648047552,
+        4649793171
+      ],
+      "request_range": [
+        4643800607,
+        4652019436
+      ],
+      "chunk_sha256": "c43eb8c9f1cd073eacd5293d1e3b32e4b99f5d8aa2655eafb3a1b9fa0526badc",
+      "row_group": 604,
+      "projection": "group-604.csv",
+      "days": {
+        "2026-12-13": 543
+      },
+      "projection_sha256": "9a8ed05079de1f6ddcb6b237b010c52400c267b1d56144124027aba058006fe4"
+    },
+    {
+      "etag": "\"68430b8ea660ff48358b2f9763dbb3eb-560\"",
+      "time_utc": "2027-01-01T04:28:09.865974+00:00",
+      "byte_range": [
+        4649793172,
+        4652019436
+      ],
+      "request_range": [
+        4643800607,
+        4652019436
+      ],
+      "chunk_sha256": "ef26056f8ab18da204009480db80e4ce3bcf606213bc32cb43c78d3378d657a9",
+      "row_group": 605,
+      "projection": "group-605.csv",
+      "days": {
+        "2026-12-14": 703
+      },
+      "projection_sha256": "0bde7cd7c6ef133097a1525eaacfb9ccbb6a0b6dba206d4b283e6e446677d31a"
+    },
+    {
+      "etag": "\"68430b8ea660ff48358b2f9763dbb3eb-560\"",
+      "time_utc": "2027-01-01T04:28:12.678352+00:00",
+      "byte_range": [
+        4652019437,
+        4654329226
+      ],
+      "request_range": [
+        4652019437,
+        4661234922
+      ],
+      "chunk_sha256": "af1d7554e830f1f04f1e8aa48c9eb179b4176d4926f7d4499c81c3d24e13ae96",
+      "row_group": 606,
+      "projection": "group-606.csv",
+      "days": {
+        "2026-12-15": 663
+      },
+      "projection_sha256": "3f75a9f8e4b0edab351a9ae32cbb128a75a5ed704243cd26c46be7a01c86635f"
+    },
+    {
+      "etag": "\"68430b8ea660ff48358b2f9763dbb3eb-560\"",
+      "time_utc": "2027-01-01T04:28:12.750037+00:00",
+      "byte_range": [
+        4654329227,
+        4656609093
+      ],
+      "request_range": [
+        4652019437,
+        4661234922
+      ],
+      "chunk_sha256": "85af3974d9134e2b9e7ab51f76ad687f59ec2bb0d0850945ef830dcec269ac0d",
+      "row_group": 607,
+      "projection": "group-607.csv",
+      "days": {
+        "2026-12-16": 703
+      },
+      "projection_sha256": "0edb23c6fcac2b37d6046c0bd2272d5117c26fd48655d1911883d5f0316f7a89"
+    },
+    {
+      "etag": "\"68430b8ea660ff48358b2f9763dbb3eb-560\"",
+      "time_utc": "2027-01-01T04:28:12.825127+00:00",
+      "byte_range": [
+        4656609094,
+        4658901726
+      ],
+      "request_range": [
+        4652019437,
+        4661234922
+      ],
+      "chunk_sha256": "7ea516f2fa9b7511cb0013cefd9ed54725389126bb4dbb4de1e99a413ab413d1",
+      "row_group": 608,
+      "projection": "group-608.csv",
+      "days": {
+        "2026-12-17": 664
+      },
+      "projection_sha256": "b22c4cc34534b711b06190a4bd5f4ae064b88bd753d326764dc7460c1fe55b45"
+    },
+    {
+      "etag": "\"68430b8ea660ff48358b2f9763dbb3eb-560\"",
+      "time_utc": "2027-01-01T04:28:12.916372+00:00",
+      "byte_range": [
+        4658901727,
+        4661234922
+      ],
+      "request_range": [
+        4652019437,
+        4661234922
+      ],
+      "chunk_sha256": "ad77d30dcb9ef871df5822bdcb0542ad84fb378ec0bb9d1055e43de2f0338185",
+      "row_group": 609,
+      "projection": "group-609.csv",
+      "days": {
+        "2026-12-18": 661
+      },
+      "projection_sha256": "11948e376b275138df9d6311ea57452e97c1f316eedcac9b89707f6759003022"
+    },
+    {
+      "etag": "\"68430b8ea660ff48358b2f9763dbb3eb-560\"",
+      "time_utc": "2027-01-01T04:28:15.776702+00:00",
+      "byte_range": [
+        4661234923,
+        4663080190
+      ],
+      "request_range": [
+        4661234923,
+        4669544373
+      ],
+      "chunk_sha256": "07eb10a5150abdd687e6f50250fa6f8611af08d08e4dd8b2eca445bfa92877fb",
+      "row_group": 610,
+      "projection": "group-610.csv",
+      "days": {
+        "2026-12-19": 575
+      },
+      "projection_sha256": "89738df31e7c82b84257f18218734105d68ed2dab9c507f3961ccb57a354c7bd"
+    },
+    {
+      "etag": "\"68430b8ea660ff48358b2f9763dbb3eb-560\"",
+      "time_utc": "2027-01-01T04:28:15.829712+00:00",
+      "byte_range": [
+        4663080191,
+        4664815334
+      ],
+      "request_range": [
+        4661234923,
+        4669544373
+      ],
+      "chunk_sha256": "ce675882b1468b6a4adf94ee24239dcff1ede1e6efd53e46439e987c0e56a019",
+      "row_group": 611,
+      "projection": "group-611.csv",
+      "days": {
+        "2026-12-20": 537
+      },
+      "projection_sha256": "96bdcfac502766c9fb5214566bf9e0e018339a033c06cef3fde93c7641a24bf2"
+    },
+    {
+      "etag": "\"68430b8ea660ff48358b2f9763dbb3eb-560\"",
+      "time_utc": "2027-01-01T04:28:15.881551+00:00",
+      "byte_range": [
+        4664815335,
+        4667114117
+      ],
+      "request_range": [
+        4661234923,
+        4669544373
+      ],
+      "chunk_sha256": "3c45838f878ae71a8d74a00e67b9300651584b29ba70d8b3b970d3a661e5a0c3",
+      "row_group": 612,
+      "projection": "group-612.csv",
+      "days": {
+        "2026-12-21": 690
+      },
+      "projection_sha256": "e0163564be56f6dea229d7a11b894f4ffef53059268b8c0d32f995e777d3cbf7"
+    },
+    {
+      "etag": "\"68430b8ea660ff48358b2f9763dbb3eb-560\"",
+      "time_utc": "2027-01-01T04:28:15.947485+00:00",
+      "byte_range": [
+        4667114118,
+        4669544373
+      ],
+      "request_range": [
+        4661234923,
+        4669544373
+      ],
+      "chunk_sha256": "49d910d31e2e62f47f18e12c9adb89f9145fbe49136c80553628da385ae04fd2",
+      "row_group": 613,
+      "projection": "group-613.csv",
+      "days": {
+        "2026-12-22": 708
+      },
+      "projection_sha256": "a7c0ec19eb891381572731c3aa889d92375d0e541c1431be13e8b38204fcd299"
+    },
+    {
+      "etag": "\"68430b8ea660ff48358b2f9763dbb3eb-560\"",
+      "time_utc": "2027-01-01T04:28:18.831352+00:00",
+      "byte_range": [
+        4669544374,
+        4672041001
+      ],
+      "request_range": [
+        4669544374,
+        4678405226
+      ],
+      "chunk_sha256": "9ec61f70c215ed975165392e55571be08fad9c3037683d6de6029a33f98ddce7",
+      "row_group": 614,
+      "projection": "group-614.csv",
+      "days": {
+        "2026-12-23": 693
+      },
+      "projection_sha256": "27e1968aa8231d4a6273fa40b170db3968352e00d3e854f81c93f0803cbeea33"
+    },
+    {
+      "etag": "\"68430b8ea660ff48358b2f9763dbb3eb-560\"",
+      "time_utc": "2027-01-01T04:28:18.902271+00:00",
+      "byte_range": [
+        4672041002,
+        4674466292
+      ],
+      "request_range": [
+        4669544374,
+        4678405226
+      ],
+      "chunk_sha256": "0d04f3435ad7a5298f61530a74bbc8c5a0889e1fc3c23abd945cecfecc577ac2",
+      "row_group": 615,
+      "projection": "group-615.csv",
+      "days": {
+        "2026-12-24": 705
+      },
+      "projection_sha256": "0a8d1b80b9ad61d04b5dc72a0a49936ff0bd478c0ba17abd24a24f3537566888"
+    },
+    {
+      "etag": "\"68430b8ea660ff48358b2f9763dbb3eb-560\"",
+      "time_utc": "2027-01-01T04:28:18.965443+00:00",
+      "byte_range": [
+        4674466293,
+        4676353873
+      ],
+      "request_range": [
+        4669544374,
+        4678405226
+      ],
+      "chunk_sha256": "86d8ec7e72573341f4f9ee45da548d420e12a0967f5fbb9fa07ff9fabda90738",
+      "row_group": 616,
+      "projection": "group-616.csv",
+      "days": {
+        "2026-12-25": 552
+      },
+      "projection_sha256": "24097ac7809f214662f31649bc5b2610c46741e2b84f5fcb06b4e5a605b3d6bf"
+    },
+    {
+      "etag": "\"68430b8ea660ff48358b2f9763dbb3eb-560\"",
+      "time_utc": "2027-01-01T04:28:19.025028+00:00",
+      "byte_range": [
+        4676353874,
+        4678405226
+      ],
+      "request_range": [
+        4669544374,
+        4678405226
+      ],
+      "chunk_sha256": "7d75b1b4ff964ff65dd9601ceadcc88768b1342a2a519ebb6c0d39a0988ab500",
+      "row_group": 617,
+      "projection": "group-617.csv",
+      "days": {
+        "2026-12-26": 573
+      },
+      "projection_sha256": "6f76f4a6f84df1802219a9a3b062777c349611eb700e36546b3d4b81403123ab"
+    },
+    {
+      "etag": "\"68430b8ea660ff48358b2f9763dbb3eb-560\"",
+      "time_utc": "2027-01-01T04:28:21.765574+00:00",
+      "byte_range": [
+        4678405227,
+        4680234088
+      ],
+      "request_range": [
+        4678405227,
+        4685090514
+      ],
+      "chunk_sha256": "593cad46a038c1337b77cf48a04c355850a99cff15b2973e0431f35559917392",
+      "row_group": 618,
+      "projection": "group-618.csv",
+      "days": {
+        "2026-12-27": 501
+      },
+      "projection_sha256": "311ac4a8c14c57769af7306e5d9da9f4af0e75685ac12ec5f45ada3aca8ae1a6"
+    },
+    {
+      "etag": "\"68430b8ea660ff48358b2f9763dbb3eb-560\"",
+      "time_utc": "2027-01-01T04:28:21.830778+00:00",
+      "byte_range": [
+        4680234089,
+        4682594893
+      ],
+      "request_range": [
+        4678405227,
+        4685090514
+      ],
+      "chunk_sha256": "43ca47ccf9693365eb09c1011470502aaf1bccbe0822280c42b5b81793e5594b",
+      "row_group": 619,
+      "projection": "group-619.csv",
+      "days": {
+        "2026-12-28": 655
+      },
+      "projection_sha256": "9a7f4ddb032fda98b3f2a6a279c21442fb560216e4815d366b2ec058c170e4f6"
+    },
+    {
+      "etag": "\"68430b8ea660ff48358b2f9763dbb3eb-560\"",
+      "time_utc": "2027-01-01T04:28:21.898316+00:00",
+      "byte_range": [
+        4682594894,
+        4685090514
+      ],
+      "request_range": [
+        4678405227,
+        4685090514
+      ],
+      "chunk_sha256": "425bf322945d26f5ee4ab356eae76c27d28ef38b579026e1112657db4ebbcfdc",
+      "row_group": 620,
+      "projection": "group-620.csv",
+      "days": {
+        "2026-12-29": 641
+      },
+      "projection_sha256": "539a1d1593a931801c8a350616fae6ac29d3cf5af119917a1547d1956f385f20"
+    },
+    {
+      "etag": "\"68430b8ea660ff48358b2f9763dbb3eb-560\"",
+      "time_utc": "2027-01-01T04:24:29.019637+00:00",
+      "from_prior": "tableau-corridor-621.csv",
+      "chunk_sha256": "833c756853bd74b634d40bf4809635f14426ea8fbac0a58275192020645ab9fd",
+      "byte_range": [
+        4685090515,
+        4689500177
+      ],
+      "row_group": 621,
+      "projection": "group-621.csv",
+      "days": {
+        "2026-12-30": 631
+      },
+      "projection_sha256": "9c73e4f62e67c1b240ad742b25b26b40906ca518bacd8ebca254f26d649bd345"
+    }
+  ]
+}

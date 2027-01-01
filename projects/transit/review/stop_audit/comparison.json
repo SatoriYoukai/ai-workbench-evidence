@@ -1,0 +1,18 @@
+{
+  "alert_count": 301,
+  "target_count": 301,
+  "columns": 15,
+  "matches_by_station_day": true,
+  "raw_order_equal": false,
+  "json_match": true,
+  "only_independent": [],
+  "only_target": [],
+  "differences": [],
+  "sha256": {
+    "stop_alerts.csv": "a7cadbef24c1b983df367f65ff58a9023b5ea54375a5dff22eea9c84b63a0b32",
+    "stop_monitor.json": "db900b218c73cf4883b6558899b56c6d77c3abca1e8a3da56bb2b123cd45281a",
+    "stop_monitor_protocol.md": "eefde9ecc1803e8323b2ab76549b4ecfeda23e3266ee89a8a47b016a93c6d734",
+    "manifest.csv": "cbe0a1fc65cc919ddff6cd4b35f036c4f4a3a92a42bd574b9d32bd486f4d8525",
+    "prehistory.csv": "719a184c88f79b3d8c6d81cf1c9c38c0363dc9e7d004158617a85c315f036a75"
+  }
+}

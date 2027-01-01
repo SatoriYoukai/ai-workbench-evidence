@@ -1,0 +1,67 @@
+--- a/src/pretix/locale/ja/LC_MESSAGES/django.po
++++ b/src/pretix/locale/ja/LC_MESSAGES/django.po
+@@ -6952,10 +6952,7 @@
+ "usages in some cases can be lower than this limit, e.g. in case of "
+ "cancellations."
+ msgstr ""
+-"1より大きい値を設定すると、バウチャーを最初に使用する際に、この数の製品に対し"
+-"て引き換える必要があります。2回目以降の使用では、これより少ない数の製品に対し"
+-"ても使用できます。この場合、キャンセルなどにより、合計の使用回数がこの上限を"
+-"下回ることがある点にご注意ください。"
++"1より大きい値を設定すると、バウチャーを最初に使用する際に、この数の製品に対して引き換える必要があります。2回目以降の使用では、これより少ない数の製品に対しても使用できます。この場合、キャンセルなどにより、合計の使用回数がこの下限を下回ることがある点にご注意ください。"
+ 
+ #: pretix/base/models/vouchers.py
+ msgid ""
+@@ -8450,8 +8447,7 @@
+ msgid ""
+ "All payments for this event need to be confirmed already, so no new orders "
+ "can be created."
+-msgstr ""
+-"このイベントの支払いはすでに確認されているため、新しい注文は作成できません。"
++msgstr "このイベントの支払い確認期限がすでに過ぎているため、新しい注文は作成できません。"
+ 
+ #: pretix/base/services/cart.py
+ msgid ""
+@@ -22005,9 +22001,7 @@
+ "Every purchase of this product represents one person who is allowed to enter "
+ "your event. By default, we will only offer ticket downloads for these "
+ "products."
+-msgstr ""
+-"この製品の購入ごとに、1人がイベントに参加できる権利が得られます。デフォルトで"
+-"は、これらの製品についてはチケットのダウンロードのみを提供します。"
++msgstr "この製品を 1 点購入するごとに、1 人がイベントに入場できます。デフォルトでは、この種類の製品に限り、チケットをダウンロードできます。"
+ 
+ #: pretix/control/templates/pretixcontrol/item/create.html
+ #: pretix/control/templates/pretixcontrol/item/index.html
+@@ -25393,11 +25387,7 @@
+ "responsibility to handle the exchange of money to offset the transactions "
+ "between the two organizers."
+ msgstr ""
+-"他の主催者にギフトカードを受け入れるように招待することができます。招待を受け"
+-"入れた後、彼らは自分のアカウントの同じページに移動して招待を受け入れる必要が"
+-"あります。他の主催者はギフトカードにお金を追加することができるため、あなたは"
+-"それらから集める必要があります。2人の主催者間の取引を相殺するためにお金の交換"
+-"を処理する責任があります。"
++"他の主催者にギフトカードの受け入れを依頼できます。招待を送信した後、相手の主催者は自分のアカウントで同じページを開き、招待を承諾する必要があります。相手の主催者もギフトカードにチャージできるため、その金額は相手から回収する必要があります。主催者間の取引に伴う精算は、あなたの責任で行ってください。"
+ 
+ #: pretix/control/templates/pretixcontrol/organizers/giftcard_acceptance_list.html
+ msgid ""
+@@ -31688,16 +31678,12 @@
+ "prefixes. Enter one allowed URL prefix per line. URL prefixes must include a "
+ "slash after the hostname."
+ msgstr ""
+-"お客様のドメインのDMARCレコードが見つかりませんでした。これは、ほとんどのメー"
+-"ルが拒否されたりスパムとしてマークされたりする可能性が非常に高いことを意味し"
+-"ます。ドメインのDNS設定を更新すべきです。"
++"リダイレクトが許可されるのは、次のいずれかのプレフィックスで始まるURLのみです。許可するURLのプレフィックスを1行に1つずつ入力してください。ホスト名の後には必ずスラッシュ（/）を入れてください。"
+ 
+ #: pretix/plugins/returnurl/views.py
+ msgid ""
+ "All values must be URLs that include at last one slash after the hostname."
+-msgstr ""
+-"すべての値は、ホスト名の後に最後にスラッシュが1つ含まれるURLでなければなりま"
+-"せん。"
++msgstr "すべての値に、ホスト名の後に少なくとも 1 つのスラッシュ（/）を含む URL を指定してください。"
+ 
+ #: pretix/plugins/sendmail/apps.py
+ msgid "Send out emails to all your customers or specific groups of customers."

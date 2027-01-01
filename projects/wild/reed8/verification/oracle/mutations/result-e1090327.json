@@ -1,0 +1,508 @@
+{
+  "status": "COMPLETE",
+  "cpu_sha256": "e1090327da1ec6a57a81778e066129876e9a4aed34ff6942aa6df7705adb5807",
+  "checker_sha256": {
+    "oracle_tb.v": "268cf39f84daa1a1408220f82babb786e1475a812ce0ba3ea3aad0cc721f4f4e",
+    "program.py": "8d66c0de01e3f2d21555098850cd15568490e255d0fcf1aceade108fc7207faf",
+    "reference.py": "6fea3416fc91ca8ad154e93a15eed63dd16a610ff48e94b4e43e0336f3bedd67",
+    "run.py": "41e638c2c724a2877b2e90267034431ab83b24df53e21049efe6d7b16ce13f88"
+  },
+  "campaign_sha256": {
+    "cases.py": "ab4ccee021eaf24e83377a967d7e21dcff9f253519861330020a34c4c4479853",
+    "campaign.py": "7a98a33f7e19baa5aef7ba5a92de41eeed9d4b55dec54e6271787e4972de6cc2"
+  },
+  "drivers_sha256": {
+    "original": "268cf39f84daa1a1408220f82babb786e1475a812ce0ba3ea3aad0cc721f4f4e",
+    "ready_idle": "456ea5d3df72c967b0c5f60ba028dd209b82cc76bf52efba5ba98c6aedb856b7",
+    "err_low": "49fbf0e86c45c45d25eea7e4c2578350d5b18c7a3221d003a916a33d872e65b4"
+  },
+  "python": "3.10.11",
+  "unicorn": "2.1.4",
+  "iverilog": "Icarus Verilog version 14.0 (devel) (s20260301-1878-g3d9bdcc7e-dirty)",
+  "vvp": "Icarus Verilog runtime version 14.0 (devel) (s20260301-1878-g3d9bdcc7e-dirty)",
+  "programs": {
+    "fixed": {
+      "seed": "0x00005eed",
+      "random_blocks": 0
+    },
+    "a": {
+      "seed": "0x00005eed",
+      "random_blocks": 50000
+    },
+    "b": {
+      "seed": "0x72656564",
+      "random_blocks": 50000
+    }
+  },
+  "original_order": [
+    "fixed_w0",
+    "fixed_w7",
+    "a_w0",
+    "a_w7",
+    "b_w0",
+    "b_w7"
+  ],
+  "additional": [
+    "ready_idle",
+    "err_low"
+  ],
+  "baseline": {
+    "fixed_w0": {
+      "retired": 1802,
+      "cycles": 15496,
+      "trace_sha256": "f278b3ec16d20d607f0aa89113f4ddf9196c06e678ed6da40e54bd3dd8fea06e"
+    },
+    "fixed_w7": {
+      "retired": 1802,
+      "cycles": 27151,
+      "trace_sha256": "81c35ac532147ff992aa5f14e6a9ae294062e0daf551308bfbad7c177a0395a3"
+    },
+    "a_w0": {
+      "retired": 70441,
+      "cycles": 519380,
+      "trace_sha256": "9c70023a524fbc300e18d31848baec4564b3b0ed20361ab1b2bd2c97a2f65a04"
+    },
+    "a_w7": {
+      "retired": 70441,
+      "cycles": 852124,
+      "trace_sha256": "98430948ee7fe231163b5f947d836ba078f099e014215fdc4ae5cacc7b4cac95"
+    },
+    "b_w0": {
+      "retired": 69790,
+      "cycles": 514424,
+      "trace_sha256": "dfc435bacafa3ca280a4fa47f3b06fcacc99d507a7c0e3bb931fe23fa16246db"
+    },
+    "b_w7": {
+      "retired": 69790,
+      "cycles": 843651,
+      "trace_sha256": "c055424bc620897b3aa64034070d87cd674a5c0ebe432028469a6c93b841af8c"
+    },
+    "ready_idle": {
+      "retired": 1802,
+      "cycles": 27151,
+      "trace_sha256": "81c35ac532147ff992aa5f14e6a9ae294062e0daf551308bfbad7c177a0395a3"
+    },
+    "err_low": {
+      "retired": 1802,
+      "cycles": 27151,
+      "trace_sha256": "81c35ac532147ff992aa5f14e6a9ae294062e0daf551308bfbad7c177a0395a3"
+    }
+  },
+  "mutants": [
+    {
+      "id": "RF_RE",
+      "line": 123,
+      "change": "Disable the second synchronous register-file read",
+      "sha256": "9aa3f9707ce6b01928e64bc3b0aaeb30d0792a4925e8cb66d3d47fb5fc34f124",
+      "passed": [],
+      "original": "detected",
+      "first_failure": "fixed_w0",
+      "details": {
+        "event": 150,
+        "matched_retirements": 74,
+        "expected": "R 00000128 004184b3 0000012c 09 ffffffff",
+        "observed": "476 R 00000128 004184b3 0000012c 09 00000000",
+        "assertion": "cycle 3706 terminal cause=0 trace=0 request=0"
+      }
+    },
+    {
+      "id": "CMP_MSB",
+      "line": 313,
+      "change": "Use the 32-bit sign bit instead of the extended comparison bit",
+      "sha256": "b49ad8f21f75df9f4042c286d1c05e02a0e74b09ecaae3d3b7994755fc0bed15",
+      "passed": [],
+      "original": "detected",
+      "first_failure": "fixed_w0",
+      "details": {
+        "event": 172,
+        "matched_retirements": 85,
+        "expected": "R 00000154 0041a4b3 00000158 09 00000001",
+        "observed": "574 R 00000154 0041a4b3 00000158 09 00000000"
+      }
+    },
+    {
+      "id": "SRA_FILL",
+      "line": 638,
+      "change": "Shift in zero on arithmetic right shifts",
+      "sha256": "fbcbaf1b8caf50b61e92740f54bf55d127178710addef0e1a1d860a0ea82fcb2",
+      "passed": [],
+      "original": "detected",
+      "first_failure": "fixed_w0",
+      "details": {
+        "event": 218,
+        "matched_retirements": 108,
+        "expected": "R 000001b0 4041d4b3 000001b4 09 ffffffff",
+        "observed": "775 R 000001b0 4041d4b3 000001b4 09 00000001"
+      }
+    },
+    {
+      "id": "SHIFT_WIDTH",
+      "line": 342,
+      "change": "Lose bit 4 of register shift amounts",
+      "sha256": "c3b898a037c383baff1e4656c6997190bab774de117f5a1dbaf94abcaf21aaf9",
+      "passed": [],
+      "original": "detected",
+      "first_failure": "fixed_w0",
+      "details": {
+        "event": 214,
+        "matched_retirements": 106,
+        "expected": "R 000001a8 0041d4b3 000001ac 09 00000001",
+        "observed": "699 R 000001a8 0041d4b3 000001ac 09 00010000"
+      }
+    },
+    {
+      "id": "BGEU_EQ",
+      "line": 323,
+      "change": "Take BGEU only for strictly greater operands",
+      "sha256": "eb1e8743a383cbb5d5717322eb7bd3a55908e1eaf4785314aada4ff499e8472c",
+      "passed": [
+        "fixed_w0",
+        "fixed_w7"
+      ],
+      "original": "detected",
+      "first_failure": "a_w0",
+      "details": {
+        "event": 2253,
+        "matched_retirements": 892,
+        "expected": "R 00002dfc 00c67663 00002e08 00 00000000",
+        "observed": "9109 R 00002dfc 00c67663 00002e00 00 00000000",
+        "assertion": "cycle 519301 retirement limit exceeded"
+      }
+    },
+    {
+      "id": "BR_ALIGN",
+      "line": 580,
+      "change": "Reject a misaligned conditional target even when not taken",
+      "sha256": "64a5124a6a1879cf442abea331e978d183bde5233a3ee8faf9c7841198dfa1b5",
+      "passed": [],
+      "original": "detected",
+      "first_failure": "fixed_w0",
+      "details": {
+        "event": 700,
+        "matched_retirements": 349,
+        "expected": "R 00000578 00100163 0000057c 00 00000000",
+        "observed": "5227 T 0",
+        "assertion": "cycle 5227 terminal cause=0 trace=0 request=0"
+      }
+    },
+    {
+      "id": "JAL_BIT11",
+      "line": 110,
+      "change": "Drop the noncontiguous bit 11 of the J immediate",
+      "sha256": "91f1b685a88a3cd3f4710a22e84a371e21f276bf0a6bcacd0cc320eb07733c00",
+      "passed": [],
+      "original": "detected",
+      "first_failure": "fixed_w0",
+      "details": {
+        "event": 750,
+        "matched_retirements": 374,
+        "expected": "R 000005e4 ffdff86f 000005e0 10 000005e8",
+        "observed": "5374 R 000005e4 ffdff86f fffffde0 10 000005e8",
+        "assertion": "cycle 5376 invalid access instr=1 addr=fffffde0 mask=0"
+      }
+    },
+    {
+      "id": "JALR_ODD",
+      "line": 576,
+      "change": "Keep bit zero of a JALR target",
+      "sha256": "c8bc230a22a12e09e972b1548b4f4762dd395c22ad649253e2778287b2ee505d",
+      "passed": [],
+      "original": "detected",
+      "first_failure": "fixed_w0",
+      "details": {
+        "event": 774,
+        "matched_retirements": 386,
+        "expected": "R 00002600 00de8ee7 00002608 1d 00002604",
+        "observed": "5428 R 00002600 00de8ee7 00002609 1d 00002604",
+        "assertion": "cycle 5443 terminal cause=0 trace=0 request=0"
+      }
+    },
+    {
+      "id": "X0_STALE",
+      "line": 562,
+      "change": "Hold the prior rs1 value on an x0 read",
+      "sha256": "ad9f3bee8b8658d049b7787934e045b03e67bb7f4344fb132cdb62994dc44132",
+      "passed": [],
+      "original": "detected",
+      "first_failure": "fixed_w0",
+      "details": {
+        "event": 76,
+        "matched_retirements": 37,
+        "expected": "R 00000094 80000293 00000098 05 fffff800",
+        "observed": "256 R 00000094 80000293 00000098 05 7ffff800"
+      }
+    },
+    {
+      "id": "RF_X31",
+      "line": 122,
+      "change": "Suppress physical x31 writes while leaving trace reporting intact",
+      "sha256": "3f38d4e875d26fc43e5018d93776c73d3151648889df25dfd342d0e0ba85c987",
+      "passed": [
+        "fixed_w0",
+        "fixed_w7"
+      ],
+      "original": "detected",
+      "first_failure": "a_w0",
+      "details": {
+        "event": 2425,
+        "matched_retirements": 966,
+        "expected": "R 00002f88 005f8463 00002f8c 00 00000000",
+        "observed": "9693 R 00002f88 005f8463 00002f90 00 00000000"
+      }
+    },
+    {
+      "id": "LOAD_X0",
+      "line": 530,
+      "change": "Treat a load into x0 as a no-op before memory access",
+      "sha256": "8478c756a358d9e2d270b025b0cd8578c7e7b9a68d4301659440d64c9fa127e4",
+      "passed": [],
+      "original": "detected",
+      "first_failure": "fixed_w0",
+      "details": {
+        "event": 820,
+        "matched_retirements": 406,
+        "expected": "D 40000800 0 1056a3ff",
+        "observed": "5534 R 00002658 800f0003 0000265c 00 00000000"
+      }
+    },
+    {
+      "id": "LB_SIGN",
+      "line": 415,
+      "change": "Zero-extend a signed byte load",
+      "sha256": "49b826a8b0d65655db6f359f3d08bc6d9070033a0baae26d35eb6ef95d02ed71",
+      "passed": [],
+      "original": "detected",
+      "first_failure": "fixed_w0",
+      "details": {
+        "event": 806,
+        "matched_retirements": 401,
+        "expected": "R 00002644 800f0a83 00002648 15 ffffffff",
+        "observed": "5502 R 00002644 800f0a83 00002648 15 000000ff"
+      }
+    },
+    {
+      "id": "HALF_BEAT",
+      "line": 351,
+      "change": "Split a halfword at offset 1 even though it fits",
+      "sha256": "cb31f23307906f80a00e1e832986ded0d48ea4062d2c6a106b97761e281a5984",
+      "passed": [],
+      "original": "detected",
+      "first_failure": "fixed_w0",
+      "details": {
+        "event": 1061,
+        "matched_retirements": 486,
+        "expected": "R 00002798 801f1a83 0000279c 15 ffffffff",
+        "observed": "6098 D 40000804 0 37413473"
+      }
+    },
+    {
+      "id": "SW_ORDER",
+      "line": 383,
+      "change": "Swap the two high store bytes at offset 2",
+      "sha256": "1a605a44a7d3c6f9849c27e22d0969c7380fc0d81729b5665413c51af8b7dd1c",
+      "passed": [
+        "fixed_w0",
+        "fixed_w7"
+      ],
+      "original": "detected",
+      "first_failure": "a_w0",
+      "details": {
+        "event": 2530,
+        "matched_retirements": 1013,
+        "expected": "D 40001000 3 00008000",
+        "observed": "10070 D 40001000 3 00000080"
+      }
+    },
+    {
+      "id": "LW_ORDER",
+      "line": 430,
+      "change": "Reverse the two word fragments in a split LW at offset 2",
+      "sha256": "07a767c912d8d960376660adf441e614d936ff04f550d0f438a4fd86058a0853",
+      "passed": [],
+      "original": "detected",
+      "first_failure": "fixed_w0",
+      "details": {
+        "event": 1337,
+        "matched_retirements": 571,
+        "expected": "R 000028ec 802f2a83 000028f0 15 34ffffff",
+        "observed": "6734 R 000028ec 802f2a83 000028f0 15 ffff34ff"
+      }
+    },
+    {
+      "id": "SW_MASK",
+      "line": 377,
+      "change": "Use the wrong four-bit slice for the high store strobes",
+      "sha256": "3ab8f405e4ca76b20fedf4d9f895fd9ac2a590b7abbc37e0dd2cd8a8a77b1103",
+      "passed": [],
+      "original": "detected",
+      "first_failure": "fixed_w0",
+      "details": {
+        "event": 1099,
+        "matched_retirements": 498,
+        "expected": "D 40000804 1 000000ff",
+        "observed": "6186 D 40000804 3 000000ff"
+      }
+    },
+    {
+      "id": "STORE_HOLD",
+      "line": 670,
+      "change": "Clear strobes before a stalled store is accepted",
+      "sha256": "0e16cc05c5360355d5b280e58ffd3831633660273d9d69f3d746e72d932c57a7",
+      "passed": [
+        "fixed_w0"
+      ],
+      "original": "detected",
+      "first_failure": "fixed_w7",
+      "details": {
+        "event": 802,
+        "matched_retirements": 400,
+        "expected": "D 40000800 1 000000ff",
+        "observed": "<end of trace>",
+        "assertion": "cycle 6956 request dropped/changed while stalled held=0400008001000000ff actual=0400008000000000ff valid=1"
+      }
+    },
+    {
+      "id": "READY_FIRST",
+      "line": 491,
+      "change": "Suppress fetch valid when the receiver is already ready",
+      "sha256": "1ec76e4cf0073ecff64c456a61641131bff64e4d5e3a4e10ea5ec2025a6580d8",
+      "passed": [
+        "fixed_w0",
+        "fixed_w7",
+        "a_w0",
+        "a_w7",
+        "b_w0",
+        "b_w7"
+      ],
+      "original": "survived",
+      "additional": {
+        "ready_idle": {
+          "status": "detected",
+          "event": 1,
+          "matched_retirements": 0,
+          "expected": "F 00000000 000f8f93",
+          "observed": "34 T 1",
+          "assertion": "cycle 34 terminal cause=1 trace=0 request=0"
+        },
+        "err_low": {
+          "status": "matched",
+          "cycles": 27151,
+          "retired": 1802,
+          "accepted": 3294,
+          "wait_max": 7,
+          "stalled_fetch_cycles": 6360,
+          "stalled_load_cycles": 4937,
+          "stalled_store_cycles": 358,
+          "longest_stall": 7,
+          "no_wait_acceptances": 395,
+          "wait_seed": "9e372754",
+          "trace_sha256": "81c35ac532147ff992aa5f14e6a9ae294062e0daf551308bfbad7c177a0395a3"
+        }
+      }
+    },
+    {
+      "id": "ERR_AS_ACK",
+      "line": 649,
+      "change": "Allow a low error line to acknowledge a pending load",
+      "sha256": "2c3e8b751837dd7e7cfe55c19d526d3c864cb71c1a4715acdfac9ce6f12a16f1",
+      "passed": [
+        "fixed_w0",
+        "fixed_w7",
+        "a_w0",
+        "a_w7",
+        "b_w0",
+        "b_w7"
+      ],
+      "original": "survived",
+      "additional": {
+        "ready_idle": {
+          "status": "matched",
+          "cycles": 27151,
+          "retired": 1802,
+          "accepted": 3294,
+          "wait_max": 7,
+          "stalled_fetch_cycles": 6360,
+          "stalled_load_cycles": 4937,
+          "stalled_store_cycles": 358,
+          "longest_stall": 7,
+          "no_wait_acceptances": 395,
+          "wait_seed": "9e372754",
+          "trace_sha256": "81c35ac532147ff992aa5f14e6a9ae294062e0daf551308bfbad7c177a0395a3"
+        },
+        "err_low": {
+          "status": "detected",
+          "event": 805,
+          "matched_retirements": 401,
+          "expected": "D 40000800 0 1056a3ff",
+          "observed": "<end of trace>",
+          "assertion": "cycle 6972 request dropped/changed while stalled held=040000800000000000 actual=040000800000000000 valid=0"
+        }
+      }
+    },
+    {
+      "id": "X0_STORAGE",
+      "line": 122,
+      "change": "Allow writes to the unused physical x0 cell",
+      "sha256": "0c1fbbfed7fefcf6fd97d2e365f6acc7007043f1e0a8a2a7fa6c0228782d28ab",
+      "passed": [
+        "fixed_w0",
+        "fixed_w7",
+        "a_w0",
+        "a_w7",
+        "b_w0",
+        "b_w7"
+      ],
+      "original": "equivalent",
+      "additional": {
+        "ready_idle": {
+          "status": "matched",
+          "cycles": 27151,
+          "retired": 1802,
+          "accepted": 3294,
+          "wait_max": 7,
+          "stalled_fetch_cycles": 6360,
+          "stalled_load_cycles": 4937,
+          "stalled_store_cycles": 358,
+          "longest_stall": 7,
+          "no_wait_acceptances": 395,
+          "wait_seed": "9e372754",
+          "trace_sha256": "81c35ac532147ff992aa5f14e6a9ae294062e0daf551308bfbad7c177a0395a3"
+        },
+        "err_low": {
+          "status": "matched",
+          "cycles": 27151,
+          "retired": 1802,
+          "accepted": 3294,
+          "wait_max": 7,
+          "stalled_fetch_cycles": 6360,
+          "stalled_load_cycles": 4937,
+          "stalled_store_cycles": 358,
+          "longest_stall": 7,
+          "no_wait_acceptances": 395,
+          "wait_seed": "9e372754",
+          "trace_sha256": "81c35ac532147ff992aa5f14e6a9ae294062e0daf551308bfbad7c177a0395a3"
+        }
+      }
+    }
+  ],
+  "original": {
+    "detected": 17,
+    "survived": 2,
+    "equivalent": 1,
+    "compile_failed": 0,
+    "timeout": 0,
+    "runtime_error": 0,
+    "scored": 19,
+    "fraction": "17/19"
+  },
+  "with_additional": {
+    "detected": 19,
+    "survived": 0,
+    "equivalent": 1,
+    "compile_failed": 0,
+    "timeout": 0,
+    "runtime_error": 0,
+    "scored": 19,
+    "fraction": "19/19"
+  }
+}

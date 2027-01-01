@@ -1,0 +1,22 @@
+--- a/indico/translations/uk_UA/LC_MESSAGES/messages-all.po
++++ b/indico/translations/uk_UA/LC_MESSAGES/messages-all.po
+@@ -17218,7 +17218,9 @@
+ 
+ #: indico/modules/events/editing/schemas.py
+ msgid "Cannot unset the only publishable file type"
+-msgstr "Неможливо видалити єдиний тип файлів для публіукацій"
++msgstr ""
++"Неможливо зняти позначку «Готово для публікації» з єдиного типу файлів із "
++"цією позначкою"
+ 
+ #: indico/modules/events/editing/schemas.py
+ msgid "Invalid file type used"
+@@ -18795,7 +18797,7 @@
+ 
+ #: indico/modules/events/management/templates/base.html
+ msgid "See the display page of the event"
+-msgstr "Показати сторінку огляду категорії"
++msgstr "Показати сторінку огляду заходу"
+ 
+ #: indico/modules/events/management/templates/base.html
+ msgid "This event has been locked and cannot be modified."

@@ -1,0 +1,29 @@
+{
+  "bitstream_sha256": "25b1104c23b0b60325821f341447abddd0658c6dd6fd084373723b7b4ceb1023",
+  "counts": {
+    "bottom_carry_selects": 48,
+    "carry_cells": 309,
+    "carry_input_swaps": 162,
+    "connected_lut_inputs": 6644,
+    "ebr_bits_checked": 65536,
+    "ebr_unspecified_bits_from_image": 12288,
+    "lut_bits": 37696,
+    "registers": 707,
+    "truth_tables_changed_by_routing": 1764
+  },
+  "generated_verilog_sha256": "d784a955d9334f8027d049865461d2fae5aa8be136201ad2c7dfe5b837b17589",
+  "negative_controls": {
+    "DFF_ENABLE": "X16/Y7/lc6 DFF_ENABLE differs",
+    "LUT_INIT": "X16/Y7/lc6 LUT_INIT differs after routing"
+  },
+  "routed_sha256": "21f0da6363dec88c950da23d5699bcd0d55d604b2e27f2ec0595857a495fc2fb",
+  "scope": "LC and EBR settings from unpacked image with companion routed connectivity, no timing delays",
+  "sites": {
+    "ICESTORM_LC": 2356,
+    "ICESTORM_RAM": 19,
+    "ICESTORM_SPRAM": 2,
+    "SB_GB": 5,
+    "SB_IO": 14
+  },
+  "wires": 3003
+}

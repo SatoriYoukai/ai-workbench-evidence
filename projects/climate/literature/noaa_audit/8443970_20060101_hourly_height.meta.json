@@ -1,0 +1,1 @@
+{"utc": "2027-01-01T03:51:02.678990+00:00", "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?station=8443970&product=hourly_height&begin_date=20060101&end_date=20060131&units=metric&datum=STND&format=json&time_zone=gmt&application=TideProductAudit", "bytes": 45980, "sha256": "379ea6086eb3c67621d3a7512ad3142900781c2bfdf987737fbfe75fe740f170"}

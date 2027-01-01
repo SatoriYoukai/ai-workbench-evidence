@@ -1,0 +1,43 @@
+group,field,days,matching_shifts,other_best_fits,other_best_shifts,minus_one,plus_one,unique
+all,combined,1459,0,771,-1,771,756,610
+offset=-11,combined,17,0,16,1,15,16,0
+offset=-10,combined,73,0,48,-1,48,45,19
+offset=-8,combined,254,0,166,-1,166,162,84
+offset=-6,combined,318,0,168,-1,168,165,114
+offset=-5,combined,718,0,325,-1,325,317,372
+offset=-4,combined,47,0,28,1,26,28,14
+offset=10,combined,13,0,8,1 2,7,8,5
+offset=12,combined,19,0,16,-3 -2 -1,16,15,2
+group=2000,combined,40,0,27,-1,27,24,12
+group=2010,combined,3,0,2,-9 -8 -7 -6 -5 -4 -3 -2 -1 1 2 3 4 5 6,2,2,1
+group=2015,combined,41,0,32,-1,32,31,6
+group=2020,combined,52,0,35,-1,35,34,15
+group=2025,combined,1323,0,675,-1,675,665,576
+all,separate,1459,0,771,-1,771,763,610
+offset=-11,separate,17,0,16,1,15,16,0
+offset=-10,separate,73,0,48,-1,48,45,19
+offset=-8,separate,254,0,166,-1,166,163,84
+offset=-6,separate,318,0,168,-1 1,168,168,114
+offset=-5,separate,718,0,325,-1,325,319,372
+offset=-4,separate,47,0,28,1,26,28,14
+offset=10,separate,13,0,8,1 2,7,8,5
+offset=12,separate,19,0,16,-3 -2 -1 1,16,16,2
+group=2000,separate,40,0,27,-1,27,24,12
+group=2010,separate,3,0,2,-9 -8 -7 -6 -5 -4 -3 -2 -1 1 2 3 4 5 6 61 62 63 64 65 66 67 68 69 70 71 72 73 74,2,2,1
+group=2015,separate,41,0,32,-1,32,31,6
+group=2020,separate,52,0,35,-1,35,34,15
+group=2025,separate,1323,0,675,-1,675,672,576
+all,values,1459,0,776,1,772,776,596
+offset=-11,values,17,0,16,1,15,16,0
+offset=-10,values,73,0,48,-1 1,48,48,17
+offset=-8,values,254,0,166,-1,166,162,84
+offset=-6,values,318,0,174,1,169,174,105
+offset=-5,values,718,0,325,-1,325,324,369
+offset=-4,values,47,0,29,1,26,29,14
+offset=10,values,13,0,8,1 2,7,8,5
+offset=12,values,19,0,16,-3 -2 -1,16,15,2
+group=2000,values,40,0,28,-1,28,24,12
+group=2010,values,3,0,2,-9 -8 -7 -6 -5 -4 -3 -2 -1 1 2 3 4 5 6,2,2,1
+group=2015,values,41,0,32,-1,32,31,6
+group=2020,values,52,0,35,-1,35,34,15
+group=2025,values,1323,0,685,1,675,685,562

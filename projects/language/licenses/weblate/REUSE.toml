@@ -1,0 +1,16 @@
+# Locale-file excerpt from https://github.com/WeblateOrg/weblate/blob/ebdccd6cbadd662f9f266a4a2dd6b5bc249ece54/REUSE.toml
+version = 1
+
+[[annotations]]
+path = [
+  "docs/locales/*/LC_MESSAGES/docs.po",
+  "docs/locales/docs.pot",
+  "weblate/locale/*/LC_MESSAGES/django.po",
+  "weblate/locale/*/LC_MESSAGES/djangojs.po",
+  "weblate/locale/django.pot",
+  "weblate/locale/djangojs.pot"
+]
+precedence = "aggregate"
+SPDX-FileCopyrightText = "Michal Čihař <michal@weblate.org>"
+SPDX-License-Identifier = "MIT"
+

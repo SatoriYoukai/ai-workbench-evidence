@@ -1,0 +1,11 @@
+--- a/src/oscar/locale/tr/LC_MESSAGES/django.po
++++ b/src/oscar/locale/tr/LC_MESSAGES/django.po
+@@ -6958,7 +6958,7 @@
+ #: templates/oscar/customer/order/order_detail.html:96
+ #: templates/oscar/dashboard/orders/order_detail.html:203
+ msgid "Basket total (inc. discounts)"
+-msgstr "Sepet tutarı (indirimler hariç)"
++msgstr "Sepet tutarı (indirimler dahil)"
+ 
+ #: templates/oscar/customer/order/order_detail.html:111
+ #: templates/oscar/dashboard/orders/order_detail.html:222

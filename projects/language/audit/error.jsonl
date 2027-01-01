@@ -1,0 +1,5 @@
+{"project": "pretix", "path": "pretix/locale/ang/LC_MESSAGES/djangojs.mo", "locale": "ang", "error": "ValueError('invalid token in plural form: EXPRESSION')"}
+{"project": "pretix", "path": "pretix/locale/enm/LC_MESSAGES/djangojs.mo", "locale": "enm", "error": "ValueError('invalid token in plural form: EXPRESSION')"}
+{"project": "pretix", "path": "pretix/locale/fo/LC_MESSAGES/djangojs.mo", "locale": "fo", "error": "ValueError('invalid token in plural form: EXPRESSION')"}
+{"project": "pretix", "path": "pretix/locale/nan/LC_MESSAGES/djangojs.mo", "locale": "nan", "error": "ValueError('invalid token in plural form: EXPRESSION')"}
+{"project": "pretix", "path": "pretix/locale/vls/LC_MESSAGES/djangojs.mo", "locale": "vls", "error": "ValueError('invalid token in plural form: EXPRESSION')"}

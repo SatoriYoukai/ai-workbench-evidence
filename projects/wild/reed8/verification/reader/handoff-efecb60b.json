@@ -1,0 +1,57 @@
+{
+  "engine": "159.0.8154.113",
+  "file": "Reed8.html",
+  "sha256": "efecb60b80e91dc57425c1672368bd39cf6e6878c5425c811e1727a757ae2e93",
+  "external": [],
+  "errors": [],
+  "pageNotes": [],
+  "import": "reader-local.bin · 本地导入样本 · 15 采样 · 2.000 MHz · 总时长 7.50 µs",
+  "recovered": [
+    {
+      "stage": "proof → RTC",
+      "title": "reader-local.bin · 本地导入样本 · 15 采样 · 2.000 MHz · 总时长 7.50 µs",
+      "sameBytes": true
+    },
+    {
+      "stage": "lcd → lab replay",
+      "title": "reader-local.bin · 本地导入样本 · 15 采样 · 2.000 MHz · 总时长 7.50 µs",
+      "sameBytes": true
+    },
+    {
+      "stage": "spi → lab replay",
+      "title": "reader-local.bin · 本地导入样本 · 15 采样 · 2.000 MHz · 总时长 7.50 µs",
+      "sameBytes": true
+    }
+  ],
+  "proofControl": "0x07 控制\t0x03\tRS=11 (32.768 kHz) · SQWE=0（方波输出关闭） · OUT=0",
+  "lcd": {
+    "title": "液晶 · 已修改 · 快速 · 信号实验 · 仿真回读 · 283 采样 · 1.714 MHz · 总时长 165.08 µs",
+    "tagsVerified": 32,
+    "positions": [
+      "指令 0x28 #24 – 28 (10290 – 10485)",
+      "数据 0x30 · 0 #277 – 281 (28453 – 28649)",
+      "数据 0x5A · Z #82 – 86 (14391 – 14587)"
+    ],
+    "divisor": "7",
+    "waveMatches": true,
+    "sha256": "d394b064c43b743a68b74831d08ff29e80e19c4319d1590c1d22ee12ae4fb4ef",
+    "replayMatches": true,
+    "replayTagsVerified": 32
+  },
+  "spi": {
+    "title": "加速度计 · 已修改 · 快速 · 信号实验 · 仿真回读 · 686 采样 · 705.88 kHz · 总时长 971.83 µs",
+    "tagsVerified": 21,
+    "positions": [
+      "帧 1 · MOSI 0xF2 #6 – 34 (666 – 694)",
+      "帧 3 · Z hi 0xFF #654 – 682 (25793 – 25821)",
+      "帧 3 · Y lo 0xEB #558 – 586 (25697 – 25725)"
+    ],
+    "divisor": "17",
+    "waveMatches": true,
+    "sha256": "7db02d4514bcf7332aa70050f55451f86d922289e3b5a2a460d398b4ae50e8b6",
+    "replayMatches": true,
+    "replayTagsVerified": 21
+  },
+  "outcome": "passed",
+  "sameFile": true
+}

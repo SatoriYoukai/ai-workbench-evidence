@@ -1,0 +1,11 @@
+--- a/src/pretix/locale/pl/LC_MESSAGES/django.po
++++ b/src/pretix/locale/pl/LC_MESSAGES/django.po
+@@ -15022,7 +15022,7 @@
+ 
+ #: pretix/control/forms/event.py
+ msgid "Subject for approved order"
+-msgstr "Temat dla otrzymanego zamówienia"
++msgstr "Temat dla zatwierdzonego zamówienia"
+ 
+ #: pretix/control/forms/event.py
+ msgid "Text for approved order"

@@ -1,0 +1,1056 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="1180 380 8840 6810" width="3200" height="2465" lang="zh-Hans" role="img" aria-labelledby="head desc">
+<title id="head">《浙江省垣坊巷全圖》城内跨水符号与水路次序</title>
+<desc id="desc">按原幅像素坐标重绘。图上数字省略共同前缀B。展示127条记录，含过墙、疑项和岸上题字。</desc>
+<rect x="1180" y="380" width="8840" height="6810" fill="#fcfaf5"/>
+<g id="heading">
+<text font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="bold" x="1500" y="682.08" fill="#16374b" font-size="103" text-anchor="start">《浙江省垣坊巷全圖》城内跨水符号与水路次序</text>
+<text font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif"  x="1507" y="878.28" fill="#546e7a" font-size="48" text-anchor="start">原图位置示意   /   数字省略共同前缀 B   /   顺序按图面编排，不推断水流方向</text>
+<text font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="bold" x="9660" y="698.76" fill="#16374b" font-size="66" text-anchor="end">独立读图  B</text>
+<text font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif"  x="9660" y="874.2" fill="#546e7a" font-size="45" text-anchor="end">第 2 轮    127 条记录</text>
+<path d="M1500 1028 L9660 1028" stroke="#cad5d4" stroke-linecap="round" stroke-width="5" />
+</g>
+<g id="legend">
+<rect x="1470" y="1370" width="1470" height="2075" rx="40" fill="#f2f2e9" stroke="none" stroke-width="0"/>
+<text font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="bold" x="1605" y="1568.4" fill="#16374b" font-size="65" text-anchor="start">读图方法</text>
+<circle cx="1642" cy="1720" r="21" fill="#ffffff" stroke="#165e86" stroke-width="9"/>
+<text font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif"  x="1730" y="1737.28" fill="#16374b" font-size="48" text-anchor="start">拱形</text>
+<rect x="1621" y="1839" width="42" height="32" rx="3" fill="#ffffff" stroke="#165e86" stroke-width="9"/>
+<text font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif"  x="1730" y="1872.28" fill="#16374b" font-size="48" text-anchor="start">直跨形</text>
+<rect x="1621" y="1969" width="42" height="42" rx="2" fill="#165e86" stroke="#fcfaf5" stroke-width="4"/>
+<text font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif"  x="1730" y="2007.28" fill="#16374b" font-size="48" text-anchor="start">过墙或题水门</text>
+<polygon points="1642,2098 1669,2125 1642,2152 1615,2125" fill="#fcfaf5" stroke="#ac5913" stroke-width="8"/>
+<text font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif"  x="1730" y="2142.28" fill="#16374b" font-size="48" text-anchor="start">疑项或邻楼</text>
+<path d="M1624 2242 L1660 2278" stroke="#ac5913" stroke-linecap="round" stroke-width="9" />
+<path d="M1624 2278 L1660 2242" stroke="#ac5913" stroke-linecap="round" stroke-width="9" />
+<text font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif"  x="1730" y="2277.28" fill="#16374b" font-size="48" text-anchor="start">岸上题字</text>
+<circle cx="1642" cy="2395" r="13" fill="#16374b" stroke="#fcfaf5" stroke-width="4"/>
+<text font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif"  x="1730" y="2412.28" fill="#16374b" font-size="48" text-anchor="start">河道交汇</text>
+<circle cx="1642" cy="2530" r="22" fill="#fcfaf5" stroke="#165e86" stroke-width="6"/>
+<circle cx="1642" cy="2530" r="9" fill="#165e86" stroke="none" stroke-width="0"/>
+<text font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif"  x="1730" y="2547.28" fill="#16374b" font-size="48" text-anchor="start">图上水面止处</text>
+<path d="M1595 2690 L1690 2690" stroke="#ac5913" stroke-linecap="round" stroke-width="8" stroke-dasharray="14 12"/>
+<text font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif"  x="1730" y="2707.28" fill="#16374b" font-size="48" text-anchor="start">隔墙相接待核</text>
+<text font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif"  x="1605" y="2901.56" fill="#546e7a" font-size="46" text-anchor="start">颜色区分水路组。</text>
+<text font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif"  x="1605" y="3024.2" fill="#546e7a" font-size="45" text-anchor="start">加号表示附记，不编入干流。</text>
+<text font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif"  x="1605" y="3147.2" fill="#546e7a" font-size="45" text-anchor="start">疑字和备选字见逐项理由。</text>
+<text font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif"  x="1605" y="3270.2" fill="#546e7a" font-size="45" text-anchor="start">SVG 中悬停数字可查题字。</text>
+</g>
+<g id="paths">
+<g id="branch-A">
+<title>A 中央下干</title>
+<path d="M1700 4501 L1962 4464" stroke="#165e86" stroke-linecap="round" stroke-width="14" />
+<path d="M1962 4464 L2245 4453" stroke="#165e86" stroke-linecap="round" stroke-width="14" />
+<path d="M2245 4453 L2544 4456" stroke="#165e86" stroke-linecap="round" stroke-width="14" />
+<path d="M2544 4456 L2797 4438" stroke="#165e86" stroke-linecap="round" stroke-width="14" />
+<path d="M2797 4438 L2940 4436" stroke="#165e86" stroke-linecap="round" stroke-width="14" />
+<path d="M2940 4436 L3129 4431" stroke="#165e86" stroke-linecap="round" stroke-width="14" />
+<path d="M3129 4431 L3472 4409" stroke="#165e86" stroke-linecap="round" stroke-width="14" />
+<path d="M3472 4409 L3774 4382" stroke="#165e86" stroke-linecap="round" stroke-width="14" />
+<path d="M3774 4382 L3975 4360" stroke="#165e86" stroke-linecap="round" stroke-width="14" />
+<path d="M3975 4360 L4165 4357" stroke="#165e86" stroke-linecap="round" stroke-width="14" />
+<path d="M4165 4357 L4389 4319" stroke="#165e86" stroke-linecap="round" stroke-width="14" />
+<path d="M4389 4319 L4587 4287" stroke="#165e86" stroke-linecap="round" stroke-width="14" />
+<path d="M4587 4287 L4812 4229" stroke="#165e86" stroke-linecap="round" stroke-width="14" />
+<path d="M4812 4229 L5014 4188" stroke="#165e86" stroke-linecap="round" stroke-width="14" />
+<path d="M5014 4188 L5260 4159" stroke="#165e86" stroke-linecap="round" stroke-width="14" />
+<path d="M5260 4159 L5543 4118" stroke="#165e86" stroke-linecap="round" stroke-width="14" />
+<path d="M5543 4118 L6039 4048" stroke="#165e86" stroke-linecap="round" stroke-width="14" />
+<path d="M6039 4048 L6521 3966" stroke="#165e86" stroke-linecap="round" stroke-width="14" />
+<path d="M6521 3966 L7045 3857" stroke="#165e86" stroke-linecap="round" stroke-width="14" />
+<path d="M7045 3857 L7431 3776" stroke="#165e86" stroke-linecap="round" stroke-width="14" />
+<path d="M7431 3776 L7844 3676" stroke="#165e86" stroke-linecap="round" stroke-width="14" />
+<path d="M7844 3676 L8205 3574" stroke="#165e86" stroke-linecap="round" stroke-width="14" />
+<path d="M8205 3574 L8370 3548" stroke="#165e86" stroke-linecap="round" stroke-width="14" />
+<path d="M8370 3548 L8470 3541" stroke="#165e86" stroke-linecap="round" stroke-width="14" />
+<path d="M8470 3541 L8650 3530" stroke="#165e86" stroke-linecap="round" stroke-width="14" />
+<path d="M8650 3530 L8940 3451" stroke="#165e86" stroke-linecap="round" stroke-width="14" />
+<path d="M8940 3451 L9190 3300" stroke="#165e86" stroke-linecap="round" stroke-width="14" />
+<path d="M9190 3300 L9331 3279" stroke="#165e86" stroke-linecap="round" stroke-width="14" />
+</g>
+<g id="branch-A_plus">
+<title>A+ 鹽桥旁楼</title>
+</g>
+<g id="branch-C">
+<title>C 中央上干</title>
+<path d="M3975 4360 L3971 4258" stroke="#067d76" stroke-linecap="round" stroke-width="14" />
+<path d="M3971 4258 L3968 4131" stroke="#067d76" stroke-linecap="round" stroke-width="14" />
+<path d="M3968 4131 L3969 3997" stroke="#067d76" stroke-linecap="round" stroke-width="14" />
+<path d="M3969 3997 L4019 3860" stroke="#067d76" stroke-linecap="round" stroke-width="14" />
+<path d="M4019 3860 L4137 3780" stroke="#067d76" stroke-linecap="round" stroke-width="14" />
+<path d="M4137 3780 L4280 3735" stroke="#067d76" stroke-linecap="round" stroke-width="14" />
+<path d="M4280 3735 L4432 3700" stroke="#067d76" stroke-linecap="round" stroke-width="14" />
+<path d="M4432 3700 L4598 3685" stroke="#067d76" stroke-linecap="round" stroke-width="14" />
+<path d="M4598 3685 L4781 3655" stroke="#067d76" stroke-linecap="round" stroke-width="14" />
+<path d="M4781 3655 L4986 3642" stroke="#067d76" stroke-linecap="round" stroke-width="14" />
+<path d="M4986 3642 L5191 3618" stroke="#067d76" stroke-linecap="round" stroke-width="14" />
+<path d="M5191 3618 L5402 3579" stroke="#067d76" stroke-linecap="round" stroke-width="14" />
+<path d="M5402 3579 L5624 3565" stroke="#067d76" stroke-linecap="round" stroke-width="14" />
+<path d="M5624 3565 L5847 3535" stroke="#067d76" stroke-linecap="round" stroke-width="14" />
+<path d="M5847 3535 L6181 3500" stroke="#067d76" stroke-linecap="round" stroke-width="14" />
+<path d="M6181 3500 L6380 3465" stroke="#067d76" stroke-linecap="round" stroke-width="14" />
+<path d="M6380 3465 L6600 3425" stroke="#067d76" stroke-linecap="round" stroke-width="14" />
+<path d="M6600 3425 L6944 3352" stroke="#067d76" stroke-linecap="round" stroke-width="14" />
+<path d="M6944 3352 L7275 3296" stroke="#067d76" stroke-linecap="round" stroke-width="14" />
+<path d="M7275 3296 L7534 3210" stroke="#067d76" stroke-linecap="round" stroke-width="14" />
+<path d="M7534 3210 L7789 3178" stroke="#067d76" stroke-linecap="round" stroke-width="14" />
+<path d="M7789 3178 L8134 3192" stroke="#067d76" stroke-linecap="round" stroke-width="14" />
+<path d="M8134 3192 L8350 3200" stroke="#067d76" stroke-linecap="round" stroke-width="14" />
+<path d="M8350 3200 L8482 3207" stroke="#067d76" stroke-linecap="round" stroke-width="14" />
+<path d="M8482 3207 L8704 3110" stroke="#067d76" stroke-linecap="round" stroke-width="14" />
+<path d="M8704 3110 L8883 3006" stroke="#067d76" stroke-linecap="round" stroke-width="14" />
+<path d="M8883 3006 L9010 2930" stroke="#067d76" stroke-linecap="round" stroke-width="14" />
+</g>
+<g id="branch-C1">
+<title>C1 胭脂短接</title>
+<path d="M8350 3200 L8365 3372" stroke="#067d76" stroke-linecap="round" stroke-width="14" />
+<path d="M8365 3372 L8370 3548" stroke="#067d76" stroke-linecap="round" stroke-width="14" />
+</g>
+<g id="branch-C2">
+<title>C2 洗馬短接</title>
+<path d="M9010 2930 L9119 3075" stroke="#067d76" stroke-linecap="round" stroke-width="14" />
+<path d="M9119 3075 L9190 3300" stroke="#067d76" stroke-linecap="round" stroke-width="14" />
+</g>
+<g id="branch-D">
+<title>D 閘桥支河</title>
+<path d="M2940 4436 L2913 4740" stroke="#3a6894" stroke-linecap="round" stroke-width="14" />
+<path d="M2913 4740 L2916 5100" stroke="#3a6894" stroke-linecap="round" stroke-width="14" />
+<path d="M2916 5100 L2945 5501" stroke="#3a6894" stroke-linecap="round" stroke-width="14" />
+<path d="M2945 5501 L2977 5620" stroke="#3a6894" stroke-linecap="round" stroke-width="14" />
+<path d="M2977 5620 L3001 5710" stroke="#3a6894" stroke-linecap="round" stroke-width="14" />
+<path d="M3001 5710 L2987 5780" stroke="#3a6894" stroke-linecap="round" stroke-width="14" />
+<path d="M2987 5780 L2943 5834" stroke="#3a6894" stroke-linecap="round" stroke-width="14" />
+<path d="M2943 5834 L2885 5860" stroke="#3a6894" stroke-linecap="round" stroke-width="14" />
+<path d="M2885 5860 L2812 5885" stroke="#3a6894" stroke-linecap="round" stroke-width="14" />
+<path d="M2812 5885 L2744 5973" stroke="#3a6894" stroke-linecap="round" stroke-width="14" />
+<path d="M2744 5973 L2702 6159" stroke="#3a6894" stroke-linecap="round" stroke-width="14" />
+<path d="M2702 6159 L2618 6559" stroke="#3a6894" stroke-linecap="round" stroke-width="14" />
+</g>
+<g id="branch-D1">
+<title>D1 贡院外支河</title>
+<path d="M7848 4291 L8028 4272" stroke="#3a6894" stroke-linecap="round" stroke-width="14" />
+<path d="M8028 4272 L8430 4144" stroke="#3a6894" stroke-linecap="round" stroke-width="14" />
+<path d="M8430 4144 L8490 4060" stroke="#3a6894" stroke-linecap="round" stroke-width="14" />
+<path d="M8490 4060 L8530 3980" stroke="#3a6894" stroke-linecap="round" stroke-width="14" />
+<path d="M8530 3980 L8536 3793" stroke="#3a6894" stroke-linecap="round" stroke-width="14" />
+<path d="M8536 3793 L8470 3541" stroke="#3a6894" stroke-linecap="round" stroke-width="14" />
+</g>
+<g id="branch-E">
+<title>E 东河主干</title>
+<path d="M3941 5748 L4123 5740" stroke="#954939" stroke-linecap="round" stroke-width="14" />
+<path d="M4123 5740 L4437 5725" stroke="#954939" stroke-linecap="round" stroke-width="14" />
+<path d="M4437 5725 L4709 5689" stroke="#954939" stroke-linecap="round" stroke-width="14" />
+<path d="M4709 5689 L4952 5678" stroke="#954939" stroke-linecap="round" stroke-width="14" />
+<path d="M4952 5678 L5186 5635" stroke="#954939" stroke-linecap="round" stroke-width="14" />
+<path d="M5186 5635 L5422 5616" stroke="#954939" stroke-linecap="round" stroke-width="14" />
+<path d="M5422 5616 L5645 5605" stroke="#954939" stroke-linecap="round" stroke-width="14" />
+<path d="M5645 5605 L5961 5578" stroke="#954939" stroke-linecap="round" stroke-width="14" />
+<path d="M5961 5578 L6599 5446" stroke="#954939" stroke-linecap="round" stroke-width="14" />
+<path d="M6599 5446 L7366 5295" stroke="#954939" stroke-linecap="round" stroke-width="14" />
+<path d="M7366 5295 L8029 5111" stroke="#954939" stroke-linecap="round" stroke-width="14" />
+<path d="M8029 5111 L8575 4930" stroke="#954939" stroke-linecap="round" stroke-width="14" />
+<path d="M8575 4930 L8940 4830" stroke="#954939" stroke-linecap="round" stroke-width="14" />
+<path d="M8940 4830 L9172 4769" stroke="#954939" stroke-linecap="round" stroke-width="14" />
+<path d="M9172 4769 L9393 4757" stroke="#954939" stroke-linecap="round" stroke-width="14" />
+</g>
+<g id="branch-E1">
+<title>E1 横河支河</title>
+<path d="M5645 5605 L5645 5774" stroke="#954939" stroke-linecap="round" stroke-width="14" />
+<path d="M5645 5774 L5634 5991" stroke="#954939" stroke-linecap="round" stroke-width="14" />
+<path d="M5634 5991 L5626 6149" stroke="#954939" stroke-linecap="round" stroke-width="14" />
+<path d="M5626 6149 L5626 6268" stroke="#954939" stroke-linecap="round" stroke-width="14" />
+<path d="M5626 6268 L5620 6409" stroke="#954939" stroke-linecap="round" stroke-width="14" />
+</g>
+<g id="branch-E2">
+<title>E2 駱駝支河</title>
+<path d="M8940 4830 L8912 4970" stroke="#954939" stroke-linecap="round" stroke-width="14" />
+<path d="M8912 4970 L8912 5150" stroke="#954939" stroke-linecap="round" stroke-width="14" />
+<path d="M8912 5150 L8921 5255" stroke="#954939" stroke-linecap="round" stroke-width="14" />
+<path d="M8921 5255 L8935 5390" stroke="#954939" stroke-linecap="round" stroke-width="14" />
+<path d="M8935 5390 L8903 5520" stroke="#954939" stroke-linecap="round" stroke-width="14" />
+<path d="M8903 5520 L8840 5600" stroke="#954939" stroke-linecap="round" stroke-width="14" />
+<path d="M8840 5600 L8820 5733" stroke="#954939" stroke-linecap="round" stroke-width="14" />
+</g>
+<g id="branch-E_plus">
+<title>E+ 岸上题字</title>
+</g>
+<g id="branch-F1">
+<title>F1 回龍支河</title>
+<path d="M7534 3210 L7554 3027" stroke="#765381" stroke-linecap="round" stroke-width="14" />
+<path d="M7554 3027 L7630 2866" stroke="#765381" stroke-linecap="round" stroke-width="14" />
+<path d="M7630 2866 L7680 2705" stroke="#765381" stroke-linecap="round" stroke-width="14" />
+<path d="M7680 2705 L7755 2557" stroke="#765381" stroke-linecap="round" stroke-width="14" />
+<path d="M7755 2557 L7816 2393" stroke="#765381" stroke-linecap="round" stroke-width="14" />
+<path d="M7816 2393 L7910 2244" stroke="#765381" stroke-linecap="round" stroke-width="14" />
+<path d="M7910 2244 L7940 2155" stroke="#765381" stroke-linecap="round" stroke-width="14" />
+</g>
+<g id="branch-F">
+<title>F 上部弧河</title>
+<path d="M6711 2292 L6900 2302" stroke="#765381" stroke-linecap="round" stroke-width="14" />
+<path d="M6900 2302 L7164 2285" stroke="#765381" stroke-linecap="round" stroke-width="14" />
+<path d="M7164 2285 L7569 2162" stroke="#765381" stroke-linecap="round" stroke-width="14" />
+<path d="M7569 2162 L7940 2155" stroke="#765381" stroke-linecap="round" stroke-width="14" />
+<path d="M7940 2155 L8204 2246" stroke="#765381" stroke-linecap="round" stroke-width="14" />
+<path d="M8204 2246 L8501 2428" stroke="#765381" stroke-linecap="round" stroke-width="14" />
+<path d="M8501 2428 L8827 2715" stroke="#765381" stroke-linecap="round" stroke-width="14" />
+<path d="M8827 2715 L8930 2830" stroke="#765381" stroke-linecap="round" stroke-width="14" />
+<path d="M8930 2830 L9010 2930" stroke="#765381" stroke-linecap="round" stroke-width="14" />
+</g>
+<g id="branch-F_plus">
+<title>F+ 满营另题水門</title>
+</g>
+<g id="branch-G">
+<title>G 满营下路</title>
+<path d="M4853 2796 L4917 2787" stroke="#2e7163" stroke-linecap="round" stroke-width="14" />
+<path d="M4917 2787 L5024 2686" stroke="#ac5913" stroke-linecap="round" stroke-width="9" stroke-dasharray="14 12"/>
+<path d="M5024 2686 L5191 2623" stroke="#2e7163" stroke-linecap="round" stroke-width="14" />
+<path d="M5191 2623 L5370 2601" stroke="#2e7163" stroke-linecap="round" stroke-width="14" />
+<path d="M5370 2601 L5525 2592" stroke="#2e7163" stroke-linecap="round" stroke-width="14" />
+<path d="M5525 2592 L5686 2643" stroke="#2e7163" stroke-linecap="round" stroke-width="14" />
+<path d="M5686 2643 L5813 2713" stroke="#2e7163" stroke-linecap="round" stroke-width="14" />
+<path d="M5813 2713 L5928 2730" stroke="#2e7163" stroke-linecap="round" stroke-width="14" />
+<path d="M5928 2730 L6026 2754" stroke="#2e7163" stroke-linecap="round" stroke-width="14" />
+<path d="M6026 2754 L6146 2767" stroke="#2e7163" stroke-linecap="round" stroke-width="14" />
+<path d="M6146 2767 L6256 2845" stroke="#2e7163" stroke-linecap="round" stroke-width="14" />
+<path d="M6256 2845 L6302 2957" stroke="#2e7163" stroke-linecap="round" stroke-width="14" />
+<path d="M6302 2957 L6340 3068" stroke="#2e7163" stroke-linecap="round" stroke-width="14" />
+<path d="M6340 3068 L6360 3171" stroke="#2e7163" stroke-linecap="round" stroke-width="14" />
+<path d="M6360 3171 L6374 3318" stroke="#2e7163" stroke-linecap="round" stroke-width="14" />
+<path d="M6374 3318 L6380 3465" stroke="#2e7163" stroke-linecap="round" stroke-width="14" />
+</g>
+<g id="branch-G1">
+<title>G1 满营上路</title>
+<path d="M5928 2730 L5925 2588" stroke="#2e7163" stroke-linecap="round" stroke-width="14" />
+<path d="M5925 2588 L5898 2445" stroke="#2e7163" stroke-linecap="round" stroke-width="14" />
+<path d="M5898 2445 L5907 2305" stroke="#2e7163" stroke-linecap="round" stroke-width="14" />
+<path d="M5907 2305 L5938 2195" stroke="#2e7163" stroke-linecap="round" stroke-width="14" />
+<path d="M5938 2195 L6021 2110" stroke="#2e7163" stroke-linecap="round" stroke-width="14" />
+<path d="M6021 2110 L6218 2112" stroke="#2e7163" stroke-linecap="round" stroke-width="14" />
+<path d="M6218 2112 L6458 2152" stroke="#2e7163" stroke-linecap="round" stroke-width="14" />
+<path d="M6458 2152 L6650 2226" stroke="#2e7163" stroke-linecap="round" stroke-width="14" />
+<path d="M6650 2226 L6711 2292" stroke="#ac5913" stroke-linecap="round" stroke-width="9" stroke-dasharray="14 12"/>
+</g>
+<g id="branch-H">
+<title>H 杭府院侧</title>
+<path d="M3326 2120 L3346 2187" stroke="#586995" stroke-linecap="round" stroke-width="14" />
+<path d="M3346 2187 L3360 2286" stroke="#ac5913" stroke-linecap="round" stroke-width="9" stroke-dasharray="14 12"/>
+<path d="M3360 2286 L3390 2335" stroke="#ac5913" stroke-linecap="round" stroke-width="9" stroke-dasharray="14 12"/>
+<path d="M3390 2335 L3507 2404" stroke="#586995" stroke-linecap="round" stroke-width="14" />
+<path d="M3507 2404 L3685 2376" stroke="#586995" stroke-linecap="round" stroke-width="14" />
+<path d="M3685 2376 L3886 2312" stroke="#586995" stroke-linecap="round" stroke-width="14" />
+<path d="M3886 2312 L4065 2253" stroke="#586995" stroke-linecap="round" stroke-width="14" />
+<path d="M4065 2253 L4225 2197" stroke="#586995" stroke-linecap="round" stroke-width="14" />
+<path d="M4225 2197 L4315 2214" stroke="#586995" stroke-linecap="round" stroke-width="14" />
+<path d="M4315 2214 L4386 2274" stroke="#586995" stroke-linecap="round" stroke-width="14" />
+<path d="M4386 2274 L4425 2390" stroke="#586995" stroke-linecap="round" stroke-width="14" />
+<path d="M4425 2390 L4444 2538" stroke="#586995" stroke-linecap="round" stroke-width="14" />
+<path d="M4444 2538 L4430 2831" stroke="#586995" stroke-linecap="round" stroke-width="14" />
+<path d="M4430 2831 L4445 2916" stroke="#586995" stroke-linecap="round" stroke-width="14" />
+</g>
+<g id="branch-H1">
+<title>H1 咸宁侧河</title>
+<path d="M3965 3384 L3965 3067" stroke="#586995" stroke-linecap="round" stroke-width="14" />
+<path d="M3965 3067 L4060 3010" stroke="#586995" stroke-linecap="round" stroke-width="14" />
+<path d="M4060 3010 L4445 2916" stroke="#586995" stroke-linecap="round" stroke-width="14" />
+<path d="M4445 2916 L4581 2886" stroke="#586995" stroke-linecap="round" stroke-width="14" />
+<path d="M4581 2886 L4820 2841" stroke="#586995" stroke-linecap="round" stroke-width="14" />
+<path d="M4820 2841 L4853 2796" stroke="#586995" stroke-linecap="round" stroke-width="14" />
+</g>
+<g id="branch-H2">
+<title>H2 涌金墙边河</title>
+<path d="M4853 2796 L4831 2640" stroke="#586995" stroke-linecap="round" stroke-width="14" />
+<path d="M4831 2640 L4805 2360" stroke="#586995" stroke-linecap="round" stroke-width="14" />
+<path d="M4805 2360 L4793 2112" stroke="#586995" stroke-linecap="round" stroke-width="14" />
+<path d="M4793 2112 L4782 1740" stroke="#586995" stroke-linecap="round" stroke-width="14" />
+<path d="M4782 1740 L4781 1431" stroke="#586995" stroke-linecap="round" stroke-width="14" />
+</g>
+</g>
+<g id="anchors">
+<g id="J01">
+<title>J01 B005、B006间向下分D。</title>
+<circle cx="2940" cy="4436" r="13" fill="#16374b" stroke="#fcfaf5" stroke-width="4"/>
+</g>
+<g id="J02">
+<title>J02 B008、B009间向上分C。</title>
+<circle cx="3975" cy="4360" r="13" fill="#16374b" stroke="#fcfaf5" stroke-width="4"/>
+</g>
+<g id="J03">
+<title>J03 B021、B022间向上通C1，与J04同在开阔水面。</title>
+<circle cx="8370" cy="3548" r="13" fill="#16374b" stroke="#fcfaf5" stroke-width="4"/>
+</g>
+<g id="J04">
+<title>J04 B021、B022间向下分D1，与J03略错开。</title>
+<circle cx="8470" cy="3541" r="13" fill="#16374b" stroke="#fcfaf5" stroke-width="4"/>
+</g>
+<g id="J05">
+<title>J05 B023、B024间向上通C2。</title>
+<circle cx="9190" cy="3300" r="13" fill="#16374b" stroke="#fcfaf5" stroke-width="4"/>
+</g>
+<g id="J06">
+<title>J06 B115、B116间向上通G。</title>
+<circle cx="6380" cy="3465" r="13" fill="#16374b" stroke="#fcfaf5" stroke-width="4"/>
+</g>
+<g id="J07">
+<title>J07 B118、B119间向上分F1。</title>
+<circle cx="7534" cy="3210" r="13" fill="#16374b" stroke="#fcfaf5" stroke-width="4"/>
+</g>
+<g id="J08">
+<title>J08 B120、B121间向下通C1。</title>
+<circle cx="8350" cy="3200" r="13" fill="#16374b" stroke="#fcfaf5" stroke-width="4"/>
+</g>
+<g id="J09">
+<title>J09 B412后的弧形水面分别承接B123、B125，二拱之间隔着陆地。</title>
+<circle cx="9010" cy="2930" r="13" fill="#16374b" stroke="#fcfaf5" stroke-width="4"/>
+</g>
+<g id="J10">
+<title>J10 B306、B307间向下分E1。</title>
+<circle cx="5645" cy="5605" r="13" fill="#16374b" stroke="#fcfaf5" stroke-width="4"/>
+</g>
+<g id="J11">
+<title>J11 B311、B312间向下分E2。</title>
+<circle cx="8940" cy="4830" r="13" fill="#16374b" stroke="#fcfaf5" stroke-width="4"/>
+</g>
+<g id="J12">
+<title>J12 B409、B410间，B406紧邻F的下岸。</title>
+<circle cx="7940" cy="2155" r="13" fill="#16374b" stroke="#fcfaf5" stroke-width="4"/>
+</g>
+<g id="J13">
+<title>J13 B507、B508间向上分G1，B508与B515分列两岔。</title>
+<circle cx="5928" cy="2730" r="13" fill="#16374b" stroke="#fcfaf5" stroke-width="4"/>
+</g>
+<g id="J14">
+<title>J14 B611、B612间经B610向上通H。</title>
+<circle cx="4445" cy="2916" r="13" fill="#16374b" stroke="#fcfaf5" stroke-width="4"/>
+</g>
+<g id="J15">
+<title>J15 B613靠满营墙一侧水面向上接H2，往B501的水口被墙隔断。</title>
+<circle cx="4853" cy="2796" r="13" fill="#16374b" stroke="#fcfaf5" stroke-width="4"/>
+</g>
+<g id="T01">
+<title>T01 B206左侧短圆端。</title>
+<circle cx="7848" cy="4291" r="22" fill="#fcfaf5" stroke="#16374b" stroke-width="6"/>
+<circle cx="7848" cy="4291" r="9" fill="#16374b" stroke="none" stroke-width="0"/>
+</g>
+<g id="T02">
+<title>T02 B301左侧短圆端，与D之间未见水面相接。</title>
+<circle cx="3941" cy="5748" r="22" fill="#fcfaf5" stroke="#16374b" stroke-width="6"/>
+<circle cx="3941" cy="5748" r="9" fill="#16374b" stroke="none" stroke-width="0"/>
+</g>
+<g id="T03">
+<title>T03 B319下方囊状水面圆端。</title>
+<circle cx="8820" cy="5733" r="22" fill="#fcfaf5" stroke="#16374b" stroke-width="6"/>
+<circle cx="8820" cy="5733" r="9" fill="#16374b" stroke="none" stroke-width="0"/>
+</g>
+<g id="T04">
+<title>T04 B611下方狭长水面圆端。</title>
+<circle cx="3965" cy="3384" r="22" fill="#fcfaf5" stroke="#16374b" stroke-width="6"/>
+<circle cx="3965" cy="3384" r="9" fill="#16374b" stroke="none" stroke-width="0"/>
+</g>
+<g id="T05">
+<title>T05 B601上侧水面止于院界。</title>
+<circle cx="3326" cy="2120" r="22" fill="#fcfaf5" stroke="#16374b" stroke-width="6"/>
+<circle cx="3326" cy="2120" r="9" fill="#16374b" stroke="none" stroke-width="0"/>
+</g>
+</g>
+<g id="labels">
+<rect x="1590" y="4168" width="84" height="84" rx="17" fill="#165e86" stroke="none" stroke-width="0"/>
+<text font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="bold" x="1632.0" y="4226.56" fill="#ffffff" font-size="46" text-anchor="middle">A</text>
+<text font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="bold" stroke="#fcfaf5" stroke-width="14" paint-order="stroke" stroke-linejoin="round" x="1700" y="4227.64" fill="#165e86" font-size="49" text-anchor="start">中央下干</text>
+<rect x="6720" y="4128" width="119" height="84" rx="17" fill="#165e86" stroke="none" stroke-width="0"/>
+<text font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="bold" x="6779.5" y="4186.56" fill="#ffffff" font-size="46" text-anchor="middle">A+</text>
+<text font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="bold" stroke="#fcfaf5" stroke-width="14" paint-order="stroke" stroke-linejoin="round" x="6865" y="4187.64" fill="#165e86" font-size="49" text-anchor="start">鹽桥旁楼</text>
+<rect x="4320" y="3418" width="84" height="84" rx="17" fill="#067d76" stroke="none" stroke-width="0"/>
+<text font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="bold" x="4362.0" y="3476.56" fill="#ffffff" font-size="46" text-anchor="middle">C</text>
+<text font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="bold" stroke="#fcfaf5" stroke-width="14" paint-order="stroke" stroke-linejoin="round" x="4430" y="3477.64" fill="#067d76" font-size="49" text-anchor="start">中央上干</text>
+<rect x="7890" y="3318" width="119" height="84" rx="17" fill="#067d76" stroke="none" stroke-width="0"/>
+<text font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="bold" x="7949.5" y="3376.56" fill="#ffffff" font-size="46" text-anchor="middle">C1</text>
+<text font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="bold" stroke="#fcfaf5" stroke-width="14" paint-order="stroke" stroke-linejoin="round" x="8035" y="3377.64" fill="#067d76" font-size="49" text-anchor="start">胭脂短接</text>
+<rect x="9340" y="2888" width="119" height="84" rx="17" fill="#067d76" stroke="none" stroke-width="0"/>
+<text font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="bold" x="9399.5" y="2946.56" fill="#ffffff" font-size="46" text-anchor="middle">C2</text>
+<text font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="bold" stroke="#fcfaf5" stroke-width="14" paint-order="stroke" stroke-linejoin="round" x="9485" y="2947.64" fill="#067d76" font-size="49" text-anchor="start">洗馬短接</text>
+<rect x="2250" y="5038" width="84" height="84" rx="17" fill="#3a6894" stroke="none" stroke-width="0"/>
+<text font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="bold" x="2292.0" y="5096.56" fill="#ffffff" font-size="46" text-anchor="middle">D</text>
+<text font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="bold" stroke="#fcfaf5" stroke-width="14" paint-order="stroke" stroke-linejoin="round" x="2360" y="5097.64" fill="#3a6894" font-size="49" text-anchor="start">閘桥支河</text>
+<rect x="7330" y="4323" width="119" height="84" rx="17" fill="#3a6894" stroke="none" stroke-width="0"/>
+<text font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="bold" x="7389.5" y="4381.56" fill="#ffffff" font-size="46" text-anchor="middle">D1</text>
+<text font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="bold" stroke="#fcfaf5" stroke-width="14" paint-order="stroke" stroke-linejoin="round" x="7475" y="4382.64" fill="#3a6894" font-size="49" text-anchor="start">贡院外支河</text>
+<rect x="4080" y="5408" width="84" height="84" rx="17" fill="#954939" stroke="none" stroke-width="0"/>
+<text font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="bold" x="4122.0" y="5466.56" fill="#ffffff" font-size="46" text-anchor="middle">E</text>
+<text font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="bold" stroke="#fcfaf5" stroke-width="14" paint-order="stroke" stroke-linejoin="round" x="4190" y="5467.64" fill="#954939" font-size="49" text-anchor="start">东河主干</text>
+<rect x="5030" y="6178" width="119" height="84" rx="17" fill="#954939" stroke="none" stroke-width="0"/>
+<text font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="bold" x="5089.5" y="6236.56" fill="#ffffff" font-size="46" text-anchor="middle">E1</text>
+<text font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="bold" stroke="#fcfaf5" stroke-width="14" paint-order="stroke" stroke-linejoin="round" x="5175" y="6237.64" fill="#954939" font-size="49" text-anchor="start">横河支河</text>
+<rect x="9080" y="5538" width="119" height="84" rx="17" fill="#954939" stroke="none" stroke-width="0"/>
+<text font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="bold" x="9139.5" y="5596.56" fill="#ffffff" font-size="46" text-anchor="middle">E2</text>
+<text font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="bold" stroke="#fcfaf5" stroke-width="14" paint-order="stroke" stroke-linejoin="round" x="9225" y="5597.64" fill="#954939" font-size="49" text-anchor="start">駱駝支河</text>
+<rect x="6240" y="5838" width="119" height="84" rx="17" fill="#954939" stroke="none" stroke-width="0"/>
+<text font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="bold" x="6299.5" y="5896.56" fill="#ffffff" font-size="46" text-anchor="middle">E+</text>
+<text font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="bold" stroke="#fcfaf5" stroke-width="14" paint-order="stroke" stroke-linejoin="round" x="6385" y="5897.64" fill="#954939" font-size="49" text-anchor="start">岸上题字</text>
+<rect x="7450" y="1838" width="84" height="84" rx="17" fill="#765381" stroke="none" stroke-width="0"/>
+<text font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="bold" x="7492.0" y="1896.56" fill="#ffffff" font-size="46" text-anchor="middle">F</text>
+<text font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="bold" stroke="#fcfaf5" stroke-width="14" paint-order="stroke" stroke-linejoin="round" x="7560" y="1897.64" fill="#765381" font-size="49" text-anchor="start">上部弧河</text>
+<rect x="7000" y="2638" width="119" height="84" rx="17" fill="#765381" stroke="none" stroke-width="0"/>
+<text font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="bold" x="7059.5" y="2696.56" fill="#ffffff" font-size="46" text-anchor="middle">F1</text>
+<text font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="bold" stroke="#fcfaf5" stroke-width="14" paint-order="stroke" stroke-linejoin="round" x="7145" y="2697.64" fill="#765381" font-size="49" text-anchor="start">回龍支河</text>
+<rect x="6520" y="1598" width="119" height="84" rx="17" fill="#765381" stroke="none" stroke-width="0"/>
+<text font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="bold" x="6579.5" y="1656.56" fill="#ffffff" font-size="46" text-anchor="middle">F+</text>
+<text font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="bold" stroke="#fcfaf5" stroke-width="14" paint-order="stroke" stroke-linejoin="round" x="6665" y="1657.64" fill="#765381" font-size="49" text-anchor="start">满营另题水門</text>
+<rect x="5140" y="2288" width="84" height="84" rx="17" fill="#2e7163" stroke="none" stroke-width="0"/>
+<text font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="bold" x="5182.0" y="2346.56" fill="#ffffff" font-size="46" text-anchor="middle">G</text>
+<text font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="bold" stroke="#fcfaf5" stroke-width="14" paint-order="stroke" stroke-linejoin="round" x="5250" y="2347.64" fill="#2e7163" font-size="49" text-anchor="start">满营下路</text>
+<rect x="5870" y="1838" width="119" height="84" rx="17" fill="#2e7163" stroke="none" stroke-width="0"/>
+<text font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="bold" x="5929.5" y="1896.56" fill="#ffffff" font-size="46" text-anchor="middle">G1</text>
+<text font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="bold" stroke="#fcfaf5" stroke-width="14" paint-order="stroke" stroke-linejoin="round" x="6015" y="1897.64" fill="#2e7163" font-size="49" text-anchor="start">满营上路</text>
+<rect x="3580" y="1858" width="84" height="84" rx="17" fill="#586995" stroke="none" stroke-width="0"/>
+<text font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="bold" x="3622.0" y="1916.56" fill="#ffffff" font-size="46" text-anchor="middle">H</text>
+<text font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="bold" stroke="#fcfaf5" stroke-width="14" paint-order="stroke" stroke-linejoin="round" x="3690" y="1917.64" fill="#586995" font-size="49" text-anchor="start">杭府院侧</text>
+<rect x="3430" y="3078" width="119" height="84" rx="17" fill="#586995" stroke="none" stroke-width="0"/>
+<text font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="bold" x="3489.5" y="3136.56" fill="#ffffff" font-size="46" text-anchor="middle">H1</text>
+<text font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="bold" stroke="#fcfaf5" stroke-width="14" paint-order="stroke" stroke-linejoin="round" x="3575" y="3137.64" fill="#586995" font-size="49" text-anchor="start">咸宁侧河</text>
+<rect x="4930" y="1618" width="119" height="84" rx="17" fill="#586995" stroke="none" stroke-width="0"/>
+<text font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="bold" x="4989.5" y="1676.56" fill="#ffffff" font-size="46" text-anchor="middle">H2</text>
+<text font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="bold" stroke="#fcfaf5" stroke-width="14" paint-order="stroke" stroke-linejoin="round" x="5075" y="1677.64" fill="#586995" font-size="49" text-anchor="start">涌金墙边河</text>
+</g>
+<g id="records">
+<g id="B001">
+<title>B001 无题 / A · 1 / 过墙 / 确 / (1700, 4501)　南端墙内外水面隔墙相对，未画楼亦未题名。</title>
+<rect x="1679" y="4480" width="42" height="42" rx="2" fill="#165e86" stroke="#fcfaf5" stroke-width="4"/>
+<text font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="bold" stroke="#fcfaf5" stroke-width="12" paint-order="stroke" stroke-linejoin="round" x="1700" y="4585.2" fill="#16374b" font-size="45" text-anchor="middle">001</text>
+</g>
+<g id="B002">
+<title>B002 六部 / A · 2 / 拱 / 确 / (1962, 4464)　</title>
+<circle cx="1962" cy="4464" r="21" fill="#ffffff" stroke="#165e86" stroke-width="9"/>
+<text font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="bold" stroke="#fcfaf5" stroke-width="12" paint-order="stroke" stroke-linejoin="round" x="1962" y="4548.2" fill="#16374b" font-size="45" text-anchor="middle">002</text>
+</g>
+<g id="B003">
+<title>B003 倉桥 / A · 3 / 拱 / 确 / (2245, 4453)　末字右旁近乔，属图上俗写。 人形与下部合读倉，通名下端分作乔脚。</title>
+<circle cx="2245" cy="4453" r="21" fill="#ffffff" stroke="#165e86" stroke-width="9"/>
+<text font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="bold" stroke="#fcfaf5" stroke-width="12" paint-order="stroke" stroke-linejoin="round" x="2245" y="4537.2" fill="#16374b" font-size="45" text-anchor="middle">003</text>
+</g>
+<g id="B004">
+<title>B004 □楼骨 / A · 4 / 拱 / 疑 / (2544, 4456)　首字木形上另有短撇，右部似公而上下分笔不清。第二字木旁右上细笔疏、下女，取楼。末字上小框下冖、月，暂读骨。</title>
+<circle cx="2544" cy="4456" r="21" fill="#ffffff" stroke="#165e86" stroke-width="9"/>
+<text font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="bold" stroke="#fcfaf5" stroke-width="12" paint-order="stroke" stroke-linejoin="round" x="2544" y="4540.2" fill="#16374b" font-size="45" text-anchor="middle">004</text>
+</g>
+<g id="B005">
+<title>B005 黑桥 / A · 5 / 拱 / 确 / (2797, 4438)　</title>
+<circle cx="2797" cy="4438" r="21" fill="#ffffff" stroke="#165e86" stroke-width="9"/>
+<text font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="bold" stroke="#fcfaf5" stroke-width="12" paint-order="stroke" stroke-linejoin="round" x="2797" y="4522.2" fill="#16374b" font-size="45" text-anchor="middle">005</text>
+</g>
+<g id="B006">
+<title>B006 通江 / A · 6 / 拱 / 确 / (3129, 4431)　</title>
+<circle cx="3129" cy="4431" r="21" fill="#ffffff" stroke="#165e86" stroke-width="9"/>
+<text font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="bold" stroke="#fcfaf5" stroke-width="12" paint-order="stroke" stroke-linejoin="round" x="3129" y="4515.2" fill="#16374b" font-size="45" text-anchor="middle">006</text>
+</g>
+<g id="B007">
+<title>B007 望仙 / A · 7 / 拱 / 确 / (3472, 4409)　</title>
+<circle cx="3472" cy="4409" r="21" fill="#ffffff" stroke="#165e86" stroke-width="9"/>
+<text font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="bold" stroke="#fcfaf5" stroke-width="12" paint-order="stroke" stroke-linejoin="round" x="3472" y="4493.2" fill="#16374b" font-size="45" text-anchor="middle">007</text>
+</g>
+<g id="B008">
+<title>B008 新宫 / A · 8 / 拱 / 确 / (3774, 4382)　</title>
+<circle cx="3774" cy="4382" r="21" fill="#ffffff" stroke="#165e86" stroke-width="9"/>
+<text font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="bold" stroke="#fcfaf5" stroke-width="12" paint-order="stroke" stroke-linejoin="round" x="3774" y="4466.2" fill="#16374b" font-size="45" text-anchor="middle">008</text>
+</g>
+<g id="B009">
+<title>B009 三圣 / A · 9 / 拱 / 确 / (4165, 4357)　末字从又、土。</title>
+<circle cx="4165" cy="4357" r="21" fill="#ffffff" stroke="#165e86" stroke-width="9"/>
+<text font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="bold" stroke="#fcfaf5" stroke-width="12" paint-order="stroke" stroke-linejoin="round" x="4165" y="4441.2" fill="#16374b" font-size="45" text-anchor="middle">009</text>
+</g>
+<g id="B010">
+<title>B010 鐵佛寺 / A · 10 / 拱 / 疑 / (4389, 4319)　首字近鉄，右旁密写。</title>
+<circle cx="4389" cy="4319" r="21" fill="#ffffff" stroke="#165e86" stroke-width="9"/>
+<text font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="bold" stroke="#fcfaf5" stroke-width="12" paint-order="stroke" stroke-linejoin="round" x="4389" y="4403.2" fill="#16374b" font-size="45" text-anchor="middle">010</text>
+</g>
+<g id="B011">
+<title>B011 崇富 / A · 11 / 拱 / 疑 / (4587, 4287)　次字上部写法不清。</title>
+<circle cx="4587" cy="4287" r="21" fill="#ffffff" stroke="#165e86" stroke-width="9"/>
+<text font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="bold" stroke="#fcfaf5" stroke-width="12" paint-order="stroke" stroke-linejoin="round" x="4587" y="4371.2" fill="#16374b" font-size="45" text-anchor="middle">011</text>
+</g>
+<g id="B012">
+<title>B012 柴垜 / A · 12 / 拱 / 疑 / (4812, 4229)　次字左旁近土，右上有向下的斜折，较近乃，下从木，暂读垜。</title>
+<circle cx="4812" cy="4229" r="21" fill="#ffffff" stroke="#165e86" stroke-width="9"/>
+<text font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="bold" stroke="#fcfaf5" stroke-width="12" paint-order="stroke" stroke-linejoin="round" x="4812" y="4313.2" fill="#16374b" font-size="45" text-anchor="middle">012</text>
+</g>
+<g id="B013">
+<title>B013 荐桥 / A · 13 / 拱 / 疑 / (5014, 4188)　首字下半省笔。</title>
+<circle cx="5014" cy="4188" r="21" fill="#ffffff" stroke="#165e86" stroke-width="9"/>
+<text font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="bold" stroke="#fcfaf5" stroke-width="12" paint-order="stroke" stroke-linejoin="round" x="5014" y="4272.2" fill="#16374b" font-size="45" text-anchor="middle">013</text>
+</g>
+<g id="B014">
+<title>B014 積善 / A · 14 / 拱 / 确 / (5260, 4159)　</title>
+<circle cx="5260" cy="4159" r="21" fill="#ffffff" stroke="#165e86" stroke-width="9"/>
+<text font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="bold" stroke="#fcfaf5" stroke-width="12" paint-order="stroke" stroke-linejoin="round" x="5260" y="4243.2" fill="#16374b" font-size="45" text-anchor="middle">014</text>
+</g>
+<g id="B015">
+<title>B015 豐樂 / A · 15 / 拱 / 确 / (5543, 4118)　</title>
+<circle cx="5543" cy="4118" r="21" fill="#ffffff" stroke="#165e86" stroke-width="9"/>
+<text font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="bold" stroke="#fcfaf5" stroke-width="12" paint-order="stroke" stroke-linejoin="round" x="5543" y="4202.2" fill="#16374b" font-size="45" text-anchor="middle">015</text>
+</g>
+<g id="B016">
+<title>B016 油局 / A · 16 / 拱 / 确 / (6039, 4048)　下字右侧大折围口，左侧长撇，按局。另读油石。</title>
+<circle cx="6039" cy="4048" r="21" fill="#ffffff" stroke="#165e86" stroke-width="9"/>
+<text font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="bold" stroke="#fcfaf5" stroke-width="12" paint-order="stroke" stroke-linejoin="round" x="6039" y="4132.2" fill="#16374b" font-size="45" text-anchor="middle">016</text>
+</g>
+<g id="B017">
+<title>B017 鹽桥 / A · 17 / 拱 / 疑 / (6521, 3966)　首字上部近臨，下部似皿。拱侧紧接阶梯及红栏黑顶楼，见B025。</title>
+<circle cx="6521" cy="3966" r="21" fill="#ffffff" stroke="#165e86" stroke-width="9"/>
+<text font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="bold" stroke="#fcfaf5" stroke-width="12" paint-order="stroke" stroke-linejoin="round" x="6521" y="3914.2" fill="#16374b" font-size="45" text-anchor="middle">017</text>
+</g>
+<g id="B018">
+<title>B018 仙灵 / A · 18 / 拱 / 确 / (7045, 3857)　首字墨重，参照同图上侧仙灵寺。</title>
+<circle cx="7045" cy="3857" r="21" fill="#ffffff" stroke="#165e86" stroke-width="9"/>
+<text font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="bold" stroke="#fcfaf5" stroke-width="12" paint-order="stroke" stroke-linejoin="round" x="7045" y="3941.2" fill="#16374b" font-size="45" text-anchor="middle">018</text>
+</g>
+<g id="B019">
+<title>B019 登雲 / A · 19 / 拱 / 确 / (7431, 3776)　</title>
+<circle cx="7431" cy="3776" r="21" fill="#ffffff" stroke="#165e86" stroke-width="9"/>
+<text font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="bold" stroke="#fcfaf5" stroke-width="12" paint-order="stroke" stroke-linejoin="round" x="7431" y="3860.2" fill="#16374b" font-size="45" text-anchor="middle">019</text>
+</g>
+<g id="B020">
+<title>B020 西 / A · 20 / 拱 / 确 / (7844, 3676)　</title>
+<circle cx="7844" cy="3676" r="21" fill="#ffffff" stroke="#165e86" stroke-width="9"/>
+<text font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="bold" stroke="#fcfaf5" stroke-width="12" paint-order="stroke" stroke-linejoin="round" x="7844" y="3760.2" fill="#16374b" font-size="45" text-anchor="middle">020</text>
+</g>
+<g id="B021">
+<title>B021 平安 / A · 21 / 拱 / 疑 / (8205, 3574)　首字近甲，参B309暂读平。</title>
+<circle cx="8205" cy="3574" r="21" fill="#ffffff" stroke="#165e86" stroke-width="9"/>
+<text font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="bold" stroke="#fcfaf5" stroke-width="12" paint-order="stroke" stroke-linejoin="round" x="8205" y="3658.2" fill="#16374b" font-size="45" text-anchor="middle">021</text>
+</g>
+<g id="B022">
+<title>B022 梅東高 / A · 22 / 拱 / 疑 / (8650, 3530)　首字偏旁挤写，中字似東。</title>
+<circle cx="8650" cy="3530" r="21" fill="#ffffff" stroke="#165e86" stroke-width="9"/>
+<text font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="bold" stroke="#fcfaf5" stroke-width="12" paint-order="stroke" stroke-linejoin="round" x="8650" y="3614.2" fill="#16374b" font-size="45" text-anchor="middle">022</text>
+</g>
+<g id="B023">
+<title>B023 小新 / A · 23 / 拱 / 确 / (8940, 3451)　</title>
+<circle cx="8940" cy="3451" r="21" fill="#ffffff" stroke="#165e86" stroke-width="9"/>
+<text font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="bold" stroke="#fcfaf5" stroke-width="12" paint-order="stroke" stroke-linejoin="round" x="8940" y="3535.2" fill="#16374b" font-size="45" text-anchor="middle">023</text>
+</g>
+<g id="B024">
+<title>B024 水門 / A · 24 / 过墙 / 确 / (9331, 3279)　红栏黑顶，水路在墙外续出。</title>
+<rect x="9310" y="3258" width="42" height="42" rx="2" fill="#165e86" stroke="#fcfaf5" stroke-width="4"/>
+<text font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="bold" stroke="#fcfaf5" stroke-width="12" paint-order="stroke" stroke-linejoin="round" x="9331" y="3363.2" fill="#16374b" font-size="45" text-anchor="middle">024</text>
+</g>
+<g id="B025">
+<title>B025 无题 / A+ · 1 / 其他 / 疑 / (6617, 3950)　B017右侧紧接阶梯、红栏黑顶横跨水面，是否独立跨水点不明。</title>
+<polygon points="6617,3923 6644,3950 6617,3977 6590,3950" fill="#fcfaf5" stroke="#ac5913" stroke-width="8"/>
+<text font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="bold" stroke="#fcfaf5" stroke-width="12" paint-order="stroke" stroke-linejoin="round" x="6617" y="4034.2" fill="#16374b" font-size="45" text-anchor="middle">025</text>
+</g>
+<g id="B101">
+<title>B101 鍾公 / C · 1 / 拱 / 疑 / (3971, 4258)　首字右旁似重，或童。</title>
+<circle cx="3971" cy="4258" r="21" fill="#ffffff" stroke="#067d76" stroke-width="9"/>
+<text font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="bold" stroke="#fcfaf5" stroke-width="12" paint-order="stroke" stroke-linejoin="round" x="4065" y="4274.2" fill="#16374b" font-size="45" text-anchor="middle">101</text>
+</g>
+<g id="B102">
+<title>B102 清冷 / C · 2 / 拱 / 疑 / (3968, 4131)　末字近令或合，未见分明冫。</title>
+<circle cx="3968" cy="4131" r="21" fill="#ffffff" stroke="#067d76" stroke-width="9"/>
+<text font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="bold" stroke="#fcfaf5" stroke-width="12" paint-order="stroke" stroke-linejoin="round" x="4062" y="4147.2" fill="#16374b" font-size="45" text-anchor="middle">102</text>
+</g>
+<g id="B103">
+<title>B103 熙春 / C · 3 / 拱 / 疑 / (3969, 3997)　首字下部省点，近熙。</title>
+<circle cx="3969" cy="3997" r="21" fill="#ffffff" stroke="#067d76" stroke-width="9"/>
+<text font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="bold" stroke="#fcfaf5" stroke-width="12" paint-order="stroke" stroke-linejoin="round" x="4063" y="4013.2" fill="#16374b" font-size="45" text-anchor="middle">103</text>
+</g>
+<g id="B104">
+<title>B104 現龍 / C · 4 / 拱 / 疑 / (4019, 3860)　現左旁似王或口，次字草写。</title>
+<circle cx="4019" cy="3860" r="21" fill="#ffffff" stroke="#067d76" stroke-width="9"/>
+<text font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="bold" stroke="#fcfaf5" stroke-width="12" paint-order="stroke" stroke-linejoin="round" x="4132" y="3876.2" fill="#16374b" font-size="45" text-anchor="middle">104</text>
+</g>
+<g id="B105">
+<title>B105 金□ / C · 5 / 拱 / 疑 / (4137, 3780)　次字似箔，竹头下左半有三点或竖笔，右半方框糊。</title>
+<circle cx="4137" cy="3780" r="21" fill="#ffffff" stroke="#067d76" stroke-width="9"/>
+<text font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="bold" stroke="#fcfaf5" stroke-width="12" paint-order="stroke" stroke-linejoin="round" x="4137" y="3728.2" fill="#16374b" font-size="45" text-anchor="middle">105</text>
+</g>
+<g id="B106">
+<title>B106 柳翠 / C · 6 / 拱 / 确 / (4280, 3735)　</title>
+<circle cx="4280" cy="3735" r="21" fill="#ffffff" stroke="#067d76" stroke-width="9"/>
+<text font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="bold" stroke="#fcfaf5" stroke-width="12" paint-order="stroke" stroke-linejoin="round" x="4280" y="3683.2" fill="#16374b" font-size="45" text-anchor="middle">106</text>
+</g>
+<g id="B107">
+<title>B107 保佑 / C · 7 / 拱 / 确 / (4432, 3700)　</title>
+<circle cx="4432" cy="3700" r="21" fill="#ffffff" stroke="#067d76" stroke-width="9"/>
+<text font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="bold" stroke="#fcfaf5" stroke-width="12" paint-order="stroke" stroke-linejoin="round" x="4432" y="3648.2" fill="#16374b" font-size="45" text-anchor="middle">107</text>
+</g>
+<g id="B108">
+<title>B108 福兒 / C · 8 / 拱 / 确 / (4598, 3685)　</title>
+<circle cx="4598" cy="3685" r="21" fill="#ffffff" stroke="#067d76" stroke-width="9"/>
+<text font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="bold" stroke="#fcfaf5" stroke-width="12" paint-order="stroke" stroke-linejoin="round" x="4598" y="3633.2" fill="#16374b" font-size="45" text-anchor="middle">108</text>
+</g>
+<g id="B109">
+<title>B109 方便 / C · 9 / 拱 / 确 / (4781, 3655)　</title>
+<circle cx="4781" cy="3655" r="21" fill="#ffffff" stroke="#067d76" stroke-width="9"/>
+<text font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="bold" stroke="#fcfaf5" stroke-width="12" paint-order="stroke" stroke-linejoin="round" x="4781" y="3603.2" fill="#16374b" font-size="45" text-anchor="middle">109</text>
+</g>
+<g id="B110">
+<title>B110 水巷 / C · 10 / 拱 / 确 / (4986, 3642)　</title>
+<circle cx="4986" cy="3642" r="21" fill="#ffffff" stroke="#067d76" stroke-width="9"/>
+<text font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="bold" stroke="#fcfaf5" stroke-width="12" paint-order="stroke" stroke-linejoin="round" x="4986" y="3590.2" fill="#16374b" font-size="45" text-anchor="middle">110</text>
+</g>
+<g id="B111">
+<title>B111 日新 / C · 11 / 拱 / 确 / (5191, 3618)　</title>
+<circle cx="5191" cy="3618" r="21" fill="#ffffff" stroke="#067d76" stroke-width="9"/>
+<text font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="bold" stroke="#fcfaf5" stroke-width="12" paint-order="stroke" stroke-linejoin="round" x="5191" y="3566.2" fill="#16374b" font-size="45" text-anchor="middle">111</text>
+</g>
+<g id="B112">
+<title>B112 炭桥 / C · 12 / 拱 / 确 / (5402, 3579)　</title>
+<circle cx="5402" cy="3579" r="21" fill="#ffffff" stroke="#067d76" stroke-width="9"/>
+<text font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="bold" stroke="#fcfaf5" stroke-width="12" paint-order="stroke" stroke-linejoin="round" x="5402" y="3527.2" fill="#16374b" font-size="45" text-anchor="middle">112</text>
+</g>
+<g id="B113">
+<title>B113 李卜士 / C · 13 / 拱 / 疑 / (5624, 3565)　李下两字似卜士，连笔，未扩读。</title>
+<circle cx="5624" cy="3565" r="21" fill="#ffffff" stroke="#067d76" stroke-width="9"/>
+<text font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="bold" stroke="#fcfaf5" stroke-width="12" paint-order="stroke" stroke-linejoin="round" x="5624" y="3513.2" fill="#16374b" font-size="45" text-anchor="middle">113</text>
+</g>
+<g id="B114">
+<title>B114 棚桥 / C · 14 / 拱 / 疑 / (5847, 3535)　首字左旁或作門。</title>
+<circle cx="5847" cy="3535" r="21" fill="#ffffff" stroke="#067d76" stroke-width="9"/>
+<text font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="bold" stroke="#fcfaf5" stroke-width="12" paint-order="stroke" stroke-linejoin="round" x="5847" y="3483.2" fill="#16374b" font-size="45" text-anchor="middle">114</text>
+</g>
+<g id="B115">
+<title>B115 千勝 / C · 15 / 拱 / 疑 / (6181, 3500)　首字笔画淡似千。</title>
+<circle cx="6181" cy="3500" r="21" fill="#ffffff" stroke="#067d76" stroke-width="9"/>
+<text font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="bold" stroke="#fcfaf5" stroke-width="12" paint-order="stroke" stroke-linejoin="round" x="6181" y="3448.2" fill="#16374b" font-size="45" text-anchor="middle">115</text>
+</g>
+<g id="B116">
+<title>B116 和合 / C · 16 / 拱 / 确 / (6600, 3425)　</title>
+<circle cx="6600" cy="3425" r="21" fill="#ffffff" stroke="#067d76" stroke-width="9"/>
+<text font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="bold" stroke="#fcfaf5" stroke-width="12" paint-order="stroke" stroke-linejoin="round" x="6600" y="3373.2" fill="#16374b" font-size="45" text-anchor="middle">116</text>
+</g>
+<g id="B117">
+<title>B117 北桥 / C · 17 / 拱 / 确 / (6944, 3352)　</title>
+<circle cx="6944" cy="3352" r="21" fill="#ffffff" stroke="#067d76" stroke-width="9"/>
+<text font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="bold" stroke="#fcfaf5" stroke-width="12" paint-order="stroke" stroke-linejoin="round" x="6944" y="3300.2" fill="#16374b" font-size="45" text-anchor="middle">117</text>
+</g>
+<g id="B118">
+<title>B118 偶□ / C · 18 / 拱 / 疑 / (7275, 3296)　首字左有亻，右部上框下折与禺相近。末字上斜下似寸，和B504的亭写法不同，不能定读。</title>
+<circle cx="7275" cy="3296" r="21" fill="#ffffff" stroke="#067d76" stroke-width="9"/>
+<text font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="bold" stroke="#fcfaf5" stroke-width="12" paint-order="stroke" stroke-linejoin="round" x="7275" y="3244.2" fill="#16374b" font-size="45" text-anchor="middle">118</text>
+</g>
+<g id="B119">
+<title>B119 清遠 / C · 19 / 拱 / 确 / (7789, 3178)　</title>
+<circle cx="7789" cy="3178" r="21" fill="#ffffff" stroke="#067d76" stroke-width="9"/>
+<text font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="bold" stroke="#fcfaf5" stroke-width="12" paint-order="stroke" stroke-linejoin="round" x="7789" y="3126.2" fill="#16374b" font-size="45" text-anchor="middle">119</text>
+</g>
+<g id="B120">
+<title>B120 仁和倉 / C · 20 / 拱 / 确 / (8134, 3192)　</title>
+<circle cx="8134" cy="3192" r="21" fill="#ffffff" stroke="#067d76" stroke-width="9"/>
+<text font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="bold" stroke="#fcfaf5" stroke-width="12" paint-order="stroke" stroke-linejoin="round" x="8134" y="3140.2" fill="#16374b" font-size="45" text-anchor="middle">120</text>
+</g>
+<g id="B121">
+<title>B121 天水 / C · 21 / 拱 / 确 / (8482, 3207)　</title>
+<circle cx="8482" cy="3207" r="21" fill="#ffffff" stroke="#067d76" stroke-width="9"/>
+<text font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="bold" stroke="#fcfaf5" stroke-width="12" paint-order="stroke" stroke-linejoin="round" x="8482" y="3155.2" fill="#16374b" font-size="45" text-anchor="middle">121</text>
+</g>
+<g id="B122">
+<title>B122 北倉 / C · 22 / 拱 / 确 / (8704, 3110)　</title>
+<circle cx="8704" cy="3110" r="21" fill="#ffffff" stroke="#067d76" stroke-width="9"/>
+<text font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="bold" stroke="#fcfaf5" stroke-width="12" paint-order="stroke" stroke-linejoin="round" x="8704" y="3058.2" fill="#16374b" font-size="45" text-anchor="middle">122</text>
+</g>
+<g id="B123">
+<title>B123 永興 / C · 23 / 拱 / 确 / (8883, 3006)　</title>
+<circle cx="8883" cy="3006" r="21" fill="#ffffff" stroke="#067d76" stroke-width="9"/>
+<text font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="bold" stroke="#fcfaf5" stroke-width="12" paint-order="stroke" stroke-linejoin="round" x="8883" y="2954.2" fill="#16374b" font-size="45" text-anchor="middle">123</text>
+</g>
+<g id="B124">
+<title>B124 胭脂 / C1 · 1 / 拱 / 确 / (8365, 3372)　贯通两条中央水路。</title>
+<circle cx="8365" cy="3372" r="21" fill="#ffffff" stroke="#067d76" stroke-width="9"/>
+<text font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="bold" stroke="#fcfaf5" stroke-width="12" paint-order="stroke" stroke-linejoin="round" x="8459" y="3388.2" fill="#16374b" font-size="45" text-anchor="middle">124</text>
+</g>
+<g id="B125">
+<title>B125 洗馬 / C2 · 1 / 拱 / 疑 / (9119, 3075)　首字三点水与先，折缝擦损，亦近沈。</title>
+<circle cx="9119" cy="3075" r="21" fill="#ffffff" stroke="#067d76" stroke-width="9"/>
+<text font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="bold" stroke="#fcfaf5" stroke-width="12" paint-order="stroke" stroke-linejoin="round" x="9025" y="3091.2" fill="#16374b" font-size="45" text-anchor="middle">125</text>
+</g>
+<g id="B201">
+<title>B201 □軍 / D · 1 / 拱 / 疑 / (2913, 4740)　右字近旦或且，两边竖笔间可见短斜横，底横过长。无法坐实辶、咼，撤去過。左字軍。</title>
+<circle cx="2913" cy="4740" r="21" fill="#ffffff" stroke="#3a6894" stroke-width="9"/>
+<text font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="bold" stroke="#fcfaf5" stroke-width="12" paint-order="stroke" stroke-linejoin="round" x="3007" y="4756.2" fill="#16374b" font-size="45" text-anchor="middle">201</text>
+</g>
+<g id="B202">
+<title>B202 保安 / D · 2 / 拱 / 确 / (2945, 5501)　</title>
+<circle cx="2945" cy="5501" r="21" fill="#ffffff" stroke="#3a6894" stroke-width="9"/>
+<text font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="bold" stroke="#fcfaf5" stroke-width="12" paint-order="stroke" stroke-linejoin="round" x="3039" y="5517.2" fill="#16374b" font-size="45" text-anchor="middle">202</text>
+</g>
+<g id="B203">
+<title>B203 閘桥 / D · 3 / 拱 / 确 / (2812, 5885)　斜题右下起。閘在桥名内，未另见闸形。</title>
+<circle cx="2812" cy="5885" r="21" fill="#ffffff" stroke="#3a6894" stroke-width="9"/>
+<text font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="bold" stroke="#fcfaf5" stroke-width="12" paint-order="stroke" stroke-linejoin="round" x="2718" y="5901.2" fill="#16374b" font-size="45" text-anchor="middle">203</text>
+</g>
+<g id="B204">
+<title>B204 車駕 / D · 4 / 拱 / 疑 / (2702, 6159)　右字車，左字下半屈钩与B507的馬相近，上部一斜折旁有小框，取駕，笔画较密。</title>
+<circle cx="2702" cy="6159" r="21" fill="#ffffff" stroke="#3a6894" stroke-width="9"/>
+<text font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="bold" stroke="#fcfaf5" stroke-width="12" paint-order="stroke" stroke-linejoin="round" x="2796" y="6175.2" fill="#16374b" font-size="45" text-anchor="middle">204</text>
+</g>
+<g id="B205">
+<title>B205 无题 / D · 5 / 过墙 / 确 / (2618, 6559)　同一水门，复读点2616,6646落在券顶。未题字。</title>
+<rect x="2597" y="6538" width="42" height="42" rx="2" fill="#3a6894" stroke="#fcfaf5" stroke-width="4"/>
+<text font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="bold" stroke="#fcfaf5" stroke-width="12" paint-order="stroke" stroke-linejoin="round" x="2712" y="6575.2" fill="#16374b" font-size="45" text-anchor="middle">205</text>
+</g>
+<g id="B206">
+<title>B206 東橋 / D1 · 1 / 拱 / 确 / (8028, 4272)　末字近正体。</title>
+<circle cx="8028" cy="4272" r="21" fill="#ffffff" stroke="#3a6894" stroke-width="9"/>
+<text font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="bold" stroke="#fcfaf5" stroke-width="12" paint-order="stroke" stroke-linejoin="round" x="8028" y="4356.2" fill="#16374b" font-size="45" text-anchor="middle">206</text>
+</g>
+<g id="B207">
+<title>B207 吉慶 / D1 · 2 / 拱 / 确 / (8430, 4144)　</title>
+<circle cx="8430" cy="4144" r="21" fill="#ffffff" stroke="#3a6894" stroke-width="9"/>
+<text font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="bold" stroke="#fcfaf5" stroke-width="12" paint-order="stroke" stroke-linejoin="round" x="8430" y="4228.2" fill="#16374b" font-size="45" text-anchor="middle">207</text>
+</g>
+<g id="B208">
+<title>B208 梅家 / D1 · 3 / 拱 / 确 / (8536, 3793)　</title>
+<circle cx="8536" cy="3793" r="21" fill="#ffffff" stroke="#3a6894" stroke-width="9"/>
+<text font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="bold" stroke="#fcfaf5" stroke-width="12" paint-order="stroke" stroke-linejoin="round" x="8442" y="3809.2" fill="#16374b" font-size="45" text-anchor="middle">208</text>
+</g>
+<g id="B301">
+<title>B301 一桥 / E · 1 / 拱 / 确 / (4123, 5740)　</title>
+<circle cx="4123" cy="5740" r="21" fill="#ffffff" stroke="#954939" stroke-width="9"/>
+<text font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="bold" stroke="#fcfaf5" stroke-width="12" paint-order="stroke" stroke-linejoin="round" x="4123" y="5824.2" fill="#16374b" font-size="45" text-anchor="middle">301</text>
+</g>
+<g id="B302">
+<title>B302 二桥 / E · 2 / 拱 / 确 / (4437, 5725)　</title>
+<circle cx="4437" cy="5725" r="21" fill="#ffffff" stroke="#954939" stroke-width="9"/>
+<text font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="bold" stroke="#fcfaf5" stroke-width="12" paint-order="stroke" stroke-linejoin="round" x="4437" y="5809.2" fill="#16374b" font-size="45" text-anchor="middle">302</text>
+</g>
+<g id="B303">
+<title>B303 三桥 / E · 3 / 拱 / 确 / (4709, 5689)　</title>
+<circle cx="4709" cy="5689" r="21" fill="#ffffff" stroke="#954939" stroke-width="9"/>
+<text font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="bold" stroke="#fcfaf5" stroke-width="12" paint-order="stroke" stroke-linejoin="round" x="4709" y="5773.2" fill="#16374b" font-size="45" text-anchor="middle">303</text>
+</g>
+<g id="B304">
+<title>B304 安樂 / E · 4 / 拱 / 确 / (4952, 5678)　</title>
+<circle cx="4952" cy="5678" r="21" fill="#ffffff" stroke="#954939" stroke-width="9"/>
+<text font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="bold" stroke="#fcfaf5" stroke-width="12" paint-order="stroke" stroke-linejoin="round" x="4952" y="5762.2" fill="#16374b" font-size="45" text-anchor="middle">304</text>
+</g>
+<g id="B305">
+<title>B305 章家 / E · 5 / 拱 / 确 / (5186, 5635)　家字下部简笔，参B507、B208。</title>
+<circle cx="5186" cy="5635" r="21" fill="#ffffff" stroke="#954939" stroke-width="9"/>
+<text font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="bold" stroke="#fcfaf5" stroke-width="12" paint-order="stroke" stroke-linejoin="round" x="5186" y="5719.2" fill="#16374b" font-size="45" text-anchor="middle">305</text>
+</g>
+<g id="B306">
+<title>B306 淳佑 / E · 6 / 拱 / 确 / (5422, 5616)　</title>
+<circle cx="5422" cy="5616" r="21" fill="#ffffff" stroke="#954939" stroke-width="9"/>
+<text font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="bold" stroke="#fcfaf5" stroke-width="12" paint-order="stroke" stroke-linejoin="round" x="5422" y="5700.2" fill="#16374b" font-size="45" text-anchor="middle">306</text>
+</g>
+<g id="B307">
+<title>B307 萬安 / E · 7 / 拱 / 确 / (5961, 5578)　</title>
+<circle cx="5961" cy="5578" r="21" fill="#ffffff" stroke="#954939" stroke-width="9"/>
+<text font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="bold" stroke="#fcfaf5" stroke-width="12" paint-order="stroke" stroke-linejoin="round" x="5961" y="5662.2" fill="#16374b" font-size="45" text-anchor="middle">307</text>
+</g>
+<g id="B308">
+<title>B308 菜市 / E · 8 / 拱 / 确 / (6599, 5446)　</title>
+<circle cx="6599" cy="5446" r="21" fill="#ffffff" stroke="#954939" stroke-width="9"/>
+<text font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="bold" stroke="#fcfaf5" stroke-width="12" paint-order="stroke" stroke-linejoin="round" x="6599" y="5530.2" fill="#16374b" font-size="45" text-anchor="middle">308</text>
+</g>
+<g id="B309">
+<title>B309 太平 / E · 9 / 拱 / 确 / (7366, 5295)　首字近大。</title>
+<circle cx="7366" cy="5295" r="21" fill="#ffffff" stroke="#954939" stroke-width="9"/>
+<text font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="bold" stroke="#fcfaf5" stroke-width="12" paint-order="stroke" stroke-linejoin="round" x="7366" y="5379.2" fill="#16374b" font-size="45" text-anchor="middle">309</text>
+</g>
+<g id="B310">
+<title>B310 新橋 / E · 10 / 拱 / 确 / (8029, 5111)　</title>
+<circle cx="8029" cy="5111" r="21" fill="#ffffff" stroke="#954939" stroke-width="9"/>
+<text font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="bold" stroke="#fcfaf5" stroke-width="12" paint-order="stroke" stroke-linejoin="round" x="8029" y="5195.2" fill="#16374b" font-size="45" text-anchor="middle">310</text>
+</g>
+<g id="B311">
+<title>B311 寶善 / E · 11 / 拱 / 确 / (8575, 4930)　</title>
+<circle cx="8575" cy="4930" r="21" fill="#ffffff" stroke="#954939" stroke-width="9"/>
+<text font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="bold" stroke="#fcfaf5" stroke-width="12" paint-order="stroke" stroke-linejoin="round" x="8575" y="5014.2" fill="#16374b" font-size="45" text-anchor="middle">311</text>
+</g>
+<g id="B312">
+<title>B312 埧子 / E · 12 / 拱 / 疑 / (9172, 4769)　首字土旁，右部目下的横过右竖，下分两点，近具。参同幅城外豬圈埧、會安埧，取埧而仍存垻之疑。</title>
+<circle cx="9172" cy="4769" r="21" fill="#ffffff" stroke="#954939" stroke-width="9"/>
+<text font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="bold" stroke="#fcfaf5" stroke-width="12" paint-order="stroke" stroke-linejoin="round" x="9172" y="4853.2" fill="#16374b" font-size="45" text-anchor="middle">312</text>
+</g>
+<g id="B313">
+<title>B313 水門 / E · 13 / 过墙 / 确 / (9393, 4757)　红栏黑顶，过墙接外河。</title>
+<rect x="9372" y="4736" width="42" height="42" rx="2" fill="#954939" stroke="#fcfaf5" stroke-width="4"/>
+<text font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="bold" stroke="#fcfaf5" stroke-width="12" paint-order="stroke" stroke-linejoin="round" x="9393" y="4841.2" fill="#16374b" font-size="45" text-anchor="middle">313</text>
+</g>
+<g id="B314">
+<title>B314 西橫河 / E1 · 1 / 拱 / 确 / (5645, 5774)　</title>
+<circle cx="5645" cy="5774" r="21" fill="#ffffff" stroke="#954939" stroke-width="9"/>
+<text font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="bold" stroke="#fcfaf5" stroke-width="12" paint-order="stroke" stroke-linejoin="round" x="5739" y="5790.2" fill="#16374b" font-size="45" text-anchor="middle">314</text>
+</g>
+<g id="B315">
+<title>B315 東橫河 / E1 · 2 / 拱 / 确 / (5634, 5991)　</title>
+<circle cx="5634" cy="5991" r="21" fill="#ffffff" stroke="#954939" stroke-width="9"/>
+<text font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="bold" stroke="#fcfaf5" stroke-width="12" paint-order="stroke" stroke-linejoin="round" x="5728" y="6007.2" fill="#16374b" font-size="45" text-anchor="middle">315</text>
+</g>
+<g id="B316">
+<title>B316 无题 / E1 · 3 / 疑 / 疑 / (5626, 6149)　土黄色斜格近城外两处题埧的画法。无名，暂不归入桥或闸。</title>
+<polygon points="5626,6122 5653,6149 5626,6176 5599,6149" fill="#fcfaf5" stroke="#ac5913" stroke-width="8"/>
+<text font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="bold" stroke="#fcfaf5" stroke-width="12" paint-order="stroke" stroke-linejoin="round" x="5720" y="6165.2" fill="#16374b" font-size="45" text-anchor="middle">316</text>
+</g>
+<g id="B317">
+<title>B317 土橋 / E1 · 4 / 拱 / 确 / (5626, 6268)　</title>
+<circle cx="5626" cy="6268" r="21" fill="#ffffff" stroke="#954939" stroke-width="9"/>
+<text font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="bold" stroke="#fcfaf5" stroke-width="12" paint-order="stroke" stroke-linejoin="round" x="5720" y="6284.2" fill="#16374b" font-size="45" text-anchor="middle">317</text>
+</g>
+<g id="B318">
+<title>B318 无题 / E1 · 5 / 过墙 / 确 / (5620, 6409)　同一水门，复读点5627,6482在券上。未题字。</title>
+<rect x="5599" y="6388" width="42" height="42" rx="2" fill="#954939" stroke="#fcfaf5" stroke-width="4"/>
+<text font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="bold" stroke="#fcfaf5" stroke-width="12" paint-order="stroke" stroke-linejoin="round" x="5714" y="6425.2" fill="#16374b" font-size="45" text-anchor="middle">318</text>
+</g>
+<g id="B319">
+<title>B319 駱駝 / E2 · 1 / 拱 / 确 / (8921, 5255)　下端为瓶状水面。</title>
+<circle cx="8921" cy="5255" r="21" fill="#ffffff" stroke="#954939" stroke-width="9"/>
+<text font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="bold" stroke="#fcfaf5" stroke-width="12" paint-order="stroke" stroke-linejoin="round" x="9015" y="5271.2" fill="#16374b" font-size="45" text-anchor="middle">319</text>
+</g>
+<g id="B320">
+<title>B320 金洞橋 / E+ · 1 / 仅字 / 确 / (6148, 5719)　E路萬安、菜市之间沿岸街巷处题字，无独立桥形。点坐标取题字中心。</title>
+<path d="M6130 5701 L6166 5737" stroke="#ac5913" stroke-linecap="round" stroke-width="9" />
+<path d="M6130 5737 L6166 5701" stroke="#ac5913" stroke-linecap="round" stroke-width="9" />
+<text font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="bold" stroke="#fcfaf5" stroke-width="12" paint-order="stroke" stroke-linejoin="round" x="6148" y="5667.2" fill="#16374b" font-size="45" text-anchor="middle">320</text>
+</g>
+<g id="B401">
+<title>B401 覌桥 / F1 · 1 / 拱 / 确 / (7554, 3027)　斜横题右起，首字又、見相合。</title>
+<circle cx="7554" cy="3027" r="21" fill="#ffffff" stroke="#765381" stroke-width="9"/>
+<text font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="bold" stroke="#fcfaf5" stroke-width="12" paint-order="stroke" stroke-linejoin="round" x="7648" y="3043.2" fill="#16374b" font-size="45" text-anchor="middle">401</text>
+</g>
+<g id="B402">
+<title>B402 宝帶 / F1 · 2 / 拱 / 确 / (7630, 2866)　</title>
+<circle cx="7630" cy="2866" r="21" fill="#ffffff" stroke="#765381" stroke-width="9"/>
+<text font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="bold" stroke="#fcfaf5" stroke-width="12" paint-order="stroke" stroke-linejoin="round" x="7724" y="2882.2" fill="#16374b" font-size="45" text-anchor="middle">402</text>
+</g>
+<g id="B403">
+<title>B403 □板 / F1 · 3 / 拱 / 疑 / (7680, 2705)　右字有三点水，右下近隹，上半点画与拱边相挤，无法区分濯、灌等字。左字木反作板。</title>
+<circle cx="7680" cy="2705" r="21" fill="#ffffff" stroke="#765381" stroke-width="9"/>
+<text font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="bold" stroke="#fcfaf5" stroke-width="12" paint-order="stroke" stroke-linejoin="round" x="7774" y="2721.2" fill="#16374b" font-size="45" text-anchor="middle">403</text>
+</g>
+<g id="B404">
+<title>B404 元封 / F1 · 4 / 拱 / 疑 / (7755, 2557)　末字似封，左旁有重横。</title>
+<circle cx="7755" cy="2557" r="21" fill="#ffffff" stroke="#765381" stroke-width="9"/>
+<text font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="bold" stroke="#fcfaf5" stroke-width="12" paint-order="stroke" stroke-linejoin="round" x="7849" y="2573.2" fill="#16374b" font-size="45" text-anchor="middle">404</text>
+</g>
+<g id="B405">
+<title>B405 祥□ / F1 · 5 / 拱 / 疑 / (7816, 2393)　右字示旁羊。左字上部有交笔，下部似寸，竹头不明。符、苻均待证。</title>
+<circle cx="7816" cy="2393" r="21" fill="#ffffff" stroke="#765381" stroke-width="9"/>
+<text font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="bold" stroke="#fcfaf5" stroke-width="12" paint-order="stroke" stroke-linejoin="round" x="7910" y="2409.2" fill="#16374b" font-size="45" text-anchor="middle">405</text>
+</g>
+<g id="B406">
+<title>B406 回龍 / F1 · 6 / 拱 / 确 / (7910, 2244)　</title>
+<circle cx="7910" cy="2244" r="21" fill="#ffffff" stroke="#765381" stroke-width="9"/>
+<text font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="bold" stroke="#fcfaf5" stroke-width="12" paint-order="stroke" stroke-linejoin="round" x="8004" y="2260.2" fill="#16374b" font-size="45" text-anchor="middle">406</text>
+</g>
+<g id="B407">
+<title>B407 无题 / F · 1 / 过墙 / 疑 / (6711, 2292)　满营墙面内凹，墙另一侧近B521。与另标水門的B413分列。</title>
+<rect x="6690" y="2271" width="42" height="42" rx="2" fill="#765381" stroke="#fcfaf5" stroke-width="4"/>
+<text font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="bold" stroke="#fcfaf5" stroke-width="12" paint-order="stroke" stroke-linejoin="round" x="6711" y="2376.2" fill="#16374b" font-size="45" text-anchor="middle">407</text>
+</g>
+<g id="B408">
+<title>B408 □橋 / F · 2 / 拱 / 疑 / (7164, 2285)　上字下半隹形清楚，顶端深墨，山、羽、小等难分。下字喬部有框，录橋。</title>
+<circle cx="7164" cy="2285" r="21" fill="#ffffff" stroke="#765381" stroke-width="9"/>
+<text font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="bold" stroke="#fcfaf5" stroke-width="12" paint-order="stroke" stroke-linejoin="round" x="7164" y="2233.2" fill="#16374b" font-size="45" text-anchor="middle">408</text>
+</g>
+<g id="B409">
+<title>B409 長青 / F · 3 / 拱 / 疑 / (7569, 2162)　次字上半连笔。</title>
+<circle cx="7569" cy="2162" r="21" fill="#ffffff" stroke="#765381" stroke-width="9"/>
+<text font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="bold" stroke="#fcfaf5" stroke-width="12" paint-order="stroke" stroke-linejoin="round" x="7569" y="2110.2" fill="#16374b" font-size="45" text-anchor="middle">409</text>
+</g>
+<g id="B410">
+<title>B410 教場 / F · 4 / 拱 / 确 / (8204, 2246)　斜书右起，旋转约45度核读，与上侧教場同字。</title>
+<circle cx="8204" cy="2246" r="21" fill="#ffffff" stroke="#765381" stroke-width="9"/>
+<text font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="bold" stroke="#fcfaf5" stroke-width="12" paint-order="stroke" stroke-linejoin="round" x="8204" y="2194.2" fill="#16374b" font-size="45" text-anchor="middle">410</text>
+</g>
+<g id="B411">
+<title>B411 獅□ / F · 5 / 拱 / 疑 / (8501, 2428)　右上字左犭、右師。左下字末笔弯钩，尾、虎均有可能，上部尸和虍不能分清。</title>
+<circle cx="8501" cy="2428" r="21" fill="#ffffff" stroke="#765381" stroke-width="9"/>
+<text font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="bold" stroke="#fcfaf5" stroke-width="12" paint-order="stroke" stroke-linejoin="round" x="8501" y="2376.2" fill="#16374b" font-size="45" text-anchor="middle">411</text>
+</g>
+<g id="B412">
+<title>B412 中正 / F · 6 / 拱 / 确 / (8827, 2715)　右起，参B514的中。</title>
+<circle cx="8827" cy="2715" r="21" fill="#ffffff" stroke="#765381" stroke-width="9"/>
+<text font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="bold" stroke="#fcfaf5" stroke-width="12" paint-order="stroke" stroke-linejoin="round" x="8827" y="2649.2" fill="#16374b" font-size="45" text-anchor="middle">412</text>
+</g>
+<g id="B413">
+<title>B413 水門 / F+ · 1 / 过墙 / 确 / (7058, 1893)　满营墙上另题水門，墙两侧接虚线路，未画水面。与B407分列。</title>
+<rect x="7037" y="1872" width="42" height="42" rx="2" fill="#765381" stroke="#fcfaf5" stroke-width="4"/>
+<text font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="bold" stroke="#fcfaf5" stroke-width="12" paint-order="stroke" stroke-linejoin="round" x="7058" y="1841.2" fill="#16374b" font-size="45" text-anchor="middle">413</text>
+</g>
+<g id="B501">
+<title>B501 无题 / G · 1 / 过墙 / 疑 / (4917, 2787)　满营墙西南段内凹，墙内外水道错开。</title>
+<rect x="4896" y="2766" width="42" height="42" rx="2" fill="#2e7163" stroke="#fcfaf5" stroke-width="4"/>
+<text font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="bold" stroke="#fcfaf5" stroke-width="12" paint-order="stroke" stroke-linejoin="round" x="4917" y="2871.2" fill="#16374b" font-size="45" text-anchor="middle">501</text>
+</g>
+<g id="B502">
+<title>B502 連花 / G · 2 / 拱 / 疑 / (5024, 2686)　首字中竖贯車，左侧辶下出长捺。顶部未见独立艹，取連。次字参B605花。</title>
+<circle cx="5024" cy="2686" r="21" fill="#ffffff" stroke="#2e7163" stroke-width="9"/>
+<text font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="bold" stroke="#fcfaf5" stroke-width="12" paint-order="stroke" stroke-linejoin="round" x="4930" y="2702.2" fill="#16374b" font-size="45" text-anchor="middle">502</text>
+</g>
+<g id="B503">
+<title>B503 出水桥 / G · 3 / 拱 / 确 / (5191, 2623)　</title>
+<circle cx="5191" cy="2623" r="21" fill="#ffffff" stroke="#2e7163" stroke-width="9"/>
+<text font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="bold" stroke="#fcfaf5" stroke-width="12" paint-order="stroke" stroke-linejoin="round" x="5191" y="2707.2" fill="#16374b" font-size="45" text-anchor="middle">503</text>
+</g>
+<g id="B504">
+<title>B504 井亭 / G · 4 / 拱 / 确 / (5370, 2601)　</title>
+<circle cx="5370" cy="2601" r="21" fill="#ffffff" stroke="#2e7163" stroke-width="9"/>
+<text font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="bold" stroke="#fcfaf5" stroke-width="12" paint-order="stroke" stroke-linejoin="round" x="5370" y="2685.2" fill="#16374b" font-size="45" text-anchor="middle">504</text>
+</g>
+<g id="B505">
+<title>B505 洪福 / G · 5 / 拱 / 确 / (5525, 2592)　</title>
+<circle cx="5525" cy="2592" r="21" fill="#ffffff" stroke="#2e7163" stroke-width="9"/>
+<text font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="bold" stroke="#fcfaf5" stroke-width="12" paint-order="stroke" stroke-linejoin="round" x="5525" y="2676.2" fill="#16374b" font-size="45" text-anchor="middle">505</text>
+</g>
+<g id="B506">
+<title>B506 勒鼓 / G · 6 / 拱 / 疑 / (5686, 2643)　首字上端两竖与横连，下有口形和贯竖，右为斜折，近革力。次字左有豆形、右支，暂取勒鼓。</title>
+<circle cx="5686" cy="2643" r="21" fill="#ffffff" stroke="#2e7163" stroke-width="9"/>
+<text font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="bold" stroke="#fcfaf5" stroke-width="12" paint-order="stroke" stroke-linejoin="round" x="5686" y="2727.2" fill="#16374b" font-size="45" text-anchor="middle">506</text>
+</g>
+<g id="B507">
+<title>B507 馬家 / G · 7 / 拱 / 确 / (5813, 2713)　首字上有斜挑与并排笔画，按馬，另读马。</title>
+<circle cx="5813" cy="2713" r="21" fill="#ffffff" stroke="#2e7163" stroke-width="9"/>
+<text font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="bold" stroke="#fcfaf5" stroke-width="12" paint-order="stroke" stroke-linejoin="round" x="5813" y="2797.2" fill="#16374b" font-size="45" text-anchor="middle">507</text>
+</g>
+<g id="B508">
+<title>B508 八字 / G · 8 / 拱 / 确 / (6026, 2754)　上字撇短。和B515分居岔口两路。</title>
+<circle cx="6026" cy="2754" r="21" fill="#ffffff" stroke="#2e7163" stroke-width="9"/>
+<text font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="bold" stroke="#fcfaf5" stroke-width="12" paint-order="stroke" stroke-linejoin="round" x="6026" y="2838.2" fill="#16374b" font-size="45" text-anchor="middle">508</text>
+</g>
+<g id="B509">
+<title>B509 石□ / G · 9 / 拱 / 疑 / (6146, 2767)　上字石。下字左竖旁另有点迹，右下有弯钩，不能确定灰，水旁诸读也未定。</title>
+<circle cx="6146" cy="2767" r="21" fill="#ffffff" stroke="#2e7163" stroke-width="9"/>
+<text font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="bold" stroke="#fcfaf5" stroke-width="12" paint-order="stroke" stroke-linejoin="round" x="6146" y="2865.2" fill="#16374b" font-size="45" text-anchor="middle">509</text>
+</g>
+<g id="B510">
+<title>B510 高桥 / G · 10 / 拱 / 确 / (6256, 2845)　</title>
+<circle cx="6256" cy="2845" r="21" fill="#ffffff" stroke="#2e7163" stroke-width="9"/>
+<text font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="bold" stroke="#fcfaf5" stroke-width="12" paint-order="stroke" stroke-linejoin="round" x="6350" y="2861.2" fill="#16374b" font-size="45" text-anchor="middle">510</text>
+</g>
+<g id="B511">
+<title>B511 積福 / G · 11 / 拱 / 确 / (6302, 2957)　</title>
+<circle cx="6302" cy="2957" r="21" fill="#ffffff" stroke="#2e7163" stroke-width="9"/>
+<text font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="bold" stroke="#fcfaf5" stroke-width="12" paint-order="stroke" stroke-linejoin="round" x="6396" y="2973.2" fill="#16374b" font-size="45" text-anchor="middle">511</text>
+</g>
+<g id="B512">
+<title>B512 无题 / G · 12 / 过墙 / 确 / (6340, 3068)　满营墙内外同向，墙上画出半圆甬道。</title>
+<rect x="6319" y="3047" width="42" height="42" rx="2" fill="#2e7163" stroke="#fcfaf5" stroke-width="4"/>
+<text font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="bold" stroke="#fcfaf5" stroke-width="12" paint-order="stroke" stroke-linejoin="round" x="6434" y="3084.2" fill="#16374b" font-size="45" text-anchor="middle">512</text>
+</g>
+<g id="B513">
+<title>B513 宝果 / G · 13 / 拱 / 疑 / (6360, 3171)　次字中竖贯木，暂取果，梁未全排除。拱心横坐标校至6360。</title>
+<circle cx="6360" cy="3171" r="21" fill="#ffffff" stroke="#2e7163" stroke-width="9"/>
+<text font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="bold" stroke="#fcfaf5" stroke-width="12" paint-order="stroke" stroke-linejoin="round" x="6454" y="3187.2" fill="#16374b" font-size="45" text-anchor="middle">513</text>
+</g>
+<g id="B514">
+<title>B514 中安 / G · 14 / 拱 / 确 / (6374, 3318)　</title>
+<circle cx="6374" cy="3318" r="21" fill="#ffffff" stroke="#2e7163" stroke-width="9"/>
+<text font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="bold" stroke="#fcfaf5" stroke-width="12" paint-order="stroke" stroke-linejoin="round" x="6468" y="3334.2" fill="#16374b" font-size="45" text-anchor="middle">514</text>
+</g>
+<g id="B515">
+<title>B515 八字 / G1 · 1 / 拱 / 确 / (5925, 2588)　</title>
+<circle cx="5925" cy="2588" r="21" fill="#ffffff" stroke="#2e7163" stroke-width="9"/>
+<text font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="bold" stroke="#fcfaf5" stroke-width="12" paint-order="stroke" stroke-linejoin="round" x="6019" y="2604.2" fill="#16374b" font-size="45" text-anchor="middle">515</text>
+</g>
+<g id="B516">
+<title>B516 板桥 / G1 · 2 / 拱 / 确 / (5898, 2445)　</title>
+<circle cx="5898" cy="2445" r="21" fill="#ffffff" stroke="#2e7163" stroke-width="9"/>
+<text font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="bold" stroke="#fcfaf5" stroke-width="12" paint-order="stroke" stroke-linejoin="round" x="5992" y="2461.2" fill="#16374b" font-size="45" text-anchor="middle">516</text>
+</g>
+<g id="B517">
+<title>B517 朝宫 / G1 · 3 / 拱 / 疑 / (5907, 2305)　朝右下不甚清。</title>
+<circle cx="5907" cy="2305" r="21" fill="#ffffff" stroke="#2e7163" stroke-width="9"/>
+<text font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="bold" stroke="#fcfaf5" stroke-width="12" paint-order="stroke" stroke-linejoin="round" x="6001" y="2321.2" fill="#16374b" font-size="45" text-anchor="middle">517</text>
+</g>
+<g id="B518">
+<title>B518 □家 / G1 · 4 / 拱 / 疑 / (6021, 2110)　首字墨重，横斜钩结成小团，丁、石难定。次字上部宀，下曲钩右长捺，近B305、B507家。</title>
+<circle cx="6021" cy="2110" r="21" fill="#ffffff" stroke="#2e7163" stroke-width="9"/>
+<text font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="bold" stroke="#fcfaf5" stroke-width="12" paint-order="stroke" stroke-linejoin="round" x="6021" y="2058.2" fill="#16374b" font-size="45" text-anchor="middle">518</text>
+</g>
+<g id="B519">
+<title>B519 嘉樂 / G1 · 5 / 拱 / 疑 / (6218, 2112)　首字下半连笔，嘉、喜有疑。</title>
+<circle cx="6218" cy="2112" r="21" fill="#ffffff" stroke="#2e7163" stroke-width="9"/>
+<text font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="bold" stroke="#fcfaf5" stroke-width="12" paint-order="stroke" stroke-linejoin="round" x="6218" y="2060.2" fill="#16374b" font-size="45" text-anchor="middle">519</text>
+</g>
+<g id="B520">
+<title>B520 衆興 / G1 · 6 / 拱 / 疑 / (6458, 2152)　首字近衆，次字上部简写。</title>
+<circle cx="6458" cy="2152" r="21" fill="#ffffff" stroke="#2e7163" stroke-width="9"/>
+<text font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="bold" stroke="#fcfaf5" stroke-width="12" paint-order="stroke" stroke-linejoin="round" x="6458" y="2100.2" fill="#16374b" font-size="45" text-anchor="middle">520</text>
+</g>
+<g id="B521">
+<title>B521 長生 / G1 · 7 / 拱 / 确 / (6650, 2226)　位于B407左上。</title>
+<circle cx="6650" cy="2226" r="21" fill="#ffffff" stroke="#2e7163" stroke-width="9"/>
+<text font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="bold" stroke="#fcfaf5" stroke-width="12" paint-order="stroke" stroke-linejoin="round" x="6650" y="2174.2" fill="#16374b" font-size="45" text-anchor="middle">521</text>
+</g>
+<g id="B601">
+<title>B601 宣化 / H · 1 / 拱 / 疑 / (3346, 2187)　首字上似宀，亦近普。</title>
+<circle cx="3346" cy="2187" r="21" fill="#ffffff" stroke="#586995" stroke-width="9"/>
+<text font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="bold" stroke="#fcfaf5" stroke-width="12" paint-order="stroke" stroke-linejoin="round" x="3252" y="2203.2" fill="#16374b" font-size="45" text-anchor="middle">601</text>
+</g>
+<g id="B602">
+<title>B602 无题 / H · 2 / 疑 / 疑 / (3360, 2286)　官署边线两侧水面错接，约20像素黄色间隙，不见拱。</title>
+<polygon points="3360,2259 3387,2286 3360,2313 3333,2286" fill="#fcfaf5" stroke="#ac5913" stroke-width="8"/>
+<text font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="bold" stroke="#fcfaf5" stroke-width="12" paint-order="stroke" stroke-linejoin="round" x="3266" y="2302.2" fill="#16374b" font-size="45" text-anchor="middle">602</text>
+</g>
+<g id="B603">
+<title>B603 華光 / H · 3 / 直 / 疑 / (3507, 2404)　窄直条上两字连写，下字浅淡，参图内附近華光巷暂读華光。</title>
+<rect x="3486" y="2388" width="42" height="32" rx="3" fill="#ffffff" stroke="#586995" stroke-width="9"/>
+<text font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="bold" stroke="#fcfaf5" stroke-width="12" paint-order="stroke" stroke-linejoin="round" x="3507" y="2352.2" fill="#16374b" font-size="45" text-anchor="middle">603</text>
+</g>
+<g id="B604">
+<title>B604 社桥 / H · 4 / 拱 / 确 / (3685, 2376)　首字左旁近示，参B608木旁。</title>
+<circle cx="3685" cy="2376" r="21" fill="#ffffff" stroke="#586995" stroke-width="9"/>
+<text font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="bold" stroke="#fcfaf5" stroke-width="12" paint-order="stroke" stroke-linejoin="round" x="3685" y="2324.2" fill="#16374b" font-size="45" text-anchor="middle">604</text>
+</g>
+<g id="B605">
+<title>B605 花園 / H · 5 / 拱 / 确 / (3886, 2312)　</title>
+<circle cx="3886" cy="2312" r="21" fill="#ffffff" stroke="#586995" stroke-width="9"/>
+<text font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="bold" stroke="#fcfaf5" stroke-width="12" paint-order="stroke" stroke-linejoin="round" x="3886" y="2260.2" fill="#16374b" font-size="45" text-anchor="middle">605</text>
+</g>
+<g id="B606">
+<title>B606 小桥 / H · 6 / 拱 / 确 / (4065, 2253)　</title>
+<circle cx="4065" cy="2253" r="21" fill="#ffffff" stroke="#586995" stroke-width="9"/>
+<text font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="bold" stroke="#fcfaf5" stroke-width="12" paint-order="stroke" stroke-linejoin="round" x="4065" y="2201.2" fill="#16374b" font-size="45" text-anchor="middle">606</text>
+</g>
+<g id="B607">
+<title>B607 司桥 / H · 7 / 拱 / 确 / (4225, 2197)　</title>
+<circle cx="4225" cy="2197" r="21" fill="#ffffff" stroke="#586995" stroke-width="9"/>
+<text font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="bold" stroke="#fcfaf5" stroke-width="12" paint-order="stroke" stroke-linejoin="round" x="4225" y="2145.2" fill="#16374b" font-size="45" text-anchor="middle">607</text>
+</g>
+<g id="B608">
+<title>B608 杜子 / H · 8 / 拱 / 疑 / (4386, 2274)　次字字首似冖，近字。</title>
+<circle cx="4386" cy="2274" r="21" fill="#ffffff" stroke="#586995" stroke-width="9"/>
+<text font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="bold" stroke="#fcfaf5" stroke-width="12" paint-order="stroke" stroke-linejoin="round" x="4386" y="2208.2" fill="#16374b" font-size="45" text-anchor="middle">608</text>
+</g>
+<g id="B609">
+<title>B609 分水 / H · 9 / 拱 / 确 / (4444, 2538)　横跨红门局两侧。</title>
+<circle cx="4444" cy="2538" r="21" fill="#ffffff" stroke="#586995" stroke-width="9"/>
+<text font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="bold" stroke="#fcfaf5" stroke-width="12" paint-order="stroke" stroke-linejoin="round" x="4350" y="2554.2" fill="#16374b" font-size="45" text-anchor="middle">609</text>
+</g>
+<g id="B610">
+<title>B610 合仙 / H · 10 / 拱 / 确 / (4430, 2831)　</title>
+<circle cx="4430" cy="2831" r="21" fill="#ffffff" stroke="#586995" stroke-width="9"/>
+<text font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="bold" stroke="#fcfaf5" stroke-width="12" paint-order="stroke" stroke-linejoin="round" x="4336" y="2847.2" fill="#16374b" font-size="45" text-anchor="middle">610</text>
+</g>
+<g id="B611">
+<title>B611 咸宁 / H1 · 1 / 直 / 疑 / (3965, 3067)　右字似咸或郎，左字似宁或亭。</title>
+<rect x="3944" y="3051" width="42" height="32" rx="3" fill="#ffffff" stroke="#586995" stroke-width="9"/>
+<text font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="bold" stroke="#fcfaf5" stroke-width="12" paint-order="stroke" stroke-linejoin="round" x="3871" y="3083.2" fill="#16374b" font-size="45" text-anchor="middle">611</text>
+</g>
+<g id="B612">
+<title>B612 三桥址 / H1 · 2 / 拱 / 疑 / (4581, 2886)　末字左似土右止。</title>
+<circle cx="4581" cy="2886" r="21" fill="#ffffff" stroke="#586995" stroke-width="9"/>
+<text font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="bold" stroke="#fcfaf5" stroke-width="12" paint-order="stroke" stroke-linejoin="round" x="4581" y="2970.2" fill="#16374b" font-size="45" text-anchor="middle">612</text>
+</g>
+<g id="B613">
+<title>B613 保安 / H1 · 3 / 拱 / 确 / (4820, 2841)　</title>
+<circle cx="4820" cy="2841" r="21" fill="#ffffff" stroke="#586995" stroke-width="9"/>
+<text font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="bold" stroke="#fcfaf5" stroke-width="12" paint-order="stroke" stroke-linejoin="round" x="4820" y="2939.2" fill="#16374b" font-size="45" text-anchor="middle">613</text>
+</g>
+<g id="B614">
+<title>B614 无题 / H2 · 1 / 直 / 确 / (4793, 2112)　正对延齡门楼，双边褐栏，中间竖划。门楼题字不移录。</title>
+<rect x="4772" y="2096" width="42" height="32" rx="3" fill="#ffffff" stroke="#586995" stroke-width="9"/>
+<text font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="bold" stroke="#fcfaf5" stroke-width="12" paint-order="stroke" stroke-linejoin="round" x="4887" y="2128.2" fill="#16374b" font-size="45" text-anchor="middle">614</text>
+</g>
+<g id="B615">
+<title>B615 涌金水門 / H2 · 2 / 过墙 / 确 / (4781, 1431)　楼顶上部水門竖书，稍下涌金横书。</title>
+<rect x="4760" y="1410" width="42" height="42" rx="2" fill="#586995" stroke="#fcfaf5" stroke-width="4"/>
+<text font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="bold" stroke="#fcfaf5" stroke-width="12" paint-order="stroke" stroke-linejoin="round" x="4875" y="1447.2" fill="#16374b" font-size="45" text-anchor="middle">615</text>
+</g>
+</g>
+<g id="footer">
+<path d="M1500 6750 L9660 6750" stroke="#cad5d4" stroke-linecap="round" stroke-width="5" />
+<text font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif"  x="1500" y="6936.2" fill="#546e7a" font-size="45" text-anchor="start">沿各段核对时，按 edited.tsv 的 branch 和 rank 排列。交汇点、弯点与隔墙关系另见 route_steps.tsv。</text>
+<text font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="bold" x="9660" y="6936.2" fill="#16374b" font-size="45" text-anchor="end">图上方为西   /   右方为北</text>
+</g>
+</svg>

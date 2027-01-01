@@ -1,0 +1,43 @@
+[PASS] Exhaustive single-day sharpness (N=2,3,4; all splits; arbitrary ties): 25,542 summary pairs verified
+[PASS] Exhaustive 2-local-day simultaneous extrema & count intervals (N=2,3; all splits): 188,082 summary triples verified
+[PASS] Direct certify.bound() witness & guard checks (step=6,60; offset=-23..+23): 2,350 cases verified
+[PASS] Constructive counterexamples & max-only vs max+min separation verified
+[PASS] Empirical sample/ audit:
+{
+  "stations": [
+    "1611400",
+    "1630000",
+    "8518750",
+    "8638610"
+  ],
+  "complete_lst_checked": 28687,
+  "complete_lst_violations": 0,
+  "partial_lst_outside": 90,
+  "clipped_utc_edges": 8,
+  "raw6_certified": 491,
+  "raw6_violations": 0,
+  "raw6_utc_ties": {
+    "E": 77,
+    "M": 9,
+    "L": 88,
+    "cross_split": 3
+  },
+  "raw6_inf_passing_clean_utc": 19,
+  "rawh_certified": 1430,
+  "rawh_violations": 0,
+  "rawh_inf_passing_clean_utc": 35,
+  "nos_minor_6min": {
+    "cert": 14436,
+    "dec_both": 14131,
+    "dec_mo_same": 14131,
+    "extra_from_min": 0,
+    "extra_relaxed_mo": 55
+  },
+  "nos_minor_h": {
+    "cert": 14378,
+    "dec_both": 14113,
+    "dec_mo_same": 14113,
+    "extra_from_min": 0,
+    "extra_relaxed_mo": 85
+  }
+}

@@ -1,0 +1,46 @@
+--- a/weblate/locale/uk/LC_MESSAGES/django.po
++++ b/weblate/locale/uk/LC_MESSAGES/django.po
+@@ -523,12 +523,12 @@
+ #. Translators: Audit log entry
+ #, python-brace-format
+ msgid "Configured sign in using {method} ({name})."
+-msgstr "Увійшли за допомогою {method} ({name})."
++msgstr "Налаштовано вхід за допомогою {method} ({name})."
+ 
+ #. Translators: Audit log entry
+ #, python-brace-format
+ msgid "Removed sign in using {method} ({name})."
+-msgstr "Увійшли за допомогою {method} ({name})."
++msgstr "Видалено спосіб входу за допомогою {method} ({name})."
+ 
+ #. Translators: Audit log entry
+ #, python-brace-format
+@@ -5399,13 +5399,17 @@
+ msgstr "Невідповідність інтерробенга"
+ 
+ msgid "Source and translation do not both end with an interrobang expression."
+-msgstr "Початковий і переклад не закінчуються міжрядковим виразом."
++msgstr ""
++"Лише один із текстів, оригінал або переклад, закінчується поєднанням знаків "
++"питання й оклику."
+ 
+ msgid "Mismatched ellipsis"
+ msgstr "Невідповідність багатокрапок"
+ 
+ msgid "Source and translation do not both end with an ellipsis."
+-msgstr "Джерело та переклад не закінчуються крапкою."
++msgstr ""
++"Лише один із текстів, оригінал або переклад, закінчується символом "
++"трикрапки «…»."
+ 
+ msgid "Mismatched \\n"
+ msgstr "Не збіглися \\n"
+@@ -22900,7 +22904,7 @@
+ "часу."
+ 
+ msgid "Could not add new translation file."
+-msgstr "Не вдалося розібрати файли перекладу."
++msgstr "Не вдалося додати новий файл перекладу."
+ 
+ msgid "You do not have permissions to add new translation file."
+ msgstr "У вас немає прав для додавання нового файла перекладу."

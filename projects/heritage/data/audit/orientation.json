@@ -1,0 +1,44 @@
+{
+  "Fang.jpg": {
+    "bytes": 7772752,
+    "sha256": "03d00b3353fd403124535ba55b0e3e1abf7e63e9df01364280017e465bd1851a",
+    "dimensions": [
+      10404,
+      7762
+    ],
+    "exif_orientation": null
+  },
+  "ct003295.jpg": {
+    "bytes": 6665323,
+    "sha256": "e170876ab976f8a0abf6c9dc2fb8926f68fb651938cedc2310e9cc68058a9e7b",
+    "dimensions": [
+      10404,
+      7762
+    ],
+    "exif_orientation": null
+  },
+  "check": {
+    "x0_y0_step": [
+      8,
+      8,
+      16
+    ],
+    "sample_pixels": 315250,
+    "direct": {
+      "correlation": 0.9971176970514802,
+      "mean_abs_grayscale_difference": 1.3243489294210944
+    },
+    "horizontal": {
+      "correlation": 0.20729170349015236,
+      "mean_abs_grayscale_difference": 20.86833624107851
+    },
+    "vertical": {
+      "correlation": 0.2457148738254219,
+      "mean_abs_grayscale_difference": 21.224701030927836
+    },
+    "both": {
+      "correlation": 0.13552508959713988,
+      "mean_abs_grayscale_difference": 23.173760507533704
+    }
+  }
+}

@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<meta name="color-scheme" content="light">
+<title>为什么第 181 格放不下？ · 离散几何图解</title>
+<style>:root{
+ --paper:#f8f8f3;--ink:#172f2a;--green:#11614f;--teal:#176e59;--pale:#e3efe7;--line:#cfdad1;
+ --aside:#f3f7f1;--sub:#4e665f;--gold:#edab38;--red:#b73725;
+ --serif:Georgia,"Songti SC","STSong","Noto Serif CJK SC","SimSun",serif;
+ --sans:"Segoe UI","PingFang SC","Microsoft YaHei UI","Microsoft YaHei",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body,p,h1,h2{margin:0}
+body{background:var(--paper);color:var(--ink);font:15px/1.65 var(--sans);-webkit-text-size-adjust:100%;text-size-adjust:100%}
+a{color:var(--green);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:4px}
+button,select{font:inherit;color:inherit;background:#fff;border:1px solid #c7d7cc;border-radius:6px;padding:5px 11px;min-height:34px;cursor:pointer;touch-action:manipulation;font-variant-numeric:tabular-nums}
+button:hover:not(:disabled),select:hover{border-color:#80ad9c;background:var(--pale)}
+button[aria-pressed=true]{background:var(--green);color:white;border-color:var(--green);font-weight:650}
+button[aria-pressed=true]:hover:not(:disabled){background:#07503f}
+button:disabled,select:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid #cb8833;outline-offset:3px}
+.wrap{width:min(1140px,92%);margin:auto}
+header{border-bottom:1px solid var(--line)}
+.bar,.brand,nav,.legend,.stageTop,.seg,.select,.cycle,.testTop,.line,.groupTabs,.chosen,.equation{display:flex;align-items:center}
+.bar,.stageTop,.testTop,.line,.chosen{justify-content:space-between}
+.bar{min-height:71px}
+.brand{gap:12px;font:700 21px/1.2 var(--serif);letter-spacing:.05em}
+.brand svg{color:var(--green)}
+nav{gap:25px;font-size:13px}
+.intro{margin:29px 0 22px}
+h1{font:700 clamp(32px,3.5vw,45px)/1.3 var(--serif);letter-spacing:.012em}
+h1 em{font-style:normal;color:var(--green);font-variant-numeric:lining-nums}
+.intro p{margin-top:8px;color:var(--sub)}
+.board{display:grid;grid-template-columns:minmax(0,2fr) minmax(341px,1fr);border:1px solid var(--line);background:white;border-radius:12px;overflow:hidden}
+.stage{display:flex;flex-direction:column;padding:19px 24px 21px;min-width:0}
+.stageTop{gap:10px;flex-wrap:wrap}
+.legend{gap:18px;font-size:13px;color:var(--sub)}
+.legend span{display:inline-flex;gap:6px;align-items:center;white-space:nowrap}
+.legend i{width:12px;height:12px;border-radius:2px;background:var(--teal)}
+.legend i.gold{background:var(--gold);border-radius:50%}
+.legend i.trial{border:2px solid var(--red);background:#fff4ef;border-radius:50%}
+.seg{background:#eef2ec;padding:3px;gap:2px;border-radius:7px;font-size:13px}
+.seg button{color:var(--sub);background:none;border:none;min-height:29px;line-height:1.35;padding:5px 10px;border-radius:5px}
+.seg button[aria-pressed=true],.seg button[aria-pressed=true]:hover:not(:disabled){background:white;color:var(--green);box-shadow:0 1px 4px #0c342a24}
+.matrix{flex:1;display:flex;align-items:center;justify-content:center;margin:12px 0}
+#chart{display:block;width:100%;height:auto;max-width:692px;cursor:crosshair;touch-action:manipulation}
+#chart text{font:15px var(--sans);fill:#50665f;font-variant-numeric:tabular-nums}
+#chart .groupLabel{font:bold 17px var(--serif);fill:var(--green)}
+#chart .focus{fill:var(--red);font-weight:700}
+#chart .added{fill:#975606;font-weight:700}
+.test{border-top:1px solid var(--line);padding-top:15px}
+.testTop{font-size:14px;gap:9px;flex-wrap:wrap}
+.select,.cycle{gap:10px}
+.select label,.cycle b{font-weight:650}
+.select select{min-width:112px}
+#try{background:var(--green);border-color:var(--green);color:white;min-width:70px}
+#try:hover:not(:disabled){background:#074a3d}
+#try.undo{background:white;color:var(--green);border-color:#89b09f}
+#try.undo:hover{background:var(--pale)}
+.cycle b{font-variant-numeric:tabular-nums;color:var(--red)}
+.cycle button{width:33px;padding:0;color:var(--green);font:24px/1 var(--serif)}
+.feedback{font-size:14px;color:var(--sub);margin-top:10px;min-height:24px}
+.feedback b{color:var(--red);font-weight:650}
+aside{padding:0 26px;background:var(--aside);border-left:1px solid var(--line);display:flex;flex-direction:column;min-width:0}
+.count{padding:24px 0 23px;border-bottom:1px solid var(--line)}
+.count>span,.line>span,.chosen>span{font-size:13px;color:var(--sub)}
+.equation{margin-top:7px;gap:10px;font:32px/1.1 var(--serif);font-variant-numeric:lining-nums tabular-nums}
+.equation b{font-weight:500;font-size:54px;letter-spacing:-.03em;color:var(--green)}
+.equation em{font-style:normal;color:#97600f}
+.equation small{font:14px var(--sans);color:var(--sub)}
+.choose{padding:21px 0;display:flex;flex-direction:column;justify-content:center;flex:1}
+.line{gap:5px}
+h2{font:700 18px/1.5 var(--serif)}
+aside h2{font-family:var(--sans);font-size:16px;font-weight:650}
+.groupTabs{gap:8px;margin:14px 0 10px;font-size:14px}
+.groupTabs button{flex:1;white-space:nowrap}
+.groupTabs button[aria-pressed=true],.groupTabs button[aria-pressed=true]:hover{color:var(--green);background:var(--pale);border-color:#8bb5a2}
+#picks{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+#picks button{padding:4px;line-height:1.5;font-size:15px}
+.chosen{gap:7px;margin-top:17px}
+.chosen strong{font:600 17px "Cambria",var(--serif);font-variant-numeric:lining-nums}
+#symbols{color:var(--sub);font:15px var(--serif);margin-top:7px;text-align:right}
+.reason{padding:22px 0;border-top:1px solid var(--line)}
+.reason p,.notes p{font-size:14px;color:var(--sub);line-height:1.78;margin-top:7px}
+.reason b{color:var(--ink);font-weight:600}
+.notes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:34px;margin:28px auto 42px}
+@media(min-width:861px) and (max-height:835px){
+ .bar{min-height:58px}
+ .intro{margin:16px 0}
+ h1{font-size:36px}
+ .intro p{margin-top:4px}
+ .stage{padding-block:14px}
+ .matrix{margin-block:6px}
+ #chart{max-width:586px}
+ .count,.choose,.reason{padding-block:14px}
+ .groupTabs{margin:8px 0}
+ .chosen{margin-top:10px}
+ .test{padding-top:10px}
+ .feedback{margin-top:6px}
+}
+@media(max-width:1000px){
+ .wrap{width:94%}
+ .stage{padding:15px 16px}
+ aside{padding-inline:19px}
+ .legend{gap:10px;font-size:12px}
+ .notes{gap:24px}
+ .intro p{font-size:14px}
+}
+@media(max-width:860px){
+ .board{grid-template-columns:1fr}
+ aside{border-left:0;border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 1.15fr;column-gap:24px}
+ .count{grid-column:1;align-self:center}
+ .reason{grid-column:1;grid-row:2;border:0}
+ .choose{grid-column:2;grid-row:1/3}
+ .stage{padding:17px 22px}
+ .matrix{margin:10px auto;width:min(100%,620px)}
+ .notes{grid-template-columns:1fr;gap:18px}
+ .intro{margin:22px 0 18px}
+}
+@media(max-width:600px){
+ .wrap{width:calc(100% - 28px)}
+ .bar{min-height:57px;gap:6px}
+ .brand{font-size:16px;gap:6px;letter-spacing:0}
+ .brand svg{width:22px;height:22px}
+ nav{gap:9px;font-size:11px}
+ .intro{margin:18px 0 15px}
+ .intro p{font-size:13px;margin-top:6px}
+ h1{font-size:clamp(24px,7vw,30px)}
+ .board{display:flex;flex-direction:column;border-radius:9px}
+ aside{display:contents}
+ .stage{order:2;padding:12px 9px 13px}
+ .stageTop{justify-content:center;gap:7px}
+ .legend{gap:14px;justify-content:center}
+ .seg{font-size:12px}
+ .seg button{min-height:27px;padding:3px 12px}
+ #chart text{font-size:21px}
+ #chart .groupLabel{font-size:23px}
+ .matrix{margin:8px auto}
+ .test{padding:11px 4px 0}
+ .testTop,.feedback{font-size:13px}
+ .select,.cycle{gap:5px}
+ .select select{min-width:72px;padding:4px 5px}
+ #try{min-width:44px;padding:4px 6px}
+ .cycle button{width:28px;min-height:32px;font-size:23px}
+ .feedback{margin-top:8px;line-height:1.65}
+ .count,.choose,.reason{background:var(--aside);padding:14px}
+ .count{order:1;display:flex;align-items:center;justify-content:space-between;gap:6px;width:100%;padding-block:11px}
+ .count>span{font-size:12px}
+ .equation{font-size:20px;gap:5px;margin:0}
+ .equation b{font-size:34px}
+ .choose{order:3;border-top:1px solid var(--line)}
+ .groupTabs{margin:9px 0}
+ .chosen{margin-top:11px}
+ .reason{order:4;border-top:1px solid var(--line)}
+ .reason p,.notes p{font-size:13px;margin-top:5px}
+ .notes{margin:22px 0 28px}
+ .notes h2{font-size:16px}
+}
+@media(max-width:359px){
+ .brand svg{display:none}
+ .select label{display:none}
+ .legend{font-size:11px;gap:9px}
+ .groupTabs button{font-size:13px}
+ nav{gap:4px}
+}
+</style>
+</head>
+<body>
+<header><div class="wrap bar">
+ <div class="brand">
+  <svg aria-hidden="true" width="31" height="31" viewBox="0 0 32 32">
+   <path fill="currentColor" d="M1 1h8v8H1zM12 12h8v8h-8zM23 1h8v8h-8zM1 23h8v8H1z"/>
+   <path fill="#e9aa3d" d="M23 23h8v8h-8z"/>
+   <path d="M5 5H27V27H5Z" fill="none" stroke="currentColor" stroke-width="1.3"/>
+  </svg>
+  离散几何图解
+ </div>
+ <nav aria-label="原始材料"><a href="incidence.pdf">论文 PDF ↗</a><a href="witness_1.txt">见证一 ↗</a><a href="witness_2.txt">见证二 ↗</a></nav>
+</div></header>
+<main class="wrap">
+ <div class="intro">
+  <h1>为什么第 <em>181</em> 格放不下？</h1>
+  <p>在 26 行、40 列的格纸上做标记。任取两行和两列，四个交点不能全被标记，哪怕它们相隔很远。</p>
+ </div>
+ <div class="board">
+  <section class="stage" aria-label="矩阵和冲突">
+   <div class="stageTop">
+    <div class="legend"><span><i></i>原有标记</span><span><i class="gold"></i>新增标记</span><span><i class="trial"></i>试填冲突</span></div>
+    <div class="seg" aria-label="查看步骤">
+      <button id="core">只看 25 行</button><button id="plus">添第 26 行</button>
+    </div>
+   </div>
+   <div class="matrix">
+    <svg id="chart" viewBox="0 0 856 592" tabindex="0" role="img" aria-label="可点选任意空列试填新行。左右方向键切换，退出键撤回。">
+      <g id="base"></g><g id="overlay"></g>
+    </svg>
+   </div>
+   <div class="test">
+    <div class="testTop">
+     <div class="select">
+      <label for="tryCol">第六格</label>
+      <select id="tryCol" aria-label="试填列号"></select>
+      <button id="try">试填</button>
+     </div>
+     <div class="cycle" id="cycle" hidden>
+      <button id="prev" aria-label="上一个冲突">‹</button><b id="which"></b><button id="next" aria-label="下一个冲突">›</button>
+     </div>
+    </div>
+    <div class="feedback" id="feedback" aria-live="polite"></div>
+   </div>
+  </section>
+  <aside>
+   <div class="count">
+    <span id="countLabel">无矩形的标记数</span>
+    <div class="equation" id="equation"></div>
+   </div>
+   <div class="choose">
+    <div class="line"><h2>给第 26 行选 5 列</h2><span>共 30 种</span></div>
+    <div class="groupTabs"><button id="A">第一类 · 15 种</button><button id="B">第二类 · 15 种</button></div>
+    <div id="picks" aria-label="当前类别的 15 种选法"></div>
+    <div class="chosen"><span id="chosen"></span><strong id="columns"></strong></div>
+    <p id="symbols"></p>
+   </div>
+   <div class="reason">
+    <h2>为什么能添这 5 格？</h2>
+    <p>原来每一行在这五列里最多只有一个标记。新行在这五列都做标记，也找不到能与它凑成矩形的旧行。</p>
+    <p><b>两类只涵盖保留这个 175 格核心的扩展。</b>论文没有对所有 180 格摆法作完整分类。</p>
+   </div>
+  </aside>
+ </div>
+ <section class="notes" aria-label="从图解到证明">
+  <div>
+   <h2>原来的 175 格</h2>
+   <p>前 25 行每行 7 个标记，任意两行恰好有一列同时被标记。论文证明，25 × 40 格纸最多能标 175 格。允许调换整行、整列的顺序时，这种最优摆法唯一。</p>
+  </div>
+  <div>
+   <h2>30 种选法从哪来？</h2>
+   <p>按论文的列名，先选一个 S 列，有 5 种选择。把余下四个数字两两配对，从 3 种配法中选一种给 T，再从另 2 种里选一种给 R。共 5 × 3 × 2 = 30 种。允许重排行列后，只有两类。两类的 1 号选法分别对应见证一、见证二。</p>
+  </div>
+  <div>
+   <h2>为什么上限是 180？</h2>
+   <p>假如能标至少 181 格，删掉标记最少的一行，就必定剩下 175 格核心，被删行有 6 格。论文证明核心里找不到 6 列两两不共用标记行。图解只检验具体摆法，普遍上限见<a href="incidence.pdf">论文手证 ↗</a>。</p>
+  </div>
+ </section>
+ <noscript>请启用 JavaScript，或直接阅读论文和两份见证。</noscript>
+</main>
+<script type="application/json" id="data">{"rows":["0000011110000000000000000000000000000111","0000010001110000000000000000001001001000","0000001001001100000000000001000010010000","0000000100101010000000000010010000100000","0000000010010110000000000100100100000000","1100010000000001000000000000010100010000","1010001000000000100000000100000001100000","1001000100000000010000000001100000001000","1000100010000000001000000010001010000000","0110000001000000000100000010100000000001","0101000000100000000010000100000010000100","0100100000010000000001000001000000100010","0011000000001000000000100000001100000010","0010100000000100000000010000010000001100","0001100000000010000000001000000001010001","0000010000000000000000111000100010100000","0000001000000000000011001010000100001000","0000000100000000000101010100001000010000","0000000010000000000110100001010001000000","0000000001000000011000001100010000000010","0000000000100000101000010001000100000001","0000000000010000110000100010000000010100","0000000000001001001001000000100001000100","0000000000000101010010000000001000100001","0000000000000011100100000000000010001010"],"groups":[[[5,6,13,17,21],[1,10,15,21,24],[1,11,14,22,23],[1,12,13,20,25],[2,7,15,19,23],[2,8,14,17,25],[2,9,13,18,24],[3,6,15,18,22],[3,8,12,19,21],[3,9,11,16,25],[4,6,14,19,20],[4,7,12,16,24],[4,9,10,17,22],[5,7,11,18,20],[5,8,10,16,23]],[[5,7,11,16,23],[1,10,15,22,23],[1,11,14,20,25],[1,12,13,21,24],[2,7,15,18,24],[2,8,14,19,23],[2,9,13,17,25],[3,6,15,19,21],[3,8,12,16,25],[3,9,11,18,22],[4,6,14,17,22],[4,7,12,19,20],[4,9,10,16,24],[5,6,13,18,20],[5,8,10,17,21]]],"labels":["S1","S2","S3","S4","S5","T12","T13","T14","T15","T23","T24","T25","T34","T35","T45","R12","R13","R14","R15","R23","R24","R25","R34","R35","R45","L1234","L1235","L1245","L1324","L1325","L1345","L1423","L1425","L1435","L1523","L1524","L1534","L2345","L2435","L2534"]}</script>
+<script>'use strict';
+const boardData=JSON.parse(document.getElementById('data').textContent);
+const {rows,groups,labels}=boardData;
+const $=id=>document.getElementById(id);
+const say=(id,t)=>$(id).textContent=t;
+const pressed=(id,f)=>$(id).setAttribute('aria-pressed',String(f));
+const columns=Array.from({length:40},(_,i)=>i+1);
+const x=j=>45+(j-1)*20;
+const y=i=>60+(i-1)*20+(i===26?6:0);
+const label=(u,v,t,c='',a='middle')=>'<text x="'+u+'" y="'+v+'" text-anchor="'+a+'" class="'+c+'">'+t+'</text>';
+const rect=(a,b,w,h,color,r=0)=>'<rect x="'+a+'" y="'+b+'" width="'+w+'" height="'+h+'" rx="'+r+'" fill="'+color+'"/>';
+const dot=(i,j,color)=>'<circle cx="'+(x(j)+9)+'" cy="'+(y(i)+9)+'" r="8.5" fill="'+color+'"/>';
+const clamped=(u,n)=>(u+n)%n;
+let cls=0, choice=0, mode='plus', attempt=38, active=0;
+const selected=()=>groups[cls][choice];
+const available=()=>columns.filter(j=>!selected().includes(j));
+
+// Each simultaneous mark in an old row and two columns closes a rectangle.
+function conflicts(chosen,j){
+  const hits=[];
+  rows.forEach((row,i)=>{
+    if(row[j-1]!=='1')return;
+    for(const c of chosen)if(row[c-1]==='1')hits.push([i+1,c]);
+  });
+  return hits;
+}
+function base(){
+  let svg='';
+  for (const [group,start,n] of [['S',1,5],['T',6,10],['R',16,10],['L',26,15]]){
+    svg+=label(x(start)+10*n-1,19,group,'groupLabel');
+    svg+=rect(x(start)+1,26,20*n-5,2,'#a6bfb1');
+  }
+  for(const j of [1,5,10,15,20,25,30,35,40])svg+=label(x(j)+9,50,j);
+  for(let i=1;i<=25;i++){
+    if(i===1||i%5===0)svg+=label(34,y(i)+15,i,'','end');
+    for(const j of columns){
+      const ink=rows[i-1][j-1]==='1';
+      svg+=rect(x(j),y(i),18,18,ink?'#176e59':(j>25?'#edf1ec':'#e8eeea'),2);
+    }
+  }
+  $('base').innerHTML=svg;
+  for(let i=0;i<15;i++){
+    const b=document.createElement('button');
+    b.id='option'+i;
+    b.textContent=i+1;
+    b.onclick=()=>selectChoice(cls,i);
+    $('picks').appendChild(b);
+  }
+}
+function draw(found){
+  let svg='';
+  const cols=selected();
+  if(mode!=='core'){
+    svg+=label(34,y(26)+16,26,'added','end');
+    for(const j of columns)svg+=cols.includes(j)?dot(26,j,'#edab38'):rect(x(j),y(26),18,18,'#f5f0e5',2);
+  }
+  if(mode==='try'){
+    const [i,c]=found[active];
+    const [lo,hi]=[Math.min(c,attempt),Math.max(c,attempt)];
+    const left=x(lo)+9, top=y(i)+9;
+    svg+='<rect x="'+left+'" y="'+top+'" width="'+(x(hi)-x(lo))+'" height="'+(y(26)-y(i))+'" fill="#e7623611" stroke="#b73725" stroke-width="3.7"/>';
+    for(const ii of [i,26])for(const jj of [c,attempt]){
+      const isNew=ii===26&&jj===attempt;
+      svg+='<circle cx="'+(x(jj)+9)+'" cy="'+(y(ii)+9)+'" r="8.7" fill="'+(isNew?'#b73725':'#fff')+'" stroke="#b73725" stroke-width="3.6"/>';
+      if(!isNew)svg+='<circle cx="'+(x(jj)+9)+'" cy="'+(y(ii)+9)+'" r="4.4" fill="'+(ii===26?'#d18410':'#176e59')+'"/>';
+      else svg+='<path d="M'+(x(jj)+4)+' '+(y(ii)+4)+'l10 10m0 -10l-10 10" stroke="white" stroke-width="2.8"/>';
+    }
+    if(i!==1&&i%5!==0)svg+=label(34,y(i)+15,i,'focus','end');
+    svg+=rect(x(attempt),53,18,4,'#b73725',1);
+    svg+=rect(x(c),53,18,4,'#b73725',1);
+  }
+  $('overlay').innerHTML=svg;
+}
+function fillOptions(){
+  const picks=available();
+  $('tryCol').replaceChildren(...picks.map(c=>new Option('第 '+c+' 列',c)));
+  if(!picks.includes(attempt))attempt=picks[picks.length-1];
+  $('tryCol').value=attempt;
+}
+function update(){
+  const core=mode==='core', test=mode==='try', cols=selected();
+  const hits=test?conflicts(cols,attempt):[];
+  pressed('core',core);pressed('plus',!core);
+  pressed('A',cls===0);pressed('B',cls===1);
+  for(let i=0;i<15;i++){
+    pressed('option'+i,choice===i);
+    const desc='第'+['一','二'][cls]+'类，第 '+(i+1)+' 种，列 '+groups[cls][i].join('、');
+    $('option'+i).setAttribute('aria-label',desc);
+    $('option'+i).title=desc;
+  }
+  say('countLabel',core?'核心标记数':test?'试填前的合法格数':'无矩形的标记数');
+  $('equation').innerHTML=core?'25 × 7 = <b>175</b>':'175 + <em>5</em> = <b>180</b>';
+  say('chosen',core?'待加列号':'新增列号');
+  say('columns',cols.join('、'));
+  say('symbols',cols.map(j=>labels[j-1]).join('　'));
+  $('tryCol').disabled=core;
+  $('try').disabled=core;
+  $('try').classList.toggle('undo',test);
+  say('try',test?'撤回':'试填');
+  $('cycle').hidden=!test;
+  let message='';
+  if(test){
+    const [i,c]=hits[active];
+    say('which',(active+1)+' / '+hits.length);
+    message='<b>第 '+attempt+' 列产生 '+hits.length+' 个矩形。</b>红框的四角在第 '+i+'、26 行和第 '+Math.min(c,attempt)+'、'+Math.max(c,attempt)+' 列。';
+  }else if(core){
+    message='这 25 行各标 7 格。点击「添第 26 行」或任一选法，看新行怎样增加 5 格。';
+  }else{
+    message='点图中一列，或从下拉框选列，试着在第 26 行再标一格。';
+  }
+  $('feedback').innerHTML=message;
+  $('chart').setAttribute('aria-label',(core?'25 行核心。':'26 行格纸。')+$('feedback').textContent);
+  draw(hits);
+}
+function selectChoice(a,b){
+  cls=a;choice=b;mode='plus';active=0;
+  fillOptions();update();
+}
+function tryColumn(j){
+  if(mode==='core'||j<1||j>40)return;
+  if(selected().includes(j)){
+    mode='plus';update();
+    say('feedback','第 '+j+' 列已有金色标记。换一列空位试试。');
+    $('chart').setAttribute('aria-label','26 行格纸。'+$('feedback').textContent);
+    return;
+  }
+  mode='try';attempt=j;active=0;
+  $('tryCol').value=j;
+  update();
+}
+function cycle(delta){
+  const n=conflicts(selected(),attempt).length;
+  active=clamped(active+delta,n);update();
+}
+$('core').onclick=()=>{mode='core';update()};
+$('plus').onclick=()=>{mode='plus';update()};
+$('A').onclick=()=>selectChoice(0,0);
+$('B').onclick=()=>selectChoice(1,0);
+$('tryCol').onchange=e=>tryColumn(+e.target.value);
+$('try').onclick=()=>{if(mode==='try'){mode='plus';update()}else tryColumn(attempt)};
+$('prev').onclick=()=>cycle(-1);
+$('next').onclick=()=>cycle(1);
+$('chart').onclick=e=>{
+  const p=$('chart').createSVGPoint();
+  p.x=e.clientX;p.y=e.clientY;
+  const u=p.matrixTransform($('chart').getScreenCTM().inverse());
+  tryColumn(1+Math.floor((u.x-44)/20));
+};
+$('chart').onkeydown=e=>{
+  if(mode==='core')return;
+  if(e.key==='Escape'){mode='plus';update();return}
+  if(!['ArrowLeft','ArrowRight','ArrowDown','ArrowUp','Enter'].includes(e.key))return;
+  e.preventDefault();
+  if(e.key==='Enter'){tryColumn(attempt);return}
+  if(e.key==='ArrowDown'||e.key==='ArrowUp'){
+    if(mode==='try')cycle(e.key==='ArrowDown'?1:-1);
+    return;
+  }
+  const a=available();
+  tryColumn(a[clamped(a.indexOf(attempt)+(e.key==='ArrowRight'?1:-1),a.length)]);
+};
+base();
+fillOptions();
+update();
+</script>
+</body>
+</html>

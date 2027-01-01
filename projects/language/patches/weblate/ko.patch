@@ -1,0 +1,11 @@
+--- a/weblate/locale/ko/LC_MESSAGES/django.po
++++ b/weblate/locale/ko/LC_MESSAGES/django.po
+@@ -608,7 +608,7 @@
+ 
+ #, python-brace-format
+ msgid "User access to the {team} team was changed by {username}."
+-msgstr "{username} 님이 {team} 팀에 사용자를 추가함."
++msgstr "{username} 님이 사용자의 {team} 팀 접근 권한을 변경함."
+ 
+ #, fuzzy, python-brace-format
+ #| msgid "User access to the {team} team was changed by {username}."

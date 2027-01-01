@@ -1,0 +1,14 @@
+diff --git a/indico/modules/events/client/js/creation.js b/indico/modules/events/client/js/creation.js
+--- a/indico/modules/events/client/js/creation.js
++++ b/indico/modules/events/client/js/creation.js
+@@ -173,9 +173,7 @@
+     }
+ 
+     function isCategoryExcluded(categoryId) {
+-      return options.rbExcludedCategories.some(excludedCategory => {
+-        return parseInt(excludedCategory.id, 10) === categoryId;
+-      });
++      return options.rbExcludedCategories.includes(categoryId);
+     }
+ 
+     function addCalendarLink($message) {

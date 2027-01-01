@@ -1,0 +1,26 @@
+{
+  "bitstream_sha256": "25b1104c23b0b60325821f341447abddd0658c6dd6fd084373723b7b4ceb1023",
+  "clock_net": "clk$SB_IO_IN_$glb_clk",
+  "components_ns": {
+    "clk-to-q": 1.39,
+    "logic": 15.743,
+    "routing": 30.196,
+    "setup": 0.1
+  },
+  "constraint_MHz": 12,
+  "estimated_fmax_MHz": 21.0841,
+  "estimated_slack_ns": 35.9043,
+  "period_ns": 83.3333,
+  "placement_counts": {
+    "ICESTORM_LC": 2356,
+    "ICESTORM_RAM": 19,
+    "ICESTORM_SPRAM": 2,
+    "SB_GB": 5,
+    "SB_IO": 14
+  },
+  "route_report_sha256": "23e9a000ae3671a0bd1b5ed5ccc341f4c2cc01fa06ae527ac0db19ef179a6dba",
+  "routed_design_sha256": "21f0da6363dec88c950da23d5699bcd0d55d604b2e27f2ec0595857a495fc2fb",
+  "seed": 1,
+  "synchronous_delay_ns": 47.429,
+  "unique_sites": 2396
+}

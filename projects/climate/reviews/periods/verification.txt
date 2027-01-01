@@ -1,0 +1,35 @@
+verified 20 stations
+verified 40 stations
+verified 60 stations
+verified 80 stations
+verified 100 stations
+verified 120 stations
+NOAA response hashes checked 3633
+period_points matched 34635 period_bounds matched 1729
+LST 60 all months 15960 eligible [15760, 56, 55, 104, 4466, 11, 74, 71, 11] all clear [10141, 47, 46, 86, 2766, 9, 61, 60, 9]
+LST 60 all years 1330 eligible [1259, 3, 5, 8, 1114, 1, 3, 5, 1] all clear [74, 1, 2, 3, 62, 0, 1, 2, 0]
+LST 60 2025 months 1596 eligible [1580, 55, 55, 103, 314, 11, 73, 70, 11] all clear [1200, 46, 46, 85, 223, 9, 60, 59, 9]
+LST 60 2025 years 133 eligible [129, 3, 5, 8, 99, 1, 3, 5, 1] all clear [10, 1, 2, 3, 6, 0, 1, 2, 0]
+GMT 60 all months 15960 eligible [15640, 0, 0, 0, 4399, 0, 0, 0, 0] all clear [10112, 0, 0, 0, 2752, 0, 0, 0, 0]
+GMT 60 all years 1330 eligible [1141, 0, 0, 0, 1014, 0, 0, 0, 0] all clear [74, 0, 0, 0, 62, 0, 0, 0, 0]
+GMT 60 2025 months 1596 eligible [1579, 0, 0, 0, 311, 0, 0, 0, 0] all clear [1200, 0, 0, 0, 223, 0, 0, 0, 0]
+GMT 60 2025 years 133 eligible [127, 0, 0, 0, 97, 0, 0, 0, 0] all clear [10, 0, 0, 0, 6, 0, 0, 0, 0]
+LST 6 all months 55 eligible [54, 0, 2, 2, 26, 0, 0, 8, 0] all clear [18, 0, 0, 0, 8, 0, 0, 1, 0]
+LST 6 2025 months 22 eligible [22, 0, 2, 2, 9, 0, 0, 7, 0] all clear [6, 0, 0, 0, 2, 0, 0, 1, 0]
+Fields: retained, high missed, low missed, either, reached, lost, high gap when screening, low gap when screening, lost when screening
+Six-minute 2025 months all, paired, witness eligible, all crossings full, bounds eligible: 1596 1582 1577 1577 1480
+witness high, low, either, lost: 60 53 108 8
+GMT high, low, either, lost: 53 49 97 8
+Direct witness of changed status 1612480 2025-01 2025-01-31 1839 < 1840 <= 1876
+Direct witness of changed status 1890000 2025-04 2025-04-01 2281 < 2283 <= 2325
+Direct witness of changed status 8410140 2025-02 2025-02-28 7961 < 8072 <= 8239
+Direct witness of changed status 8652587 2025-10 2025-10-31 1646 < 1662 <= 1665
+Direct witness of changed status 9440910 2025-03 2025-03-31 4689 < 4706 <= 4901
+Direct witness of changed status 9443090 2025-03 2025-03-31 3554 < 3632 <= 3735
+Direct witness of changed status 9444090 2025-03 2025-03-31 11792 < 11979 <= 12003
+Direct witness of changed status 9447130 2025-03 2025-03-31 6453 < 6521 <= 6542
+Six-minute 2025 years all, paired, witness eligible, all crossings full, bounds eligible: 133 130 130 126 68
+witness high, low, either, lost: 3 2 5 2
+GMT high, low, either, lost: 2 1 3 2
+Direct witness of changed status 8652587 2025 2025-10-31 1646 < 1662 <= 1665
+Direct witness of changed status 9447130 2025 2025-03-31 6502 < 6521 <= 6542

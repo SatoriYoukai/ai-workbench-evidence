@@ -1,0 +1,189 @@
+{
+  "engine": "159.0.8154.113",
+  "file": "Reed8.html",
+  "sha256": "c08e10aa939e0c8cc63afdcf18391b3d18ee2e813f5bee06c51f60e949f85125",
+  "external": [],
+  "errors": [],
+  "pageNotes": [],
+  "desktop": {
+    "width": 1366,
+    "scrollWidth": 1366,
+    "height": 768,
+    "scrollHeight": 911,
+    "top": [
+      "REED 8",
+      "信号实验",
+      "波形分析",
+      "芯片布局"
+    ],
+    "editBounds": {
+      "x": 119,
+      "y": 605.09375,
+      "width": 118.078125,
+      "height": 36.296875
+    },
+    "runBounds": {
+      "x": 847.234375,
+      "y": 527.5625,
+      "width": 399.75,
+      "height": 51.1875
+    },
+    "editValue": true,
+    "resultActions": [
+      "实时时钟\nI²C · DS1307",
+      "液晶屏\n4 位 · HD44780",
+      "加速度计\nSPI · ADXL345",
+      "把 SQWE 恢复为 0",
+      "运行电路并回读 →",
+      "在波形台检查本次回读 →",
+      "保存回读数据",
+      "保存本次记录",
+      "用自己的二进制波形试试 →"
+    ]
+  },
+  "fromEditedRtc": {
+    "usedDirectAction": true,
+    "width": 1366,
+    "scrollWidth": 1366,
+    "height": 710,
+    "scrollHeight": 1558,
+    "top": [
+      "Reed 8 · 逻辑分析仪",
+      "离线检视",
+      "时钟 · 已修改 · 完整 · 信号实验 · 仿真回读 · 1,000 采样 · 500.00 kHz · 总时长 2.000 ms",
+      "查看芯片布局"
+    ],
+    "control": [
+      "0x07 控制\t0x13\tRS=11 (32.768 kHz) · SQWE=1（方波已使能） · OUT=0"
+    ]
+  },
+  "importBefore": {
+    "width": 1366,
+    "scrollWidth": 1366,
+    "height": 710,
+    "scrollHeight": 1172,
+    "top": [
+      "Reed 8 · 逻辑分析仪",
+      "离线检视",
+      "reader-probe.bin · 本地导入样本 · 11 采样 · 500.00 kHz · 总时长 22.00 µs",
+      "查看芯片布局"
+    ]
+  },
+  "importChecks": [
+    "仿真采样率为 12 MHz ÷ 24 = 500.00 kHz（与当前设定标尺一致）",
+    "一致 · 11 / 11 B (0 差异) · 仿真率 500.00 kHz",
+    "采样 #3（仿真时刻 6.00 µs）",
+    "视野：#0 – #11 (11 / 11 采样 · 22.00 µs · 设定标尺 500.00 kHz)"
+  ],
+  "viewReturned": {
+    "width": 1366,
+    "scrollWidth": 1366,
+    "height": 710,
+    "scrollHeight": 1365,
+    "top": [
+      "Reed 8 · 逻辑分析仪",
+      "离线检视",
+      "reader-probe.bin · RTL 仿真回放输出 · 11 采样 · 仿真 500.00 kHz（12 MHz ÷ 24） · 总时长 22.00 µs",
+      "查看芯片布局"
+    ]
+  },
+  "exportOptions": [
+    "导出 I²C CSV",
+    "保存波形 .bin",
+    "保存回读 .bin"
+  ],
+  "savedData": [
+    {
+      "name": "保存波形 .bin",
+      "file": "reed8-trace.bin",
+      "bytes": 11,
+      "matches": true
+    },
+    {
+      "name": "保存回读 .bin",
+      "file": "reed8-uart.bin",
+      "bytes": 11,
+      "matches": true
+    }
+  ],
+  "fromProofRtc": {
+    "width": 1366,
+    "scrollWidth": 1366,
+    "height": 710,
+    "scrollHeight": 2174,
+    "top": [
+      "Reed 8 · 逻辑分析仪",
+      "离线检视",
+      "examples/rtc.bin · 内置上游样本 · 1,000 采样 · 500.00 kHz · 总时长 2.000 ms",
+      "查看芯片布局"
+    ],
+    "control": [
+      "0x07 控制\t0x03\tRS=11 (32.768 kHz) · SQWE=0（方波输出关闭） · OUT=0"
+    ]
+  },
+  "phone": {
+    "width": 390,
+    "scrollWidth": 390,
+    "height": 844,
+    "scrollHeight": 1573,
+    "top": [
+      "REED 8",
+      "数字仿真 · 尚未上板",
+      "信号实验",
+      "波形分析"
+    ],
+    "visibleSimulationNotice": true,
+    "editLabel": [
+      "已修改输入",
+      "源片段 30,907 点中改写 586 点，快速回放 283 点",
+      "使用完整片段 · 30,907 点",
+      "待运行 · 283 点 · 分频 7",
+      "快速模式从每段相同电平中保留首尾，共 283 点。仿真每点 7 拍，用于复核数据顺序，未按原始物理时间播放。",
+      "运行并回读 283 点 →",
+      "ASIX Sigma2 以 50 MHz 录制，每 512 点取一点。保留的 30,907 点与原录制有相同的 68 个锁存值。录制来源 ↗ 芯片手册 ↗"
+    ],
+    "readback": [
+      "Zello LCDcounter 0x000",
+      "逐字节相同 · 共 283 点",
+      "Zello LCDcounter 0x000"
+    ],
+    "波形分析": {
+      "width": 390,
+      "scrollWidth": 390,
+      "height": 756,
+      "scrollHeight": 3863,
+      "top": [
+        "Reed 8 · 逻辑分析仪",
+        "离线检视",
+        "液晶 · 已修改 · 快速 · 信号实验 · 仿真回读 · 283 采样 · 1.714 MHz · 总时长 165.08 µs",
+        "查看芯片布局"
+      ]
+    },
+    "芯片布局": {
+      "width": 390,
+      "scrollWidth": 390,
+      "height": 756,
+      "scrollHeight": 2616,
+      "top": [
+        "REED 8   /   FPGA",
+        "返回波形台 ↗",
+        "一条信号能在一拍内走完吗？",
+        ""
+      ]
+    },
+    "验证记录": {
+      "width": 390,
+      "scrollWidth": 390,
+      "height": 844,
+      "scrollHeight": 2330,
+      "top": [
+        "REED 8",
+        "数字仿真 · 尚未上板",
+        "信号实验",
+        "波形分析"
+      ]
+    }
+  },
+  "outcome": "recorded (inspect navigation, labels and saved data)",
+  "sameFile": true
+}

@@ -1,0 +1,982 @@
+<svg xmlns="http://www.w3.org/2000/svg" lang="zh" viewBox="3600 5310 5240 8490" width="1572" height="2547" font-family="Microsoft YaHei, Noto Sans CJK SC, Arial, sans-serif">
+<title>浙江省垣水利全圖　城内水路与候选点</title>
+<rect width="5240" height="8490" x="3600" y="5310" fill="#fffefa"/>
+<text x="3830" y="5482" font-size="74" font-weight="400" fill="#536661" text-anchor="start" >浙江省垣水利全圖</text>
+<text x="3820" y="5665" font-size="122" font-weight="700" fill="#172f30" text-anchor="start" >城内水路与候选点</text>
+<text x="8580" y="5530" font-size="64" font-weight="600" fill="#006c76" text-anchor="end" >ct003393  /  C</text>
+<text x="8580" y="5655" font-size="53" font-weight="400" fill="#536661" text-anchor="end" >数字前加 C 对照仲裁表　·　原图像素坐标</text>
+<circle cx="3870" cy="5849" r="21" fill="#225b59" stroke="#225b59" stroke-width="6"/>
+<text x="3926" y="5870" font-size="52" font-weight="400" fill="#223938" text-anchor="start" >直框</text>
+<circle cx="4300" cy="5849" r="21" fill="#fffdfa" stroke="#b25e14" stroke-width="6"/>
+<text x="4356" y="5870" font-size="52" font-weight="400" fill="#223938" text-anchor="start" >存疑</text>
+<path d="M4740 5821.7 l27.3 27.3 -27.3 27.3 -27.3 -27.3 Z" fill="#225b59" stroke="#225b59" stroke-width="6"/>
+<text x="4796" y="5870" font-size="52" font-weight="400" fill="#223938" text-anchor="start" >水门、营门或闸</text>
+<rect x="5679" y="5828" width="42" height="42" rx="1" fill="#225b59" stroke="#225b59" stroke-width="6"/>
+<text x="5756" y="5870" font-size="52" font-weight="400" fill="#223938" text-anchor="start" >陆门或垻</text>
+<path d="M6329 5828 l42 42 m0 -42 l-42 42" stroke="#b25e14" stroke-width="9" stroke-linecap="round"/>
+<text x="6406" y="5870" font-size="52" font-weight="400" fill="#223938" text-anchor="start" >仅字或残迹</text>
+<line x1="7180" y1="5849" x2="7350" y2="5849" stroke="#6a766b" stroke-width="9" stroke-dasharray="22 22"/>
+<text x="7410" y="5870" font-size="52" font-weight="400" fill="#223938" text-anchor="start" >营墙</text>
+<line x1="7850" y1="5849" x2="8020" y2="5849" stroke="#006c76" stroke-width="12" />
+<text x="8080" y="5870" font-size="52" font-weight="400" fill="#223938" text-anchor="start" >水路</text>
+<text x="3950" y="6015" font-size="45" font-weight="400" fill="#718781" text-anchor="end" >6000</text>
+<line x1="4010" y1="6000" x2="8600" y2="6000" stroke="#e0e6df" stroke-width="2" />
+<text x="3950" y="7015" font-size="45" font-weight="400" fill="#718781" text-anchor="end" >7000</text>
+<line x1="4010" y1="7000" x2="8600" y2="7000" stroke="#e0e6df" stroke-width="2" />
+<text x="3950" y="8015" font-size="45" font-weight="400" fill="#718781" text-anchor="end" >8000</text>
+<line x1="4010" y1="8000" x2="8600" y2="8000" stroke="#e0e6df" stroke-width="2" />
+<text x="3950" y="9015" font-size="45" font-weight="400" fill="#718781" text-anchor="end" >9000</text>
+<line x1="4010" y1="9000" x2="8600" y2="9000" stroke="#e0e6df" stroke-width="2" />
+<text x="3950" y="10015" font-size="45" font-weight="400" fill="#718781" text-anchor="end" >10000</text>
+<line x1="4010" y1="10000" x2="8600" y2="10000" stroke="#e0e6df" stroke-width="2" />
+<text x="3950" y="11015" font-size="45" font-weight="400" fill="#718781" text-anchor="end" >11000</text>
+<line x1="4010" y1="11000" x2="8600" y2="11000" stroke="#e0e6df" stroke-width="2" />
+<text x="3950" y="12015" font-size="45" font-weight="400" fill="#718781" text-anchor="end" >12000</text>
+<line x1="4010" y1="12000" x2="8600" y2="12000" stroke="#e0e6df" stroke-width="2" />
+<text x="3950" y="13015" font-size="45" font-weight="400" fill="#718781" text-anchor="end" >13000</text>
+<line x1="4010" y1="13000" x2="8600" y2="13000" stroke="#e0e6df" stroke-width="2" />
+<text x="4000" y="13342" font-size="46" font-weight="400" fill="#718781" text-anchor="middle" >4000</text>
+<line x1="4000" y1="6050" x2="4000" y2="13245" stroke="#e0e6df" stroke-width="2" />
+<text x="5000" y="13342" font-size="46" font-weight="400" fill="#718781" text-anchor="middle" >5000</text>
+<line x1="5000" y1="6050" x2="5000" y2="13245" stroke="#e0e6df" stroke-width="2" />
+<text x="6000" y="13342" font-size="46" font-weight="400" fill="#718781" text-anchor="middle" >6000</text>
+<line x1="6000" y1="6050" x2="6000" y2="13245" stroke="#e0e6df" stroke-width="2" />
+<text x="7000" y="13342" font-size="46" font-weight="400" fill="#718781" text-anchor="middle" >7000</text>
+<line x1="7000" y1="6050" x2="7000" y2="13245" stroke="#e0e6df" stroke-width="2" />
+<text x="8000" y="13342" font-size="46" font-weight="400" fill="#718781" text-anchor="middle" >8000</text>
+<line x1="8000" y1="6050" x2="8000" y2="13245" stroke="#e0e6df" stroke-width="2" />
+<rect x="3970" y="8955" width="4635" height="45" fill="#ece3d3"/>
+<text x="8540" y="8911" font-size="44" font-weight="400" fill="#765737" text-anchor="end" >折痕</text>
+<g><title>C001沿中轴向图上，C041上方转图左，至C043。</title><polyline points="5526,13043 5526,12901 5563,12552 5581,12385 5625,12031 5647,11849 5653,11772 5683,11418 5710,11184 5718,11098 5735,10948 5762,10769 5782,10562 5809,10336 5838,10099 5856,9867 5893,9590 5964,9095 6017,8590 6062,8182 6092,7910 6129,7582 6190,7139 6186,6782 6187,6740 6191,6633 6167,6552 6112,6507 5900,6441 5484,6366 4504,6221 4425,6205" fill="none" stroke="#006c76" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" /></g>
+<g><title>东南水門上行，转图左，接M的C005与C006之间。</title><polyline points="6226,12556 6132,12475 6057,12321 6021,12092 6007,11974 5985,11900 5956,11863 5761,11828 5647,11849" fill="none" stroke="#008991" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" /></g>
+<g><title>M的C008与C009之间向图左转，绕入中西纵河，再经天水橋折向W。</title><polyline points="5718,11098 5652,11100 5555,11087 5460,11073 5434,11047 5441,10963 5477,10766 5503,10606 5531,10462 5573,10235 5602,10068 5621,9939 5628,9791 5650,9557 5677,9318 5698,9093 5728,8871 5754,8585 5761,8540 5755,8085 5753,7847 5740,7646 5747,7587 5701,7172 5625,6800 5560,6720 5476,6676 5087,6620 4797,6585 4562,6559" fill="none" stroke="#6851a2" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" /></g>
+<g><title>中西纵河与中轴的短横支，从图左向右。</title><polyline points="5625,6800 5822,6766 6186,6782" fill="none" stroke="#8665b5" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" /></g>
+<g><title>東橋下方盲端上行，经吉慶橋向图左，止于M、MN汇口。</title><polyline points="6326,7794 6368,7713 6390,7585 6435,6990 6430,6862 6394,6818 6274,6788 6186,6782" fill="none" stroke="#228883" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" /></g>
+<g><title>門富一橋下盲端沿东纵河上行，至艮山門旁水門。</title><polyline points="6291,11377 6345,11277 6388,11077 6459,10714 6500,10484 6562,10186 6598,9942 6656,9537 6670,9426 6684,9389 6755,8900 6770,8630 6850,7785 6918,7255 6965,6980 6978,6836 6957,6421 6943,6290" fill="none" stroke="#275399" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" /></g>
+<g><title>东侧水門沿横河向图左，至萬安橋下方。土橋垻紧邻土橋。</title><polyline points="8008,9582 7679,9540 7642,9537 7283,9501 6948,9463 6670,9426" fill="none" stroke="#3b6fb0" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" /></g>
+<g><title>C075右侧盲端向图左，接E的C067与C068之间。</title><polyline points="7311,6832 7203,6843 6978,6836" fill="none" stroke="#3b6fb0" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" /></g>
+<g><title>宣化橋左下的盲端上行，转图右经金水橋，至W的三橋下方。</title><polyline points="4176,11103 4198,10869 4218,10755 4257,10728 4406,10757 4540,10776 4581,10760 4608,10709 4614,10668 4637,10523 4645,10465 4652,10395 4669,10231 4693,10025 4759,10039 4928,10051 5081,10056 5134,10055" fill="none" stroke="#91571a" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" /></g>
+<g><title>咸甯橋右下水湾向图上，经蓮花橋、馬家橋，分岔取左臂，经八字橋、洗馬橋接M。</title><polyline points="5448,10718 5355,10650 5302,10624 5208,10613 5127,10598 5083,10556 5083,10461 5105,10296 5118,10183 5128,10104 5134,10055 5142,10011 5180,9736 5192,9681 5206,9635 5220,9545 5224,9397 5247,9259 5271,9180 5293,9109 5310,9016 5270,9014 5175,8974 5060,8939 4953,8888 4889,8790 4866,8636 4867,8541 4869,8515 4870,8487 4832,8164 4737,7740 4708,7521 4698,7474 4646,7084 4581,6640 4562,6559 4542,6514 4504,6221" fill="none" stroke="#ad4a24" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" /></g>
+<g><title>清遠橋下横河向图左，经寶帶橋、祥符橋，至教場橋下。</title><polyline points="5740,7646 5686,7646 5561,7629 5373,7602 5151,7567 4980,7550 4754,7528 4708,7521" fill="none" stroke="#aa6831" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" /></g>
+<g><title>馬家橋上方取右臂，经石虎橋、高橋，穿营墙接和合橋下。</title><polyline points="5310,9016 5332,8977 5364,8906 5405,8820 5464,8731 5570,8646 5623,8617 5705,8599 5754,8585" fill="none" stroke="#902d58" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" /></g>
+<g><title>由蓮花橋向图左沿营墙外侧短水路，经吊橋接湖口。水門一项为边界定位。</title><polyline points="5192,9681 4822,9657 4479,9593 4447,9583 4331,9569" fill="none" stroke="#825f0c" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" /></g>
+<g><title>满营墙线从下缘向右再向上、向左，止近錢塘門。非独立河道。</title><polyline points="4479,9579 4825,9622 5190,9667 5398,9702 5433,9683 5450,9445 5591,9026 5609,8768 5570,8646 5528,8593 5320,8495 5178,8482 4869,8515 4750,8502 4584,8366 4497,8119 4380,8045 4278,8017" fill="none" stroke="#6a766b" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="18 18"/></g>
+<g><title>东纵河横支下方另向图左的小盲支，未见题桥。</title><polyline points="6656,9537 6560,9555 6460,9548" fill="none" stroke="#275399" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="8 11"/></g>
+<g><title>杜子橋左侧近湧金池的小盲支，未见题桥。</title><polyline points="4693,10025 4604,10011" fill="none" stroke="#91571a" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="8 11"/></g>
+<g><title>蓮花橋上方袋状水面轮廓，只示位置，不串接桥序。</title><polyline points="5206,9635 5305,9542 5369,9556 5325,9624 5192,9681" fill="none" stroke="#ad4a24" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="8 11"/></g>
+<line x1="5880" y1="11610" x2="5655" y2="11570" stroke="#006c76" stroke-width="3" />
+<rect x="5808" y="11570" width="144" height="80" rx="14" fill="#006c76"/>
+<text x="5880" y="11631" font-size="57" font-weight="600" fill="#fff" text-anchor="middle" >M</text>
+<line x1="6220" y1="11710" x2="5990" y2="11900" stroke="#008991" stroke-width="3" />
+<rect x="6148" y="11670" width="144" height="80" rx="14" fill="#008991"/>
+<text x="6220" y="11731" font-size="57" font-weight="600" fill="#fff" text-anchor="middle" >MS</text>
+<line x1="5480" y1="9950" x2="5642" y2="9890" stroke="#6851a2" stroke-width="3" />
+<rect x="5408" y="9910" width="144" height="80" rx="14" fill="#6851a2"/>
+<text x="5480" y="9971" font-size="57" font-weight="600" fill="#fff" text-anchor="middle" >MW</text>
+<line x1="5880" y1="6600" x2="5830" y2="6768" stroke="#8665b5" stroke-width="3" />
+<rect x="5808" y="6560" width="144" height="80" rx="14" fill="#8665b5"/>
+<text x="5880" y="6621" font-size="57" font-weight="600" fill="#fff" text-anchor="middle" >MN</text>
+<line x1="6525" y1="7320" x2="6427" y2="7334" stroke="#228883" stroke-width="3" />
+<rect x="6453" y="7280" width="144" height="80" rx="14" fill="#228883"/>
+<text x="6525" y="7341" font-size="57" font-weight="600" fill="#fff" text-anchor="middle" >ME</text>
+<line x1="7150" y1="8110" x2="6816" y2="8100" stroke="#275399" stroke-width="3" />
+<rect x="7078" y="8070" width="144" height="80" rx="14" fill="#275399"/>
+<text x="7150" y="8131" font-size="57" font-weight="600" fill="#fff" text-anchor="middle" >E</text>
+<line x1="7495" y1="6810" x2="7302" y2="6840" stroke="#3b6fb0" stroke-width="3" />
+<rect x="7423" y="6770" width="144" height="80" rx="14" fill="#3b6fb0"/>
+<text x="7495" y="6831" font-size="57" font-weight="600" fill="#fff" text-anchor="middle" >EN</text>
+<line x1="7415" y1="9295" x2="7415" y2="9520" stroke="#3b6fb0" stroke-width="3" />
+<rect x="7343" y="9255" width="144" height="80" rx="14" fill="#3b6fb0"/>
+<text x="7415" y="9316" font-size="57" font-weight="600" fill="#fff" text-anchor="middle" >EX</text>
+<line x1="4880" y1="10158" x2="5134" y2="10118" stroke="#ad4a24" stroke-width="3" />
+<rect x="4808" y="10118" width="144" height="80" rx="14" fill="#ad4a24"/>
+<text x="4880" y="10179" font-size="57" font-weight="600" fill="#fff" text-anchor="middle" >W</text>
+<line x1="4440" y1="10222" x2="4669" y2="10225" stroke="#91571a" stroke-width="3" />
+<rect x="4368" y="10182" width="144" height="80" rx="14" fill="#91571a"/>
+<text x="4440" y="10243" font-size="57" font-weight="600" fill="#fff" text-anchor="middle" >WS</text>
+<line x1="5152" y1="7400" x2="5168" y2="7570" stroke="#aa6831" stroke-width="3" />
+<rect x="5080" y="7360" width="144" height="80" rx="14" fill="#aa6831"/>
+<text x="5152" y="7421" font-size="57" font-weight="600" fill="#fff" text-anchor="middle" >WN</text>
+<line x1="5248" y1="8666" x2="5440" y2="8780" stroke="#902d58" stroke-width="3" />
+<rect x="5176" y="8626" width="144" height="80" rx="14" fill="#902d58"/>
+<text x="5248" y="8687" font-size="57" font-weight="600" fill="#fff" text-anchor="middle" >WF</text>
+<line x1="4635" y1="9815" x2="4670" y2="9630" stroke="#825f0c" stroke-width="3" />
+<rect x="4563" y="9775" width="144" height="80" rx="14" fill="#825f0c"/>
+<text x="4635" y="9836" font-size="57" font-weight="600" fill="#fff" text-anchor="middle" >WY</text>
+<line x1="5225" y1="8316" x2="5233" y2="8488" stroke="#6a766b" stroke-width="3" />
+<rect x="5153" y="8276" width="144" height="80" rx="14" fill="#6a766b"/>
+<text x="5225" y="8337" font-size="57" font-weight="600" fill="#fff" text-anchor="middle" >G</text>
+<line x1="5293" y1="9109" x2="5382" y2="9109" stroke="#a7b4ad" stroke-width="2.9" />
+<line x1="5332" y1="8977" x2="5421" y2="9023" stroke="#a7b4ad" stroke-width="2.9" />
+<line x1="5555" y1="11087" x2="5592" y2="11029" stroke="#a7b4ad" stroke-width="2.9" />
+<line x1="5081" y1="10056" x2="5044" y2="10114" stroke="#a7b4ad" stroke-width="2.9" />
+<line x1="5270" y1="9014" x2="5202" y2="9072" stroke="#a7b4ad" stroke-width="2.9" />
+<line x1="5175" y1="8974" x2="5175" y2="8889" stroke="#a7b4ad" stroke-width="2.9" />
+<line x1="5570" y1="8646" x2="5570" y2="8526" stroke="#a7b4ad" stroke-width="2.9" />
+<line x1="5623" y1="8617" x2="5623" y2="8443" stroke="#a7b4ad" stroke-width="2.9" />
+<line x1="5652" y1="11100" x2="5615" y2="11158" stroke="#a7b4ad" stroke-width="2.9" />
+<line x1="4637" y1="10523" x2="4726" y2="10523" stroke="#a7b4ad" stroke-width="2.9" />
+<line x1="5118" y1="10183" x2="5207" y2="10183" stroke="#a7b4ad" stroke-width="2.9" />
+<line x1="5128" y1="10104" x2="5217" y2="10104" stroke="#a7b4ad" stroke-width="2.9" />
+<line x1="5247" y1="9259" x2="5336" y2="9259" stroke="#a7b4ad" stroke-width="2.9" />
+<line x1="4866" y1="8636" x2="4955" y2="8636" stroke="#a7b4ad" stroke-width="2.9" />
+<line x1="5364" y1="8906" x2="5453" y2="8952" stroke="#a7b4ad" stroke-width="2.9" />
+<line x1="5405" y1="8820" x2="5494" y2="8866" stroke="#a7b4ad" stroke-width="2.9" />
+<line x1="5464" y1="8731" x2="5396" y2="8673" stroke="#a7b4ad" stroke-width="2.9" />
+<line x1="5705" y1="8599" x2="5873" y2="8599" stroke="#a7b4ad" stroke-width="2.9" />
+<line x1="5528" y1="8593" x2="5439" y2="8461" stroke="#a7b4ad" stroke-width="2.9" />
+<line x1="5526" y1="13043" x2="5526" y2="13101" stroke="#a7b4ad" stroke-width="2.9" />
+<line x1="5526" y1="12901" x2="5615" y2="12901" stroke="#a7b4ad" stroke-width="2.9" />
+<line x1="5710" y1="11184" x2="5799" y2="11184" stroke="#a7b4ad" stroke-width="2.9" />
+<line x1="6007" y1="11974" x2="6096" y2="11974" stroke="#a7b4ad" stroke-width="2.9" />
+<line x1="5460" y1="11073" x2="5423" y2="11131" stroke="#a7b4ad" stroke-width="2.9" />
+<line x1="5441" y1="10963" x2="5530" y2="10963" stroke="#a7b4ad" stroke-width="2.9" />
+<line x1="5621" y1="9939" x2="5710" y2="9939" stroke="#a7b4ad" stroke-width="2.9" />
+<line x1="5761" y1="8540" x2="5850" y2="8494" stroke="#a7b4ad" stroke-width="2.9" />
+<line x1="6274" y1="6788" x2="6274" y2="6730" stroke="#a7b4ad" stroke-width="2.9" />
+<line x1="4614" y1="10668" x2="4703" y2="10668" stroke="#a7b4ad" stroke-width="2.9" />
+<line x1="4645" y1="10465" x2="4556" y2="10465" stroke="#a7b4ad" stroke-width="2.9" />
+<line x1="4652" y1="10395" x2="4741" y2="10395" stroke="#a7b4ad" stroke-width="2.9" />
+<line x1="5142" y1="10011" x2="5231" y2="10011" stroke="#a7b4ad" stroke-width="2.9" />
+<line x1="5192" y1="9681" x2="5260" y2="9766" stroke="#a7b4ad" stroke-width="2.9" />
+<line x1="5220" y1="9545" x2="5131" y2="9545" stroke="#a7b4ad" stroke-width="2.9" />
+<line x1="5224" y1="9397" x2="5313" y2="9397" stroke="#a7b4ad" stroke-width="2.9" />
+<line x1="5271" y1="9180" x2="5182" y2="9180" stroke="#a7b4ad" stroke-width="2.9" />
+<line x1="5060" y1="8939" x2="5060" y2="9024" stroke="#a7b4ad" stroke-width="2.9" />
+<line x1="4953" y1="8888" x2="4885" y2="8946" stroke="#a7b4ad" stroke-width="2.9" />
+<line x1="4889" y1="8790" x2="4800" y2="8790" stroke="#a7b4ad" stroke-width="2.9" />
+<line x1="4867" y1="8541" x2="4778" y2="8587" stroke="#a7b4ad" stroke-width="2.9" />
+<line x1="4870" y1="8487" x2="4959" y2="8441" stroke="#a7b4ad" stroke-width="2.9" />
+<line x1="5686" y1="7646" x2="5649" y2="7704" stroke="#a7b4ad" stroke-width="2.9" />
+<line x1="4479" y1="9593" x2="4442" y2="9651" stroke="#a7b4ad" stroke-width="2.9" />
+<line x1="4447" y1="9583" x2="4447" y2="9525" stroke="#a7b4ad" stroke-width="2.9" />
+<line x1="4331" y1="9569" x2="4294" y2="9627" stroke="#a7b4ad" stroke-width="2.9" />
+<line x1="5591" y1="9026" x2="5819" y2="9026" stroke="#a7b4ad" stroke-width="2.9" />
+<line x1="5394" y1="13040" x2="5394" y2="13098" stroke="#a7b4ad" stroke-width="2.9" />
+<line x1="5653" y1="11772" x2="5742" y2="11772" stroke="#a7b4ad" stroke-width="2.9" />
+<line x1="5735" y1="10948" x2="5824" y2="10948" stroke="#a7b4ad" stroke-width="2.9" />
+<line x1="6021" y1="12092" x2="6110" y2="12092" stroke="#a7b4ad" stroke-width="2.9" />
+<line x1="5956" y1="11863" x2="5993" y2="11805" stroke="#a7b4ad" stroke-width="2.9" />
+<line x1="5761" y1="11828" x2="5761" y2="11913" stroke="#a7b4ad" stroke-width="2.9" />
+<line x1="5503" y1="10606" x2="5592" y2="10606" stroke="#a7b4ad" stroke-width="2.9" />
+<line x1="5531" y1="10462" x2="5620" y2="10462" stroke="#a7b4ad" stroke-width="2.9" />
+<line x1="5602" y1="10068" x2="5691" y2="10068" stroke="#a7b4ad" stroke-width="2.9" />
+<line x1="5628" y1="9791" x2="5717" y2="9791" stroke="#a7b4ad" stroke-width="2.9" />
+<line x1="5698" y1="9093" x2="5787" y2="9093" stroke="#a7b4ad" stroke-width="2.9" />
+<line x1="6187" y1="6740" x2="6098" y2="6694" stroke="#a7b4ad" stroke-width="2.9" />
+<line x1="4425" y1="6205" x2="4425" y2="6147" stroke="#a7b4ad" stroke-width="2.9" />
+<line x1="5728" y1="8871" x2="5817" y2="8871" stroke="#a7b4ad" stroke-width="2.9" />
+<line x1="5747" y1="7587" x2="5836" y2="7587" stroke="#a7b4ad" stroke-width="2.9" />
+<line x1="6394" y1="6818" x2="6462" y2="6760" stroke="#a7b4ad" stroke-width="2.9" />
+<line x1="6957" y1="6421" x2="7046" y2="6421" stroke="#a7b4ad" stroke-width="2.9" />
+<line x1="6943" y1="6290" x2="6943" y2="6232" stroke="#a7b4ad" stroke-width="2.9" />
+<line x1="7679" y1="9540" x2="7679" y2="9482" stroke="#a7b4ad" stroke-width="2.9" />
+<line x1="7642" y1="9537" x2="7642" y2="9595" stroke="#a7b4ad" stroke-width="2.9" />
+<line x1="4608" y1="10709" x2="4697" y2="10755" stroke="#a7b4ad" stroke-width="2.9" />
+<line x1="4928" y1="10051" x2="4928" y2="9993" stroke="#a7b4ad" stroke-width="2.9" />
+<line x1="5208" y1="10613" x2="5245" y2="10555" stroke="#a7b4ad" stroke-width="2.9" />
+<line x1="5083" y1="10461" x2="5172" y2="10461" stroke="#a7b4ad" stroke-width="2.9" />
+<line x1="5105" y1="10296" x2="5194" y2="10296" stroke="#a7b4ad" stroke-width="2.9" />
+<line x1="5180" y1="9736" x2="5091" y2="9736" stroke="#a7b4ad" stroke-width="2.9" />
+<line x1="4698" y1="7474" x2="4609" y2="7474" stroke="#a7b4ad" stroke-width="2.9" />
+<line x1="4581" y1="6640" x2="4670" y2="6640" stroke="#a7b4ad" stroke-width="2.9" />
+<line x1="4542" y1="6514" x2="4453" y2="6514" stroke="#a7b4ad" stroke-width="2.9" />
+<line x1="5561" y1="7629" x2="5598" y2="7571" stroke="#a7b4ad" stroke-width="2.9" />
+<line x1="4754" y1="7528" x2="4791" y2="7470" stroke="#a7b4ad" stroke-width="2.9" />
+<line x1="4822" y1="9657" x2="4822" y2="9715" stroke="#a7b4ad" stroke-width="2.9" />
+<line x1="4825" y1="9622" x2="4825" y2="9564" stroke="#a7b4ad" stroke-width="2.9" />
+<line x1="4305" y1="6332" x2="4305" y2="6390" stroke="#a7b4ad" stroke-width="2.9" />
+<line x1="5563" y1="12552" x2="5652" y2="12552" stroke="#a7b4ad" stroke-width="2.9" />
+<line x1="5581" y1="12385" x2="5670" y2="12385" stroke="#a7b4ad" stroke-width="2.9" />
+<line x1="5625" y1="12031" x2="5714" y2="12031" stroke="#a7b4ad" stroke-width="2.9" />
+<line x1="5683" y1="11418" x2="5772" y2="11418" stroke="#a7b4ad" stroke-width="2.9" />
+<line x1="5762" y1="10769" x2="5851" y2="10769" stroke="#a7b4ad" stroke-width="2.9" />
+<line x1="5782" y1="10562" x2="5871" y2="10562" stroke="#a7b4ad" stroke-width="2.9" />
+<line x1="5809" y1="10336" x2="5898" y2="10336" stroke="#a7b4ad" stroke-width="2.9" />
+<line x1="6226" y1="12556" x2="6226" y2="12614" stroke="#a7b4ad" stroke-width="2.9" />
+<line x1="5477" y1="10766" x2="5566" y2="10766" stroke="#a7b4ad" stroke-width="2.9" />
+<line x1="5573" y1="10235" x2="5662" y2="10235" stroke="#a7b4ad" stroke-width="2.9" />
+<line x1="5838" y1="10099" x2="5927" y2="10099" stroke="#a7b4ad" stroke-width="2.9" />
+<line x1="5856" y1="9867" x2="5945" y2="9867" stroke="#a7b4ad" stroke-width="2.9" />
+<line x1="5893" y1="9590" x2="5982" y2="9590" stroke="#a7b4ad" stroke-width="2.9" />
+<line x1="5964" y1="9095" x2="6053" y2="9095" stroke="#a7b4ad" stroke-width="2.9" />
+<line x1="5650" y1="9557" x2="5739" y2="9557" stroke="#a7b4ad" stroke-width="2.9" />
+<line x1="5677" y1="9318" x2="5766" y2="9318" stroke="#a7b4ad" stroke-width="2.9" />
+<line x1="6017" y1="8590" x2="6106" y2="8590" stroke="#a7b4ad" stroke-width="2.9" />
+<line x1="6062" y1="8182" x2="6151" y2="8182" stroke="#a7b4ad" stroke-width="2.9" />
+<line x1="6092" y1="7910" x2="6181" y2="7910" stroke="#a7b4ad" stroke-width="2.9" />
+<line x1="6129" y1="7582" x2="6218" y2="7582" stroke="#a7b4ad" stroke-width="2.9" />
+<line x1="6190" y1="7139" x2="6279" y2="7139" stroke="#a7b4ad" stroke-width="2.9" />
+<line x1="5484" y1="6366" x2="5521" y2="6308" stroke="#a7b4ad" stroke-width="2.9" />
+<line x1="5755" y1="8085" x2="5844" y2="8085" stroke="#a7b4ad" stroke-width="2.9" />
+<line x1="5753" y1="7847" x2="5842" y2="7847" stroke="#a7b4ad" stroke-width="2.9" />
+<line x1="5701" y1="7172" x2="5790" y2="7172" stroke="#a7b4ad" stroke-width="2.9" />
+<line x1="5476" y1="6676" x2="5513" y2="6618" stroke="#a7b4ad" stroke-width="2.9" />
+<line x1="5087" y1="6620" x2="5087" y2="6562" stroke="#a7b4ad" stroke-width="2.9" />
+<line x1="4797" y1="6585" x2="4797" y2="6643" stroke="#a7b4ad" stroke-width="2.9" />
+<line x1="5822" y1="6766" x2="5822" y2="6708" stroke="#a7b4ad" stroke-width="2.9" />
+<line x1="6390" y1="7585" x2="6479" y2="7585" stroke="#a7b4ad" stroke-width="2.9" />
+<line x1="6345" y1="11277" x2="6434" y2="11277" stroke="#a7b4ad" stroke-width="2.9" />
+<line x1="6388" y1="11077" x2="6477" y2="11077" stroke="#a7b4ad" stroke-width="2.9" />
+<line x1="6459" y1="10714" x2="6548" y2="10714" stroke="#a7b4ad" stroke-width="2.9" />
+<line x1="6500" y1="10484" x2="6589" y2="10484" stroke="#a7b4ad" stroke-width="2.9" />
+<line x1="6562" y1="10186" x2="6651" y2="10186" stroke="#a7b4ad" stroke-width="2.9" />
+<line x1="6598" y1="9942" x2="6687" y2="9942" stroke="#a7b4ad" stroke-width="2.9" />
+<line x1="6684" y1="9389" x2="6773" y2="9343" stroke="#a7b4ad" stroke-width="2.9" />
+<line x1="6770" y1="8630" x2="6859" y2="8630" stroke="#a7b4ad" stroke-width="2.9" />
+<line x1="6850" y1="7785" x2="6939" y2="7785" stroke="#a7b4ad" stroke-width="2.9" />
+<line x1="6918" y1="7255" x2="7007" y2="7255" stroke="#a7b4ad" stroke-width="2.9" />
+<line x1="6965" y1="6980" x2="7054" y2="6980" stroke="#a7b4ad" stroke-width="2.9" />
+<line x1="8008" y1="9582" x2="8008" y2="9640" stroke="#a7b4ad" stroke-width="2.9" />
+<line x1="7283" y1="9501" x2="7283" y2="9559" stroke="#a7b4ad" stroke-width="2.9" />
+<line x1="6948" y1="9463" x2="6948" y2="9521" stroke="#a7b4ad" stroke-width="2.9" />
+<line x1="7203" y1="6843" x2="7203" y2="6901" stroke="#a7b4ad" stroke-width="2.9" />
+<line x1="4406" y1="10757" x2="4443" y2="10699" stroke="#a7b4ad" stroke-width="2.9" />
+<line x1="4669" y1="10231" x2="4758" y2="10277" stroke="#a7b4ad" stroke-width="2.9" />
+<line x1="4759" y1="10039" x2="4796" y2="9981" stroke="#a7b4ad" stroke-width="2.9" />
+<line x1="4832" y1="8164" x2="4921" y2="8164" stroke="#a7b4ad" stroke-width="2.9" />
+<line x1="4737" y1="7740" x2="4826" y2="7740" stroke="#a7b4ad" stroke-width="2.9" />
+<line x1="4646" y1="7084" x2="4735" y2="7084" stroke="#a7b4ad" stroke-width="2.9" />
+<line x1="5373" y1="7602" x2="5410" y2="7544" stroke="#a7b4ad" stroke-width="2.9" />
+<line x1="5151" y1="7567" x2="5151" y2="7509" stroke="#a7b4ad" stroke-width="2.9" />
+<line x1="4980" y1="7550" x2="4980" y2="7608" stroke="#a7b4ad" stroke-width="2.9" />
+<line x1="5450" y1="9445" x2="5539" y2="9491" stroke="#a7b4ad" stroke-width="2.9" />
+<line x1="4584" y1="8366" x2="4516" y2="8424" stroke="#a7b4ad" stroke-width="2.9" />
+<line x1="4497" y1="8119" x2="4565" y2="8061" stroke="#a7b4ad" stroke-width="2.9" />
+<line x1="4107" y1="11203" x2="4107" y2="11261" stroke="#a7b4ad" stroke-width="2.9" />
+<line x1="4443" y1="9900" x2="4443" y2="9958" stroke="#a7b4ad" stroke-width="2.9" />
+<line x1="4241" y1="8141" x2="4241" y2="8199" stroke="#a7b4ad" stroke-width="2.9" />
+<line x1="5988" y1="13099" x2="5988" y2="13157" stroke="#a7b4ad" stroke-width="2.9" />
+<line x1="6679" y1="11867" x2="6679" y2="11925" stroke="#a7b4ad" stroke-width="2.9" />
+<line x1="7743" y1="10482" x2="7743" y2="10540" stroke="#a7b4ad" stroke-width="2.9" />
+<line x1="8251" y1="8841" x2="8251" y2="8899" stroke="#a7b4ad" stroke-width="2.9" />
+<line x1="7174" y1="6288" x2="7174" y2="6346" stroke="#a7b4ad" stroke-width="2.9" />
+<g id="C098"><title>C098 馬家橋 / W · 13 / 直 / 确 / (5293, 9109)　</title>
+<circle cx="5293" cy="9109" r="16" fill="#ad4a24" stroke="#ad4a24" stroke-width="6"/>
+<rect x="5325" y="9080" width="114" height="58" fill="#fffefa" rx="5"/>
+<text x="5382" y="9126" font-size="49" font-weight="500" fill="#213837" text-anchor="middle" font-family="Consolas, monospace">098</text>
+</g>
+<g id="C119"><title>C119 无题 / WF · 1 / 疑 / 疑 / (5332, 8977)　纸折遮河，右侧小点无法确定是否三字、是否另题，保留空名与残墨框，不计为桥。</title>
+<path d="M5316 8961 l32 32 m0 -32 l-32 32" stroke="#b25e14" stroke-width="9" stroke-linecap="round"/>
+<rect x="5364" y="8994" width="114" height="58" fill="#fffefa" rx="5"/>
+<text x="5421" y="9040" font-size="49" font-weight="500" fill="#213837" text-anchor="middle" font-family="Consolas, monospace">119</text>
+</g>
+<g id="C019"><title>C019 清冷橋 / MW · 2 / 直 / 确 / (5555, 11087)　</title>
+<circle cx="5555" cy="11087" r="16" fill="#6851a2" stroke="#6851a2" stroke-width="6"/>
+<rect x="5535" y="11000" width="114" height="58" fill="#fffefa" rx="5"/>
+<text x="5592" y="11046" font-size="49" font-weight="500" fill="#213837" text-anchor="middle" font-family="Consolas, monospace">019</text>
+</g>
+<g id="C085"><title>C085 會仙橋 / WS · 10 / 直 / 确 / (5081, 10056)　</title>
+<circle cx="5081" cy="10056" r="16" fill="#91571a" stroke="#91571a" stroke-width="6"/>
+<rect x="4987" y="10085" width="114" height="58" fill="#fffefa" rx="5"/>
+<text x="5044" y="10131" font-size="49" font-weight="500" fill="#213837" text-anchor="middle" font-family="Consolas, monospace">085</text>
+</g>
+<g id="C099"><title>C099 八字橋 / W · 14 / 直 / 确 / (5270, 9014)　分岔后靠图左的一臂跨框尚见大半，下题八字橋。</title>
+<circle cx="5270" cy="9014" r="16" fill="#ad4a24" stroke="#ad4a24" stroke-width="6"/>
+<rect x="5145" y="9043" width="114" height="58" fill="#fffefa" rx="5"/>
+<text x="5202" y="9089" font-size="49" font-weight="500" fill="#213837" text-anchor="middle" font-family="Consolas, monospace">099</text>
+</g>
+<g id="C100"><title>C100 板橋 / W · 15 / 仅字 / 疑 / (5175, 8974)　题字板橋清楚。桥位在纸折中，仅有两段斜墨，仍列仅字。板前有无字无法判定。</title>
+<path d="M5159 8958 l32 32 m0 -32 l-32 32" stroke="#b25e14" stroke-width="9" stroke-linecap="round"/>
+<rect x="5118" y="8860" width="114" height="58" fill="#fffefa" rx="5"/>
+<text x="5175" y="8906" font-size="49" font-weight="500" fill="#213837" text-anchor="middle" font-family="Consolas, monospace">100</text>
+</g>
+<g id="C123"><title>C123 衆樂橋 / WF · 5 / 过墙 / 疑 / (5570, 8646)　题签右邻为衆安橋，首字下有分离的撇点，和C104较近，次字左右密墨中竖下出，暂取樂。斜框恰压营墙，题签也可能应移给C124，不能判定独立桥数。</title>
+<path d="M5570 8625.2 l20.8 20.8 -20.8 20.8 -20.8 -20.8 Z" fill="#fffdfa" stroke="#b25e14" stroke-width="6"/>
+<rect x="5513" y="8497" width="114" height="58" fill="#fffefa" rx="5"/>
+<text x="5570" y="8543" font-size="49" font-weight="500" fill="#213837" text-anchor="middle" font-family="Consolas, monospace">123</text>
+</g>
+<g id="C124"><title>C124 續福橋 / WF · 6 / 直 / 疑 / (5623, 8617)　首字左旁似糸，右下貝脚分开，右上密叠取續，亦疑績。题在下方，与上方衆樂橋都靠近此框，和C123的配属待定。</title>
+<circle cx="5623" cy="8617" r="16" fill="#fffdfa" stroke="#b25e14" stroke-width="6"/>
+<rect x="5566" y="8414" width="114" height="58" fill="#fffefa" rx="5"/>
+<text x="5623" y="8460" font-size="49" font-weight="500" fill="#213837" text-anchor="middle" font-family="Consolas, monospace">124</text>
+</g>
+<g id="C018"><title>C018 鍾公橋 / MW · 1 / 直 / 确 / (5652, 11100)　金旁右上是一斜撇压横，中竖贯扁田，下两横，读重旁的鍾。</title>
+<circle cx="5652" cy="11100" r="16" fill="#6851a2" stroke="#6851a2" stroke-width="6"/>
+<rect x="5558" y="11129" width="114" height="58" fill="#fffefa" rx="5"/>
+<text x="5615" y="11175" font-size="49" font-weight="500" fill="#213837" text-anchor="middle" font-family="Consolas, monospace">018</text>
+</g>
+<g id="C079"><title>C079 社橋 / WS · 4 / 直 / 确 / (4637, 10523)　</title>
+<circle cx="4637" cy="10523" r="16" fill="#91571a" stroke="#91571a" stroke-width="6"/>
+<rect x="4669" y="10494" width="114" height="58" fill="#fffefa" rx="5"/>
+<text x="4726" y="10540" font-size="49" font-weight="500" fill="#213837" text-anchor="middle" font-family="Consolas, monospace">079</text>
+</g>
+<g id="C089"><title>C089 木橋 / W · 4 / 直 / 确 / (5118, 10183)　</title>
+<circle cx="5118" cy="10183" r="16" fill="#ad4a24" stroke="#ad4a24" stroke-width="6"/>
+<rect x="5150" y="10154" width="114" height="58" fill="#fffefa" rx="5"/>
+<text x="5207" y="10200" font-size="49" font-weight="500" fill="#213837" text-anchor="middle" font-family="Consolas, monospace">089</text>
+</g>
+<g id="C090"><title>C090 福壽橋 / W · 5 / 直 / 疑 / (5128, 10104)　壽下部左小口和右长竖可辨，中央墨重。</title>
+<circle cx="5128" cy="10104" r="16" fill="#fffdfa" stroke="#b25e14" stroke-width="6"/>
+<rect x="5160" y="10075" width="114" height="58" fill="#fffefa" rx="5"/>
+<text x="5217" y="10121" font-size="49" font-weight="500" fill="#213837" text-anchor="middle" font-family="Consolas, monospace">090</text>
+</g>
+<g id="C096"><title>C096 洪福橋 / W · 11 / 直 / 疑 / (5247, 9259)　首字左边点挑，右边两竖下有撇点，暂取洪，亦近兆。</title>
+<circle cx="5247" cy="9259" r="16" fill="#fffdfa" stroke="#b25e14" stroke-width="6"/>
+<rect x="5279" y="9230" width="114" height="58" fill="#fffefa" rx="5"/>
+<text x="5336" y="9276" font-size="49" font-weight="500" fill="#213837" text-anchor="middle" font-family="Consolas, monospace">096</text>
+</g>
+<g id="C104"><title>C104 衆興橋 / W · 19 / 直 / 疑 / (4866, 8636)　上部有斜撇盖住分格扁框，像血，下部一竖及数撇点，暂依形录衆。</title>
+<circle cx="4866" cy="8636" r="16" fill="#fffdfa" stroke="#b25e14" stroke-width="6"/>
+<rect x="4898" y="8607" width="114" height="58" fill="#fffefa" rx="5"/>
+<text x="4955" y="8653" font-size="49" font-weight="500" fill="#213837" text-anchor="middle" font-family="Consolas, monospace">104</text>
+</g>
+<g id="C120"><title>C120 □學士橋 / WF · 2 / 直 / 疑 / (5364, 8906)　首字水旁尚见，右部只余一点和斜墨，江、汪难定。學士橋可读。</title>
+<circle cx="5364" cy="8906" r="16" fill="#fffdfa" stroke="#b25e14" stroke-width="6"/>
+<rect x="5396" y="8923" width="114" height="58" fill="#fffefa" rx="5"/>
+<text x="5453" y="8969" font-size="49" font-weight="500" fill="#213837" text-anchor="middle" font-family="Consolas, monospace">120</text>
+</g>
+<g id="C121"><title>C121 石虎橋 / WF · 3 / 直 / 确 / (5405, 8820)　中字虎上部虍和下撇仍在。位置在右支弯前。</title>
+<circle cx="5405" cy="8820" r="16" fill="#902d58" stroke="#902d58" stroke-width="6"/>
+<rect x="5437" y="8837" width="114" height="58" fill="#fffefa" rx="5"/>
+<text x="5494" y="8883" font-size="49" font-weight="500" fill="#213837" text-anchor="middle" font-family="Consolas, monospace">121</text>
+</g>
+<g id="C122"><title>C122 高橋 / WF · 4 / 直 / 确 / (5464, 8731)　</title>
+<circle cx="5464" cy="8731" r="16" fill="#902d58" stroke="#902d58" stroke-width="6"/>
+<rect x="5339" y="8644" width="114" height="58" fill="#fffefa" rx="5"/>
+<text x="5396" y="8690" font-size="49" font-weight="500" fill="#213837" text-anchor="middle" font-family="Consolas, monospace">122</text>
+</g>
+<g id="C125"><title>C125 衆安橋 / WF · 7 / 直 / 疑 / (5705, 8599)　上有并点，下撇捺展开，偏向衆。桥在支流接纵河前，框边略断。</title>
+<circle cx="5705" cy="8599" r="16" fill="#fffdfa" stroke="#b25e14" stroke-width="6"/>
+<rect x="5816" y="8570" width="114" height="58" fill="#fffefa" rx="5"/>
+<text x="5873" y="8616" font-size="49" font-weight="500" fill="#213837" text-anchor="middle" font-family="Consolas, monospace">125</text>
+</g>
+<g id="C133"><title>C133 □字□營門 / G · 4 / 过墙 / 疑 / (5528, 8593)　營字前第二位可见宀和子下竖，拟字。首字存两竖似川，第三字左木右旁不清。墙上凹口与C123相邻有别。</title>
+<path d="M5528 8572.2 l20.8 20.8 -20.8 20.8 -20.8 -20.8 Z" fill="#fffdfa" stroke="#b25e14" stroke-width="6"/>
+<rect x="5382" y="8432" width="114" height="58" fill="#fffefa" rx="5"/>
+<text x="5439" y="8478" font-size="49" font-weight="500" fill="#213837" text-anchor="middle" font-family="Consolas, monospace">133</text>
+</g>
+<g id="C001"><title>C001 水門 / M · 1 / 过墙 / 确 / (5526, 13043)　题在南端城线外侧，双岸穿墙。两席水门范围相同，过墙属图形分类。</title>
+<path d="M5526 13022.2 l20.8 20.8 -20.8 20.8 -20.8 -20.8 Z" fill="#006c76" stroke="#006c76" stroke-width="6"/>
+<rect x="5469" y="13072" width="114" height="58" fill="#fffefa" rx="5"/>
+<text x="5526" y="13118" font-size="49" font-weight="500" fill="#213837" text-anchor="middle" font-family="Consolas, monospace">001</text>
+</g>
+<g id="C002"><title>C002 六部橋 / M · 2 / 直 / 确 / (5526, 12901)　桥身并列短格，左右延伸数道短线，按一题一处。</title>
+<circle cx="5526" cy="12901" r="16" fill="#006c76" stroke="#006c76" stroke-width="6"/>
+<rect x="5558" y="12872" width="114" height="58" fill="#fffefa" rx="5"/>
+<text x="5615" y="12918" font-size="49" font-weight="500" fill="#213837" text-anchor="middle" font-family="Consolas, monospace">002</text>
+</g>
+<g id="C008"><title>C008 新宮橋 / M · 8 / 直 / 确 / (5710, 11184)　宀下见两重口，下部略断，仍可辨宮。三字下零墨未成字。</title>
+<circle cx="5710" cy="11184" r="16" fill="#006c76" stroke="#006c76" stroke-width="6"/>
+<rect x="5742" y="11155" width="114" height="58" fill="#fffefa" rx="5"/>
+<text x="5799" y="11201" font-size="49" font-weight="500" fill="#213837" text-anchor="middle" font-family="Consolas, monospace">008</text>
+</g>
+<g id="C015"><title>C015 閘橋 / MS · 3 / 直 / 疑 / (6007, 11974)　首字門内小方框有竖下垂，取閘，亦可能为關。图形与普通直桥同，不据字改作水闸。</title>
+<circle cx="6007" cy="11974" r="16" fill="#fffdfa" stroke="#b25e14" stroke-width="6"/>
+<rect x="6039" y="11945" width="114" height="58" fill="#fffefa" rx="5"/>
+<text x="6096" y="11991" font-size="49" font-weight="500" fill="#213837" text-anchor="middle" font-family="Consolas, monospace">015</text>
+</g>
+<g id="C020"><title>C020 熙春橋 / MW · 3 / 直 / 确 / (5460, 11073)　</title>
+<circle cx="5460" cy="11073" r="16" fill="#6851a2" stroke="#6851a2" stroke-width="6"/>
+<rect x="5366" y="11102" width="114" height="58" fill="#fffefa" rx="5"/>
+<text x="5423" y="11148" font-size="49" font-weight="500" fill="#213837" text-anchor="middle" font-family="Consolas, monospace">020</text>
+</g>
+<g id="C021"><title>C021 觀飛橋 / MW · 4 / 直 / 确 / (5441, 10963)　右起觀飛。</title>
+<circle cx="5441" cy="10963" r="16" fill="#6851a2" stroke="#6851a2" stroke-width="6"/>
+<rect x="5473" y="10934" width="114" height="58" fill="#fffefa" rx="5"/>
+<text x="5530" y="10980" font-size="49" font-weight="500" fill="#213837" text-anchor="middle" font-family="Consolas, monospace">021</text>
+</g>
+<g id="C031"><title>C031 水春橋 / MW · 10 / 直 / 疑 / (5621, 9939)　中字上横笔密叠，撇捺下另有小框，偏向春，内横漫漶。</title>
+<circle cx="5621" cy="9939" r="16" fill="#fffdfa" stroke="#b25e14" stroke-width="6"/>
+<rect x="5653" y="9910" width="114" height="58" fill="#fffefa" rx="5"/>
+<text x="5710" y="9956" font-size="49" font-weight="500" fill="#213837" text-anchor="middle" font-family="Consolas, monospace">031</text>
+</g>
+<g id="C045"><title>C045 和合橋 / MW · 16 / 直 / 确 / (5761, 8540)　</title>
+<circle cx="5761" cy="8540" r="16" fill="#6851a2" stroke="#6851a2" stroke-width="6"/>
+<rect x="5793" y="8465" width="114" height="58" fill="#fffefa" rx="5"/>
+<text x="5850" y="8511" font-size="49" font-weight="500" fill="#213837" text-anchor="middle" font-family="Consolas, monospace">045</text>
+</g>
+<g id="C056"><title>C056 梅家橋 / ME · 3 / 直 / 确 / (6274, 6788)　</title>
+<circle cx="6274" cy="6788" r="16" fill="#228883" stroke="#228883" stroke-width="6"/>
+<rect x="6217" y="6701" width="114" height="58" fill="#fffefa" rx="5"/>
+<text x="6274" y="6747" font-size="49" font-weight="500" fill="#213837" text-anchor="middle" font-family="Consolas, monospace">056</text>
+</g>
+<g id="C078"><title>C078 凌雲橋 / WS · 3 / 直 / 确 / (4614, 10668)　</title>
+<circle cx="4614" cy="10668" r="16" fill="#91571a" stroke="#91571a" stroke-width="6"/>
+<rect x="4646" y="10639" width="114" height="58" fill="#fffefa" rx="5"/>
+<text x="4703" y="10685" font-size="49" font-weight="500" fill="#213837" text-anchor="middle" font-family="Consolas, monospace">078</text>
+</g>
+<g id="C080"><title>C080 花園橋 / WS · 5 / 直 / 确 / (4645, 10465)　</title>
+<circle cx="4645" cy="10465" r="16" fill="#91571a" stroke="#91571a" stroke-width="6"/>
+<rect x="4499" y="10436" width="114" height="58" fill="#fffefa" rx="5"/>
+<text x="4556" y="10482" font-size="49" font-weight="500" fill="#213837" text-anchor="middle" font-family="Consolas, monospace">080</text>
+</g>
+<g id="C081"><title>C081 小橋 / WS · 6 / 直 / 确 / (4652, 10395)　</title>
+<circle cx="4652" cy="10395" r="16" fill="#91571a" stroke="#91571a" stroke-width="6"/>
+<rect x="4684" y="10366" width="114" height="58" fill="#fffefa" rx="5"/>
+<text x="4741" y="10412" font-size="49" font-weight="500" fill="#213837" text-anchor="middle" font-family="Consolas, monospace">081</text>
+</g>
+<g id="C091"><title>C091 三橋 / W · 6 / 直 / 确 / (5142, 10011)　三字上两笔作点。此桥下接WS。</title>
+<circle cx="5142" cy="10011" r="16" fill="#ad4a24" stroke="#ad4a24" stroke-width="6"/>
+<rect x="5174" y="9982" width="114" height="58" fill="#fffefa" rx="5"/>
+<text x="5231" y="10028" font-size="49" font-weight="500" fill="#213837" text-anchor="middle" font-family="Consolas, monospace">091</text>
+</g>
+<g id="C093"><title>C093 蓮花橋 / W · 8 / 直 / 确 / (5192, 9681)　横框跨纵河，所在处接左右两臂，不沿左右臂重复计桥。</title>
+<circle cx="5192" cy="9681" r="16" fill="#ad4a24" stroke="#ad4a24" stroke-width="6"/>
+<rect x="5203" y="9737" width="114" height="58" fill="#fffefa" rx="5"/>
+<text x="5260" y="9783" font-size="49" font-weight="500" fill="#213837" text-anchor="middle" font-family="Consolas, monospace">093</text>
+</g>
+<g id="C094"><title>C094 出水□橋 / W · 9 / 直 / 疑 / (5220, 9545)　第三字仅存三笔，一直两斜，近川而未足判，原拟坊缺少土旁证据。 複核通名，上口明，下框斷，底部細筆漫漶。</title>
+<circle cx="5220" cy="9545" r="16" fill="#fffdfa" stroke="#b25e14" stroke-width="6"/>
+<rect x="5074" y="9516" width="114" height="58" fill="#fffefa" rx="5"/>
+<text x="5131" y="9562" font-size="49" font-weight="500" fill="#213837" text-anchor="middle" font-family="Consolas, monospace">094</text>
+</g>
+<g id="C095"><title>C095 井亭橋 / W · 10 / 直 / 疑 / (5224, 9397)　首字左竖弯、右竖直，断横向内接，两竖下部长，取井。横笔不全。</title>
+<circle cx="5224" cy="9397" r="16" fill="#fffdfa" stroke="#b25e14" stroke-width="6"/>
+<rect x="5256" y="9368" width="114" height="58" fill="#fffefa" rx="5"/>
+<text x="5313" y="9414" font-size="49" font-weight="500" fill="#213837" text-anchor="middle" font-family="Consolas, monospace">095</text>
+</g>
+<g id="C097"><title>C097 鞔鼓橋 / W · 12 / 直 / 疑 / (5271, 9180)　左革清晰，右见短撇、折笔和下部弯钩，近免，末点孤立。</title>
+<circle cx="5271" cy="9180" r="16" fill="#fffdfa" stroke="#b25e14" stroke-width="6"/>
+<rect x="5125" y="9151" width="114" height="58" fill="#fffefa" rx="5"/>
+<text x="5182" y="9197" font-size="49" font-weight="500" fill="#213837" text-anchor="middle" font-family="Consolas, monospace">097</text>
+</g>
+<g id="C101"><title>C101 □翔宮橋 / W · 16 / 直 / 疑 / (5060, 8939)　翔上只存数点及横折，按一处缺字，不断定总字数。</title>
+<circle cx="5060" cy="8939" r="16" fill="#fffdfa" stroke="#b25e14" stroke-width="6"/>
+<rect x="5003" y="8995" width="114" height="58" fill="#fffefa" rx="5"/>
+<text x="5060" y="9041" font-size="49" font-weight="500" fill="#213837" text-anchor="middle" font-family="Consolas, monospace">101</text>
+</g>
+<g id="C102"><title>C102 丁□橋 / W · 17 / 直 / 疑 / (4953, 8888)　丁在折痕上，橋在折痕下，中间约容一字，无从认读。</title>
+<circle cx="4953" cy="8888" r="16" fill="#fffdfa" stroke="#b25e14" stroke-width="6"/>
+<rect x="4828" y="8917" width="114" height="58" fill="#fffefa" rx="5"/>
+<text x="4885" y="8963" font-size="49" font-weight="500" fill="#213837" text-anchor="middle" font-family="Consolas, monospace">102</text>
+</g>
+<g id="C103"><title>C103 嘉樂橋 / W · 18 / 直 / 确 / (4889, 8790)　</title>
+<circle cx="4889" cy="8790" r="16" fill="#ad4a24" stroke="#ad4a24" stroke-width="6"/>
+<rect x="4743" y="8761" width="114" height="58" fill="#fffefa" rx="5"/>
+<text x="4800" y="8807" font-size="49" font-weight="500" fill="#213837" text-anchor="middle" font-family="Consolas, monospace">103</text>
+</g>
+<g id="C105"><title>C105 長生橋 / W · 20 / 直 / 确 / (4867, 8541)　夹营墙南。</title>
+<circle cx="4867" cy="8541" r="16" fill="#ad4a24" stroke="#ad4a24" stroke-width="6"/>
+<rect x="4721" y="8558" width="114" height="58" fill="#fffefa" rx="5"/>
+<text x="4778" y="8604" font-size="49" font-weight="500" fill="#213837" text-anchor="middle" font-family="Consolas, monospace">105</text>
+</g>
+<g id="C106"><title>C106 監橋 / W · 21 / 直 / 确 / (4870, 8487)　上左臣、右斜笔，下见皿，笔画较C036简，读監。墙上方桥框独立。</title>
+<circle cx="4870" cy="8487" r="16" fill="#ad4a24" stroke="#ad4a24" stroke-width="6"/>
+<rect x="4902" y="8412" width="114" height="58" fill="#fffefa" rx="5"/>
+<text x="4959" y="8458" font-size="49" font-weight="500" fill="#213837" text-anchor="middle" font-family="Consolas, monospace">106</text>
+</g>
+<g id="C113"><title>C113 觀橋 / WN · 1 / 直 / 疑 / (5686, 7646)　首字右可见見，左部数口及竖笔浅，暂取觀。</title>
+<circle cx="5686" cy="7646" r="16" fill="#fffdfa" stroke="#b25e14" stroke-width="6"/>
+<rect x="5592" y="7675" width="114" height="58" fill="#fffefa" rx="5"/>
+<text x="5649" y="7721" font-size="49" font-weight="500" fill="#213837" text-anchor="middle" font-family="Consolas, monospace">113</text>
+</g>
+<g id="C127"><title>C127 水門 / WY · 2 / 过墙 / 疑 / (4479, 9593)　水門字在两框上方，取墙线与水道交点定位，未见第三桥框。或与水關橋共指入口。</title>
+<path d="M4479 9572.2 l20.8 20.8 -20.8 20.8 -20.8 -20.8 Z" fill="#fffdfa" stroke="#b25e14" stroke-width="6"/>
+<rect x="4385" y="9622" width="114" height="58" fill="#fffefa" rx="5"/>
+<text x="4442" y="9668" font-size="49" font-weight="500" fill="#213837" text-anchor="middle" font-family="Consolas, monospace">127</text>
+</g>
+<g id="C128"><title>C128 水關橋 / WY · 3 / 直 / 确 / (4447, 9583)　門中见分开的双折，不同于C129的单框，取關。图框在水门与闸之间，作边界桥另列。</title>
+<circle cx="4447" cy="9583" r="16" fill="#825f0c" stroke="#825f0c" stroke-width="6"/>
+<rect x="4390" y="9496" width="114" height="58" fill="#fffefa" rx="5"/>
+<text x="4447" y="9542" font-size="49" font-weight="500" fill="#213837" text-anchor="middle" font-family="Consolas, monospace">128</text>
+</g>
+<g id="C129"><title>C129 湧金閘 / WY · 4 / 闸 / 疑 / (4331, 9569)　門内单框有短竖下垂，拟閘。湧金閘在外端，和图下方陆门分开。</title>
+<path d="M4331 9548.2 l20.8 20.8 -20.8 20.8 -20.8 -20.8 Z" fill="#fffdfa" stroke="#b25e14" stroke-width="6"/>
+<rect x="4237" y="9598" width="114" height="58" fill="#fffefa" rx="5"/>
+<text x="4294" y="9644" font-size="49" font-weight="500" fill="#213837" text-anchor="middle" font-family="Consolas, monospace">129</text>
+</g>
+<g id="C132"><title>C132 營門 / G · 3 / 过墙 / 疑 / (5591, 9026)　上有两笔火形，中下部叠框近營。纸折紧邻，未能确认是否缺前字。墙缺口不计桥。</title>
+<path d="M5591 9005.2 l20.8 20.8 -20.8 20.8 -20.8 -20.8 Z" fill="#fffdfa" stroke="#b25e14" stroke-width="6"/>
+<rect x="5762" y="8997" width="114" height="58" fill="#fffefa" rx="5"/>
+<text x="5819" y="9043" font-size="49" font-weight="500" fill="#213837" text-anchor="middle" font-family="Consolas, monospace">132</text>
+</g>
+<g id="C136"><title>C136 鳳山門 / GW · 1 / 其他 / 确 / (5394, 13040)　鳳山門在南侧陆门楼旁，C001水門在其右。</title>
+<rect x="5378" y="13024" width="32" height="32" rx="1" fill="#57655c" stroke="#57655c" stroke-width="6"/>
+<rect x="5337" y="13069" width="114" height="58" fill="#fffefa" rx="5"/>
+<text x="5394" y="13115" font-size="49" font-weight="500" fill="#213837" text-anchor="middle" font-family="Consolas, monospace">136</text>
+</g>
+<g id="C006"><title>C006 涌外橋 / M · 6 / 直 / 疑 / (5653, 11772)　首字水旁右上斜折回收，接下框如甬，暂取涌。外字右半竖短，浦亦不排除。</title>
+<circle cx="5653" cy="11772" r="16" fill="#fffdfa" stroke="#b25e14" stroke-width="6"/>
+<rect x="5685" y="11743" width="114" height="58" fill="#fffefa" rx="5"/>
+<text x="5742" y="11789" font-size="49" font-weight="500" fill="#213837" text-anchor="middle" font-family="Consolas, monospace">006</text>
+</g>
+<g id="C009"><title>C009 □聖橋 / M · 9 / 直 / 疑 / (5735, 10948)　首字一短横下另有两个墨点，底横是否磨失未定。</title>
+<circle cx="5735" cy="10948" r="16" fill="#fffdfa" stroke="#b25e14" stroke-width="6"/>
+<rect x="5767" y="10919" width="114" height="58" fill="#fffefa" rx="5"/>
+<text x="5824" y="10965" font-size="49" font-weight="500" fill="#213837" text-anchor="middle" font-family="Consolas, monospace">009</text>
+</g>
+<g id="C014"><title>C014 車□ / MS · 2 / 直 / 疑 / (6021, 12092)　第一字中竖贯上下框，取車。次字下似馬形带点，上残，疑駕，不能确认橋。图中仍有横跨两岸的方条。</title>
+<circle cx="6021" cy="12092" r="16" fill="#fffdfa" stroke="#b25e14" stroke-width="6"/>
+<rect x="6053" y="12063" width="114" height="58" fill="#fffefa" rx="5"/>
+<text x="6110" y="12109" font-size="49" font-weight="500" fill="#213837" text-anchor="middle" font-family="Consolas, monospace">014</text>
+</g>
+<g id="C016"><title>C016 保□橋 / MS · 4 / 直 / 疑 / (5956, 11863)　上字左立人微存，右下可辨木，暂认保。中间残墨不足判安，末字橋左旁尚见。 複核通名，木旁尚在，喬旁下半漫漶，未能獨立確認下框。</title>
+<circle cx="5956" cy="11863" r="16" fill="#fffdfa" stroke="#b25e14" stroke-width="6"/>
+<rect x="5936" y="11776" width="114" height="58" fill="#fffefa" rx="5"/>
+<text x="5993" y="11822" font-size="49" font-weight="500" fill="#213837" text-anchor="middle" font-family="Consolas, monospace">016</text>
+</g>
+<g id="C017"><title>C017 過軍橋 / MS · 5 / 直 / 确 / (5761, 11828)　</title>
+<circle cx="5761" cy="11828" r="16" fill="#008991" stroke="#008991" stroke-width="6"/>
+<rect x="5704" y="11884" width="114" height="58" fill="#fffefa" rx="5"/>
+<text x="5761" y="11930" font-size="49" font-weight="500" fill="#213837" text-anchor="middle" font-family="Consolas, monospace">017</text>
+</g>
+<g id="C023"><title>C023 柳翠橋 / MW · 6 / 直 / 确 / (5503, 10606)　</title>
+<circle cx="5503" cy="10606" r="16" fill="#6851a2" stroke="#6851a2" stroke-width="6"/>
+<rect x="5535" y="10577" width="114" height="58" fill="#fffefa" rx="5"/>
+<text x="5592" y="10623" font-size="49" font-weight="500" fill="#213837" text-anchor="middle" font-family="Consolas, monospace">023</text>
+</g>
+<g id="C024"><title>C024 保佑橋 / MW · 7 / 直 / 确 / (5531, 10462)　</title>
+<circle cx="5531" cy="10462" r="16" fill="#6851a2" stroke="#6851a2" stroke-width="6"/>
+<rect x="5563" y="10433" width="114" height="58" fill="#fffefa" rx="5"/>
+<text x="5620" y="10479" font-size="49" font-weight="500" fill="#213837" text-anchor="middle" font-family="Consolas, monospace">024</text>
+</g>
+<g id="C030"><title>C030 方便橋 / MW · 9 / 直 / 确 / (5602, 10068)　</title>
+<circle cx="5602" cy="10068" r="16" fill="#6851a2" stroke="#6851a2" stroke-width="6"/>
+<rect x="5634" y="10039" width="114" height="58" fill="#fffefa" rx="5"/>
+<text x="5691" y="10085" font-size="49" font-weight="500" fill="#213837" text-anchor="middle" font-family="Consolas, monospace">030</text>
+</g>
+<g id="C032"><title>C032 日新橋 / MW · 11 / 直 / 确 / (5628, 9791)　</title>
+<circle cx="5628" cy="9791" r="16" fill="#6851a2" stroke="#6851a2" stroke-width="6"/>
+<rect x="5660" y="9762" width="114" height="58" fill="#fffefa" rx="5"/>
+<text x="5717" y="9808" font-size="49" font-weight="500" fill="#213837" text-anchor="middle" font-family="Consolas, monospace">032</text>
+</g>
+<g id="C035"><title>C035 棚橋 / MW · 14 / 直 / 确 / (5698, 9093)　</title>
+<circle cx="5698" cy="9093" r="16" fill="#6851a2" stroke="#6851a2" stroke-width="6"/>
+<rect x="5730" y="9064" width="114" height="58" fill="#fffefa" rx="5"/>
+<text x="5787" y="9110" font-size="49" font-weight="500" fill="#213837" text-anchor="middle" font-family="Consolas, monospace">035</text>
+</g>
+<g id="C041"><title>C041 梅東高橋 / M · 22 / 直 / 疑 / (6187, 6740)　右列梅東，左上字底部外框内有小口，形近C122的高。与C098馬下方散点不同，然字顶残破。</title>
+<circle cx="6187" cy="6740" r="16" fill="#fffdfa" stroke="#b25e14" stroke-width="6"/>
+<rect x="6041" y="6665" width="114" height="58" fill="#fffefa" rx="5"/>
+<text x="6098" y="6711" font-size="49" font-weight="500" fill="#213837" text-anchor="middle" font-family="Consolas, monospace">041</text>
+</g>
+<g id="C043"><title>C043 水門 / M · 24 / 过墙 / 确 / (4425, 6205)　水門旁为墙线与横河交点，保留过墙分类。</title>
+<path d="M4425 6184.2 l20.8 20.8 -20.8 20.8 -20.8 -20.8 Z" fill="#006c76" stroke="#006c76" stroke-width="6"/>
+<rect x="4368" y="6118" width="114" height="58" fill="#fffefa" rx="5"/>
+<text x="4425" y="6164" font-size="49" font-weight="500" fill="#213837" text-anchor="middle" font-family="Consolas, monospace">043</text>
+</g>
+<g id="C044"><title>C044 十勝橋 / MW · 15 / 直 / 确 / (5728, 8871)　首字一横贯竖，横线左长右短，仍读十。</title>
+<circle cx="5728" cy="8871" r="16" fill="#6851a2" stroke="#6851a2" stroke-width="6"/>
+<rect x="5760" y="8842" width="114" height="58" fill="#fffefa" rx="5"/>
+<text x="5817" y="8888" font-size="49" font-weight="500" fill="#213837" text-anchor="middle" font-family="Consolas, monospace">044</text>
+</g>
+<g id="C048"><title>C048 清遠橋 / MW · 19 / 直 / 确 / (5747, 7587)　次字下缘一横捺外伸，内见土和口，读遠。</title>
+<circle cx="5747" cy="7587" r="16" fill="#6851a2" stroke="#6851a2" stroke-width="6"/>
+<rect x="5779" y="7558" width="114" height="58" fill="#fffefa" rx="5"/>
+<text x="5836" y="7604" font-size="49" font-weight="500" fill="#213837" text-anchor="middle" font-family="Consolas, monospace">048</text>
+</g>
+<g id="C055"><title>C055 吉慶橋 / ME · 2 / 直 / 确 / (6394, 6818)　</title>
+<circle cx="6394" cy="6818" r="16" fill="#228883" stroke="#228883" stroke-width="6"/>
+<rect x="6405" y="6731" width="114" height="58" fill="#fffefa" rx="5"/>
+<text x="6462" y="6777" font-size="49" font-weight="500" fill="#213837" text-anchor="middle" font-family="Consolas, monospace">055</text>
+</g>
+<g id="C068"><title>C068 壩子橋 / E · 12 / 直 / 确 / (6957, 6421)　</title>
+<circle cx="6957" cy="6421" r="16" fill="#275399" stroke="#275399" stroke-width="6"/>
+<rect x="6989" y="6392" width="114" height="58" fill="#fffefa" rx="5"/>
+<text x="7046" y="6438" font-size="49" font-weight="500" fill="#213837" text-anchor="middle" font-family="Consolas, monospace">068</text>
+</g>
+<g id="C069"><title>C069 水門 / E · 13 / 过墙 / 确 / (6943, 6290)　水門位于城线与东河相接处，墙外桥不纳入东河排序。</title>
+<path d="M6943 6269.2 l20.8 20.8 -20.8 20.8 -20.8 -20.8 Z" fill="#275399" stroke="#275399" stroke-width="6"/>
+<rect x="6886" y="6203" width="114" height="58" fill="#fffefa" rx="5"/>
+<text x="6943" y="6249" font-size="49" font-weight="500" fill="#213837" text-anchor="middle" font-family="Consolas, monospace">069</text>
+</g>
+<g id="C071"><title>C071 土橋 / EX · 2 / 直 / 确 / (7679, 9540)　空心长框，旁另有实黑垻符。</title>
+<circle cx="7679" cy="9540" r="16" fill="#3b6fb0" stroke="#3b6fb0" stroke-width="6"/>
+<rect x="7622" y="9453" width="114" height="58" fill="#fffefa" rx="5"/>
+<text x="7679" y="9499" font-size="49" font-weight="500" fill="#213837" text-anchor="middle" font-family="Consolas, monospace">071</text>
+</g>
+<g id="C072"><title>C072 土橋垻 / EX · 3 / 其他 / 确 / (7642, 9537)　黑块与空框分开，主名土橋垻，末字土旁从貝。下方一名小字单独留框。图形归其他，按垻处理，不计入桥数。</title>
+<rect x="7626" y="9521" width="32" height="32" rx="1" fill="#3b6fb0" stroke="#3b6fb0" stroke-width="6"/>
+<rect x="7585" y="9566" width="114" height="58" fill="#fffefa" rx="5"/>
+<text x="7642" y="9612" font-size="49" font-weight="500" fill="#213837" text-anchor="middle" font-family="Consolas, monospace">072</text>
+</g>
+<g id="C077"><title>C077 子冊庫橋 / WS · 2 / 直 / 疑 / (4608, 10709)　首字上横中竖下钩，另有短横，偏向子，墨过浓。冊庫橋三字清楚。</title>
+<circle cx="4608" cy="10709" r="16" fill="#fffdfa" stroke="#b25e14" stroke-width="6"/>
+<rect x="4640" y="10726" width="114" height="58" fill="#fffefa" rx="5"/>
+<text x="4697" y="10772" font-size="49" font-weight="500" fill="#213837" text-anchor="middle" font-family="Consolas, monospace">077</text>
+</g>
+<g id="C084"><title>C084 金水橋 / WS · 9 / 直 / 确 / (4928, 10051)　</title>
+<circle cx="4928" cy="10051" r="16" fill="#91571a" stroke="#91571a" stroke-width="6"/>
+<rect x="4871" y="9964" width="114" height="58" fill="#fffefa" rx="5"/>
+<text x="4928" y="10010" font-size="49" font-weight="500" fill="#213837" text-anchor="middle" font-family="Consolas, monospace">084</text>
+</g>
+<g id="C086"><title>C086 咸甯橋 / W · 1 / 直 / 疑 / (5208, 10613)　首字戌中有口。次字宀心下是带中竖和两横的用，按可见笔形从甯。</title>
+<circle cx="5208" cy="10613" r="16" fill="#fffdfa" stroke="#b25e14" stroke-width="6"/>
+<rect x="5188" y="10526" width="114" height="58" fill="#fffefa" rx="5"/>
+<text x="5245" y="10572" font-size="49" font-weight="500" fill="#213837" text-anchor="middle" font-family="Consolas, monospace">086</text>
+</g>
+<g id="C087"><title>C087 慶餘橋 / W · 2 / 直 / 确 / (5083, 10461)　</title>
+<circle cx="5083" cy="10461" r="16" fill="#ad4a24" stroke="#ad4a24" stroke-width="6"/>
+<rect x="5115" y="10432" width="114" height="58" fill="#fffefa" rx="5"/>
+<text x="5172" y="10478" font-size="49" font-weight="500" fill="#213837" text-anchor="middle" font-family="Consolas, monospace">087</text>
+</g>
+<g id="C088"><title>C088 普義橋 / W · 3 / 直 / 确 / (5105, 10296)　</title>
+<circle cx="5105" cy="10296" r="16" fill="#ad4a24" stroke="#ad4a24" stroke-width="6"/>
+<rect x="5137" y="10267" width="114" height="58" fill="#fffefa" rx="5"/>
+<text x="5194" y="10313" font-size="49" font-weight="500" fill="#213837" text-anchor="middle" font-family="Consolas, monospace">088</text>
+</g>
+<g id="C092"><title>C092 定安橋 / W · 7 / 直 / 确 / (5180, 9736)　</title>
+<circle cx="5180" cy="9736" r="16" fill="#ad4a24" stroke="#ad4a24" stroke-width="6"/>
+<rect x="5034" y="9707" width="114" height="58" fill="#fffefa" rx="5"/>
+<text x="5091" y="9753" font-size="49" font-weight="500" fill="#213837" text-anchor="middle" font-family="Consolas, monospace">092</text>
+</g>
+<g id="C109"><title>C109 教場橋 / W · 24 / 直 / 疑 / (4698, 7474)　教右从攵，左上交叠难辨教或敎，暂用教。場字从土。</title>
+<circle cx="4698" cy="7474" r="16" fill="#fffdfa" stroke="#b25e14" stroke-width="6"/>
+<rect x="4552" y="7445" width="114" height="58" fill="#fffefa" rx="5"/>
+<text x="4609" y="7491" font-size="49" font-weight="500" fill="#213837" text-anchor="middle" font-family="Consolas, monospace">109</text>
+</g>
+<g id="C111"><title>C111 中正橋 / W · 26 / 直 / 确 / (4581, 6640)　中正橋在同一横行，下题又名斜橋另留一框。</title>
+<circle cx="4581" cy="6640" r="16" fill="#ad4a24" stroke="#ad4a24" stroke-width="6"/>
+<rect x="4613" y="6611" width="114" height="58" fill="#fffefa" rx="5"/>
+<text x="4670" y="6657" font-size="49" font-weight="500" fill="#213837" text-anchor="middle" font-family="Consolas, monospace">111</text>
+</g>
+<g id="C112"><title>C112 洗馬橋 / W · 27 / 疑 / 疑 / (4542, 6514)　洗馬橋三字可读，河道在折曲处断墨，桥面仅余斜线和点，坐标按残迹估。</title>
+<path d="M4526 6498 l32 32 m0 -32 l-32 32" stroke="#b25e14" stroke-width="9" stroke-linecap="round"/>
+<rect x="4396" y="6485" width="114" height="58" fill="#fffefa" rx="5"/>
+<text x="4453" y="6531" font-size="49" font-weight="500" fill="#213837" text-anchor="middle" font-family="Consolas, monospace">112</text>
+</g>
+<g id="C114"><title>C114 寶帶橋 / WN · 2 / 直 / 确 / (5561, 7629)　</title>
+<circle cx="5561" cy="7629" r="16" fill="#aa6831" stroke="#aa6831" stroke-width="6"/>
+<rect x="5541" y="7542" width="114" height="58" fill="#fffefa" rx="5"/>
+<text x="5598" y="7588" font-size="49" font-weight="500" fill="#213837" text-anchor="middle" font-family="Consolas, monospace">114</text>
+</g>
+<g id="C118"><title>C118 回龍橋 / WN · 6 / 直 / 疑 / (4754, 7528)　右上字外框内另有小框，内框左侧不连外竖，近C027小注回字，暂取回。下字龍右部残点。</title>
+<circle cx="4754" cy="7528" r="16" fill="#fffdfa" stroke="#b25e14" stroke-width="6"/>
+<rect x="4734" y="7441" width="114" height="58" fill="#fffefa" rx="5"/>
+<text x="4791" y="7487" font-size="49" font-weight="500" fill="#213837" text-anchor="middle" font-family="Consolas, monospace">118</text>
+</g>
+<g id="C126"><title>C126 吊橋 / WY · 1 / 直 / 疑 / (4822, 9657)　吊橋与墙上延齡營門分别题字，矩形跨水，位于城内。 複核通名，右側內筆黏連，下方框口未全，保留橋。</title>
+<circle cx="4822" cy="9657" r="16" fill="#825f0c" stroke="#b25e14" stroke-width="6"/>
+<rect x="4765" y="9686" width="114" height="58" fill="#fffefa" rx="5"/>
+<text x="4822" y="9732" font-size="49" font-weight="500" fill="#213837" text-anchor="middle" font-family="Consolas, monospace">126</text>
+</g>
+<g id="C130"><title>C130 延齡營門 / G · 1 / 过墙 / 确 / (4825, 9622)　右列延下齒令均可见，左列營門。墙上三角缺口与下方C126吊橋分属两种符号。</title>
+<path d="M4825 9601.2 l20.8 20.8 -20.8 20.8 -20.8 -20.8 Z" fill="#6a766b" stroke="#6a766b" stroke-width="6"/>
+<rect x="4768" y="9535" width="114" height="58" fill="#fffefa" rx="5"/>
+<text x="4825" y="9581" font-size="49" font-weight="500" fill="#213837" text-anchor="middle" font-family="Consolas, monospace">130</text>
+</g>
+<g id="C140"><title>C140 武林門 / GW · 5 / 其他 / 确 / (4305, 6332)　武林門题在陆门楼旁，C043另记水门。</title>
+<rect x="4289" y="6316" width="32" height="32" rx="1" fill="#57655c" stroke="#57655c" stroke-width="6"/>
+<rect x="4248" y="6361" width="114" height="58" fill="#fffefa" rx="5"/>
+<text x="4305" y="6407" font-size="49" font-weight="500" fill="#213837" text-anchor="middle" font-family="Consolas, monospace">140</text>
+</g>
+<g id="C003"><title>C003 倉橋 / M · 3 / 直 / 确 / (5563, 12552)　</title>
+<circle cx="5563" cy="12552" r="16" fill="#006c76" stroke="#006c76" stroke-width="6"/>
+<rect x="5595" y="12523" width="114" height="58" fill="#fffefa" rx="5"/>
+<text x="5652" y="12569" font-size="49" font-weight="500" fill="#213837" text-anchor="middle" font-family="Consolas, monospace">003</text>
+</g>
+<g id="C004"><title>C004 □接骨橋 / M · 4 / 直 / 疑 / (5581, 12385)　次字左旁一挑不见木旁右点，右下从女，取接。第三字上框下月取骨。首字木旁右部糊，檜、檣未定。 字框複讀只裁決末字，首字不據其中一稿的框形判為橋。</title>
+<circle cx="5581" cy="12385" r="16" fill="#fffdfa" stroke="#b25e14" stroke-width="6"/>
+<rect x="5613" y="12356" width="114" height="58" fill="#fffefa" rx="5"/>
+<text x="5670" y="12402" font-size="49" font-weight="500" fill="#213837" text-anchor="middle" font-family="Consolas, monospace">004</text>
+</g>
+<g id="C005"><title>C005 □橋 / M · 5 / 直 / 疑 / (5625, 12031)　首字上端短墨和下方孤竖不够复原，留缺。</title>
+<circle cx="5625" cy="12031" r="16" fill="#fffdfa" stroke="#b25e14" stroke-width="6"/>
+<rect x="5657" y="12002" width="114" height="58" fill="#fffefa" rx="5"/>
+<text x="5714" y="12048" font-size="49" font-weight="500" fill="#213837" text-anchor="middle" font-family="Consolas, monospace">005</text>
+</g>
+<g id="C007"><title>C007 望仙橋 / M · 7 / 直 / 确 / (5683, 11418)　仙字中部浅。</title>
+<circle cx="5683" cy="11418" r="16" fill="#006c76" stroke="#006c76" stroke-width="6"/>
+<rect x="5715" y="11389" width="114" height="58" fill="#fffefa" rx="5"/>
+<text x="5772" y="11435" font-size="49" font-weight="500" fill="#213837" text-anchor="middle" font-family="Consolas, monospace">007</text>
+</g>
+<g id="C010"><title>C010 鐵佛寺橋 / M · 10 / 直 / 确 / (5762, 10769)　金旁右半末笔斜出，佛寺橋相接，取鐵。</title>
+<circle cx="5762" cy="10769" r="16" fill="#006c76" stroke="#006c76" stroke-width="6"/>
+<rect x="5794" y="10740" width="114" height="58" fill="#fffefa" rx="5"/>
+<text x="5851" y="10786" font-size="49" font-weight="500" fill="#213837" text-anchor="middle" font-family="Consolas, monospace">010</text>
+</g>
+<g id="C011"><title>C011 柴肉橋 / M · 11 / 直 / 疑 / (5782, 10562)　首字下木上如止匕，与C012相近。次字轮廓近冂，内有两斜笔，不见府字右下的寸钩，暂读肉。</title>
+<circle cx="5782" cy="10562" r="16" fill="#fffdfa" stroke="#b25e14" stroke-width="6"/>
+<rect x="5814" y="10533" width="114" height="58" fill="#fffefa" rx="5"/>
+<text x="5871" y="10579" font-size="49" font-weight="500" fill="#213837" text-anchor="middle" font-family="Consolas, monospace">011</text>
+</g>
+<g id="C012"><title>C012 柴朶橋 / M · 12 / 直 / 疑 / (5809, 10336)　首字与C011下部同，次字木上疑乃，暂以朶录。</title>
+<circle cx="5809" cy="10336" r="16" fill="#fffdfa" stroke="#b25e14" stroke-width="6"/>
+<rect x="5841" y="10307" width="114" height="58" fill="#fffefa" rx="5"/>
+<text x="5898" y="10353" font-size="49" font-weight="500" fill="#213837" text-anchor="middle" font-family="Consolas, monospace">012</text>
+</g>
+<g id="C013"><title>C013 水門 / MS · 1 / 过墙 / 确 / (6226, 12556)　图右下水道斜穿城线，水門两字直书，保留边界标记。</title>
+<path d="M6226 12535.2 l20.8 20.8 -20.8 20.8 -20.8 -20.8 Z" fill="#008991" stroke="#008991" stroke-width="6"/>
+<rect x="6169" y="12585" width="114" height="58" fill="#fffefa" rx="5"/>
+<text x="6226" y="12631" font-size="49" font-weight="500" fill="#213837" text-anchor="middle" font-family="Consolas, monospace">013</text>
+</g>
+<g id="C022"><title>C022 金箔橋 / MW · 5 / 直 / 疑 / (5477, 10766)　中字竹头下有水点及右框，取箔，右框一笔浅。</title>
+<circle cx="5477" cy="10766" r="16" fill="#fffdfa" stroke="#b25e14" stroke-width="6"/>
+<rect x="5509" y="10737" width="114" height="58" fill="#fffefa" rx="5"/>
+<text x="5566" y="10783" font-size="49" font-weight="500" fill="#213837" text-anchor="middle" font-family="Consolas, monospace">022</text>
+</g>
+<g id="C025"><title>C025 猪□橋 / MW · 8 / 直 / 疑 / (5573, 10235)　首字左旁狭长近犭，右者略淡，取猪。中字上部似臼，又有旁笔，兒、兜未决。</title>
+<circle cx="5573" cy="10235" r="16" fill="#fffdfa" stroke="#b25e14" stroke-width="6"/>
+<rect x="5605" y="10206" width="114" height="58" fill="#fffefa" rx="5"/>
+<text x="5662" y="10252" font-size="49" font-weight="500" fill="#213837" text-anchor="middle" font-family="Consolas, monospace">025</text>
+</g>
+<g id="C026"><title>C026 薦橋 / M · 13 / 直 / 确 / (5838, 10099)　首字上似艹下从廌。</title>
+<circle cx="5838" cy="10099" r="16" fill="#006c76" stroke="#006c76" stroke-width="6"/>
+<rect x="5870" y="10070" width="114" height="58" fill="#fffefa" rx="5"/>
+<text x="5927" y="10116" font-size="49" font-weight="500" fill="#213837" text-anchor="middle" font-family="Consolas, monospace">026</text>
+</g>
+<g id="C027"><title>C027 □善橋 / M · 14 / 直 / 疑 / (5856, 9867)　首字左旁木或禾，右下似貝又似旦，積、檀难定。下题另框，小字新与C032同形。主框缩至善橋所在一行。</title>
+<circle cx="5856" cy="9867" r="16" fill="#fffdfa" stroke="#b25e14" stroke-width="6"/>
+<rect x="5888" y="9838" width="114" height="58" fill="#fffefa" rx="5"/>
+<text x="5945" y="9884" font-size="49" font-weight="500" fill="#213837" text-anchor="middle" font-family="Consolas, monospace">027</text>
+</g>
+<g id="C028"><title>C028 豐樂橋 / M · 15 / 直 / 确 / (5893, 9590)　</title>
+<circle cx="5893" cy="9590" r="16" fill="#006c76" stroke="#006c76" stroke-width="6"/>
+<rect x="5925" y="9561" width="114" height="58" fill="#fffefa" rx="5"/>
+<text x="5982" y="9607" font-size="49" font-weight="500" fill="#213837" text-anchor="middle" font-family="Consolas, monospace">028</text>
+</g>
+<g id="C029"><title>C029 油局橋 / M · 16 / 直 / 确 / (5964, 9095)　</title>
+<circle cx="5964" cy="9095" r="16" fill="#006c76" stroke="#006c76" stroke-width="6"/>
+<rect x="5996" y="9066" width="114" height="58" fill="#fffefa" rx="5"/>
+<text x="6053" y="9112" font-size="49" font-weight="500" fill="#213837" text-anchor="middle" font-family="Consolas, monospace">029</text>
+</g>
+<g id="C033"><title>C033 炭橋 / MW · 12 / 直 / 确 / (5650, 9557)　</title>
+<circle cx="5650" cy="9557" r="16" fill="#6851a2" stroke="#6851a2" stroke-width="6"/>
+<rect x="5682" y="9528" width="114" height="58" fill="#fffefa" rx="5"/>
+<text x="5739" y="9574" font-size="49" font-weight="500" fill="#213837" text-anchor="middle" font-family="Consolas, monospace">033</text>
+</g>
+<g id="C034"><title>C034 李博士橋 / MW · 13 / 直 / 确 / (5677, 9318)　</title>
+<circle cx="5677" cy="9318" r="16" fill="#6851a2" stroke="#6851a2" stroke-width="6"/>
+<rect x="5709" y="9289" width="114" height="58" fill="#fffefa" rx="5"/>
+<text x="5766" y="9335" font-size="49" font-weight="500" fill="#213837" text-anchor="middle" font-family="Consolas, monospace">034</text>
+</g>
+<g id="C036"><title>C036 鹽橋 / M · 17 / 直 / 疑 / (6017, 8590)　左上似臣，下横框分格接近皿，拟读鹽。右上大片积墨。</title>
+<circle cx="6017" cy="8590" r="16" fill="#fffdfa" stroke="#b25e14" stroke-width="6"/>
+<rect x="6049" y="8561" width="114" height="58" fill="#fffefa" rx="5"/>
+<text x="6106" y="8607" font-size="49" font-weight="500" fill="#213837" text-anchor="middle" font-family="Consolas, monospace">036</text>
+</g>
+<g id="C037"><title>C037 仙靈橋 / M · 18 / 直 / 疑 / (6062, 8182)　中字雨头下有数小口及竖点，暂取靈，末部简省。</title>
+<circle cx="6062" cy="8182" r="16" fill="#fffdfa" stroke="#b25e14" stroke-width="6"/>
+<rect x="6094" y="8153" width="114" height="58" fill="#fffefa" rx="5"/>
+<text x="6151" y="8199" font-size="49" font-weight="500" fill="#213837" text-anchor="middle" font-family="Consolas, monospace">037</text>
+</g>
+<g id="C038"><title>C038 登雲橋 / M · 19 / 直 / 确 / (6092, 7910)　</title>
+<circle cx="6092" cy="7910" r="16" fill="#006c76" stroke="#006c76" stroke-width="6"/>
+<rect x="6124" y="7881" width="114" height="58" fill="#fffefa" rx="5"/>
+<text x="6181" y="7927" font-size="49" font-weight="500" fill="#213837" text-anchor="middle" font-family="Consolas, monospace">038</text>
+</g>
+<g id="C039"><title>C039 西橋 / M · 20 / 直 / 确 / (6129, 7582)　与东侧支河東橋平列。</title>
+<circle cx="6129" cy="7582" r="16" fill="#006c76" stroke="#006c76" stroke-width="6"/>
+<rect x="6161" y="7553" width="114" height="58" fill="#fffefa" rx="5"/>
+<text x="6218" y="7599" font-size="49" font-weight="500" fill="#213837" text-anchor="middle" font-family="Consolas, monospace">039</text>
+</g>
+<g id="C040"><title>C040 平安橋 / M · 21 / 直 / 确 / (6190, 7139)　</title>
+<circle cx="6190" cy="7139" r="16" fill="#006c76" stroke="#006c76" stroke-width="6"/>
+<rect x="6222" y="7110" width="114" height="58" fill="#fffefa" rx="5"/>
+<text x="6279" y="7156" font-size="49" font-weight="500" fill="#213837" text-anchor="middle" font-family="Consolas, monospace">040</text>
+</g>
+<g id="C042"><title>C042 小新橋 / M · 23 / 直 / 确 / (5484, 6366)　</title>
+<circle cx="5484" cy="6366" r="16" fill="#006c76" stroke="#006c76" stroke-width="6"/>
+<rect x="5464" y="6279" width="114" height="58" fill="#fffefa" rx="5"/>
+<text x="5521" y="6325" font-size="49" font-weight="500" fill="#213837" text-anchor="middle" font-family="Consolas, monospace">042</text>
+</g>
+<g id="C046"><title>C046 北橋 / MW · 17 / 直 / 确 / (5755, 8085)　</title>
+<circle cx="5755" cy="8085" r="16" fill="#6851a2" stroke="#6851a2" stroke-width="6"/>
+<rect x="5787" y="8056" width="114" height="58" fill="#fffefa" rx="5"/>
+<text x="5844" y="8102" font-size="49" font-weight="500" fill="#213837" text-anchor="middle" font-family="Consolas, monospace">046</text>
+</g>
+<g id="C047"><title>C047 偶辱橋 / MW · 18 / 直 / 疑 / (5753, 7847)　次字上两横下斜撇、折与右捺组成辰，下部见寸钩和点，暂录辱。厚下应有子形，在此未明。</title>
+<circle cx="5753" cy="7847" r="16" fill="#fffdfa" stroke="#b25e14" stroke-width="6"/>
+<rect x="5785" y="7818" width="114" height="58" fill="#fffefa" rx="5"/>
+<text x="5842" y="7864" font-size="49" font-weight="500" fill="#213837" text-anchor="middle" font-family="Consolas, monospace">047</text>
+</g>
+<g id="C049"><title>C049 仁和倉橋 / MW · 20 / 直 / 确 / (5701, 7172)　</title>
+<circle cx="5701" cy="7172" r="16" fill="#6851a2" stroke="#6851a2" stroke-width="6"/>
+<rect x="5733" y="7143" width="114" height="58" fill="#fffefa" rx="5"/>
+<text x="5790" y="7189" font-size="49" font-weight="500" fill="#213837" text-anchor="middle" font-family="Consolas, monospace">049</text>
+</g>
+<g id="C050"><title>C050 天水橋 / MW · 21 / 直 / 确 / (5476, 6676)　</title>
+<circle cx="5476" cy="6676" r="16" fill="#6851a2" stroke="#6851a2" stroke-width="6"/>
+<rect x="5456" y="6589" width="114" height="58" fill="#fffefa" rx="5"/>
+<text x="5513" y="6635" font-size="49" font-weight="500" fill="#213837" text-anchor="middle" font-family="Consolas, monospace">050</text>
+</g>
+<g id="C051"><title>C051 北倉橋 / MW · 22 / 直 / 确 / (5087, 6620)　</title>
+<circle cx="5087" cy="6620" r="16" fill="#6851a2" stroke="#6851a2" stroke-width="6"/>
+<rect x="5030" y="6533" width="114" height="58" fill="#fffefa" rx="5"/>
+<text x="5087" y="6579" font-size="49" font-weight="500" fill="#213837" text-anchor="middle" font-family="Consolas, monospace">051</text>
+</g>
+<g id="C052"><title>C052 永新橋 / MW · 23 / 直 / 确 / (4797, 6585)　</title>
+<circle cx="4797" cy="6585" r="16" fill="#6851a2" stroke="#6851a2" stroke-width="6"/>
+<rect x="4740" y="6614" width="114" height="58" fill="#fffefa" rx="5"/>
+<text x="4797" y="6660" font-size="49" font-weight="500" fill="#213837" text-anchor="middle" font-family="Consolas, monospace">052</text>
+</g>
+<g id="C053"><title>C053 □脂橋 / MN · 1 / 直 / 疑 / (5822, 6766)　月旁可辨。右部似巴，但横下有分向两侧的斜笔，似因中之大。C080 園亦有断框。胭、肥并存，前稿肥字依据不足。</title>
+<circle cx="5822" cy="6766" r="16" fill="#fffdfa" stroke="#b25e14" stroke-width="6"/>
+<rect x="5765" y="6679" width="114" height="58" fill="#fffefa" rx="5"/>
+<text x="5822" y="6725" font-size="49" font-weight="500" fill="#213837" text-anchor="middle" font-family="Consolas, monospace">053</text>
+</g>
+<g id="C054"><title>C054 東橋 / ME · 1 / 直 / 疑 / (6390, 7585)　末字左侧近亻。主竖自上贯下，与 C024 保、C047 偶从斜撇中另起一竖不同，近 C011、C060、C118 橋的木旁省笔，暂读橋。</title>
+<circle cx="6390" cy="7585" r="16" fill="#228883" stroke="#b25e14" stroke-width="6"/>
+<rect x="6422" y="7556" width="114" height="58" fill="#fffefa" rx="5"/>
+<text x="6479" y="7602" font-size="49" font-weight="500" fill="#213837" text-anchor="middle" font-family="Consolas, monospace">054</text>
+</g>
+<g id="C057"><title>C057 門富一橋 / E · 1 / 直 / 确 / (6345, 11277)　图上右起門富，下同。南端为盲端。</title>
+<circle cx="6345" cy="11277" r="16" fill="#275399" stroke="#275399" stroke-width="6"/>
+<rect x="6377" y="11248" width="114" height="58" fill="#fffefa" rx="5"/>
+<text x="6434" y="11294" font-size="49" font-weight="500" fill="#213837" text-anchor="middle" font-family="Consolas, monospace">057</text>
+</g>
+<g id="C058"><title>C058 門富二橋 / E · 2 / 直 / 确 / (6388, 11077)　数字上下各见一横，上短下长，按二。</title>
+<circle cx="6388" cy="11077" r="16" fill="#275399" stroke="#275399" stroke-width="6"/>
+<rect x="6420" y="11048" width="114" height="58" fill="#fffefa" rx="5"/>
+<text x="6477" y="11094" font-size="49" font-weight="500" fill="#213837" text-anchor="middle" font-family="Consolas, monospace">058</text>
+</g>
+<g id="C059"><title>C059 門富二橋 / E · 3 / 直 / 疑 / (6459, 10714)　上横有墨团，下横细，无法分出第三横，依两横存二。与C058有两个不同位置的桥框。</title>
+<circle cx="6459" cy="10714" r="16" fill="#fffdfa" stroke="#b25e14" stroke-width="6"/>
+<rect x="6491" y="10685" width="114" height="58" fill="#fffefa" rx="5"/>
+<text x="6548" y="10731" font-size="49" font-weight="500" fill="#213837" text-anchor="middle" font-family="Consolas, monospace">059</text>
+</g>
+<g id="C060"><title>C060 安樂橋 / E · 4 / 直 / 确 / (6500, 10484)　</title>
+<circle cx="6500" cy="10484" r="16" fill="#275399" stroke="#275399" stroke-width="6"/>
+<rect x="6532" y="10455" width="114" height="58" fill="#fffefa" rx="5"/>
+<text x="6589" y="10501" font-size="49" font-weight="500" fill="#213837" text-anchor="middle" font-family="Consolas, monospace">060</text>
+</g>
+<g id="C061"><title>C061 章家橋 / E · 5 / 直 / 确 / (6562, 10186)　首字上点横密合，中有日，下十伸出，取章。</title>
+<circle cx="6562" cy="10186" r="16" fill="#275399" stroke="#275399" stroke-width="6"/>
+<rect x="6594" y="10157" width="114" height="58" fill="#fffefa" rx="5"/>
+<text x="6651" y="10203" font-size="49" font-weight="500" fill="#213837" text-anchor="middle" font-family="Consolas, monospace">061</text>
+</g>
+<g id="C062"><title>C062 □佑橋 / E · 6 / 直 / 疑 / (6598, 9942)　氵旁右边上端浓墨，下见二框，未辨清温的皿底或高、宮的上盖。 复核仍不能从下框辨出皿底。温、滄、淳诸读均留疑。</title>
+<circle cx="6598" cy="9942" r="16" fill="#fffdfa" stroke="#b25e14" stroke-width="6"/>
+<rect x="6630" y="9913" width="114" height="58" fill="#fffefa" rx="5"/>
+<text x="6687" y="9959" font-size="49" font-weight="500" fill="#213837" text-anchor="middle" font-family="Consolas, monospace">062</text>
+</g>
+<g id="C063"><title>C063 萬安橋 / E · 7 / 直 / 确 / (6684, 9389)　首字上部笔重，下见禺形，右起萬安橋。横河接点在此桥下方。</title>
+<circle cx="6684" cy="9389" r="16" fill="#275399" stroke="#275399" stroke-width="6"/>
+<rect x="6716" y="9314" width="114" height="58" fill="#fffefa" rx="5"/>
+<text x="6773" y="9360" font-size="49" font-weight="500" fill="#213837" text-anchor="middle" font-family="Consolas, monospace">063</text>
+</g>
+<g id="C064"><title>C064 菜市橋 / E · 8 / 直 / 疑 / (6770, 8630)　首字下木上部叠笔，偏向菜。次字有顶点和中竖，右边缺笔，暂按市。</title>
+<circle cx="6770" cy="8630" r="16" fill="#fffdfa" stroke="#b25e14" stroke-width="6"/>
+<rect x="6802" y="8601" width="114" height="58" fill="#fffefa" rx="5"/>
+<text x="6859" y="8647" font-size="49" font-weight="500" fill="#213837" text-anchor="middle" font-family="Consolas, monospace">064</text>
+</g>
+<g id="C065"><title>C065 太平橋 / E · 9 / 直 / 疑 / (6850, 7785)　中字长竖左右有点撇，横笔很浅，暂录平。</title>
+<circle cx="6850" cy="7785" r="16" fill="#fffdfa" stroke="#b25e14" stroke-width="6"/>
+<rect x="6882" y="7756" width="114" height="58" fill="#fffefa" rx="5"/>
+<text x="6939" y="7802" font-size="49" font-weight="500" fill="#213837" text-anchor="middle" font-family="Consolas, monospace">065</text>
+</g>
+<g id="C066"><title>C066 新橋 / E · 10 / 直 / 确 / (6918, 7255)　</title>
+<circle cx="6918" cy="7255" r="16" fill="#275399" stroke="#275399" stroke-width="6"/>
+<rect x="6950" y="7226" width="114" height="58" fill="#fffefa" rx="5"/>
+<text x="7007" y="7272" font-size="49" font-weight="500" fill="#213837" text-anchor="middle" font-family="Consolas, monospace">066</text>
+</g>
+<g id="C067"><title>C067 寶善橋 / E · 11 / 直 / 确 / (6965, 6980)　</title>
+<circle cx="6965" cy="6980" r="16" fill="#275399" stroke="#275399" stroke-width="6"/>
+<rect x="6997" y="6951" width="114" height="58" fill="#fffefa" rx="5"/>
+<text x="7054" y="6997" font-size="49" font-weight="500" fill="#213837" text-anchor="middle" font-family="Consolas, monospace">067</text>
+</g>
+<g id="C070"><title>C070 水門 / EX · 1 / 过墙 / 确 / (8008, 9582)　横河东头穿墙，水門横题在右，保留过墙分类。</title>
+<path d="M8008 9561.2 l20.8 20.8 -20.8 20.8 -20.8 -20.8 Z" fill="#3b6fb0" stroke="#3b6fb0" stroke-width="6"/>
+<rect x="7951" y="9611" width="114" height="58" fill="#fffefa" rx="5"/>
+<text x="8008" y="9657" font-size="49" font-weight="500" fill="#213837" text-anchor="middle" font-family="Consolas, monospace">070</text>
+</g>
+<g id="C073"><title>C073 東横河橋 / EX · 4 / 直 / 确 / (7283, 9501)　横字右上两竖穿一横后落在下横，下面直接接田和八，按图面用横。与C074字形相同。</title>
+<circle cx="7283" cy="9501" r="16" fill="#3b6fb0" stroke="#3b6fb0" stroke-width="6"/>
+<rect x="7226" y="9530" width="114" height="58" fill="#fffefa" rx="5"/>
+<text x="7283" y="9576" font-size="49" font-weight="500" fill="#213837" text-anchor="middle" font-family="Consolas, monospace">073</text>
+</g>
+<g id="C074"><title>C074 西横河橋 / EX · 5 / 直 / 确 / (6948, 9463)　与C073成对，右部上端可见两横，下接田和八，录横。</title>
+<circle cx="6948" cy="9463" r="16" fill="#3b6fb0" stroke="#3b6fb0" stroke-width="6"/>
+<rect x="6891" y="9492" width="114" height="58" fill="#fffefa" rx="5"/>
+<text x="6948" y="9538" font-size="49" font-weight="500" fill="#213837" text-anchor="middle" font-family="Consolas, monospace">074</text>
+</g>
+<g id="C075"><title>C075 駱駝橋 / EN · 1 / 直 / 疑 / (7203, 6843)　右列駱下字左有馬，右上隆笔下有内折，暂取駝。右下墨团难细分。桥框竖跨自东河向右的短支。</title>
+<circle cx="7203" cy="6843" r="16" fill="#fffdfa" stroke="#b25e14" stroke-width="6"/>
+<rect x="7146" y="6872" width="114" height="58" fill="#fffefa" rx="5"/>
+<text x="7203" y="6918" font-size="49" font-weight="500" fill="#213837" text-anchor="middle" font-family="Consolas, monospace">075</text>
+</g>
+<g id="C076"><title>C076 宣化橋 / WS · 1 / 直 / 确 / (4406, 10757)　自南端向图右转再向图上。</title>
+<circle cx="4406" cy="10757" r="16" fill="#91571a" stroke="#91571a" stroke-width="6"/>
+<rect x="4386" y="10670" width="114" height="58" fill="#fffefa" rx="5"/>
+<text x="4443" y="10716" font-size="49" font-weight="500" fill="#213837" text-anchor="middle" font-family="Consolas, monospace">076</text>
+</g>
+<g id="C082"><title>C082 司橋 / WS · 7 / 直 / 确 / (4669, 10231)　</title>
+<circle cx="4669" cy="10231" r="16" fill="#91571a" stroke="#91571a" stroke-width="6"/>
+<rect x="4701" y="10248" width="114" height="58" fill="#fffefa" rx="5"/>
+<text x="4758" y="10294" font-size="49" font-weight="500" fill="#213837" text-anchor="middle" font-family="Consolas, monospace">082</text>
+</g>
+<g id="C083"><title>C083 杜子橋 / WS · 8 / 直 / 确 / (4759, 10039)　图中杜字左旁形近木。</title>
+<circle cx="4759" cy="10039" r="16" fill="#91571a" stroke="#91571a" stroke-width="6"/>
+<rect x="4739" y="9952" width="114" height="58" fill="#fffefa" rx="5"/>
+<text x="4796" y="9998" font-size="49" font-weight="500" fill="#213837" text-anchor="middle" font-family="Consolas, monospace">083</text>
+</g>
+<g id="C107"><title>C107 車橋 / W · 22 / 直 / 确 / (4832, 8164)　</title>
+<circle cx="4832" cy="8164" r="16" fill="#ad4a24" stroke="#ad4a24" stroke-width="6"/>
+<rect x="4864" y="8135" width="114" height="58" fill="#fffefa" rx="5"/>
+<text x="4921" y="8181" font-size="49" font-weight="500" fill="#213837" text-anchor="middle" font-family="Consolas, monospace">107</text>
+</g>
+<g id="C108"><title>C108 長壽橋 / W · 23 / 直 / 确 / (4737, 7740)　</title>
+<circle cx="4737" cy="7740" r="16" fill="#ad4a24" stroke="#ad4a24" stroke-width="6"/>
+<rect x="4769" y="7711" width="114" height="58" fill="#fffefa" rx="5"/>
+<text x="4826" y="7757" font-size="49" font-weight="500" fill="#213837" text-anchor="middle" font-family="Consolas, monospace">108</text>
+</g>
+<g id="C110"><title>C110 獅虎橋 / W · 25 / 直 / 疑 / (4646, 7084)　首字右见師长竖，中字有虍和下撇，暂作獅虎。</title>
+<circle cx="4646" cy="7084" r="16" fill="#fffdfa" stroke="#b25e14" stroke-width="6"/>
+<rect x="4678" y="7055" width="114" height="58" fill="#fffefa" rx="5"/>
+<text x="4735" y="7101" font-size="49" font-weight="500" fill="#213837" text-anchor="middle" font-family="Consolas, monospace">110</text>
+</g>
+<g id="C115"><title>C115 濶板橋 / WN · 3 / 直 / 疑 / (5373, 7602)　三点水在門框外，门内下有小口，上似舌的横竖，取濶。中间笔画粘连，亦可能是潤。</title>
+<circle cx="5373" cy="7602" r="16" fill="#fffdfa" stroke="#b25e14" stroke-width="6"/>
+<rect x="5353" y="7515" width="114" height="58" fill="#fffefa" rx="5"/>
+<text x="5410" y="7561" font-size="49" font-weight="500" fill="#213837" text-anchor="middle" font-family="Consolas, monospace">115</text>
+</g>
+<g id="C116"><title>C116 □封橋 / WN · 4 / 直 / 疑 / (5151, 7567)　首字旁点和右下框尚见，点属何旁未明。藩、潘、鴻等均不足认定。</title>
+<circle cx="5151" cy="7567" r="16" fill="#fffdfa" stroke="#b25e14" stroke-width="6"/>
+<rect x="5094" y="7480" width="114" height="58" fill="#fffefa" rx="5"/>
+<text x="5151" y="7526" font-size="49" font-weight="500" fill="#213837" text-anchor="middle" font-family="Consolas, monospace">116</text>
+</g>
+<g id="C117"><title>C117 祥符橋 / WN · 5 / 直 / 确 / (4980, 7550)　</title>
+<circle cx="4980" cy="7550" r="16" fill="#aa6831" stroke="#aa6831" stroke-width="6"/>
+<rect x="4923" y="7579" width="114" height="58" fill="#fffefa" rx="5"/>
+<text x="4980" y="7625" font-size="49" font-weight="500" fill="#213837" text-anchor="middle" font-family="Consolas, monospace">117</text>
+</g>
+<g id="C131"><title>C131 花市營門 / G · 2 / 过墙 / 确 / (5450, 9445)　花市在右，營門在左，位于营墙凹口，无独立跨水桥框。</title>
+<path d="M5450 9424.2 l20.8 20.8 -20.8 20.8 -20.8 -20.8 Z" fill="#6a766b" stroke="#6a766b" stroke-width="6"/>
+<rect x="5482" y="9462" width="114" height="58" fill="#fffefa" rx="5"/>
+<text x="5539" y="9508" font-size="49" font-weight="500" fill="#213837" text-anchor="middle" font-family="Consolas, monospace">131</text>
+</g>
+<g id="C134"><title>C134 小營門 / G · 5 / 过墙 / 确 / (4584, 8366)　小營門横书，墙缺口另记。</title>
+<path d="M4584 8345.2 l20.8 20.8 -20.8 20.8 -20.8 -20.8 Z" fill="#6a766b" stroke="#6a766b" stroke-width="6"/>
+<rect x="4459" y="8395" width="114" height="58" fill="#fffefa" rx="5"/>
+<text x="4516" y="8441" font-size="49" font-weight="500" fill="#213837" text-anchor="middle" font-family="Consolas, monospace">134</text>
+</g>
+<g id="C135"><title>C135 建正門 / G · 6 / 过墙 / 确 / (4497, 8119)　首字右似聿，下面长捺，取建。正門竖题墙旁。</title>
+<path d="M4497 8098.2 l20.8 20.8 -20.8 20.8 -20.8 -20.8 Z" fill="#6a766b" stroke="#6a766b" stroke-width="6"/>
+<rect x="4508" y="8032" width="114" height="58" fill="#fffefa" rx="5"/>
+<text x="4565" y="8078" font-size="49" font-weight="500" fill="#213837" text-anchor="middle" font-family="Consolas, monospace">135</text>
+</g>
+<g id="C137"><title>C137 清波門 / GW · 2 / 其他 / 确 / (4107, 11203)　清波隔沟分书，門在清左，分框见拆字表。门外吊橋另记X03，不列城内。</title>
+<rect x="4091" y="11187" width="32" height="32" rx="1" fill="#57655c" stroke="#57655c" stroke-width="6"/>
+<rect x="4050" y="11232" width="114" height="58" fill="#fffefa" rx="5"/>
+<text x="4107" y="11278" font-size="49" font-weight="500" fill="#213837" text-anchor="middle" font-family="Consolas, monospace">137</text>
+</g>
+<g id="C138"><title>C138 湧金門 / GW · 3 / 其他 / 疑 / (4443, 9900)　湧金在右，門字外竖尚见，内框褪色，陆门楼可定位。与C129有别。</title>
+<rect x="4427" y="9884" width="32" height="32" rx="1" fill="#fffdfa" stroke="#b25e14" stroke-width="6"/>
+<rect x="4386" y="9929" width="114" height="58" fill="#fffefa" rx="5"/>
+<text x="4443" y="9975" font-size="49" font-weight="500" fill="#213837" text-anchor="middle" font-family="Consolas, monospace">138</text>
+</g>
+<g id="C139"><title>C139 錢塘門 / GW · 4 / 其他 / 确 / (4241, 8141)　錢字金旁及戔可见，塘門横题近西墙。</title>
+<rect x="4225" y="8125" width="32" height="32" rx="1" fill="#57655c" stroke="#57655c" stroke-width="6"/>
+<rect x="4184" y="8170" width="114" height="58" fill="#fffefa" rx="5"/>
+<text x="4241" y="8216" font-size="49" font-weight="500" fill="#213837" text-anchor="middle" font-family="Consolas, monospace">139</text>
+</g>
+<g id="C141"><title>C141 候潮門 / GE · 1 / 其他 / 确 / (5988, 13099)　候潮門右起，门楼本身无桥题。</title>
+<rect x="5972" y="13083" width="32" height="32" rx="1" fill="#57655c" stroke="#57655c" stroke-width="6"/>
+<rect x="5931" y="13128" width="114" height="58" fill="#fffefa" rx="5"/>
+<text x="5988" y="13174" font-size="49" font-weight="500" fill="#213837" text-anchor="middle" font-family="Consolas, monospace">141</text>
+</g>
+<g id="C142"><title>C142 望江門 / GE · 2 / 其他 / 确 / (6679, 11867)　望江門首字上部重墨，下王形保留，江門可读。</title>
+<rect x="6663" y="11851" width="32" height="32" rx="1" fill="#57655c" stroke="#57655c" stroke-width="6"/>
+<rect x="6622" y="11896" width="114" height="58" fill="#fffefa" rx="5"/>
+<text x="6679" y="11942" font-size="49" font-weight="500" fill="#213837" text-anchor="middle" font-family="Consolas, monospace">142</text>
+</g>
+<g id="C143"><title>C143 清泰門 / GE · 3 / 其他 / 疑 / (7743, 10482)　清字左有残点，右下月部浓黑，泰門可辨。为陆门定位。</title>
+<rect x="7727" y="10466" width="32" height="32" rx="1" fill="#fffdfa" stroke="#b25e14" stroke-width="6"/>
+<rect x="7686" y="10511" width="114" height="58" fill="#fffefa" rx="5"/>
+<text x="7743" y="10557" font-size="49" font-weight="500" fill="#213837" text-anchor="middle" font-family="Consolas, monospace">143</text>
+</g>
+<g id="C144"><title>C144 慶春門 / GE · 4 / 其他 / 疑 / (8251, 8841)　首字广形外撇和末笔捺可见，中间重墨，拟慶。第二字下日可见，末門淡。</title>
+<rect x="8235" y="8825" width="32" height="32" rx="1" fill="#fffdfa" stroke="#b25e14" stroke-width="6"/>
+<rect x="8194" y="8870" width="114" height="58" fill="#fffefa" rx="5"/>
+<text x="8251" y="8916" font-size="49" font-weight="500" fill="#213837" text-anchor="middle" font-family="Consolas, monospace">144</text>
+</g>
+<g id="C145"><title>C145 艮山門 / GE · 5 / 其他 / 确 / (7174, 6288)　艮山門横书，楼在北墙上，左方C069水門另立。</title>
+<rect x="7158" y="6272" width="32" height="32" rx="1" fill="#57655c" stroke="#57655c" stroke-width="6"/>
+<rect x="7117" y="6317" width="114" height="58" fill="#fffefa" rx="5"/>
+<text x="7174" y="6363" font-size="49" font-weight="500" fill="#213837" text-anchor="middle" font-family="Consolas, monospace">145</text>
+</g>
+<line x1="3830" y1="13447" x2="8590" y2="13447" stroke="#acbdb5" stroke-width="3" />
+<text x="3830" y="13554" font-size="51" font-weight="400" fill="#223938" text-anchor="start" >彩色方签为分支代号。空心橙边表示读字、配属或形状至少有一项待核。</text>
+<text x="3830" y="13653" font-size="51" font-weight="400" fill="#223938" text-anchor="start" >水路沿原图布置，折线仅示连接。读序见 edited-order.tsv，不推断水流或实际地理距离。</text>
+</svg>

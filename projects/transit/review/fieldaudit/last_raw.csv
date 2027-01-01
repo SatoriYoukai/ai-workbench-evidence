@@ -1,0 +1,2 @@
+pos,service_date,route_id,direction_id,trip_id,stop_id,parent_station,stop_timestamp,move_timestamp,travel_time_seconds,dwell_time_seconds,stop_sequence,vehicle_id,direction,date,p_stop_timestamp_UTC,p_stop_timestamp_Boston,move_timestamp_UTC,move_timestamp_Boston,stop_timestamp_UTC,stop_timestamp_Boston
+48515,20261230,Red,false,80151673,70077,place-dwnxg,1798696505,,,294,80,R-548D6F23,South,2026-12-30,"","","","",2026-12-31T05:55:05+00:00,2026-12-31T00:55:05-05:00

@@ -1,0 +1,257 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,top=24mm,bottom=25mm,left=27mm,right=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{21,69,94}
+\definecolor{graytext}{RGB}{80,86,96}
+\usepackage[colorlinks=true,urlcolor=ink,linkcolor=ink,citecolor=ink]{hyperref}
+\hypersetup{pdftitle={The minimum volume of polycubes with deep holes}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N_0}
+\newcommand{\proj}{\operatorname{pr}}
+\newcommand{\card}[1]{\lvert #1\rvert}
+\newcommand{\Gp}{G_{d,r,s}}
+\newcommand{\Fdh}{F_{d,h}}
+\setlength{\parskip}{2pt}
+\setlength{\parindent}{1.2em}
+\setlength{\emergencystretch}{2em}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries\color{ink} The minimum volume of polycubes\\[3pt] with deep holes\par}
+\vspace{7pt}
+{\small\color{graytext} Research note \quad 1 January 2027}
+\end{center}
+\begin{abstract}
+How many cells must a connected solid occupy to surround $h$ cavities with walls at least $r$ cells thick? We determine the minimum in every dimension $d\ge2$, allowing each cavity to have arbitrary shape subject to containing a translate of a grid cube of side $s$. One-sided expansion of the cavities gives disjoint sets, each containing a box of side $s+r$. Sampling a common residue class in these boxes bounds the projection sums that govern a second expansion. The colored Kruskal--Katona theorem minimizes these sums simultaneously. We give a recursion and a construction. The same argument minimizes the union volume of uniformly enlarged parallel unit cubes in a finite packing. In both problems, up to translations and signed coordinate permutations, the minimizer is unique exactly when $h$ is a product of $d$ positive integers differing by at most one.
+\end{abstract}
+
+\section{The problem and the formula}
+
+Index the cells of the cubical grid by $\Z^d$. Two cells are face adjacent if their indices differ by a signed unit vector. A polycube is a finite nonempty face-connected set $P$ of occupied cells. A hole is a finite face component of $\Z^d\setminus P$. Call a hole $H$ \emph{$r$-deep} if
+\[
+  \|x-y\|_\infty\ge r+1 \qquad (x\in H,\quad y\in \Z^d\setminus(P\cup H)).
+\]
+Thus the same wall condition applies to other holes and to the exterior. Put $Q_t=\{0,\ldots,t-1\}^d$, with the dimension understood. For integers $d\ge2$ and $h,r,s\ge1$, let $\Gp(h)$ be the minimum $\card{P}$ for which at least $h$ distinct $r$-deep holes each contain a translate of $Q_s$. Other empty components are allowed.
+
+In 2019 Delahaye \cite{De} gave the minimum area $3h+2\min_{uv\ge h}(u+v)+1$ for $h$ fully enclosed, mutually non-touching planar holes, with $u,v$ positive integers. He suggested extensions to cubes in space and to higher dimensions, leaving the conventions open. For $r=s=1$ we study one such extension. We use face connectivity and forbid each counted hole from touching any other empty component, even at a vertex.
+
+For $d=2$ and $r=s=1$, this is the deep-hole problem as stated in the introduction of Barali\'c and Uppal \cite{BU}. In that setting disjointness of the boundaries of distinct complementary components is precisely the exclusion of contacts at grid vertices \cite[Lemma 2.1]{Xu}. Xu \cite[Theorems 1.1, 3.1 and 3.3]{Xu} proved the same sharp area formula allowing additional shallow holes and characterized all minimizers. For ordinary holes without a separation constraint, Malen, Manin and Rold\'an \cite{MMR} treat the high-dimensional asymptotics.
+
+We adapt the two expansions and the row shift of \cite[Section 2 and proof of Theorem 3.3]{Xu}. Xu's Theorem 5.1 prescribes a rectangle in one planar hole. Here every selected hole must contain an $s$-box. The issue in higher dimensions is to control projections of every size while retaining the integer rounding forced by disjoint boxes.
+
+For $A\subset\Z^d$ finite and nonempty, let $\proj_J A$ be its projection onto the coordinates indexed by $J\subseteq[d]=\{1,\ldots,d\}$. Write
+\[
+ P_k(A)=\sum_{\substack{J\subseteq[d]\\ |J|=k}}\card{\proj_J A},
+ \qquad P_0(A)=1,\qquad P_d(A)=\card{A}.
+\]
+Assign $x\in\N^d$ the set of positive integers $L(x)=\{i+d x_i:1\le i\le d\}$. Order these sets by colexicographic order, so $L(x)$ precedes $L(y)$ when the largest label in their symmetric difference belongs to $L(y)$. Write $\Fdh$ for the first $h$ points in this order. Decreasing any coordinate moves a point earlier. In particular, $\Fdh$ is a down-set in $\N^d$.
+
+\begin{theorem}\label{thm:main}
+Put $q=s+r$. Then
+\begin{equation}\label{eq:main}
+ \boxed{\displaystyle \Gp(h)=\sum_{k=0}^d r^{d-k}q^k P_k(\Fdh)-h s^d.}
+\end{equation}
+One minimizer has exactly the $h$ holes $qx+Q_s$, $x\in\Fdh$. Its occupied cells are those outside the boxes at $\ell_\infty$-distance at most $r$ from their union. Every larger volume also admits exactly $h$ such holes.
+\end{theorem}
+
+\begin{theorem}\label{thm:unique}
+Up to translation, coordinate permutations and coordinate reflections, a minimizer is unique if and only if
+\begin{equation}\label{eq:balanced}
+  h=a^{d-b}(a+1)^b\qquad(a\ge1,\quad 0\le b<d)
+\end{equation}
+for integers $a,b$. In this case the holes form a full array of $a$ or $a+1$ boxes along each axis, with spacing $q$ between corresponding corners.
+\end{theorem}
+
+For example, $F_{3,5}$ consists of the four points of $\{0,1\}^2\times\{0\}$ and $(0,0,1)$. Its projection sums are $(1,6,10,5)$. Hence five deep unit holes in three dimensions require at least $1+12+40+40-5=88$ occupied cells, and 88 suffice. The fifth hole can be moved from $(0,0,2)$ to $(1,0,2)$, rebuilding the walls as above. In both cases the five $3\times3\times3$ neighborhoods cover $5\cdot5\cdot3+2\cdot3\cdot3=93$ cells. The move splits one residue class of holes modulo $2$ into two. At eight holes the unique minimizer is a $5\times5\times5$ solid with eight unit holes removed, of volume 117.
+
+\section{Expansions and sampling}
+
+Coordinate projections are also central to discrete isoperimetry. Veomett and Radcliffe \cite[Section 3.2]{VR} give projection formulas for compressed sets. Our order is the cube order in Lev and Rudnev \cite[Section 2]{LR}. They describe its recursive layers and prove minimum projection sums onto hyperplanes and onto axes, with product structure for balanced sizes \cite[Theorems 1, 2 and 4]{LR}. Here we need every projection dimension and must also determine the spacing of the boxes.
+
+For finite sets of cells the signs in $A\pm B$ mean all pairwise sums or differences. Put $R=Q_{r+1}$. Thus $R-R=[-r,r]^d\cap\Z^d$.
+
+\begin{lemma}\label{lem:expand}
+For any finite nonempty $A\subset\Z^d$,
+\[
+ \card{A\pm R}\ \ge\ \sum_{k=0}^d r^{d-k}P_k(A).
+\]
+Equality holds for a translate of any finite down-set in $\N^d$.
+\end{lemma}
+\begin{proof}
+Extending $A$ by $0,\ldots,r$ in one direction increases its size by at least $r$ times the number of nonempty fibers in that direction. Each fiber contributes at least the $r$ new points beyond its last point. For a set $I$ of directions, write $R_I$ for $R$ with all coordinates outside $I$ fixed at zero. Induction gives
+\[
+ \card{A+R_I}\ \ge\ \sum_{J\subseteq I} r^{|J|}\card{\proj_{[d]\setminus J}A}.
+\]
+Indeed, on adding a direction $i\notin I$, the new contribution is bounded below by $r$ times the same estimate applied after deleting coordinate $i$, since projection commutes with expansion in the other directions. A down-set and its coordinate projections remain down-sets under positive expansion, so each nonempty fiber is an interval and all estimates are equalities. Taking $I=[d]$ proves the result. Negative expansion differs by a translation.
+\end{proof}
+
+\begin{lemma}[Colored shadows]\label{lem:shadow}
+If $A$ is an $h$-point subset of $\Z^d$, then $P_k(A)\ge P_k(\Fdh)$ for all $0\le k\le d$.
+\end{lemma}
+\begin{proof}
+Translate $A$ into $\N^d$ and encode it by the family $\{L(x):x\in A\}$. Each of its $d$-sets meets each of the $d$ residue classes modulo $d$ once. Its $k$-shadow, the family of all $k$-subsets contained in a member, splits according to the $k$ colors that appear. The part using colors $J$ is in bijection with $\proj_J A$. The colored Kruskal--Katona theorem of Frankl, F\"uredi and Kalai \cite[Theorem 1.2(ii)]{FFK}, in the form of \cite[Theorem 3]{RU}, minimizes each shadow on the $d$-partite colex initial segment of the same size. Use a finite label range large enough to contain both families. The cases $k=0,d$ are immediate.
+\end{proof}
+
+\begin{lemma}[Sampling boxes]\label{lem:sample}
+Suppose a finite set $V\subset\Z^d$ contains a disjoint union $B$ of $h$ translates of $Q_q$. For every $0\le k\le d$,
+\begin{equation}\label{eq:sample}
+ P_k(V)\ \ge\ P_k(B)\ \ge\ q^k P_k(\Fdh).
+\end{equation}
+\end{lemma}
+\begin{proof}
+For $\alpha\in Q_q$ let $A_\alpha=\{z\in\Z^d:qz+\alpha\in B\}$. Every box contains exactly one representative of each residue vector, hence $|A_\alpha|=h$. For $J\subseteq[d]$ of size $k$, we have
+\begin{equation}\label{eq:avg}
+ \sum_{\alpha\in Q_q}|\proj_J A_\alpha|=q^{d-k}|\proj_J B|.
+\end{equation}
+Indeed, a projected point $y\in\proj_J B$ fixes the residues on $J$. Choosing one box whose projection contains $y$ shows that \emph{every} assignment of the other $d-k$ residues occurs over $y$. Points with a fixed residue on $J$ remain distinct after rescaling. Summing \eqref{eq:avg} over $J$ and applying Lemma~\ref{lem:shadow} to each $A_\alpha$ proves the bound.
+\end{proof}
+
+\section{Proof of the volume formula}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Select $h$ eligible holes $H_1,\ldots,H_h$. Define
+\[
+ H=\bigcup_i H_i,\qquad V_i=H_i+R,\qquad V=H+R,\qquad D=V-R.
+\]
+The $V_i$ are pairwise disjoint, since an intersection would place cells of different holes within distance $r$. Every cell of $D\setminus H$ is occupied by the wall condition. Lemma~\ref{lem:expand} and the inclusion of an $s$-box in each $H_i$ imply
+\begin{equation}\label{eq:expense}
+ |V|-|H|=\sum_i(|V_i|-|H_i|)
+ \ \ge\ h\sum_{k=0}^{d-1}\binom dk r^{d-k}s^k=h(q^d-s^d).
+\end{equation}
+This estimate charges only growth. No cell of a larger hole is counted as occupied.
+
+Each $V_i$ contains a $q$-box. Applying Lemmas~\ref{lem:expand} and \ref{lem:sample} gives
+\[
+ |D|-|V|\ \ge\ \sum_{k=0}^{d-1} r^{d-k}P_k(V)
+ \ \ge\ \sum_{k=0}^{d-1} r^{d-k}q^k P_k(\Fdh).
+\]
+Adding \eqref{eq:expense} and using $|P|\ge |D|-|H|$ gives the lower bound.
+
+For the reverse inequality take $H$ to be the union of the boxes $qx+Q_s$ for $x\in\Fdh$ and set $P=D\setminus H$. Distinct boxes have distance at least $q-s+1=r+1$. Here $V$ is the disjoint union $q\Fdh+Q_q$ and is a down-set. Its $k$-projections have total size $q^kP_k(\Fdh)$, and Lemma~\ref{lem:expand} applies with equality to $V$. Each $H_i$ attains equality in \eqref{eq:expense}.
+
+It remains to check the geometry. Around each box the surrounding shell of thickness $r$ is face connected. It is a union of $2d$ rectangular slabs, each meeting all slabs in different directions, and $d\ge2$. The shell contains no other box. Consecutive sites of the face-connected down-set $\Fdh$ have overlapping shells, since the gap between adjacent boxes is exactly $r$ cells. Thus $P$ is face connected. Every selected box is an empty component protected by its full shell. Since $D$ is a translate of a down-set, every cell outside $D$ can escape to infinity along a coordinate ray. There are no further holes.
+
+To add any prescribed number of cells, use the ray continuing the first coordinate axis through the lowest corner of $D$, translated so $D$ starts at the origin. Append cells immediately after the end of that axis fiber. The enlarged $D$ remains a down-set, and the fiber on its lower edge belongs to the wall. This increases the volume without creating other holes.
+\end{proof}
+
+\section{Computing the threshold and controlling excess volume}
+
+Write $W_d(h)=\Gp(h)+hs^d$ for $d\ge2$, and define $W_1(h)=r+qh$ for $h>0$ and $W_j(0)=0$. For any $m\ge d$ let $n_i(m)$ count the members of $\{1,\ldots,m\}$ of color $i$ modulo $d$, using colors $1,\ldots,d$. Put $B_d(m)=\prod_i n_i(m)$. These $d$ factors differ by at most one.
+
+\begin{proposition}\label{prop:rec}
+For $d\ge2$ choose the largest $m$ with $B_d(m)\le h$ and write $t=h-B_d(m)$. Then
+\begin{equation}\label{eq:rec}
+ W_d(h)=\prod_{i=1}^d (r+q n_i(m))+qW_{d-1}(t).
+\end{equation}
+\end{proposition}
+\begin{proof}
+The first $B_d(m)$ points form the full box with side counts $n_i(m)$. The next $t$ sets contain the label $m+1$ of color $j$, say. Deleting that color and relabeling the other labels in increasing order yields the first $t$ points in dimension $d-1$, since the remaining colors repeat cyclically. The layer fits in the opposite face of the full box because $t<B_d(m+1)-B_d(m)=\prod_{i\ne j}n_i(m)$. Every new projection must retain the new label. Its contribution is the corresponding projection of this layer in the remaining coordinates. After weighting, these terms sum to $qW_{d-1}(t)$. The full box contributes the product in \eqref{eq:rec}.
+\end{proof}
+
+In the plane, minimizing the sum of the two projection sizes is equivalent to minimizing $a+b$ over positive integers with $ab\ge h$. The answer is $\lceil 2\sqrt h\rceil$, by rounding the two halves of this sum in opposite directions. Hence
+\[
+ G_{2,r,s}(h)=(q^2-s^2)h+rq\lceil 2\sqrt h\rceil+r^2.
+\]
+For $r=s=1$ this gives the planar formula $3h+2\lceil 2\sqrt h\rceil+1$ of \cite{De,Xu}. In particular the least areas for $9,10,25,26$ deep holes are $40,45,96,101$. The maxima at areas $44$ and $100$ are therefore $9$ and $25$.
+
+The following bound describes what a small excess above the minimum can buy. Use the sets $H_i,V,D$ of Section 3, and put $e_{ij}=|\proj_{\{j\}} H_i|-s$.
+\begin{proposition}\label{prop:defect}
+With $\delta=|P|-\Gp(h)$,
+\begin{align}
+ \delta\ \ge\ & |P\setminus D|
+  +\big((r+1)^{d-1}-1\big)\sum_{i,j}e_{ij} \nonumber\\
+ &+\sum_{k=1}^{d-1}r^{d-k}\big(P_k(V)-q^k P_k(\Fdh)\big).
+ \label{eq:defect}
+\end{align}
+All displayed terms are nonnegative. In particular, if $\delta<(r+1)^{d-1}-1$, each selected hole is exactly a translate of $Q_s$.
+\end{proposition}
+\begin{proof}
+For nonempty $J$, the projection $\proj_J H_i$ is face connected and contains a projected $s$-box. Starting from this box, add the remaining cells of the projection in a connected order. Each added cell introduces at most one new value on one axis, so
+\[
+ |\proj_J H_i|\ge s^{|J|}+\sum_{j\in J}e_{ij}.
+\]
+Insert this into the first expansion in \eqref{eq:expense}. For a fixed $j$ the sum of weights $r^{d-|J|}$ over proper subsets $J$ containing $j$ is $(r+1)^{d-1}-1$. Keeping the second expansion and the cells outside $D$ gives \eqref{eq:defect}. If all $e_{ij}$ vanish, the contained box uses every available coordinate value and exhausts the hole.
+\end{proof}
+
+\section{When is the minimum unique?}
+
+\begin{proof}[Proof of Theorem~\ref{thm:unique}]
+In any minimizer, Proposition~\ref{prop:defect} gives $P=D\setminus H$ and each $H_i$ is an $s$-box. Thus $V$ is a disjoint union of $h$ boxes of side $q$. There are no further holes. Indeed, equality must hold in Lemma~\ref{lem:expand} for $V-R$. Expand in any order. A gap in a fiber just before the last step would contribute at least one extra cell beyond the $r$ guaranteed at the end of that fiber. Hence the fibers of $D$ in the last direction are intervals whenever nonempty. Every cell outside $D$ can therefore escape along a ray.
+
+Suppose first that $h$ satisfies \eqref{eq:balanced}, and set $m=da+b$. Then $\Fdh$ is the full box of side counts $n_i(m)$, and $P_1(\Fdh)=m$. By \eqref{eq:defect}, $P_1(V)=qm$.
+
+Use $B=V$ in Lemma~\ref{lem:sample}. Equality for $k=1$ implies that every $A_\alpha$ has projection sum $m$. Its projection size on axis $i$ is a number $c_i(\alpha_i)$ depending only on the corresponding residue, by the fiber argument in \eqref{eq:avg}. Varying one residue at a time in $\sum_i c_i(\alpha_i)=m$ shows that each $c_i$ is constant. We have
+\[
+ h=|A_\alpha|\le\prod_i c_i\le B_d(m)=h.
+\]
+The second inequality follows by balancing integer factors at fixed sum, with strict improvement whenever two factors differ by at least two. Thus $|\proj_{\{i\}} V|=qc_i$ and $\prod_i qc_i=|V|$. The set $V$ is the full product of its projections.
+
+All projections are intervals. Indeed, writing $V=\prod_i S_i$, each $|S_i-\{0,\ldots,r\}|$ is at least $|S_i|+r$, strictly so if $S_i$ has a gap. A gap would make the second expansion in Lemma~\ref{lem:expand} strict. In the resulting box, each axis-parallel line of cells is tiled by intervals of length $q$ starting at the lower end. Consequently the $q$-boxes lie on the aligned grid. Each determines its $s$-box by the common lower corner. This proves uniqueness.
+
+Conversely, suppose $h$ does not satisfy \eqref{eq:balanced}. By Proposition~\ref{prop:rec}, $\Fdh$ is a full box with a nonempty, partially filled next layer. Thus, in the direction of this layer, the nonempty fibers have at least two distinct lengths. Consider the corresponding rows of $q$-boxes in $V=q\Fdh+Q_q$. Each begins at coordinate zero along the chosen axis. Keep the longest rows fixed and shift every shorter row one cell forward along that axis.
+
+The row intervals remain nested by length, since an unshifted longest row is at least $q$ cells longer than any shifted row. At any fixed choice of the other coordinates, the fiber of $V-R$ is the union of the extended intervals of the rows reaching that fiber. The contributing rows have not changed, and the intervals remain nested after extension. The length is therefore unchanged, as is $|V-R|$.
+
+The shifted $q$-boxes stay disjoint and their union stays face connected. Formerly adjacent boxes along a row move together. Across neighboring rows the shift differs by at most one cell, and $q\ge2$ leaves overlap along the row direction. Place an $s$-box at the lower corner of each $q$-box. As before these are separated by at least $r+1$ in the required metric. For two face-adjacent $q$-boxes, choose adjacent cells on their interface. The cell on the upper face of the lower box lies outside its $s$-box since $q>s$. It also lies in the other box expanded by $-R$, so it belongs to both shells. Removing the $s$-boxes from the expanded union therefore gives another feasible minimizer.
+
+The lower corners of all holes occupy one residue class modulo $q$ before the shift and two afterwards. Lattice symmetries preserve this count, since reflecting an axis sends each lower coordinate $u$ to $-u-(s-1)$.
+\end{proof}
+
+\section{A continuous packing consequence}
+
+Allow arbitrary real translations of the closed unit cube $K=[-1/2,1/2]^d$. Enlarge each translate about its own center. Compare the finite packing ratio for a doubled symmetric body in \cite[Section 7]{BK} and the outer parallel volume for Euclidean balls in \cite[Definition 1]{BL}.
+
+\begin{theorem}\label{thm:real}
+Let $C\subset\mathbb R^d$ consist of $h$ centers for which the cubes $c+K$, $c\in C$, have pairwise disjoint interiors. For every $\lambda>0$,
+\[
+  \min_C\operatorname{vol}_d\big(C+(1+\lambda)K\big)
+   =\sum_{k=0}^d\lambda^{d-k}P_k(\Fdh).
+\]
+The same set $C=\Fdh$ attains every minimum. Up to translation and signed coordinate permutations the minimizing packing is unique precisely for the products in \eqref{eq:balanced}.
+\end{theorem}
+\begin{proof}
+Put $E=C+K$. For $\alpha$ uniform in $[0,1)^d$ let $A_\alpha=\{z\in\Z^d:z+\alpha\in E\}$. Almost surely each cube contains one such point, and the points from distinct cubes are distinct. For each $J$ we have, almost surely,
+\[
+ \proj_J A_\alpha=\{z\in\Z^J:z+\proj_J\alpha\in\proj_J E\}.
+\]
+Indeed, the unused axes in any cube above a projected point have intervals of length one, each containing a sample. Integrating the count over the unit cell yields
+$\mathbb E|\proj_J A_\alpha|=\operatorname{vol}_{|J|}(\proj_J E)$, with the zero-dimensional term equal to one. By Lemma~\ref{lem:shadow}, the sum of these volumes for $|J|=k$ is at least $P_k(\Fdh)$.
+
+Each nonempty axial fiber is a finite union of closed intervals. Adding an interval of length $\lambda$ increases its length by at least $\lambda$, with strict inequality for any positive gap. Fubini's theorem and the induction of Lemma~\ref{lem:expand} give
+\[
+ \operatorname{vol}_d(E+\lambda K)\ge
+ \sum_{J\subseteq[d]}\lambda^{d-|J|}\operatorname{vol}_{|J|}(\proj_J E).
+\]
+For the colex arrangement the projected interiors of distinct projected grid cubes are disjoint, after repetitions are removed. Its union, up to translation, is a down-set in the nonnegative orthant, so every positive one-sided expansion is exact. This proves the minimum.
+
+In the balanced case equality forces the sum of the one-coordinate sample sizes to be $da+b$ almost surely. Each summand depends only on its own independent residue. Zero variance of the sum forces each to be constant almost surely. The integer product argument of Theorem~\ref{thm:unique} gives a product of $h$ for these constants. Thus the product of the axis projection lengths is $\operatorname{vol}_d(E)=h$, so $E$ equals the product of its projections up to a null set, and hence exactly since both are finite unions of closed full-dimensional boxes. A gap in one factor would now give strict growth on a positive-measure set of fibers when expanding that axis first. A rectangular box tiled by parallel unit cubes has the aligned tiling, as seen by taking axis lines avoiding all faces parallel to the line. Conversely, at an unbalanced size, apply the row shift of Theorem~\ref{thm:unique} to the unit cubes with centers $\Fdh$, moving the short rows by $0<\tau<1$. Distinct rows have disjoint transverse interiors. The short intervals remain inside the longest ones, whose lengths exceed theirs by one. After enlargement by $\lambda$ each fiber parallel to the rows thus has the same length as before the shift. The shifted centers no longer lie in a single translate of $\Z^d$.
+\end{proof}
+
+An invertible affine change of variables gives the same ratio for every centrally symmetric parallelotope $K_0$ centered at the origin. In the notation of Bezdek and Khan \cite[Corollary 7.4]{BK}, with expansion factor two this reads
+\[
+ \delta(K_0,h)=
+ \max_C\frac{h\,\operatorname{vol}_d(K_0)}
+                {\operatorname{vol}_d(C+2K_0)}
+   =\frac{h}{\sum_{k=0}^d P_k(\Fdh)}\qquad(h>1),
+\]
+where the maximum ranges over translative packings. The argument uses parallel cubes and does not address packings with independently rotated copies.
+
+\begin{thebibliography}{99}
+\small
+\bibitem{BU} \DJ{}. Barali\'c and S. Uppal, \emph{Polyominoes with maximal number of deep holes}, \href{https://arxiv.org/abs/2601.06840v1}{arXiv:2601.06840v1}, 2026.
+\bibitem{BK} K. Bezdek and M. A. Khan, \emph{Contact numbers for sphere packings}, \href{https://arxiv.org/abs/1601.00145v2}{arXiv:1601.00145v2}, 2016.
+\bibitem{BL} K. Bezdek and Z. L\'angi, \emph{Density bounds for outer parallel domains of unit ball packings}, \href{https://arxiv.org/abs/1409.4508v2}{arXiv:1409.4508v2}, 2014.
+\bibitem{De} J.-P. Delahaye, \emph{Des trous \`a entourer avec parcimonie}, \href{https://www.pourlascience.fr/sr/logique-calcul/des-trous-a-entourer-avec-parcimonie-17263.php}{Pour la Science, no.~501}, July 2019.
+\bibitem{FFK} P. Frankl, Z. F\"uredi and G. Kalai, \emph{Shadows of colored complexes}, \href{https://doi.org/10.7146/math.scand.a-12231}{Math. Scand. \textbf{63} (1988), 169--178}.
+\bibitem{LR} V. F. Lev and M. Rudnev, \emph{Minimizing the sum of projections of a finite set}, \href{https://arxiv.org/abs/1610.02504v2}{arXiv:1610.02504v2}, 2016.
+\bibitem{MMR} G. Malen, F. Manin and \'E. Rold\'an, \emph{High-dimensional holeyominoes}, \href{https://doi.org/10.37236/10515}{Electron. J. Combin. \textbf{29} (2022), P3.15}.
+\bibitem{RU} J. Radcliffe and A. Uzzell, \emph{Stability and Erd\H{o}s--Stone type results for $F$-free graphs with a fixed number of edges}, \href{https://arxiv.org/abs/1810.04746v1}{arXiv:1810.04746v1}, 2018.
+\bibitem{VR} E. Veomett and A. J. Radcliffe, \emph{Vertex isoperimetric inequalities for a family of graphs on $\Z^k$}, \href{https://arxiv.org/abs/1202.4204v1}{arXiv:1202.4204v1}, 2012.
+\bibitem{Xu} J. Xu, \emph{Minimum area and extremal configurations of polyominoes with deep holes}, \href{https://doi.org/10.5281/zenodo.25653154}{Zenodo, version 3}, 2026.
+\end{thebibliography}
+\end{document}
+

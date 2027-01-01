@@ -1,0 +1,13 @@
+--- a/weblate/locale/tr/LC_MESSAGES/django.po
++++ b/weblate/locale/tr/LC_MESSAGES/django.po
+@@ -638,7 +638,9 @@
+ 
+ #, python-brace-format
+ msgid "User access to the {team} team was changed by {username}."
+-msgstr "Kullanıcı, {username} tarafından {team} takımına eklendi."
++msgstr ""
++"Kullanıcının {team} takımına erişim izinleri {username} tarafından "
++"değiştirildi."
+ 
+ #, python-brace-format
+ msgid "Team administrator access to {team} was granted by {username}."

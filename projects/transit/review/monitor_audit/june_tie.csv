@@ -1,0 +1,7 @@
+row,service_date,route_id,direction_id,trip_id,stop_sequence,stop_id,parent_station,stop_timestamp,move_timestamp,travel_time_seconds,dwell_time_seconds,direction,vehicle_id
+11857,20260629,Green-D,true,76517117,570,70161,place-river,1782741195,,,,East,G-10196
+14103,20260629,Green-D,true,76517117,550,70150,place-kencl,1782744298,1782744245,53,47,East,G-10196
+14185,20260629,Green-D,true,76517117,560,70152,place-hymnl,1782744460,1782744355,105,4,East,G-10196
+14369,20260629,Green-D,true,76517117,570,70154,place-coecl,1782744608,,,60,East,G-10196
+14415,20260629,Green-D,true,76517117,580,70156,place-armnl,1782744725,1782744668,57,56,East,G-10196
+14500,20260629,Green-D,true,76517117,590,70158,place-boyls,1782744873,1782744781,92,51,East,G-10196

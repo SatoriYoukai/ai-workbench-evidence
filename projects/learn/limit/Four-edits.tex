@@ -1,0 +1,296 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.95in,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,xcolor}
+\usepackage{fancyhdr}
+\definecolor{ink}{HTML}{103B4A}
+\definecolor{accent}{HTML}{984318}
+\definecolor{pale}{HTML}{EAF2F2}
+\usepackage[colorlinks=true,linkcolor=ink,urlcolor=ink,citecolor=ink]{hyperref}
+\hypersetup{pdftitle={Which four numbers have to change in MountainCar?}}
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\footnotesize\color{ink}Which four numbers have to change in MountainCar?}
+\rhead{\footnotesize\color{ink}Research draft \quad / \quad \thepage}
+\renewcommand{\headrulewidth}{0.25pt}
+\setlength{\parindent}{1.1em}
+\setlength{\emergencystretch}{1.8em}
+\setlength{\parskip}{2.2pt}
+\newcommand{\lead}[1]{\par\smallskip\noindent\textbf{\color{ink}#1}\enspace}
+\newcommand{\file}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\clip}{\operatorname{clip}}
+\newcommand{\rr}{\mathbb R}
+\newcommand{\Expect}{\mathbb E}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+\thispagestyle{empty}
+\noindent{\sffamily\small\color{ink} HEURISTIC LEARNING \quad / \quad AI-ASSISTED RESEARCH DRAFT \quad / \quad 1 JANUARY 2027}
+\vspace{9pt}
+
+\noindent{\LARGE\bfseries Which four numbers have to change in MountainCar?\par}
+
+\lead{Question}
+Jiayi Weng's EnvPool player \cite{weng} chooses left or right thrust by testing two quadratics. For a specified real-arithmetic model it already takes the fewest possible steps on more than $99.89\%$ of uniform starts \cite{nine}. How would an agent know where to edit the program, which failures to test and when to stop tuning?
+
+\lead{Answer}
+Four short intervals of starting positions force six individual steering decisions. Any one start from each interval suffices. Those decisions determine \emph{exactly which subsets of coefficients can be retuned to attain the optimum everywhere}. Four changes are necessary and sufficient. There are only two minimal choices. In particular, changing just three coefficients by arbitrarily large amounts leaves a uniform mean loss of at least $1/20000$ step. The lower bound compares with all real thrust controls, including feedback and control with memory.
+
+\lead{The two edits}
+Write $P(v)=A+Bv+Cv^2$ and $Q(v)=D+Ev+Fv^2$. With position $x$ and velocity $v$, push left if
+\[
+ \begin{cases}
+ x>Q(v),&v<0,\\
+ x<0,\quad v<0.022,\quad x\ge P(v),&v\ge0 .
+ \end{cases}
+\]
+Otherwise push right. Keep the branching, comparison operators and two full-thrust actions fixed. Each row gives one fixed controller for all starts and times.
+\begin{center}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Player & $A$ & $B$ & $C$ & $D$ & $E$ & $F$\\
+\midrule
+Original \cite{weng} &$-0.474$ & $6.49$ & $-133$ & $-0.849$ & $8.22$ & $178$\\
+Edit 1 &$-0.474$ & $\mathbf 8$ & $\mathbf{-250}$ & $\mathbf{-0.847}$ & $8.22$ & $\mathbf{150}$\\
+Edit 2 &$-0.474$ & $\mathbf 8$ & $\mathbf{-250}$ & $\mathbf{-0.846}$ & $\mathbf{8.70}$ & $178$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\lead{Do the edits travel to the simulator?}
+Using the public EnvPool binary, we recovered the original mean return on the 2,048 published seeds. Each edit saved one step on three of them. Both means round to $-97.70$. On 2,048 additional seeds each edit saved one step twice. Every other episode tied. A separate test of 64 seeds produced only ties. These are small effects, consistent with the little room left to improve. We describe how to locate the rare decisive starts before running a full panel.
+
+\lead{What survives errors?}
+On a common deterministic simulator within the explicit error model on page~\pageref{pert}, the two edits always take the same time. Each saves either zero or one step compared with the original, for every start. With different physical errors on the two runs the order can reverse. We give an example and bounds on how frequently a reversal is possible.
+
+\lead{Evidence}
+The real-model claims are computer-assisted. The proof uses the all-control bound and root characterization in the accompanying \emph{Nine clocks} \cite{nine}. The empirical results use the same scoring code as the original EnvPool contribution. We have no all-input proof for a particular floating-point binary. The experiments do not measure an agent's learning rate.
+
+\newpage
+\section{Four tests for a proposed edit}
+
+\lead{Model}
+The position and velocity start at $(s,0)$ with $s\in[-0.6,-0.4]$. With $u\in[-1,1]$, write
+\begin{align*}
+  v'&=\clip_{[-0.07,0.07]}\big(v+0.001u-0.0025\cos(3x)\big),\\
+  x'&=\clip_{[-1.2,0.6]}(x+v').
+\end{align*}
+At the left wall reset a negative velocity to zero. The cost is the number of steps through first arrival at $x\ge0.5,\ v\ge0$, capped at 200 for a failure. Each tested rule outputs only $u=-1$ or $+1$. The unrestricted minimum $m(s)$ allows all real thrusts and complete state feedback. By \cite{nine}, $83\le m(s)\le104$, the continuous uniform mean is in $[97.655955811155,97.655955813255]$, and a clock using only the initial position and time attains $m(s)$ everywhere.
+
+\begin{theorem}\label{support}
+A subset of the six coefficient positions is the exact set changed by some pointwise optimal rule if and only if it contains $B,C,D$ and at least one of $E,F$. The same characterization holds for minimizing mean cost under a continuous uniform reset. In fact, if a fixed rule attains the minimum at even one start in each row below, then
+\[
+ \Delta B>0,\qquad\Delta C<0,\qquad\Delta D>0,\qquad
+ (\Delta E>0\ \text{or}\ \Delta F<0),
+\]
+where $\Delta$ is new minus original. Violating any of these requirements costs at least $1/20000$ step on average.
+\end{theorem}
+
+\lead{Test inputs}
+Use zero-based action ticks. $C(a,b)$ pushes left for $a\le i<b$, right otherwise. Each row specifies a closed interval and an inclusive final tick $k$. A first wrong binary action at any $i\le k$ is fatal to optimality, even if all subsequent actions are real and freely chosen. The right column bounds the free position at time $T$ in this case.
+\begin{center}
+\small
+\begin{tabular}{@{}lrrcrr@{}}
+\toprule
+Start interval &$T=m(s)$&$(a,b)$&$k$&Families&Upper bound\\
+\midrule
+$[-0.589790,-0.589780]$&103&$(17,55)$&55&7,172&$0.499985$\\
+$[-0.482275,-0.482265]$&101&$(13,51)$&12&4,147&$0.499999$\\
+$[-0.472050,-0.472040]$&99&$(0,37)$&37&4,967&$0.499925$\\
+$[-0.415356,-0.415346]$&84&$(0,34)$&33&1,357&$0.499958$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\lead{Why the prefix is forced}
+By the coarse bands and root brackets in \cite{nine}, an earlier hit is impossible and the listed clock succeeds by $T$. The coarse row for horizon $T-1$ excludes speed clipping up to then, and excludes contact with the left wall through $T-37$. A later contact leaves at most 36 steps. The common wall check in \cite{nine} gives position below $0.34$ through step 35 after contact, so even the speed cap cannot suffice on the next step. Away from this case, success requires a free terminal position of at least $0.5$. Clipping a positive speed on the last step can only decrease the final position, and a clipped negative speed cannot yield a hit.
+
+\newpage
+\lead{The finite suffix check}
+Fix the first error at tick $e\le k$ by reversing that action and fixing the preceding word. Maximize the free position over the remaining real thrusts. The backward derivative recurrence in the switch lemma of \cite{nine} stops at the first free action. It makes no assumption on the state after the fixed prefix. Thus we need only consider the following families of suffixes.
+\begin{itemize}
+\item All ordinary actions push right.
+\item One marked tick $e<i<T-36$, with left thrust before it and right thrust afterwards.
+\item Two marks $e<i$, $i+36\le j<T-36$, with ordinary directions right, left, right.
+\end{itemize}
+A mark may take any real thrust in $[-1,1]$. There is no restriction on the number of ordinary actions from the fixed prefix to the first mark. Three marks would require at least $2\cdot36+37$ ticks. The integer enclosure of \cite{nine}, applied to the initial position and up to two marked variables, gives the table on page 2. Run \file{necessary.c} on \file{cases.txt}. For a second computation with a different Taylor enclosure and norm, use \file{support_cold.py}.
+
+\section{Which coefficients must change?}
+Suppose a single coefficient vector succeeds at a point of each row. The four starts can be chosen after the vector is fixed. At every tick in the following table their true states are now determined by the forced prefixes. For $v<0$, put $w=-v$ and $g(w)=\Delta Q(-w)/w$. The intervals and bounds use outward rounding on entire rows of the previous table.
+\begin{center}
+\small
+\begin{tabular}{@{}rrcll@{}}
+\toprule
+$T$ & Tick & Required & Speed $|v|$ & Necessary change\\
+\midrule
+ 99 & 0 & Left & $0$ & $\Delta P(0)\le0.00196$\\
+101 &12 & Right& $(0.00690,0.00691)$ & $\Delta P(v)>0.00220$\\
+103 &17 & Left & $(0.01723,0.01724)$ & $\Delta P(v)<0.00036$\\
+\midrule
+ 99 &37 & Right& $(0.002326,0.002327)$ & $g(w_1)>0.400$\\
+ 84 &33 & Left & $(0.009368,0.009370)$ & $g(w_2)<-0.002$\\
+103 &55 & Right& $(0.017812,0.017814)$ & $g(w_3)>-0.481$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For example, the second row has $v>0,\ v<0.022,\ x<0$, so a right push requires $\Delta P(v)>x-P_{\rm old}(v)$. On the fourth row, a right push requires $\Delta Q(v)\ge x-Q_{\rm old}(v)$. The relaxed numbers in the table are strict where shown. The file \file{conditions.py} encloses the state immediately before each action, with 32 subintervals per initial interval.
+
+\lead{Nonnegative velocity}
+The two consecutive secant slopes of $\Delta P(v)=\Delta A+\Delta Bv+\Delta Cv^2$ are positive then negative. Their difference, second minus first, is the final velocity in the three-row list times $\Delta C$. Hence $\Delta C<0$. The first slope is positive, giving $\Delta B>0$.
+
+\newpage
+\lead{Negative velocity}
+The function
+\[
+ g(w)=\Delta D/w-\Delta E+\Delta Fw
+\]
+at $w_2$ lies strictly below the chord between $w_1$ and $w_3$. Indeed
+\[
+ \theta=\frac{w_2-w_1}{w_3-w_1}<\frac{7044}{15486}<0.455,\qquad
+ (1-\theta)g(w_1)+\theta g(w_3)>0.400-0.881\cdot0.455>-0.002 .
+\]
+The upper bound on $\theta$ uses the smallest $w_1$, largest $w_2$ and smallest $w_3$. Since $1/w$ is strictly convex, the strict chord inequality forces $\Delta D>0$. Then $g(w_2)<0$ requires $\Delta E>0$ or $\Delta F<0$.
+
+\lead{Uniform cost}
+If any required sign fails, at least one whole test interval contains no optimal point. All costs are integers and every interval has length $10^{-5}$. The uniform excess is at least $10^{-5}/0.2=1/20000$. This argument also applies conditionally to a random choice among rules with at most three changes, provided this choice is independent of the start.
+
+\section{Two constructions and all supersets}
+
+The two rows on page 1 attain $m(s)$, including at its jump points. The proof of this upper bound permits independent observation errors up to $10^{-7}$ in each coordinate, with the initial velocity read exactly as zero, and absolute error up to $10^{-6}$ in the value of each quadratic at the measured velocity. Physical dynamics here are exact.
+
+For each boundary $s_T$ in \cite{nine}, let $[L_T,H_T]$ be its verified bracket and set $z_T=H_T+10^{-6}$. On $[L_T,z_T]$ interval propagation forces exactly the actions of the corresponding optimal clock through tick $T-1$. This certifies arrival by $T$ on $[s_T,z_T]$, including equality at $s_T$. On the intervening ranges from $z_T$ through $H_{T-1}$, propagate both branches whenever a measurement could go either way, removing a trajectory only once its arrival is guaranteed. All paths arrive by $T$. The end ranges are handled with deadlines 104 and 83. A coarse check across a root is always supplemented by the sharper clock check on its bracket. Thus no rounding of the boundary is needed. The two runs of \file{edited.py} verify 204 and 202 ordinary intervals, respectively, in addition to 21 root neighborhoods each. The independent checker \file{four_check.py} verifies the same two rules.
+
+Each edited coefficient vector therefore admits a full six-dimensional neighborhood of exact solutions. For example, at exact observations we can change each coefficient further by at most $9\cdot10^{-7}$, since
+\[
+ 9\cdot10^{-7}(1+0.07+0.07^2)<10^{-6}.
+\]
+Give any desired additional positions a small nonzero change. This realizes all supersets of either minimal set, completing Theorem~\ref{support}. There are two feasible sets of size four, three of size five and one of size six. This classifies coefficient \emph{positions}. The sign conditions alone do not guarantee that particular values will work.
+
+\newpage
+\section{Which guarantees survive physical errors?}\label{pert}
+
+Keep the observation and quadratic error allowances of Section 3. Before each clip, add a separate physical error of magnitude at most $10^{-10}$ to each update, using the already updated velocity for position. Clips, wall resets, the goal test and the two additional comparison gates are exact. At each tick use the same measured pair in all tests of a given rule.
+
+\begin{theorem}\label{paired}
+At every start, if identical action prefixes have identical physical updates, the two edited rules tie and save zero or one step compared with the original. Observations and quadratic errors need not match. If physical errors may instead be chosen separately, the difference can be $-1$, $0$ or $1$. With uniform starts, even the latter model guarantees more than one step in expected total savings per thousand episodes.
+\end{theorem}
+
+\lead{Proof by enclosure}
+On each of 446 closed intervals, propagate all three rules with their own errors. Bound the earliest possible and latest guaranteed arrival for each. On 382 intervals the two edited times are each fixed at the same integer, no later than the earliest original time. On another five intervals every possible action of either edit agrees, all the way to guaranteed arrival, and the timing comparison with the original follows from the bounds alone. On the remaining 59 intervals, all three rules agree at every tick through guaranteed arrival. Sharing physical updates therefore makes the outcomes equal there as well. Each individual range has width at most one. The integer comparisons in \file{paired.py} and the separate implementation \file{paired_cold.py} also check the cross-rule differences.
+
+For an example with separate errors, take any start in
+\[
+ [-0.473542039255,-0.473542039253].
+\]
+All three players push left for 38 steps and then right for 62. Give every update zero error except for a single position error at tick 99. Choosing $+10^{-10}$ gives arrival at step 100 and choosing $-10^{-10}$ delays it to 101. Thus any of the three players can lose to another on this comparison. These starts show why the condition on shared physical updates matters.
+
+\lead{Uniform comparison}
+Weighting the 446 bounds by interval length divided by $0.2$ gives the following closed enclosures for mean savings, with measurable errors and either edit.
+\begin{center}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Physical errors & Lower bound & Upper bound\\
+\midrule
+Shared on common prefixes & $33/32768$ & $71/65536$\\
+Chosen separately & $205/262144$ & $343/262144$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The stronger final assertion about separate errors uses the refinement on the next page. No lower bound on unrestricted optimal control is required for this paired comparison.
+\newpage
+\section{How rare is a reversal?}
+
+Let $\mu$ be uniform mass on the reset interval. Under common physical prefixes, let $B$ denote starts where the edit must save a step, and $P_*$ those where it can save a step. Let $R$ denote starts where, with independently selectable physical errors, the edit can take longer. These sets have respectively 3, 3 and 19 connected components. Each is a union of left-closed, right-open intervals. The following endpoints are rounded outward.
+\begin{center}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+ & Lower & Upper\\
+\midrule
+$\mu(B)$ & $0.001033148424774260$ & $0.001033148424774261$\\
+$\mu(P_*)$ & $0.001057991129418197$ & $0.001057991129418198$\\
+$\mu(R)$ & $0.000023184293958847$ & $0.000023184293958848$\\
+\bottomrule
+\end{tabular}
+\end{center}
+With separate errors the least possible average savings are $\mu(B)-\mu(R)>0.00100996$. The greatest are $\mu(P_*)+\mu(R)<0.00108118$. These extrema allow measurable choices of errors depending on the starting position. The bounds continue to hold if an error law is fixed in advance.
+
+\lead{Refinement}
+Among the 446 boxes, 345 have fixed ties and 22 have a fixed one-step improvement. Of the remaining 79, 59 involve the common action prefix, five only an uncertain edited time, and 15 only an uncertain original time. In 73 boxes the decisive test is $J=x_t-0.5\ge0$ with positive velocity at the earlier possible arrival on a fixed action word. In the other six, only the original can change its action at tick 33. There
+\[
+ J=Q_{\rm old}(v_{33}+\delta_v)+\delta_Q-x_{33}-\delta_x .
+\]
+A negative value forces the left action and arrival at 84, a nonnegative value the right action and arrival at 85. Both continuations are checked.
+
+For each test propagate $(H,K)=(\partial_x J,\partial_v J)$ backwards along the fixed prefix. At each step the two update-error derivatives are $H$ and $M=H+K$. The preceding derivatives are
+\[
+ (H+0.0075\sin(3x)M,\ M).
+\]
+Initialize at $(1,0)$ or $(-1,8.22+356(v_{33}+\delta_v))$, respectively. Interval arithmetic in \file{adjoint.py} verifies strict signs of every relevant derivative throughout each box. The starting-position derivative exceeds $0.187$. Hence each extremum is attained at a fixed error corner and increases strictly with the start. Enclosing its zero or excluding a crossing gives the intervals. The checker verifies the endpoints and counts after joining adjacent intervals.
+
+In a box where only one player can change time, the same physical corner can be used for both players. In the 59 common-prefix boxes the savings vanish under shared updates, and both orders are attainable on $R$ under separate updates. All corner choices are piecewise constant on finitely many intervals. This proves measurability and the claimed extremal formulas.
+
+\newpage
+\section{What the binary actually did}
+
+\lead{Frozen evaluation}
+We applied the two local diffs separately to EnvPool commit \file{3baecd0c}. Their decision method before editing matches the original method in \cite{weng}. We used the unchanged evaluator from \file{44ad079b}, with one episode per seed in batches of 32, Python 3.12.16, EnvPool 1.3.0, NumPy 2.3.5 and Gymnasium 1.3.0 on Linux x86-64. Each edit was frozen before the two large panels. All 12,480 episodes over the three panels reached the summit in 83--104 steps. Every real step, including arrival, scored $-1$.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Seeds (inclusive) & Count & Original mean & Edited mean & Gains\\
+\midrule
+$0$--$63$ & 64 & $-97.375$ & $-97.375$ & 0\\
+$20000000$--$20002047$ & 2,048 & $-97.6982421875$ & $-97.69677734375$ & 3\\
+$20270101$--$20272148$ & 2,048 & $-97.52294921875$ & $-97.52197265625$ & 2\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The edits tie seed by seed. We found the same mean and population standard deviation as the published $-97.70\pm7.28$, to the reported precision. Four pairs among the 4,160 seeds had identical initial float32 observations. Each pair subsequently produced different observed trajectories. We retain all seeds. Allowing one binary32 spacing on the reset reading, all 4,160 observed starts give unambiguous predictions of the nominal optimal and original times. The data agree with all those predictions. This is a check of a finite panel against a real model.
+
+\begin{center}
+\small
+\begin{tabular}{@{}rrrrl@{}}
+\toprule
+Seed & Original & Either edit & First different tick & Original to edited\\
+\midrule
+20000529 &85&84&33&Right to left\\
+20001335 &85&84&33&Right to left\\
+20001694 &100&99&37&Left to right\\
+20270746 &102&101&12&Left to right\\
+20272096 &100&99&37&Left to right\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\lead{Replay and limits}
+We recorded the five gains, one near-boundary case and the four pairs above, with one duplicate per batch for a determinism check. The binary did not supply hidden reset positions. Replaying each action sequence in Gymnasium from the public initial position and zero velocity gave the same arrival step, with absolute observation differences below $1.2\cdot10^{-7}$. The separate four-start Gymnasium test uses seeds $66633,15513,815,1077$ in the order of the first table of Section 1. Both edits hit the displayed deadlines. The original hits only the first and loses one step on each remaining test.
+
+The two quadratics, existing coefficients and branches came from the public player. Our search also used a model, published work and implementation checks. See the accompanying source note for provenance and reproduction. This is an independent research comparison. Upstream integration has separate requirements.
+
+\newpage
+\section{What an agent could reuse}
+
+\lead{Start from irrecoverable mistakes}
+A successful trajectory alone need not identify any necessary steering decision. A different early action might allow a different successful finish. For a candidate first mistake, maximize terminal progress over every admissible continuation. Only a strict impossibility bound turns that event into a mandatory action label. In this example four input intervals produce six inequalities that cut the choice of a minimal set of four positions from $\binom{6}{4}=15$ to two. They also rule out every smaller set.
+
+\lead{A failed edit}
+We explored a linear program that made the required actions at the 21 nominal transition points as far as possible from the quadratic boundaries. For a sample $(x,v)$ with a required left action impose $P(v)+r\le x$, and for a required right action impose $P(v)-r\ge x$, and likewise on the other branch. Maximize $r$ for each branch. This is only a heuristic for proposing candidate parameters. It sees individual actions on a few paths.
+
+One trial used
+\[
+ (-0.4764,8.765,-305),\qquad (-0.84645,8.56,164.5).
+\]
+On an exploratory floating-point grid of 20,001 starts the original missed the nominal optimum at 21 points. The trial missed it at 148, all between $-0.47640$ and $-0.47493$. Shifting the intercept changed the initial thrust. In subsequent trials we kept the original intercept, rounded the other positive-branch terms and tried different pairs of changes on the negative branch. Several candidates passed a finer grid. We retained the two rows in this note and proved their full-domain performance. The simple four-interval argument arose during verification. It is a certificate of what had to change in this instance, independent of how we found the candidates.
+
+\lead{When to stop}
+The uniform saving in the nominal model is between $0.00104556944$ and $0.00104557004$ step. Increasing the search budget cannot improve the nominal time objective after either edit. A code-length budget, a different reset distribution with different initial velocities, sensor faults at zero speed, or a cost for changes of thrust could all lead to different decisions. We do not infer from this case that an autonomous agent supplied with these tests will learn faster on other tasks.
+
+\begin{thebibliography}{9}
+\bibitem{weng} J. Weng.
+\href{https://github.com/sail-sg/envpool/pull/458}{EnvPool pull request 458}, 2026.
+\href{https://github.com/sail-sg/envpool/blob/44ad079b35ae0ea22a14ffb324f6632bf35c1033/envpool/classic_control/heuristic.py#L36-L56}{Original policy} and
+\href{https://github.com/sail-sg/envpool/blob/44ad079b35ae0ea22a14ffb324f6632bf35c1033/envpool/heuristic.py}{evaluator}.
+\bibitem{nine} \emph{Nine clocks suffice for pointwise optimal MountainCar}. Companion research draft in this collection. Includes the exact model, lower bound, switch lemma, interval method, literature and original-policy comparison.
+\end{thebibliography}
+\end{document}

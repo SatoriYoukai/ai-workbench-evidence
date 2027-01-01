@@ -1,0 +1,12 @@
+{
+  "cohort": "both",
+  "trajectories": 1152,
+  "mismatched_trajectories": 0,
+  "mismatched_points": 0,
+  "mismatched_final": 0,
+  "max_abs_pp": 0,
+  "pub_sequences_sha256": "add634f661fd193486d4f657c239b8b4650d05498b586b84ffed99232612c566",
+  "clean_sequences_sha256": "67bc6c4bbd57dc405d77b17b104cc1cc6abe083007ce5f3df7e6ca852d9635e2",
+  "points": 230400,
+  "n_seeds": 128
+}

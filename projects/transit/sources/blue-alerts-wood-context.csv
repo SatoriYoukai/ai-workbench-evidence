@@ -1,0 +1,13 @@
+id,effect_detail,created_et,closed_et,first_start,last_end,route_missing,title
+1028442,DETOUR,2026-08-20 05:44:05,2026-08-21 03:00:00,2026-08-20 05:44:00,2026-08-20 09:45:30,0,"Route 120 inbound is detoured, skipping 3 stops due to maintenance for water main break. The closest stops with service are Bennington & Westbrook Sts and Wood Island Station."
+1028918,ESCALATOR_CLOSURE,2026-08-23 08:26:01,2026-08-23 17:10:02,2026-08-23 08:26:01,,0,Wood Island Escalator 380 (Wonderland platform to pedestrian bridge) is unavailable due to maintenance.
+1028993,ESCALATOR_CLOSURE,2026-08-23 19:16:01,2026-08-24 06:43:02,2026-08-23 19:16:00,,0,Wood Island Escalator 380 (Wonderland platform to pedestrian bridge) is unavailable due to maintenance.
+1029569,DELAY,2026-08-27 12:46:30,2026-08-27 13:24:52,2026-08-27 12:46:30,2026-08-27 15:05:01,0,Blue Line: Delays of about 15 minutes due to a track problem between Airport and Wood Island. Trains may stand by at stations.
+1030205,ESCALATOR_CLOSURE,2026-08-31 11:09:01,2026-08-31 11:45:01,2026-08-31 11:09:01,,0,Wood Island Escalator 380 (Wonderland platform to pedestrian bridge) is unavailable due to maintenance.
+1030219,DELAY,2026-08-31 11:39:11,2026-08-31 12:03:22,2026-08-31 11:39:00,2026-08-31 13:57:30,0,Blue Line: Delays of about 15 minutes due to a signal problem between Airport and Wood Island. Trains may stand by at stations.
+1030384,ESCALATOR_CLOSURE,2026-09-01 12:25:01,2026-09-01 13:21:54,2026-09-01 12:25:00,,0,Wood Island Escalator 380 (Wonderland platform to pedestrian bridge) is unavailable due to maintenance.
+1030540,ESCALATOR_CLOSURE,2026-09-02 10:05:01,2026-09-02 13:27:02,2026-09-02 10:05:01,,0,Wood Island Escalator 380 (Wonderland platform to pedestrian bridge) is unavailable due to maintenance.
+1030873,ESCALATOR_CLOSURE,2026-09-03 22:56:02,2026-09-04 02:37:01,2026-09-03 22:56:01,,0,Wood Island Escalator 380 (Wonderland platform to pedestrian bridge) is unavailable due to maintenance.
+1031043,ESCALATOR_CLOSURE,2026-09-05 08:45:01,2026-09-05 17:32:02,2026-09-05 08:45:01,,0,Wood Island Escalator 380 (Wonderland platform to pedestrian bridge) is unavailable due to maintenance.
+1031152,ESCALATOR_CLOSURE,2026-09-06 08:14:01,2026-09-06 14:03:02,2026-09-06 08:14:01,,0,Wood Island Escalator 380 (Wonderland platform to pedestrian bridge) is unavailable due to maintenance.
+1031293,ESCALATOR_CLOSURE,2026-09-07 14:20:01,2026-09-08 12:18:03,2026-09-07 14:20:01,,0,Wood Island Escalator 380 (Wonderland platform to pedestrian bridge) is unavailable due to maintenance.

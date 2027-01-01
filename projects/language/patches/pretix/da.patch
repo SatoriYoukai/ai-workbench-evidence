@@ -1,0 +1,20 @@
+--- a/src/pretix/locale/da/LC_MESSAGES/django.po
++++ b/src/pretix/locale/da/LC_MESSAGES/django.po
+@@ -24246,7 +24246,7 @@
+ 
+ #: pretix/control/templates/pretixcontrol/order/pay_cancel.html
+ msgid "Yes, cancel payment"
+-msgstr "Ja, annullér bestilling"
++msgstr "Ja, annullér betalingen"
+ 
+ #: pretix/control/templates/pretixcontrol/order/pay_complete.html
+ #, fuzzy
+@@ -24296,7 +24296,7 @@
+ 
+ #: pretix/control/templates/pretixcontrol/order/refund_cancel.html
+ msgid "Yes, cancel refund"
+-msgstr "Ja, annullér bestilling"
++msgstr "Ja, annullér tilbagebetalingen"
+ 
+ #: pretix/control/templates/pretixcontrol/order/refund_choose.html
+ #: pretix/control/templates/pretixcontrol/order/refund_start.html

@@ -1,0 +1,20 @@
+system Linux x86_64 3.12.16 ('glibc', '2.35')
+builds [('envpool', '1.3.0'), ('numpy', '2.3.5'), ('gymnasium', '1.3.0'), ('dm-env', '2.0'), ('optree', '0.20.0')]
+regression old 64 unique x0 64 Counter({'summit': 64}) return -97.375 7.144709581221619 steps 83 104 seconds 0.1143
+regression four 64 unique x0 64 Counter({'summit': 64}) return -97.375 7.144709581221619 steps 83 104 seconds 0.096
+regression alternate 64 unique x0 64 Counter({'summit': 64}) return -97.375 7.144709581221619 steps 83 104 seconds 0.1037
+regression saved Counter({(0, 0): 64})
+published old 2048 unique x0 2048 Counter({'summit': 2048}) return -97.6982421875 7.276672168484383 steps 83 104 seconds 2.7507
+published four 2048 unique x0 2048 Counter({'summit': 2048}) return -97.69677734375 7.2783221960481175 steps 83 104 seconds 2.0297
+published alternate 2048 unique x0 2048 Counter({'summit': 2048}) return -97.69677734375 7.2783221960481175 steps 83 104 seconds 1.9504
+changed 20000529 -0x1.a94e040000000p-2 85 84 84
+changed 20001335 -0x1.a94a000000000p-2 85 84 84
+changed 20001694 -0x1.e3592e0000000p-2 100 99 99
+published saved Counter({(0, 0): 2045, (1, 1): 3})
+new old 2048 unique x0 2047 Counter({'summit': 2048}) return -97.52294921875 7.4054232590621565 steps 83 104 seconds 1.7661
+new four 2048 unique x0 2047 Counter({'summit': 2048}) return -97.52197265625 7.405030596822495 steps 83 104 seconds 2.1351
+new alternate 2048 unique x0 2047 Counter({'summit': 2048}) return -97.52197265625 7.405030596822495 steps 83 104 seconds 1.9816
+changed 20270746 -0x1.edd4140000000p-2 102 101 101
+changed 20272096 -0x1.e362480000000p-2 100 99 99
+new saved Counter({(0, 0): 2046, (1, 1): 2})
+Linux_peak_RSS_kb=116256 elapsed_s=34.75 cpu_user_s=17.82 cpu_sys_s=7.69

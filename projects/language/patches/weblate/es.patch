@@ -1,0 +1,15 @@
+--- a/weblate/locale/es/LC_MESSAGES/django.po
++++ b/weblate/locale/es/LC_MESSAGES/django.po
+@@ -6219,9 +6219,9 @@
+ "Font rendering limits exceeded: use at most 16,000 characters, 64 lines, 256 "
+ "px fonts, and 2,048 px preview dimensions."
+ msgstr ""
+-"Límites de representación tipográfica superada: utilice como mucho 16 000 "
+-"caracteres, 64 líneas, 256 px fuentes tipográficas, y 2 040 px dimensiones "
+-"de vista previa."
++"Se han superado los límites de representación tipográfica. Utilice como "
++"máximo 16 000 caracteres, 64 líneas, fuentes de 256 px y una vista previa "
++"de 2 048 px de ancho y de alto."
+ 
+ msgid "The selected font cannot be rendered."
+ msgstr "La fuente tipográfica seleccionada no puede ser representada."

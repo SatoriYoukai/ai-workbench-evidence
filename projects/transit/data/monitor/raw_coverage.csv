@@ -1,0 +1,3 @@
+period,n,null_stop,null_move,null_both,null_stop_with_schedule,null_stop_with_move,first_rows,first_null_move,days,days20,null_stop_days50,null_stop_days95,null_move_days50,null_move_days95
+2026_H1,7277072,53293,357309,0,50836,53293,292803,204991,62080,53363,69,52,3468,3398
+2026_H2,7456032,137684,415076,0,128408,137684,313098,220419,60811,53015,87,33,3824,3646

@@ -1,0 +1,11 @@
+--- a/weblate/locale/zh_Hans/LC_MESSAGES/django.po
++++ b/weblate/locale/zh_Hans/LC_MESSAGES/django.po
+@@ -3045,7 +3045,7 @@
+ msgstr "将更改列于这个 ISO 8601 时间戳或这个时间戳之后。"
+ 
+ msgid "List changes at or before this ISO 8601 timestamp."
+-msgstr "将更改列于这个 ISO 8601 时间戳或这个时间戳之后。"
++msgstr "列出时间不晚于此 ISO 8601 时间戳的更改。"
+ 
+ msgid "Filter by username."
+ msgstr "按用户名筛选。"

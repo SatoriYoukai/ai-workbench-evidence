@@ -1,0 +1,12 @@
+{
+  "hy": {
+    "retrieved_utc": "2027-01-01T04:37:04+00:00",
+    "ordered_lines_sha256": "549c721a1658d00f7dc62439f0c5bdf04b3d0f0a1a94dd2e6d492418fa40193b",
+    "matched": 132
+  },
+  "cadal": {
+    "retrieved_utc": "2027-01-01T04:37:05+00:00",
+    "ordered_lines_sha256": "43b290ea25ebf9ac48e8eff2a7e02ef46440423a44545f59dfba5d49ff0b71ba",
+    "matched": 124
+  }
+}

@@ -1,0 +1,5 @@
+period,corridor,n,covered,exact,width,width_ge300,mean_width_s
+prior,park,11006,11006,8108,1062332,1407,96.523
+prior,north,9277,9277,5219,1382467,1915,149.0209
+after_dev,north,17366,17366,9436,2564273,3559,147.6605
+after_holdout,north,23260,23260,13015,3331777,4597,143.2406

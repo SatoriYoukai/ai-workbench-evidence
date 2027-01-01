@@ -1,0 +1,5 @@
+All signature-selected days from raw station summaries: 2352 full 2171
+('all', 'all', 2171, 493, 857, '0', 778, '1', 1872)
+('clean', 'all', 1758, 422, 736, '0', 587, '1', 1575)
+('outside_fixed_dates', 'all', 137, 30, 49, '0', 51, '1', 134)
+('outside_fixed_clean', 'all', 118, 24, 40, '0', 45, '1', 116)

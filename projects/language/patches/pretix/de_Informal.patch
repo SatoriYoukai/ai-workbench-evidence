@@ -1,0 +1,30 @@
+--- a/src/pretix/locale/de_Informal/LC_MESSAGES/django.po
++++ b/src/pretix/locale/de_Informal/LC_MESSAGES/django.po
+@@ -17902,14 +17902,16 @@
+ "An email has been sent to notify the user that the order has been received "
+ "and requires payment."
+ msgstr ""
+-"Eine E-Mail zur Bestätigung der Bestellung wurde an den Benutzer verschickt."
++"Der Benutzer wurde per E-Mail darüber informiert, dass die Bestellung "
++"eingegangen ist und noch bezahlt werden muss."
+ 
+ #: pretix/control/logdisplay.py
+ msgid ""
+ "An email has been sent to notify the user that the order has been received "
+ "and requires approval."
+ msgstr ""
+-"Eine E-Mail zur Bestätigung der Bestellung wurde an den Benutzer verschickt."
++"Der Benutzer wurde per E-Mail darüber informiert, dass die Bestellung "
++"eingegangen ist und noch genehmigt werden muss."
+ 
+ #: pretix/control/logdisplay.py
+ msgid ""
+@@ -31242,7 +31244,7 @@
+ 
+ #: pretix/plugins/banktransfer/tasks.py
+ msgid "The order has already been canceled."
+-msgstr "Die Rechnung wurde bereits storniert."
++msgstr "Die Bestellung wurde bereits storniert."
+ 
+ #: pretix/plugins/banktransfer/tasks.py pretix/plugins/banktransfer/views.py
+ msgid "Currencies do not match."

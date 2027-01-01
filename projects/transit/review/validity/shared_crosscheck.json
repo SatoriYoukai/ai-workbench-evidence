@@ -1,0 +1,12 @@
+{
+  "counts": {
+    "days": 144,
+    "events": 53825,
+    "max_group_size": 5,
+    "endpoint_comparisons": 1728,
+    "tightened_dt_hidden": 6,
+    "timetable_rows": 57199,
+    "stored_schedules_replayed": 576
+  },
+  "discrepancies": []
+}

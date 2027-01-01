@@ -1,0 +1,25 @@
+{
+  "id": "full",
+  "divisor": 1,
+  "offset": 0,
+  "n": 65536,
+  "label": "09-full",
+  "expectedHash": "9cdd5df7e873e2a3363aeec1db742d1dbf9fba7d333bbb75e33015d5bcfa17b9",
+  "match": true,
+  "elapsedMs": 135906.73,
+  "meta": {
+    "cycles": 70911382,
+    "txBytes": 52,
+    "rxBytes": 65599,
+    "mismatch": 0,
+    "trigger": 1,
+    "deviceId": "REED8/1 12000000 65536"
+  },
+  "returnType": "Uint8Array",
+  "sameBuffer": false,
+  "gotLength": 65536,
+  "diffCount": 0,
+  "firstDifference": null,
+  "gotHash": "9cdd5df7e873e2a3363aeec1db742d1dbf9fba7d333bbb75e33015d5bcfa17b9",
+  "unchanged": true
+}

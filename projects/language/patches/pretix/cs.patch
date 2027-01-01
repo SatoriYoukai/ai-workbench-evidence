@@ -1,0 +1,11 @@
+--- a/src/pretix/locale/cs/LC_MESSAGES/django.po
++++ b/src/pretix/locale/cs/LC_MESSAGES/django.po
+@@ -597,7 +597,7 @@
+ 
+ #: pretix/api/webhooks.py
+ msgid "Event deleted"
+-msgstr "Akce byla zrušena"
++msgstr "Akce byla smazána"
+ 
+ #: pretix/api/webhooks.py
+ msgctxt "subevent"

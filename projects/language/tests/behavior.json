@@ -1,0 +1,163 @@
+{
+  "indico_case": {
+    "verified_paths": 20,
+    "verified_ranges": 30,
+    "verified_diffs": 2,
+    "scope": "Release bundle position and source map, matching source ranges, both patch directions."
+  },
+  "price_limits": {
+    "ids": [
+      "TPMAX",
+      "P86380"
+    ],
+    "limit": 100,
+    "operators": {
+      "717": "total <= Decimal(self.settings._total_max)",
+      "720": "total >= Decimal(self.settings._total_min)",
+      "900": "ps > Decimal(self.settings._total_max)"
+    },
+    "examples": [
+      {
+        "amount": 99,
+        "maximum_pass": true,
+        "minimum_pass": false
+      },
+      {
+        "amount": 100,
+        "maximum_pass": true,
+        "minimum_pass": true
+      },
+      {
+        "amount": 101,
+        "maximum_pass": false,
+        "minimum_pass": true
+      }
+    ],
+    "method_change": {
+      "total": 101,
+      "paid": 5,
+      "remainder": 96,
+      "maximum_pass": true
+    },
+    "scope": "Initial after-tax amount excludes this method fee. Later changes compare outstanding balance. Other conditions are independent."
+  },
+  "delete_event": {
+    "ids": [
+      "Apretixfr0-3600"
+    ],
+    "file": "src/pretix/base/models/event.py",
+    "line": 1491,
+    "expression": "not self.orders.exists() and (not self.invoices.exists())",
+    "examples": [
+      {
+        "orders_present": false,
+        "invoices_present": false,
+        "initial_gate_pass": true
+      },
+      {
+        "orders_present": false,
+        "invoices_present": true,
+        "initial_gate_pass": false
+      },
+      {
+        "orders_present": true,
+        "invoices_present": false,
+        "initial_gate_pass": false
+      },
+      {
+        "orders_present": true,
+        "invoices_present": true,
+        "initial_gate_pass": false
+      }
+    ],
+    "scope": "The initial check is about records still present. Deletion can encounter additional restrictions."
+  },
+  "webhook_labels": {
+    "ids": [
+      "P86260",
+      "P86271"
+    ],
+    "original": {
+      "done": "退款已完成",
+      "canceled": "退款已完成",
+      "failed": "退款已完成"
+    },
+    "proposed": {
+      "done": "退款已完成",
+      "canceled": "退款已取消",
+      "failed": "退款失敗"
+    },
+    "english": {
+      "done": "Refund of payment completed",
+      "canceled": "Refund of payment canceled",
+      "failed": "Refund of payment failed"
+    },
+    "scope": "Selector wording only. A separate machine identifier remains visible."
+  },
+  "repository_warnings": {
+    "template": "weblate/templates/js/git-status.html",
+    "wheel_sha256": "25d0a8fc2d5f46daab1311f6812176b88afb7bbbc9bcfcf08eb143740f19f4cf",
+    "commit_sha256": "a74af2b0423373692fd0199f26f1419f8237dcf538b5169332442f6018afef86",
+    "positions": [
+      {
+        "id": "WR1",
+        "wheel_lines": [
+          171
+        ],
+        "commit_lines": [
+          171
+        ]
+      },
+      {
+        "id": "WR2",
+        "wheel_lines": [
+          171
+        ],
+        "commit_lines": [
+          171,
+          175
+        ]
+      },
+      {
+        "id": "WR3",
+        "wheel_lines": [
+          185
+        ],
+        "commit_lines": [
+          184
+        ]
+      },
+      {
+        "id": "WR4",
+        "wheel_lines": [
+          232
+        ],
+        "commit_lines": [
+          229,
+          232
+        ]
+      },
+      {
+        "id": "WR5",
+        "wheel_lines": [
+          257
+        ],
+        "commit_lines": [
+          255
+        ]
+      },
+      {
+        "id": "WR6",
+        "wheel_lines": [
+          184,
+          193
+        ],
+        "commit_lines": [
+          183,
+          188
+        ]
+      }
+    ],
+    "scope": "Release card and pinned source both use the messages. Only the pinned code here also passes two data-loss strings to a second confirmation dialog."
+  }
+}

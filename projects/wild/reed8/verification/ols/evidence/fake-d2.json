@@ -1,0 +1,47 @@
+{
+  "source": "python-fake",
+  "transport": "private-linux-pty",
+  "pty_metadata_adapter": true,
+  "cli": "sigrok-cli 0.8.0-git-f44dd91",
+  "libsigrok": "- libsigrok 0.6.0-git/4:0:0 (rt: 0.6.0-git-883c2ac/4:0:0).",
+  "identity": "1SLO",
+  "messages": [
+    {
+      "host_hex": "00 00 00 00 00 02",
+      "reply_size": 4,
+      "reply_hex": "31 53 4c 4f",
+      "reply_sha256": "ad21b6fef6a5e7c76cd0102fa6999dc0afd88d1ecee445f17f44748f3b351d91",
+      "reply_ms": 0.037
+    },
+    {
+      "host_hex": "04",
+      "reply_size": 23,
+      "reply_hex": "01 52 65 65 64 20 38 00 40 08 21 00 01 00 00 23 00 3d 09 00 41 01 00",
+      "reply_sha256": "6c3867b078e0bb8ceb9a65c756b671ad80aedb9134e11d7675d21e0887488277",
+      "reply_ms": 0.031
+    },
+    {
+      "host_hex": "00 00 00 00 00 c0 04 00 00 00 c1 04 00 00 00 c2 00 00 00 08 80 c7 00 00 00 81 f9 00 f9 00 82 3a 00 00 00 01",
+      "reply_size": 1000,
+      "reply_hex": null,
+      "reply_sha256": "da0e0e5c77af9f71ce2e35c87c7d4baf2e53ef7259d8d62ad308a1bd7e784b6e",
+      "reply_ms": 0.041
+    },
+    {
+      "host_hex": "00 00 00 00 00",
+      "reply_size": 0,
+      "reply_hex": "",
+      "reply_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "reply_ms": 0.003
+    }
+  ],
+  "identify_only": false,
+  "trigger": "d2",
+  "ols_divider_field": 199,
+  "hardware_divider": 24,
+  "sample_rate_hz": 500000,
+  "channels": 8,
+  "samples": 1000,
+  "sha256": "844982c9250f1f9ae65a6d75beeb358448054f28ead486e1265c9e245b1a8b5e",
+  "i2c_lines": 115
+}

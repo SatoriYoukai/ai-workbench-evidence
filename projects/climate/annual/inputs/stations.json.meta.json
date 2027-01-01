@@ -1,0 +1,1 @@
+{"file": "stations.json.gz", "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations.json?type=waterlevels&expand=floodlevels,datums&units=metric", "utc": "2027-01-01T03:45:18.920098+00:00", "http_date": "Fri, 01 Jan 2027 03:45:18 GMT", "bytes": 834259, "sha256": "96e6e16b6d101444b9e8209d5bf28a4ee48aad2f9b07f2ec089e4663f8ea11f3"}

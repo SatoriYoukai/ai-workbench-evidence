@@ -1,0 +1,62 @@
+
+Decoder=stock  expected=stock  exit=0
+ds1307/rtc_ds1307_200khz/annotation ........................................ OK
+ds1307/rtc_ds1307_500khz_sqw32khz_mode12h_pm/annotation .................... OK
+
+Decoder=stock  expected=updated  exit=2
+ds1307/rtc_ds1307_200khz/annotation ........................................ OK
+ds1307/rtc_ds1307_500khz_sqw32khz_mode12h_pm/annotation .................... Output mismatch
+Testcase: ds1307/rtc_ds1307_500khz_sqw32khz_mode12h_pm/annotation
+Test output mismatch:
+-531-541 ds1307: bit_rs: "Square wave output rate: 32768Hz" "Square wave rate: 32768Hz" "SQW rate: 32768Hz" "Rate: 32768Hz" "RS: 32768Hz" "RS" "R"
+-10-552 ds1307: read_date_time: "Read date/time: Friday, 02.02.2019 20:39:41"
++531-541 ds1307: bit_rs: "Square wave output rate: 32768Hz" "Square wave rate: 32768Hz" "SQW rate: 32768Hz" "Rate: 32768Hz" "RS: 0" "RS" "R"
++10-552 ds1307: read_date_time: "Read date/time: Friday, 02.02.2019 08:39:41"
+
+Decoder=hours  expected=stock  exit=2
+ds1307/rtc_ds1307_200khz/annotation ........................................ OK
+ds1307/rtc_ds1307_500khz_sqw32khz_mode12h_pm/annotation .................... Output mismatch
+Testcase: ds1307/rtc_ds1307_500khz_sqw32khz_mode12h_pm/annotation
+Test output mismatch:
+-10-552 ds1307: read_date_time: "Read date/time: Friday, 02.02.2019 08:39:41"
++10-552 ds1307: read_date_time: "Read date/time: Friday, 02.02.2019 20:39:41"
+
+Decoder=hours  expected=updated  exit=2
+ds1307/rtc_ds1307_200khz/annotation ........................................ OK
+ds1307/rtc_ds1307_500khz_sqw32khz_mode12h_pm/annotation .................... Output mismatch
+Testcase: ds1307/rtc_ds1307_500khz_sqw32khz_mode12h_pm/annotation
+Test output mismatch:
+-531-541 ds1307: bit_rs: "Square wave output rate: 32768Hz" "Square wave rate: 32768Hz" "SQW rate: 32768Hz" "Rate: 32768Hz" "RS: 32768Hz" "RS" "R"
++531-541 ds1307: bit_rs: "Square wave output rate: 32768Hz" "Square wave rate: 32768Hz" "SQW rate: 32768Hz" "Rate: 32768Hz" "RS: 0" "RS" "R"
+
+Decoder=rate  expected=stock  exit=2
+ds1307/rtc_ds1307_200khz/annotation ........................................ OK
+ds1307/rtc_ds1307_500khz_sqw32khz_mode12h_pm/annotation .................... Output mismatch
+Testcase: ds1307/rtc_ds1307_500khz_sqw32khz_mode12h_pm/annotation
+Test output mismatch:
+-531-541 ds1307: bit_rs: "Square wave output rate: 32768Hz" "Square wave rate: 32768Hz" "SQW rate: 32768Hz" "Rate: 32768Hz" "RS: 0" "RS" "R"
++531-541 ds1307: bit_rs: "Square wave output rate: 32768Hz" "Square wave rate: 32768Hz" "SQW rate: 32768Hz" "Rate: 32768Hz" "RS: 32768Hz" "RS" "R"
+
+Decoder=rate  expected=updated  exit=2
+ds1307/rtc_ds1307_200khz/annotation ........................................ OK
+ds1307/rtc_ds1307_500khz_sqw32khz_mode12h_pm/annotation .................... Output mismatch
+Testcase: ds1307/rtc_ds1307_500khz_sqw32khz_mode12h_pm/annotation
+Test output mismatch:
+-10-552 ds1307: read_date_time: "Read date/time: Friday, 02.02.2019 20:39:41"
++10-552 ds1307: read_date_time: "Read date/time: Friday, 02.02.2019 08:39:41"
+
+Decoder=both  expected=stock  exit=2
+ds1307/rtc_ds1307_200khz/annotation ........................................ OK
+ds1307/rtc_ds1307_500khz_sqw32khz_mode12h_pm/annotation .................... Output mismatch
+Testcase: ds1307/rtc_ds1307_500khz_sqw32khz_mode12h_pm/annotation
+Test output mismatch:
+-531-541 ds1307: bit_rs: "Square wave output rate: 32768Hz" "Square wave rate: 32768Hz" "SQW rate: 32768Hz" "Rate: 32768Hz" "RS: 0" "RS" "R"
+-10-552 ds1307: read_date_time: "Read date/time: Friday, 02.02.2019 08:39:41"
++531-541 ds1307: bit_rs: "Square wave output rate: 32768Hz" "Square wave rate: 32768Hz" "SQW rate: 32768Hz" "Rate: 32768Hz" "RS: 32768Hz" "RS" "R"
++10-552 ds1307: read_date_time: "Read date/time: Friday, 02.02.2019 20:39:41"
+
+Decoder=both  expected=updated  exit=0
+ds1307/rtc_ds1307_200khz/annotation ........................................ OK
+ds1307/rtc_ds1307_500khz_sqw32khz_mode12h_pm/annotation .................... OK
+
+PASS. All eight pairings and every differing line matched expectations.

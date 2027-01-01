@@ -1,0 +1,26 @@
+{
+  "id": "spi",
+  "divisor": 17,
+  "offset": 11,
+  "n": 27000,
+  "label": "08-spi",
+  "expectedHash": "55980417a78425f3a46faca09db4db11c8cc3cae1f30bcdf9209d08278342120",
+  "match": true,
+  "elapsedMs": 50514.92,
+  "meta": {
+    "cycles": 29724334,
+    "txBytes": 52,
+    "rxBytes": 27063,
+    "mismatch": 0,
+    "trigger": 662,
+    "deviceId": "REED8/1 12000000 65536"
+  },
+  "returnType": "Uint8Array",
+  "sameBuffer": false,
+  "gotLength": 27000,
+  "diffCount": 0,
+  "firstDifference": null,
+  "gotHash": "55980417a78425f3a46faca09db4db11c8cc3cae1f30bcdf9209d08278342120",
+  "decodedMatch": true,
+  "unchanged": true
+}

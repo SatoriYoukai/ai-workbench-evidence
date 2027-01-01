@@ -1,0 +1,11 @@
+--- a/src/pretix/locale/th/LC_MESSAGES/django.po
++++ b/src/pretix/locale/th/LC_MESSAGES/django.po
+@@ -14445,7 +14445,7 @@
+ 
+ #: pretix/control/forms/filter.py
+ msgid "Paid until"
+-msgstr "ชำระเงินแล้วตั้งแต่วันที่"
++msgstr "ชำระเงินแล้วถึงวันที่"
+ 
+ #: pretix/control/forms/filter.py
+ #: pretix/control/templates/pretixcontrol/orders/fragment_order_status.html

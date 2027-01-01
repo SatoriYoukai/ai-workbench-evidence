@@ -1,0 +1,13 @@
+--- a/weblate/locale/pt/LC_MESSAGES/django.po
++++ b/weblate/locale/pt/LC_MESSAGES/django.po
+@@ -16729,9 +16729,7 @@
+ msgstr "Criar um componente de tradução de um documento enviado para tradução."
+ 
+ msgid "Create a new empty translation component to start from scratch."
+-msgstr ""
+-"Criar um novo componente de tradução para ramificação adicional do "
+-"componente de tradução existente."
++msgstr "Criar um novo componente de tradução vazio para começar do zero."
+ 
+ #, python-format
+ msgid ""

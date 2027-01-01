@@ -1,0 +1,18 @@
+9447130 2025 six-minute, one-day witness STND mm
+  Daily highs: 365 maximum: 6502 100% only: 6502
+  Day of witness: 2025-03-31 daily high: 6058 completeness: 33
+  Threshold: 6521 witness: 6542 at 2025-03-31T05:18 LST
+  All checked points: 240 at or above: 6
+  Period high exceeds maximum of daily fields by at least 40 mm
+8652587 2025 six-minute, one-day witness STND mm
+  Daily highs: 365 maximum: 1646 100% only: 1646
+  Day of witness: 2025-10-31 daily high: 1339 completeness: 20
+  Threshold: 1662 witness: 1665 at 2025-10-31T02:06 LST
+  All checked points: 240 at or above: 5
+  Period high exceeds maximum of daily fields by at least 19 mm
+8410140 February 2025 hourly, full month STND mm
+  Daily highs: 28 maximum: 7961 100% only: 7961
+  Day of witness: 2025-02-28 daily high: 7866 completeness: 20
+  Threshold: 8072 witness: 8209 at 2025-02-28T11:00 LST
+  All checked points: 672 at or above: 1
+  Period high exceeds maximum of daily fields by at least 248 mm

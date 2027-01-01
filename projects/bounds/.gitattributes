@@ -1,0 +1,8 @@
+# Some independent verifiers compare SHA-256 over the original file bytes.
+*.json -text
+*.txt -text
+*.py -text
+*.tex -text
+*.pdf binary
+*.md -text
+*.html -text

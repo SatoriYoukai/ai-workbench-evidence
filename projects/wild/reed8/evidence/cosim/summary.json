@@ -1,0 +1,105 @@
+{
+  "status": "PASS",
+  "scope": "Python driver and compiled two-state model via UART pin transitions",
+  "node": "v24.18.0",
+  "python": "3.10.11",
+  "device_clocks": 4648481,
+  "host_tx_bytes": 425,
+  "device_tx_bytes": 2563,
+  "max_transport_read": 23,
+  "checks": [
+    {
+      "check": "quiet boot",
+      "cycle": 4160
+    },
+    {
+      "check": "device ID",
+      "cycle": 53824
+    },
+    {
+      "check": "initial idle",
+      "cycle": 80864
+    },
+    {
+      "check": "read while idle rejected",
+      "cycle": 106864
+    },
+    {
+      "check": "checksum, unknown opcode, zero edge mask and pre >= N",
+      "cycle": 237904
+    },
+    {
+      "check": "partial frame expires silently",
+      "cycle": 1455104
+    },
+    {
+      "check": "valid frame after 101 ms gap",
+      "cycle": 1504768
+    },
+    {
+      "check": "bad stop discards partial command",
+      "cycle": 1566592
+    },
+    {
+      "check": "host serial 100 clocks per bit",
+      "cycle": 1615736
+    },
+    {
+      "check": "host serial 108 clocks per bit",
+      "cycle": 1665920
+    },
+    {
+      "check": "waiting for edge",
+      "cycle": 1718960
+    },
+    {
+      "check": "busy protects existing acquisition",
+      "cycle": 1798000
+    },
+    {
+      "check": "abort",
+      "cycle": 1851040
+    },
+    {
+      "check": "triggered and done",
+      "cycle": 1928656
+    },
+    {
+      "check": "1000 UART samples agree with RTC archive",
+      "cycle": 3034032
+    },
+    {
+      "check": "repeat read preserves payload",
+      "cycle": 4139408
+    },
+    {
+      "check": "production capture API, unconditional trigger",
+      "cycle": 4286464
+    },
+    {
+      "check": "after two wraps, edge sample at logical index 32",
+      "cycle": 4538352
+    },
+    {
+      "check": "quiet after final response",
+      "cycle": 4539504
+    },
+    {
+      "check": "button reboot and idle",
+      "cycle": 4620432
+    },
+    {
+      "check": "pre-reset recording discarded",
+      "cycle": 4648481
+    }
+  ],
+  "sha256": {
+    "reed8.wasm": "a34e699e6a242914cbc718fdd5152480818e381b0b80d2638d54fe1121a8a8a8",
+    "serial.cjs": "f04021c7a8596639fec9a48c84b5df6831a3b194c3c31bf71927d08e5e86c5b0",
+    "reed8_protocol.py": "b9a597a5b534a565a8131f833b35acc65f05bc62657e8e1b41dedf19d1458895",
+    "captured.bin": "844982c9250f1f9ae65a6d75beeb358448054f28ead486e1265c9e245b1a8b5e",
+    "device_to_pc.bin": "12d46021bb9aaca09ac6f8a24ffeb2efeda844e934f57ca974f003c5d081b9c9",
+    "pc_to_device.bin": "d6f94ee89c3e15a046e0202a759a49dabe090db11eb8e16635946324f49cf99f",
+    "pins.jsonl": "738c48b04f981a24cc954f22e10b3ea3df34fae4fadda0016c6df9b14c650a7e"
+  }
+}

@@ -1,0 +1,56 @@
+Python, numpy, pandas, scipy, sklearn 3.10.11 2.2.6 2.2.3 1.15.2 1.6.1
+Weighted annual totals and clean subset
+                n_days  any_partial  wrong_value  false_low  true_event
+calendar clean                                                         
+GMT      False   16243            0            0          0         506
+         True   465161            0            0          0       11508
+LST      False   16497           35           33          1         534
+         True   465015         1667         1592         26       11634
+Partial extrema both early, both late, only low late 9 1561 132
+8735391, GMT 2020-07-09 18:00 simultaneous hourly/6min heights mm 9440 9357 I 0 1
+8735391, GMT 2020-07-10 16:00 simultaneous hourly/6min heights mm 9293 9075 I 0 1
+GMT totals [478834, 11916, 14277, 2361, 0] reverse values [('8735391', '2020-07-09', 9440, 9410, 9840), ('8735391', '2020-07-10', 9293, 9275, 9840)]
+Monthly rows [month, paired, hour, six, six only, hour only, six only / six]
+1 40430 1119 1365 246 0 0.18022
+2 37042 474 566 92 0 0.162544
+3 40633 697 800 103 0 0.12875
+4 39351 919 1099 180 0 0.163785
+5 40681 1028 1236 208 0 0.168285
+6 39392 794 987 193 0 0.195542
+7 40695 514 661 147 0 0.22239
+8 40695 838 1055 217 0 0.205687
+9 39324 1557 1809 252 0 0.139303
+10 40669 1895 2180 285 0 0.130734
+11 39301 1181 1391 210 0 0.150971
+12 40621 900 1128 228 0 0.202128
+Omit one month (pooled across years) range 0.16215398578127363 0.17161279656113085
+ gmt  lst  wrong  partial  false_low  model  station  year
+ 366  366      1        1          0    358  1611400  2024
+ 364  365     10       12          2    357  1630000  2025
+ 365  366      0        0          0    224  1770000  2016
+ 364  365      7       12          2    348  1820000  2025
+ 365  365     12       12          0    361  8518750  2025
+ 366  366      1        1          0    364  8545240  2024
+ 365  365     12       12          0    328  8551762  2025
+ 365  365     12       12          1    361  8594900  2025
+ 365  365      0        0          0    363  8651370  2022
+ 366  366      0        0          0    360  8735391  2020
+ 365  365      0        0          0    359  8771450  2023
+ 365  365      0        0          0    327  9435380  2023
+ 365  365     12       12          0    364  9447130  2025
+ 365  365      0        0          0    342  9755371  2022
+Sample subtotal {'lst': 5114, 'gmt': 5111, 'partial': 74, 'wrong': 67, 'false_low': 5, 'model': 4816}
+Source hashes, ranking, split and training rows match 2027-01-01T04:09:43.152783+00:00
+Single locked model refit and four direct baselines match 157 nonempty held-out station years
+Primary 151 station years, events 1378 boost MAE 0.7326706790936908 FN 96 FP 45
+Beyond 250mm hard cutoff                     date  hourly   truth  threshold
+station year                                       
+8771450 2023  2023-06-09  1973.0  2338.0       2282
+All ten primary method scores, four paired comparisons x two block schemes and omissions verified
+Held-out MAE by equal-station, equal-jurisdiction, equal-broad-group weighting
+hourly 1.393162 1.271765 1.276891
+spline 0.931624 0.758785 0.850199
+global_shift 0.694444 0.611434 0.635915
+stratified 0.658829 0.645602 0.638032
+boost 0.723491 0.802426 0.727609
+Checks passed. Unique original response hashes verified: 307

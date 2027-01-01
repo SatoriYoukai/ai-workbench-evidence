@@ -1,0 +1,11 @@
+--- a/indico/translations/ja_JP/LC_MESSAGES/messages-all.po
++++ b/indico/translations/ja_JP/LC_MESSAGES/messages-all.po
+@@ -9889,7 +9889,7 @@
+ 
+ #: indico/modules/auth/__init__.py
+ msgid "Your Indico profile has been blocked."
+-msgstr "あなたのIndicoプロファイルは削除されました。"
++msgstr "あなたのIndicoプロファイルはブロックされました。"
+ 
+ #: indico/modules/auth/__init__.py
+ msgid "Accounts"

@@ -1,0 +1,6 @@
+sigrok-cli 0.8.0-git-f44dd91
+SR: 8 channels, 500000 Hz, all 1000 samples match.
+SR: all 115 I2C annotation lines and sample positions match.
+VCD: verified the CLI binary output prefix META samplerate: 500000.
+VCD: all 1000 samples match.
+PASS. Raw SHA-256 844982c9250f1f9ae65a6d75beeb358448054f28ead486e1265c9e245b1a8b5e

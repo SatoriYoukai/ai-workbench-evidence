@@ -1,0 +1,14 @@
+diff --git a/decoders/ds1307/pd.py b/decoders/ds1307/pd.py
+index f93ae63edf1fcb3bf7da6f1e9022ac74f1e30cc2..1de24572a0e28a176c16a2ca34d8067886f1dca2 100644
+--- a/decoders/ds1307/pd.py
++++ b/decoders/ds1307/pd.py
+@@ -130,7 +130,8 @@ class Decoder(srd.Decoder):
+             self.putd(6, 6, [Ann.BIT_12_24_HOURS, ['12-hour mode', '12h mode', '12h']])
+             a = 'PM' if (b & (1 << 5)) else 'AM'
+             self.putd(5, 5, [Ann.BIT_AM_PM, [a, a[0]]])
+-            h = self.hours = bcd2int(b & 0x1f)
++            h = bcd2int(b & 0x1f)
++            self.hours = h % 12 + (12 if a == 'PM' else 0)
+             self.putd(4, 0, [Ann.BIT_HOURS, ['Hour: %d' % h, 'H: %d' % h, 'H']])
+         else:
+             self.putd(6, 6, [Ann.BIT_12_24_HOURS, ['24-hour mode', '24h mode', '24h']])

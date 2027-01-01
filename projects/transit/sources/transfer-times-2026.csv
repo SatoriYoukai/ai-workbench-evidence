@@ -1,0 +1,28 @@
+scenario,station,from_stop_id,to_stop_id,source_platform,target_platform,transfer_type,min_walk_time,suggested_buffer_time,min_transfer_time,wheelchair_transfer,min_wheelchair_time,source_level,target_level,transfer_valid_from,transfer_valid_to
+Airport_in,Government Center,70039,70201,Government Center - Blue Line - Bowdoin,Government Center - Green Line - North Station & North,2,48,90,138,1,106,level_-2_blue_platform,level_-1_green_platform,20260101,20271228
+Airport_in,State,70041,70023,State - Blue Line - Bowdoin,State - Orange Line - Oak Grove,2,76,60,136,1,98,level_-1_up_platform,level_-2_oak_grove_platform,20260101,20271228
+Airport_out,State,70022,70042,State - Orange Line - Forest Hills,State - Blue Line - Wonderland,2,141,60,201,1,183,level_-1_up_platform,level_-1_up_platform,20260101,20271228
+Airport_out,Government Center,70202,70040,Government Center - Green Line - Copley & West,Government Center - Blue Line - Wonderland,2,22,90,112,1,72,level_-1_green_platform,level_-2_blue_platform,20260101,20271228
+Haymarket,Haymarket,70024,70203,Haymarket - Orange Line - Forest Hills,Haymarket - Green Line - North Station & North,2,79,90,169,1,212,level_-1_orange_platform,level_-1_green_platform,20260101,20271228
+Haymarket,Haymarket,70024,70204,Haymarket - Orange Line - Forest Hills,Haymarket - Green Line - Copley & West,2,79,90,169,1,212,level_-1_orange_platform,level_-1_green_platform,20260101,20271228
+Haymarket,Haymarket,70025,70203,Haymarket - Orange Line - Oak Grove,Haymarket - Green Line - North Station & North,2,80,90,170,1,214,level_-1_orange_platform,level_-1_green_platform,20260101,20271228
+Haymarket,Haymarket,70025,70204,Haymarket - Orange Line - Oak Grove,Haymarket - Green Line - Copley & West,2,80,90,170,1,214,level_-1_orange_platform,level_-1_green_platform,20260101,20271228
+Haymarket,Haymarket,70203,70024,Haymarket - Green Line - North Station & North,Haymarket - Orange Line - Forest Hills,2,44,90,134,1,167,level_-1_green_platform,level_-1_orange_platform,20260101,20271228
+Haymarket,Haymarket,70203,70025,Haymarket - Green Line - North Station & North,Haymarket - Orange Line - Oak Grove,2,60,90,150,1,188,level_-1_green_platform,level_-1_orange_platform,20260101,20271228
+Haymarket,Haymarket,70204,70024,Haymarket - Green Line - Copley & West,Haymarket - Orange Line - Forest Hills,2,44,90,134,1,167,level_-1_green_platform,level_-1_orange_platform,20260101,20271228
+Haymarket,Haymarket,70204,70025,Haymarket - Green Line - Copley & West,Haymarket - Orange Line - Oak Grove,2,60,90,150,1,188,level_-1_green_platform,level_-1_orange_platform,20260101,20271228
+NorthStation,North Station,70026,70205,North Station - Orange Line - Forest Hills,North Station - Green Line - Lechmere & North,2,22,90,112,1,69,level_-2_low_platform,level_-1_lechmere_platform,20260101,20271228
+NorthStation,North Station,70026,70206,North Station - Orange Line - Forest Hills,North Station - Green Line - Copley & West,2,12,90,102,1,15,level_-2_low_platform,level_-2_low_platform,20260101,20271228
+NorthStation,North Station,70027,70205,North Station - Orange Line - Oak Grove,North Station - Green Line - Lechmere & North,2,29,90,119,1,93,level_-2_low_platform,level_-1_lechmere_platform,20260101,20271228
+NorthStation,North Station,70027,70206,North Station - Orange Line - Oak Grove,North Station - Green Line - Copley & West,2,51,90,141,1,162,level_-2_low_platform,level_-2_low_platform,20260101,20271228
+NorthStation,North Station,70205,70026,North Station - Green Line - Lechmere & North,North Station - Orange Line - Forest Hills,2,25,90,115,1,72,level_-1_lechmere_platform,level_-2_low_platform,20260101,20271228
+NorthStation,North Station,70205,70027,North Station - Green Line - Lechmere & North,North Station - Orange Line - Oak Grove,2,31,90,121,1,96,level_-1_lechmere_platform,level_-2_low_platform,20260101,20271228
+NorthStation,North Station,70206,70026,North Station - Green Line - Copley & West,North Station - Orange Line - Forest Hills,2,14,90,104,1,18,level_-2_low_platform,level_-2_low_platform,20260101,20271228
+NorthStation,North Station,70206,70027,North Station - Green Line - Copley & West,North Station - Orange Line - Oak Grove,2,42,90,132,1,150,level_-2_low_platform,level_-2_low_platform,20260101,20271228
+SouthStation_in,Park Street,70076,70200,Park Street - Red Line - Alewife,Park Street - Green Line - Government Center & North,2,88,90,178,1,180,level_-2_red_platform,level_-1_green_platform,20260101,20271228
+SouthStation_in,Downtown Crossing,70078,70021,Downtown Crossing - Red Line - Alewife,Downtown Crossing - Orange Line - Oak Grove,2,89,60,149,1,165,level_-2_red_platform,level_-1_orange_platform,20260101,20271228
+SouthStation_out,Downtown Crossing,70020,70077,Downtown Crossing - Orange Line - Forest Hills,Downtown Crossing - Red Line - Ashmont/Braintree,2,115,60,175,2,,level_-1_orange_platform,level_-2_red_platform,20260101,20271228
+SouthStation_out,Park Street,70196,70075,Park Street - Green Line - (B) Boston College,Park Street - Red Line - Ashmont/Braintree,2,40,90,130,1,102,level_-1_green_platform,level_-2_red_platform,20260101,20271228
+SouthStation_out,Park Street,70197,70075,Park Street - Green Line - (C) Cleveland Circle,Park Street - Red Line - Ashmont/Braintree,2,64,90,154,1,132,level_-1_green_platform,level_-2_red_platform,20260101,20271228
+SouthStation_out,Park Street,70198,70075,Park Street - Green Line - (D) Riverside,Park Street - Red Line - Ashmont/Braintree,2,40,90,130,1,102,level_-1_green_platform,level_-2_red_platform,20260101,20271228
+SouthStation_out,Park Street,70199,70075,Park Street - Green Line - (E) Heath Street,Park Street - Red Line - Ashmont/Braintree,2,64,90,154,1,132,level_-1_green_platform,level_-2_red_platform,20260101,20271228

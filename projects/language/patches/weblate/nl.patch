@@ -1,0 +1,11 @@
+--- a/weblate/locale/nl/LC_MESSAGES/django.po
++++ b/weblate/locale/nl/LC_MESSAGES/django.po
+@@ -6322,7 +6322,7 @@
+ msgstr "XLIFF 1.1"
+ 
+ msgid "XLIFF 1.1 (plain text)"
+-msgstr "XLIFF 1.2 (platte tekst)"
++msgstr "XLIFF 1.1 (platte tekst)"
+ 
+ msgid "TBX"
+ msgstr "TBX"

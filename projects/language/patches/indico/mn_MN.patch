@@ -1,0 +1,11 @@
+--- a/indico/translations/mn_MN/LC_MESSAGES/messages-all.po
++++ b/indico/translations/mn_MN/LC_MESSAGES/messages-all.po
+@@ -22530,7 +22530,7 @@
+ 
+ #: indico/modules/events/registration/templates/display/registration_summary.html
+ msgid "Your registration has been rejected"
+-msgstr "Таны бүртгэлийг буцаан татлаа"
++msgstr "Таны бүртгэлийн хүсэлтээс татгалзлаа"
+ 
+ #: indico/modules/events/registration/templates/display/registration_summary.html
+ msgid "Contact an event manager if you think this is an error."

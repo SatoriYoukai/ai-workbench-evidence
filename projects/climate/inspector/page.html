@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>月界日水位核查 · NOAA CO-OPS 数据</title>
+<style>__COOPS_STYLE__</style>
+</head>
+<body>
+<header><div class="wrap mast">
+  <svg viewBox="0 0 42 36" width="42" height="36" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round">
+    <path d="M2 18Q8 6 14 18T26 18T38 18 M2 27Q8 15 14 27T26 27T38 27"/>
+    <path stroke="#f7b66b" d="M23 3V13 M23 22V33"/>
+  </svg>
+  <div class="head"><h1>月界日水位核查</h1><span>NOAA CO-OPS · 离线数据</span></div>
+  <button id="help">判读方法</button>
+</div></header>
+<noscript>请在允许 JavaScript 的本机浏览器中打开本文件。页面无需联网。</noscript>
+<div class="wrap overview">
+  <div id="stats"></div>
+  <span>同日两种产品分开计数。固定当地标准时 LST，不调夏令时。各站 STND 基准不同，绝对水位不可跨站比较。</span>
+</div>
+<div class="wrap shell">
+<button id="mobileFilter" aria-controls="panel" aria-expanded="false">筛选与站日列表 ▾</button>
+<aside aria-label="筛选与记录" id="panel">
+  <div class="filters">
+    <div class="row"><strong>查找站日</strong><button id="reset" class="link">重置筛选</button></div>
+    <input type="search" id="q" aria-label="按站号、站名、州或日期搜索" placeholder="站号、站名、州或日期，可用空格组合">
+    <div class="split">
+      <select id="step" aria-label="产品"><option value="">全部产品</option><option value="6">6 分钟</option><option value="60">逐小时</option></select>
+      <select id="year" aria-label="年份"><option value="">全部年份</option></select>
+      <select id="piece" aria-label="摘要吻合范围">
+        <option value="">全部片段</option><option value="early">月界前段</option><option value="late">月界后段</option>
+        <option value="late_low_only">仅低值不完整</option>
+      </select>
+      <select id="flags" aria-label="质量旗标">
+        <option value="">全部旗标</option><option value="clear">两类均为零</option>
+        <option value="point">逐点有旗标</option><option value="summary">摘要有旗标</option>
+      </select>
+    </div>
+    <select id="change" aria-label="极值比较">
+      <option value="">全部极值结果</option><option value="same">高低值均未变</option><option value="high">最高值有变</option>
+      <option value="low">最低值有变</option><option value="both">两值都有变</option>
+    </select>
+    <label class="check"><input type="checkbox" id="affected">只看阈值判断改变<span id="totalAffected"></span></label>
+    <div class="row"><span id="count" role="status"></span><button class="link" id="exportFiltered">导出筛选 CSV</button></div>
+  </div>
+  <div id="results" aria-label="匹配记录"></div>
+  <div class="paging row"><button id="back">上一页</button><span id="pages"></span><button id="next">下一页</button></div>
+  <div id="controls">
+    <div class="label">对照样例 · 不计入筛选和主表</div>
+    <div class="split"><button id="complete">完整日摘要</button><button id="gap">逐点有缺测</button></div>
+  </div>
+</aside>
+<main>
+  <div id="empty" hidden><h2>没有符合条件的记录</h2><p>试着去掉一个筛选条件，或打开左侧对照样例。</p><button id="showAll">查看全部记录</button></div>
+  <div id="detail">
+    <section class="info">
+      <div class="row title">
+        <div><div id="location" class="label"></div><h2 id="title"></h2></div>
+        <div class="actions"><button id="prevCase" aria-label="上一条">↑ 上一条</button><button id="nextCase" aria-label="下一条">↓ 下一条</button></div>
+      </div>
+      <div class="row subtitle"><div id="subtitle"></div><div id="product"></div></div>
+      <div id="preview" hidden>此产品在当前筛选范围外。<button class="link" id="returnToMatch">返回匹配记录</button></div>
+      <div id="verdict" role="status"></div>
+      <div id="chartHeader" class="row">
+        <b>逐点水位 <span class="unit">mm · STND</span></b>
+        <div class="legend"><span><i class="line"></i>逐点记录</span><span><i class="square"></i>摘要极值</span><span><i class="dash"></i>NOS minor 快照 · 非预警</span></div>
+      </div>
+      <div id="plot"><svg id="chart" role="img" aria-label="逐点水位与月界分段"></svg></div>
+      <div class="readout">
+        <div id="pointData"></div>
+        <div class="actions"><button id="peak">最高点</button><button id="trough">最低点</button></div>
+      </div>
+      <input type="range" min="0" value="0" id="cursor" step="1" aria-label="逐点浏览，可用方向键移动">
+      <div class="row foot"><span id="quality"></span><button class="link" id="exportPoints">导出逐点 CSV</button></div>
+    </section>
+    <section>
+      <div class="row"><h3>日摘要与全天极值</h3><span class="note">差值 = 全天逐点极值 − 摘要值。并列时，全天栏列首个时刻。</span></div>
+      <div class="scroll"><table id="comparison"></table></div>
+      <div class="row note"><span id="fit"></span><button id="exportCurrent" class="link">导出本条 CSV</button></div>
+      <details id="pieces">
+        <summary>分段复算与并列极值</summary>
+        <div class="scroll"><table id="segments"></table></div>
+        <p id="segmentNote"></p>
+      </details>
+      <div id="pair"><h3>同站同日两种产品</h3><div class="scroll"><table id="paired"></table></div></div>
+    </section>
+    <section>
+      <div class="row"><h3>逐点明细</h3><span class="note" id="slotCount"></span></div>
+      <details id="pointTable"><summary>查看每个时刻的水位、Sigma 和原始旗标</summary>
+        <div class="scroll long"><table id="points"></table></div>
+      </details>
+    </section>
+    <section>
+      <h3>回到 NOAA 核查</h3>
+      <div id="links"></div>
+      <p>打开外部链接才需要联网。NOAA 可能更新历史资料。短窗口查询与本页归档的原始查询范围可能不同。</p>
+      <details><summary>归档请求、响应日期与 SHA-256</summary><div id="sources"></div></details>
+    </section>
+  </div>
+</main>
+</div>
+<footer class="wrap">本页是对公开资料的独立回查。NOS minor 取自本次元数据快照，仅用于历史数值比较，不能推断实际淹水或预警。</footer>
+<dialog id="methods" aria-labelledby="how">
+  <div class="row"><h2 id="how">如何看这份核查</h2><button id="close">关闭</button></div>
+  <h3>先读两种完整率</h3>
+  <p>日摘要的 pcComplete 分别描述最高值和最低值。逐点产品按 LST 从 00:00 到次日 00:00 之前核对，每个时刻只出现一次。6 分钟产品仅采用 Quality 为 v 的有效水位。若摘要完整率为 20%，逐点记录仍可能有 240 个有效值。打开「逐点有缺测」对照，可看见真正的空值。</p>
+  <h3>再核对月界</h3>
+  <p>UTC 月初 00:00 落在当地标准日内，把一天分成前后两段。分界时刻属于后段。摘要极值必须与该段极值相同，所报时刻在该段确实取得此值，且所报百分比等于该段时刻数占全天的百分比向下取整。三项同时成立才称为吻合。吻合本身不能证明计算系统的内部原因。</p>
+  <h3>区分极值变化和阈值变化</h3>
+  <p>逐点重算使用和摘要相同的产品间隔。全天最高值 ≥ 该站快照中的 NOS minor 即记为达到。摘要值和全天值可能都达到、都未达到，或判断改变。完整率偏低时，也可能两项极值恰好均未变。日摘要 flag 与逐点旗标各自保留，有旗标的记录未默认剔除。</p>
+  <h3>读懂样本范围</h3>
+  <p>主表收录有完整逐点记录且经核查的月界案例。它经过筛选，不能据此估算所有站日的错误率。6 分钟和逐小时产品分别核查，相同站号与当地日期只算一个站日。未列入主表不能推断该日数据正常或缺测。两个对照样例不在主表内。</p>
+  <p>可用站号与日期组合查找，例如 <code>8594900 2025-10</code>。把鼠标移到曲线上，或使用图下滑杆、方向键逐点复核。导出筛选 CSV 包含所有匹配页。</p>
+</dialog>
+<script id="db" type="application/json">__COOPS_DATA__</script>
+<script>__COOPS_SCRIPT__</script>
+</body>
+</html>

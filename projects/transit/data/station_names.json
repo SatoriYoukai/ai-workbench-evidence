@@ -1,0 +1,6 @@
+{
+  "source": "https://performancedata.mbta.com/lamp/gtfs_archive/2026/stops.parquet",
+  "source_sha256": "7845c986ef3001186ab682e9356108dbcbf85ff3c541ee23c17d2658bd25b701",
+  "rows": 277,
+  "sha256": "1296068a31e0e56bf5b2913852547c1aaf830d8abd3e810fc40f9168f7c98e66"
+}

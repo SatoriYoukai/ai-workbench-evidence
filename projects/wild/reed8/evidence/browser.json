@@ -1,0 +1,93 @@
+{
+  "simulations": [
+    {
+      "name": "RTC",
+      "divisor": 24,
+      "samples": 1000,
+      "cycles": 1235844,
+      "txBytes": 52,
+      "rxBytes": 1063,
+      "mismatch": 0,
+      "trigger": 10,
+      "deviceId": "REED8/1 12000000 65536"
+    },
+    {
+      "name": "all low",
+      "divisor": 1,
+      "samples": 1,
+      "cycles": 133527,
+      "txBytes": 52,
+      "rxBytes": 64,
+      "mismatch": 0,
+      "trigger": 0,
+      "deviceId": "REED8/1 12000000 65536"
+    },
+    {
+      "name": "all high",
+      "divisor": 12,
+      "samples": 15,
+      "cycles": 149088,
+      "txBytes": 52,
+      "rxBytes": 78,
+      "mismatch": 0,
+      "trigger": 0,
+      "deviceId": "REED8/1 12000000 65536"
+    },
+    {
+      "name": "last eligible sample",
+      "divisor": 3,
+      "samples": 6,
+      "cycles": 138668,
+      "txBytes": 52,
+      "rxBytes": 69,
+      "mismatch": 0,
+      "trigger": 5,
+      "deviceId": "REED8/1 12000000 65536"
+    },
+    {
+      "name": "pseudorandom",
+      "divisor": 1,
+      "samples": 513,
+      "cycles": 686999,
+      "txBytes": 52,
+      "rxBytes": 576,
+      "mismatch": 0,
+      "trigger": 1,
+      "deviceId": "REED8/1 12000000 65536"
+    },
+    {
+      "name": "maximum divisor",
+      "divisor": 65536,
+      "samples": 3,
+      "cycles": 463252,
+      "txBytes": 52,
+      "rxBytes": 66,
+      "mismatch": 0,
+      "trigger": 1,
+      "deviceId": "REED8/1 12000000 65536"
+    },
+    {
+      "name": "single slow sample",
+      "divisor": 65536,
+      "samples": 1,
+      "cycles": 330132,
+      "txBytes": 52,
+      "rxBytes": 64,
+      "mismatch": 0,
+      "trigger": 0,
+      "deviceId": "REED8/1 12000000 65536"
+    },
+    {
+      "name": "full depth",
+      "divisor": 1,
+      "samples": 65536,
+      "cycles": 70911382,
+      "txBytes": 52,
+      "rxBytes": 65599,
+      "mismatch": 0,
+      "trigger": 1,
+      "deviceId": "REED8/1 12000000 65536"
+    }
+  ],
+  "rejectedInvalidCases": 5
+}
