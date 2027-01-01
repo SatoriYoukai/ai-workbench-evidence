@@ -1,0 +1,5 @@
+delta 661440283292279691 / 10^21 floor(10^22*(R-1)) 1540
+delta 661440283292279692 / 10^21 floor(10^22*(R-1)) -546
+s=2 delta=1/40 floor(10^8*R) 4354879
+R(0) checked to 30 decimals.
+grid minima [417, 14642]

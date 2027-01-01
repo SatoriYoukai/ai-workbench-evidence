@@ -1,0 +1,183 @@
+{
+  "license": "https://cdn.mbta.com/sites/default/files/2023-08/mbta-massdot-develop-license-agreement.pdf",
+  "captures": [
+    {
+      "phase": 1,
+      "source": "https://cdn.mbta.com/realtime/VehiclePositions_enhanced.json",
+      "provider": "Massachusetts Department of Transportation (MassDOT), via MBTA GTFS Realtime",
+      "stops": {
+        "Orange": [
+          1,
+          [
+            "70011",
+            "70013",
+            "70015",
+            "70017",
+            "70019",
+            "70021",
+            "70023",
+            "70025",
+            "70027"
+          ]
+        ],
+        "Green-D": [
+          1,
+          [
+            "70154",
+            "70156",
+            "70158",
+            "70200",
+            "70201",
+            "70203",
+            "70205"
+          ]
+        ],
+        "Green-E": [
+          1,
+          [
+            "70154",
+            "70156",
+            "70158",
+            "70200",
+            "70201",
+            "70203",
+            "70205"
+          ]
+        ],
+        "Blue": [
+          0,
+          [
+            "70041",
+            "70039"
+          ]
+        ],
+        "Red": [
+          1,
+          [
+            "70078",
+            "70076"
+          ]
+        ]
+      },
+      "starts": "1798775511.805034",
+      "last_receipt": "1798776072.641263",
+      "polls": 29,
+      "retained_events": 205,
+      "ended": true,
+      "original_script_sha256": "a35c13e554c7b33db9c78dec0687c34fa1f596523b6fab4081bb550fec80823e",
+      "portable_script_sha256": "9967380253fb2743f895aca97fb4c8ede2f430b029d0390da6e768eeb38e39a6"
+    },
+    {
+      "phase": 2,
+      "source": "https://cdn.mbta.com/realtime/VehiclePositions_enhanced.json",
+      "provider": "Massachusetts Department of Transportation (MassDOT), via MBTA GTFS Realtime",
+      "stops": {
+        "Orange": [
+          1,
+          [
+            "70011",
+            "70013",
+            "70015",
+            "70017",
+            "70019",
+            "70021",
+            "70023",
+            "70025",
+            "70027"
+          ]
+        ],
+        "Green-D": [
+          1,
+          [
+            "70154",
+            "70156",
+            "70158",
+            "70200",
+            "70201",
+            "70203",
+            "70205"
+          ]
+        ],
+        "Green-E": [
+          1,
+          [
+            "70154",
+            "70156",
+            "70158",
+            "70200",
+            "70201",
+            "70203",
+            "70205"
+          ]
+        ],
+        "Blue": [
+          0,
+          [
+            "70041",
+            "70039"
+          ]
+        ],
+        "Red": [
+          1,
+          [
+            "70078",
+            "70076",
+            "70074",
+            "70072"
+          ]
+        ],
+        "Red-South": [
+          0,
+          [
+            "70075",
+            "70077",
+            "70079"
+          ]
+        ]
+      },
+      "starts": "1798776097.971524",
+      "last_receipt": "1798782283.721277",
+      "polls": 310,
+      "retained_events": 2915,
+      "ended": true,
+      "original_script_sha256": "5af295a03a207017bf4a9b71849d05f96ede3bcaf950cd5b38cf747668444389",
+      "portable_script_sha256": "2231480c6210157681ae39d9adbefeb6456be90e3d7fc9f2481d23683cc1fd5e"
+    }
+  ],
+  "archives": [
+    {
+      "provider": "Massachusetts Department of Transportation (MassDOT), via MBTA LAMP",
+      "url": "https://performancedata.mbta.com/lamp/subway-on-time-performance-v1/2026-12-31-subway-on-time-performance-v1.parquet",
+      "request_s": 1798775681.339822,
+      "received_s": 1798775682.8479197,
+      "last_modified": "Fri, 01 Jan 2027 03:37:50 GMT",
+      "ETag": "\"89ff6207992842aeaad6348e632b2fef\"",
+      "sha256": "4fd3c9aeb2e8ca5858fdef567d6c8daae295c6f9d74c938fe0bf4fdbdfa8725a",
+      "bytes": 1454367,
+      "server_date": "Fri, 01 Jan 2027 03:54:41 GMT",
+      "total_rows": 39014,
+      "study_rows": 3616,
+      "last_event_s": 1798774528,
+      "projection": "archive_20270101T035442Z.csv",
+      "projection_sha256": "45c5774e91e7382fa43d744a1089ad89e7069d91d2f20ac7e115c3b057ae1769"
+    },
+    {
+      "provider": "Massachusetts Department of Transportation (MassDOT), via MBTA LAMP",
+      "url": "https://performancedata.mbta.com/lamp/subway-on-time-performance-v1/2026-12-31-subway-on-time-performance-v1.parquet",
+      "request_s": 1798779290.2858424,
+      "received_s": 1798779291.7550952,
+      "last_modified": "Fri, 01 Jan 2027 04:53:09 GMT",
+      "ETag": "\"21628930536cc39092fed6031425e7f6\"",
+      "sha256": "359751df025a03fe2e6160aab66698142ff164804562f2168c6b1505adf835e7",
+      "bytes": 1568979,
+      "server_date": "Fri, 01 Jan 2027 04:54:51 GMT",
+      "red_file": "probe_20270101T045451Z.csv",
+      "red_sha256": "08f6c2a0bf1099c03c587ebfbba6471f37c47ad55179826a7925a588ca3520f4",
+      "total_rows": 42205,
+      "study_rows": 3939,
+      "last_event_s": 1798778971,
+      "projection": "archive_20270101T045451Z.csv",
+      "projection_sha256": "b5181a712ab437bd066a3d5f851f271a371fa10d80cf881e4ef03059cb9bddd1"
+    }
+  ]
+}

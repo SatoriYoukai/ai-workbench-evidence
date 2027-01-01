@@ -1,0 +1,4 @@
+33 rational grid points. Minima of floor(100*ratio): 417 14642
+Minima attained at indices 32 32
+All s >= 2, all delta in [0,1/50]: R_s > 4 * 140**(s-2).
+At delta=1/40 the s=2 ratio is below 1/20.

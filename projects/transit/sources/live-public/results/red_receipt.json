@@ -1,0 +1,27 @@
+{
+  "start_s": 1798776098.899601,
+  "end_s": 1798782283.722777,
+  "start_boston": "2026-12-31T23:01:38-05:00",
+  "end_boston": "2027-01-01T00:44:43-05:00",
+  "phase2_polls": 310,
+  "phase2_successes": 310,
+  "phase2_ended": true,
+  "excluded": {},
+  "provider": "Massachusetts Department of Transportation (MassDOT), via MBTA LAMP and GTFS Realtime",
+  "archive": "probe_20270101T045451Z.csv",
+  "last_modified": "Fri, 01 Jan 2027 04:53:09 GMT",
+  "keys": 40,
+  "trip_vehicles_both_directions": {
+    "south": 22,
+    "north": 18
+  },
+  "complete_live": {
+    "south": 20,
+    "north": 16
+  },
+  "complete_live_and_lamp": {
+    "south": 11,
+    "north": 8
+  },
+  "lamp_to_live_in_window": 62
+}

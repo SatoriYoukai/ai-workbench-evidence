@@ -1,0 +1,40 @@
+{
+  "poll_starts": 339,
+  "start_gap_s_min": 19.993,
+  "start_gap_s_p50": 20.014,
+  "start_gap_s_p90": 20.025,
+  "start_gap_s_p95": 20.028,
+  "start_gap_s_max": 25.782,
+  "recalculated_signal_slots": 2400,
+  "recalculated_source_and_receive_ages": 4800,
+  "crosschecked_eligible_by_category": {
+    "exact": 1829,
+    "timestamp_too_new": 1,
+    "same_trip_different_time": 47,
+    "not_captured": 54
+  },
+  "all_phases_ended": true,
+  "script_hashes": {
+    "capture_vp.py": "9967380253fb2743f895aca97fb4c8ede2f430b029d0390da6e768eeb38e39a6",
+    "capture_vp_phase2.py": "2231480c6210157681ae39d9adbefeb6456be90e3d7fc9f2481d23683cc1fd5e",
+    "snapshot_day.py": "6f133a90894a60a0e3779b5d5eb10ee2e77c1604fac0f029f516871dcb4c4873",
+    "audit_vp.py": "b03c35a51ef2339e2b561eef740acd1d06b0712990e179dc13ee767385a2da73",
+    "audit_red_probe.py": "c8496c02ef5ac9da31046830470d3a35ae137a96154836a9f474dfd2d2561889",
+    "audit_checks.py": "c63ce38488c46e6626fd31d102beafe714260079f954618b5b046076898d2432"
+  },
+  "inputs": {
+    "archive_20270101T035442Z.csv": "45c5774e91e7382fa43d744a1089ad89e7069d91d2f20ac7e115c3b057ae1769",
+    "archive_20270101T035442Z.json": "c7c58a8fb110c9d4a4f9db39c94093c432971970099131baddf32b994b193cfb",
+    "archive_20270101T045451Z.csv": "b5181a712ab437bd066a3d5f851f271a371fa10d80cf881e4ef03059cb9bddd1",
+    "archive_20270101T045451Z.json": "9f1fb79e4fc2eb63732e78189bc6df12848e046799a8465bda5e91a0077b2ee2",
+    "phase2/vp_end.json": "970dd4affb3e47ac59d8c5fc45db2b838d9f2a3dc073c317f0c1b5e6e5854f21",
+    "phase2/vp_events.csv": "b79280128e95759f880f647cf0d64a24c24a314fd01f8d03266712175819541b",
+    "phase2/vp_polls.csv": "268cee6c94622458bb0336eafbc8ecbb508ba5ca37ede15b1792b8b1c4a4d8cc",
+    "phase2/vp_run.json": "9083b45c4fc1e51f2c63777ad2ef1c0c36b15c9ced86aa4a9a3e5cfef3d6bec6",
+    "probe_20270101T045451Z.csv": "08f6c2a0bf1099c03c587ebfbba6471f37c47ad55179826a7925a588ca3520f4",
+    "vp_end.json": "cb04dd18d47fc369ea375e3ef40ea69d65b3f45c32f577ae8e0e06f9cb3a4b9d",
+    "vp_events.csv": "aff6b2bf8d0c88bceda8669d4a781035fb1436fd0cf0a6123b6e8f467acd6610",
+    "vp_polls.csv": "be8180ef39d6a00e7e9e0777b647153205dcaf10416f7da361184f8d98c025bb",
+    "vp_run.json": "a1c3e3ba2ec25d1447c449f10858d82d11f81849f953ef620952364e22e9bcd6"
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "url": "https://cdn.mbta.com/realtime/VehiclePositions_enhanced.json",
+  "provider": "Massachusetts Department of Transportation (MassDOT), via MBTA GTFS Realtime",
+  "source_license": "https://cdn.mbta.com/sites/default/files/2023-08/mbta-massdot-develop-license-agreement.pdf",
+  "started_s": 1798775511.802042,
+  "cutoff_s": 1798782300.0,
+  "interval_s": 20.0,
+  "stops": {
+    "Orange": [
+      1,
+      [
+        "70011",
+        "70013",
+        "70015",
+        "70017",
+        "70019",
+        "70021",
+        "70023",
+        "70025",
+        "70027"
+      ]
+    ],
+    "Green-D": [
+      1,
+      [
+        "70154",
+        "70156",
+        "70158",
+        "70200",
+        "70201",
+        "70203",
+        "70205"
+      ]
+    ],
+    "Green-E": [
+      1,
+      [
+        "70154",
+        "70156",
+        "70158",
+        "70200",
+        "70201",
+        "70203",
+        "70205"
+      ]
+    ],
+    "Blue": [
+      0,
+      [
+        "70041",
+        "70039"
+      ]
+    ],
+    "Red": [
+      1,
+      [
+        "70078",
+        "70076"
+      ]
+    ]
+  },
+  "sha256": "a35c13e554c7b33db9c78dec0687c34fa1f596523b6fab4081bb550fec80823e",
+  "portable_script_sha256": "9967380253fb2743f895aca97fb4c8ede2f430b029d0390da6e768eeb38e39a6"
+}

@@ -1,0 +1,84 @@
+{
+  "phases": [
+    {
+      "name": "phase1",
+      "polls": 29,
+      "extra_red_rows": 0,
+      "first_poll": 1,
+      "handoff_gap_s": null,
+      "ended": true
+    },
+    {
+      "name": "phase2",
+      "polls": 310,
+      "extra_red_rows": 563,
+      "first_poll": 30,
+      "handoff_gap_s": 25.782,
+      "ended": true
+    }
+  ],
+  "polls": 339,
+  "success": 339,
+  "failed": 0,
+  "first_parsed_s": 1798775512.537805,
+  "last_parsed_s": 1798782283.722777,
+  "first_boston": "2026-12-31T22:51:52-05:00",
+  "last_boston": "2027-01-01T00:44:43-05:00",
+  "rows": 2557,
+  "excluded_rows": {},
+  "empty_successes": 0,
+  "gzip_responses": 339,
+  "wire_body_bytes": 6887534,
+  "poll_gaps_over_25s": 1,
+  "header_time_distinct": 339,
+  "poll_gap_s": {
+    "gap_min": 18.494,
+    "gap_p50": 20.013,
+    "gap_p90": 20.186,
+    "gap_p95": 20.247,
+    "gap_max": 26.256
+  },
+  "request_to_receive_s": {
+    "duration_min": 0.183,
+    "duration_p50": 0.458,
+    "duration_p90": 0.498,
+    "duration_p95": 0.531,
+    "duration_max": 0.925
+  },
+  "receive_minus_feed_s": {
+    "duration_min": 0.593,
+    "duration_p50": 1.77,
+    "duration_p90": 2.487,
+    "duration_p95": 2.598,
+    "duration_max": 3.105
+  },
+  "receive_minus_http_date_s": {
+    "duration_min": 0.19,
+    "duration_p50": 0.711,
+    "duration_p90": 1.121,
+    "duration_p95": 1.171,
+    "duration_max": 1.551
+  },
+  "parse_after_receive_s": {
+    "duration_min": 0.001,
+    "duration_p50": 0.003,
+    "duration_p90": 0.003,
+    "duration_p95": 0.003,
+    "duration_max": 1.564
+  },
+  "archive_file": "archive_20270101T045451Z.csv",
+  "archive_updated": "Fri, 01 Jan 2027 04:53:09 GMT",
+  "earliest_station_progress": "2026-12-31T23:39:17-05:00",
+  "latest_station_progress": "2026-12-31T23:49:31-05:00",
+  "captured_trip_stops": 456,
+  "live_to_lamp": {
+    "exact": 229,
+    "archive_pending": 219,
+    "pre_window": 2,
+    "same_trip_different_time": 6
+  },
+  "decisions_total": 25,
+  "decision_clock_end": "2026-12-31T23:48:09-05:00",
+  "observations_complete": true,
+  "provider": "Massachusetts Department of Transportation (MassDOT), via MBTA LAMP and GTFS Realtime"
+}

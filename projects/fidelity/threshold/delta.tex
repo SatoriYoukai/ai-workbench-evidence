@@ -1,0 +1,249 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,xcolor,fancyhdr,microtype}
+\usepackage[margin=25mm,top=26mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal]{hyperref}
+\definecolor{teal}{HTML}{006F6D}
+\definecolor{ink}{HTML}{102C42}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}Conditional colour-class events}
+\fancyhead[R]{\small\sffamily\color{teal}Supplement \enspace / \enspace 1 January 2027}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research note \enspace / \enspace Internal draft}
+\fancyfoot[R]{\small\sffamily\thepage}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\newcommand{\sect}[1]{\par\medskip{\large\sffamily\bfseries\color{ink}#1}\par}
+\newcommand{\R}{\mathcal{R}}
+\newcommand{\A}{\mathcal{A}}
+\newcommand{\Z}{\mathcal{Z}}
+\newcommand{\dd}{\boldsymbol d}
+\begin{document}
+{\sffamily\bfseries\LARGE\color{ink}A sharp erasure threshold\\[2pt]
+for a 2,478-vertex colouring example\par}
+\smallskip
+Each vertex independently receives a null symbol with probability $\delta$,
+or one of seven ordinary colours, each with probability $(1-\delta)/7$.
+Let $\A_i$ be the event that colour class $i$ is independent and write
+$f_k=\Pr(\A_1\cap\cdots\cap\A_k)$. Empty classes are allowed.
+The null class is unrestricted. Given $\A_1\cap\cdots\cap\A_5$, the joint
+probability of $\A_6,\A_7$ divided by the product of their probabilities is
+\[
+  \R_s(\delta)=f_5 f_7/f_6^2 .
+\]
+All factors are positive on the graphs below. Conjecture 18 of Kahn and
+Neiman's account of Farr's problem would imply $\R_s\le 1$.
+
+\sect{1 \quad Graph and results}
+Use the seven-selector graph from the companion note.
+Take $w=45$, $x=17$, $y=86$ and $s\in\{1,2,\ldots\}$. The seven
+independent sets $S_i$ of size $sw$ are completely joined to one another.
+For each pair $T\subset[7]$ add independent sets $L_T,R_T$ of sizes
+$sx,sy$ with all edges between them. Join $S_i$ completely to $R_T$ if
+$i\in T$, and to $L_T$ otherwise. These are all the edges.
+There are $Ns$ vertices, where $N=7w+21(x+y)=2478$.
+
+\textbf{Theorem 1.} For $s=1$ there is a unique $\delta_*\in(0,1)$ with
+$\R_1(\delta_*)=1$. It satisfies
+\[
+ 0.000661440283292279691 < \delta_* < 0.000661440283292279692 .
+\]
+The ratio exceeds one for $0\le\delta<\delta_*$ and is below one for
+$\delta_*<\delta<1$. At $\delta=1$ all events are certain.
+
+\textbf{Theorem 2.} For every $s\ge 2$ and $0\le\delta\le 1/50$,
+\[
+ \R_s(\delta)>4\cdot140^{s-2}.
+\]
+At $\delta=1/40$ we have $\R_2<1/20$. We make no uniqueness assertion
+for $s\ge2$. Together the two theorems identify the exact initial interval
+of strict reversal common to \emph{all} scales, namely $[0,\delta_*)$.
+
+\sect{2 \quad Exact weighted counting}
+For $\delta<1$ give the null symbol weight $t=7\delta/(1-\delta)$
+and each ordinary colour weight 1. Let $\Z_{k,s}(t)$ be the sum of product
+weights satisfying the first $k$ constraints. Then $f_k=\Z_{k,s}(t)/(7+t)^{Ns}$.
+The common normalisation cancels from the ratio.
+
+Each of the $k$ restricted colours is either absent from all selectors or
+present in exactly one. Let $d_i$ count the colours present in $S_i$,
+$u=k-\sum_i d_i$ and $m_j=\#\{i:d_i=j\}$. For each nondecreasing vector
+$\dd$ of seven such counts, the number of assignments of labels is
+\[
+ M_k(\dd)=\frac{7!}{\prod_j m_j!}\,\frac{k!}{u!\prod_i d_i!}.
+\]
+\newpage
+For a part of size $a$ with $h$ available restricted labels, suppose $r$ of
+them must appear. Inclusion--exclusion gives the total weight
+\[
+ H_k(a,h,r)=\sum_{j=0}^r(-1)^j\binom{r}{j}(7-k+t+h-j)^a.
+\]
+Consider a pair $T=\{i,j\}$ and put $h=d_i+d_j$. Of the $u$ labels absent
+from the selectors, choose the \emph{exact} subset of size $r$ used in $L_T$.
+The left part has $h+r$ available restricted labels and must use the chosen
+$r$. On the right, the $k-h-r$ remaining restricted labels are available
+without any requirement of use. Choices on distinct pairs are independent
+once the selector supports are known. Consequently
+\begin{align*}
+ F_{k,s}(u,h)&=\sum_{r=0}^u\binom ur H_k(sx,h+r,r)(7+t-h-r)^{sy},\\
+ \Z_{k,s}(t)&=\sum_{\dd}M_k(\dd)\prod_{i=1}^7 H_k(sw,d_i,d_i)
+                  \prod_{i<j}F_{k,s}(u,d_i+d_j).
+\end{align*}
+Every colouring determines its selector supports and its exact subsets on
+the left, so this count has no multiplicities beyond the displayed ones.
+
+\sect{3 \quad Proof of Theorem 1}
+Put $Z_k=\Z_{k,1}(t)$ and $P(t)=Z_5Z_7-Z_6^2$. In both products all
+coefficients are nonnegative integers. Each product at $t=1$ is at most
+$8^{2N}=2^{14868}$ by counting all pairs of colourings. In particular
+each coefficient is below $B=2^{14872}$. Thus evaluating each product
+separately at $B$ and reading its digits in base $B$ recovers every
+coefficient exactly, without carries. Compare corresponding digits
+\emph{before} subtracting. The accompanying \texttt{sign\_certificate.py}
+gives the exhaustive result
+\[
+ \begin{array}{r|ccc}
+ j&0,\ldots,6&7,\ldots,4952&4953,\ldots,4956\\ \hline
+ \operatorname{sign}[t^j]P&+&-&0 .
+ \end{array}
+\]
+For $t>0$, $P(t)/t^6$ is strictly decreasing from $+\infty$ to $-\infty$,
+term by term. Since $t$ increases from zero to infinity, this proves existence,
+uniqueness and the sign on both sides. At the stated rational endpoints
+$\delta=a/10^{21}$ the code uses integer weights $10^{21}-a$ and $7a$.
+The two values of $\lfloor 10^{22}(\R_1-1)\rfloor$ are $1540$ and $-546$,
+respectively. This proves the bracket. \hfill$\square$
+
+\textbf{A separate check on the leading coefficient.}
+Let $m$ be the edge count and $J$ the number of unordered disjoint edge pairs.
+In the small-$p$ expansion, $p=1/(7+t)$, monochromatic forbidden edges give
+\[
+ f_k=1-kmp^2+k c_3 p^3+\big(k c_4+k(k-1)J\big)p^4+O(p^5)
+\]
+for constants $c_3,c_4$. Indeed, up to four participating vertices only
+two disjoint edges can use two distinct forbidden colours. Every
+single-colour contribution is linear in $k$. Therefore the first nonzero
+coefficient of $f_5f_7-f_6^2$ is $2J-m^2=m-\sum_v\deg(v)^2$ at degree four.
+Multiplying by $(7+t)^{2N}$ gives $[t^{4952}]P=-396249714$, using
+$m=316092$ and degrees $1041,311,107$ on selectors, left and right parts.
+\newpage
+\sect{4 \quad Proof of Theorem 2}
+Here $0\le t\le1/7$. Define
+\[
+ D=(2+t)^{7w+21x}(7+t)^{21y},\qquad
+ E=(1+t)^{7w}\big((2+t)^x(5+t)^y\big)^{21}.
+\]
+For $\Z_{5,s}$, omit restricted colours on selectors and left parts.
+This gives $\Z_{5,s}\ge D^s$. For $\Z_{7,s}$ assign one colour to each
+selector by a bijection. Use it or the null symbol there, requiring
+the colour to occur. On each left part allow the two corresponding
+colours and on the right the other five, with nulls permitted on both.
+These disjoint families yield
+\[
+ \Z_{7,s}\ge 7!E^s\left[1-\left(\frac{t}{1+t}\right)^{sw}\right]^7
+ \ge \frac{9999}{10000}\,7!E^s,
+\]
+since $7/8^{45}<1/10000$.
+
+For $\Z_{6,s}$ allow assigned labels to go unused. For each pair place
+each of the $u$ labels absent from selectors on an allowed side, independently.
+These choices cover all admissible colourings, possibly repeatedly.
+At scale one, a fixed choice has weight $v$, a product of $N$ factors
+$c+t$ with $c\ge1$. At scale $s$ it contributes $v^s$. Put $U_2=\sum v^2$
+and $V=\max v$. Then $\Z_{6,s}\le U_2 V^{s-2}$. To compute these numbers let
+\[
+ C_{\dd}=\prod_i(1+t+d_i)^w,\qquad b(a)=(1+t+a)^x(7+t-a)^y .
+\]
+Summing or maximising independently on each pair gives
+\begin{align*}
+ U_2&=\sum_{\dd}M_6(\dd) C_{\dd}^2\prod_{i<j}
+ \sum_{r=0}^u\binom ur b(d_i+d_j+r)^2,\\
+ V&=\max_{\dd} C_{\dd}\prod_{i<j}\max_{0\le r\le u} b(d_i+d_j+r).
+\end{align*}
+Thus $\R_s\ge(9999/10000)A Q^{s-2}$, with
+$A=7!(DE)^2/U_2^2$ and $Q=DE/V^2$.
+
+\textbf{Between grid points.}
+At $t=i/224$, $0\le i\le32$, integer comparisons give $A\ge4.17$ and
+$Q\ge146.42$. These bounds need only a small correction between nodes.
+For each $v$, $(\log v)''\ge-N$, and $(\log(DE))''\le0$.
+Further, $(\log U_2)''$ is the weighted mean of $(2\log v)''$ plus
+the variance of $(2\log v)'$, with weights $v^2/U_2$. Thus both
+$-\log A$ and each $2\log v-\log(DE)$ have second derivative at least $-4N$.
+A function with that lower bound lies at most $4N h^2/8$ above its chord
+on a length-$h$ interval, by adding $2Nt^2$ to make it convex.
+Here $h=1/224$, so the correction is below $1/40$. Taking the maximum
+over fixed choices only after this estimate, both grid bounds survive
+with a factor $e^{-1/40}>39/40$. This yields $\R_s>4\cdot140^{s-2}$.
+At $s=2$ and $\delta=1/40$, the exact count with integer weights
+$39,7$ gives $20\Z_{5,2}\Z_{7,2}<\Z_{6,2}^2$ after common scaling.
+\hfill$\square$
+\newpage
+\sect{5 \quad Reproducing the certificates}
+The companion files use integer arithmetic. For instance, evaluating a
+degree-$Ns$ count at $t=n/d$ is done homogeneously, by assigning weight
+$n$ to a null and weight $d$ to each ordinary colour. The integer returned is
+$d^{Ns}\Z_{k,s}(n/d)$. All factors of $d$ cancel in the comparisons.
+
+With Python 3.10 or later in an environment containing
+\texttt{gmpy2} (tested with 2.3.2), change to the directory of this note
+and run the following commands, leaving assertions enabled.
+\begin{verbatim}
+python -IB bracket.py
+python -IB all_scales.py
+python -IB sign_certificate.py
+python -IB review/scalar.py
+python -IB review/independent.py
+\end{verbatim}
+The first two programs use only the Python standard library.
+The third uses GMP for the full polynomial calculation. Its base is
+$2^{14872}=256^{1859}$, so one coefficient occupies 1,859 bytes.
+The two products are read as 4,957 consecutive blocks each, starting with
+the constant term. The supplied output records both SHA-256 digests
+and the signs of the differences.
+
+\begin{center}
+\begin{tabular}{lr}
+\toprule
+Quantity & Integer value\\
+\midrule
+$\lfloor 10^{30}\R_1(0)\rfloor$ & $1141634569756545149609407796701$\\
+$\lfloor 10^{22}(\R_1-1)\rfloor$ at lower endpoint & $1540$\\
+$\lfloor 10^{22}(\R_1-1)\rfloor$ at upper endpoint & $-546$\\
+$\min_i \lfloor 100 A(i/224)\rfloor$ & $417$\\
+$\min_i \lfloor 100 Q(i/224)\rfloor$ & $14642$\\
+$\lfloor 10^8\R_2(1/40)\rfloor$ & $4354879$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The last two programs give a separate calculation. They assign labelled
+colours one at a time and count actual use on the right of each pair.
+With the null weight set to one and the ordinary weight to $2^{14880}$,
+the coefficients arrive in reverse order. After unpacking and reordering,
+the two product digests and all 4,957 coefficient signs agree.
+This second implementation also checks the rational endpoints, the
+33 grid points and the leading coefficient.
+
+\sect{6 \quad Scope and sources}
+The graph and its original uniform-colour reversal come from the companion
+note \emph{A 2,478-vertex counterexample to Farr's conditional correlation
+conjecture}. The additional results here concern the probability of erasure
+on that graph and its specified blow-ups. They do not give an extremal
+graph or a threshold valid for arbitrary graphs.
+
+The probabilistic formulation is due to J.~Kahn and M.~Neiman,
+\href{https://arxiv.org/abs/1001.0610v1}{\emph{Conditional negative association for competing urns}},
+Conjecture 18, preprint p.~17. The original question is attributed there
+to G.~Farr. The seven-selector construction builds on the idea of
+\href{https://hexagonmath.org/2612.04646v1}{Hexagon 2612.04646v1}.
+
+{\small\itshape This AI-assisted supplement reports an internal computation.
+A separate AI reviewer checked the derivation and the computations before
+the final exposition. No external human review is claimed.}
+\end{document}
+

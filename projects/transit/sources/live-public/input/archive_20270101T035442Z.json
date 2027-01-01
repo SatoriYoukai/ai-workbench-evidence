@@ -1,0 +1,16 @@
+{
+  "provider": "Massachusetts Department of Transportation (MassDOT), via MBTA LAMP",
+  "url": "https://performancedata.mbta.com/lamp/subway-on-time-performance-v1/2026-12-31-subway-on-time-performance-v1.parquet",
+  "request_s": 1798775681.339822,
+  "received_s": 1798775682.8479197,
+  "last_modified": "Fri, 01 Jan 2027 03:37:50 GMT",
+  "ETag": "\"89ff6207992842aeaad6348e632b2fef\"",
+  "sha256": "4fd3c9aeb2e8ca5858fdef567d6c8daae295c6f9d74c938fe0bf4fdbdfa8725a",
+  "bytes": 1454367,
+  "server_date": "Fri, 01 Jan 2027 03:54:41 GMT",
+  "total_rows": 39014,
+  "study_rows": 3616,
+  "last_event_s": 1798774528,
+  "projection": "archive_20270101T035442Z.csv",
+  "projection_sha256": "45c5774e91e7382fa43d744a1089ad89e7069d91d2f20ac7e115c3b057ae1769"
+}

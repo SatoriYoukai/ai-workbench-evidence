@@ -2,6 +2,8 @@
 
 [Four-page note](main.pdf) · [TeX](main.tex) · [Lean theorem](kernel7/Public.lean) · [Growth theorem](kernel7/Growth.lean) · [Exact count](exact.py)
 
+The [supplement on null symbols](threshold/) gives a sharp threshold for the 2,478-vertex example. Two integer computations check all 4,957 coefficient signs. The uniqueness proof applies to the original graph. The supplement uses a paper proof and computation, outside the Lean theorem.
+
 Colour every vertex of a graph independently and uniformly with one of seven colours. Suppose the first five colour classes are each independent sets. Does knowing the sixth class is independent make it any less likely that the seventh is independent? **On this graph the conditional probability goes up by a factor of 1.141634569756545…**
 
 Let $Z_i$ count colourings in which each of the first $i$ classes is independent. The ratio of the conditional joint probability to the product of the conditional probabilities is

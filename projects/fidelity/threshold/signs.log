@@ -1,0 +1,7 @@
+gmpy2 2.3.2 bits per block 14872
+Z 5 at base: bits 36852817
+Z 6 at base: bits 36852817
+Z 7 at base: bits 36852817
+product digests, little endian 89752e09c2052857e717d34b4bcb50017d1713a40e63cd4e332cc041c95991d3 428d07b36dfdecbdfaa7265e50f53567b8550035a65fb62ebb7da273a31526f0
+coefficient sign runs (in increasing degree) [('+', 7), ('-', 4946), ('0', 4)]
+last five signed values [-396249714, 0, 0, 0, 0]
